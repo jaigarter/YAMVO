@@ -281,5 +281,33 @@ window.Y = window.Y || {};
     return o.subarray(0, N);
   }
 
-  Y.dsp = { stretch, FAB, fab, rng, biquad, KITS, renderKit, cymbal, reverbIR, lufs, limit, slices };
+  // ---- Cambiar la duración de un bucle entero sin tocar el tono: vocoder de fase con los picos enganchados.
+  // Trata el audio como un círculo, así que el empalme queda igual de limpio que el original
+  const FF = {}; function fft(re, im, inv) {
+    const n = re.length, F = (FF[n] ||= (() => { const c = new Float32Array(n / 2), s = new Float32Array(n / 2), r = new Uint32Array(n), b = Math.log2(n); for (let i = 0; i < n / 2; i++) { c[i] = Math.cos(2 * Math.PI * i / n); s[i] = -Math.sin(2 * Math.PI * i / n); } for (let i = 0; i < n; i++) { let x = i, y = 0; for (let k = 0; k < b; k++) { y = (y << 1) | (x & 1); x >>= 1; } r[i] = y; } return { c, s, r }; })());
+    for (let i = 0; i < n; i++) { const j = F.r[i]; if (j > i) { let t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } }
+    for (let L = 2; L <= n; L <<= 1) { const h = L >> 1, st = n / L; for (let k = 0, w = 0; k < h; k++, w += st) { const c = F.c[w], s = inv ? -F.s[w] : F.s[w]; for (let i = k; i < n; i += L) { const j = i + h, a = re[j] * c - im[j] * s, b = re[j] * s + im[j] * c; re[j] = re[i] - a; im[j] = im[i] - b; re[i] += a; im[i] += b; } } }
+  }
+  async function restretch(chs, M, pause = () => null) {
+    const N = 4096, H = 1024, h = N / 2, n = chs[0].length, L = chs[0], R = chs[1] || L, f = M / n, PRE = 5, out = [new Float32Array(M + N * 2), new Float32Array(M + N * 2)], w = Float32Array.from({ length: N }, (_, i) => 0.5 - 0.5 * Math.cos(2 * Math.PI * i / N));
+    const E = 256, en = Float32Array.from({ length: Math.floor(n / E) }, (_, i) => { let s = 0; for (let j = 1; j < E; j++) { const a = L[i * E + j] - L[i * E + j - 1]; s += a * a; } return Math.sqrt(s); }), hit = new Uint8Array(en.length); let top = 0; for (const v of en) top = Math.max(top, v);
+    for (let i = 0; i < en.length; i++) { const q = k => en[(i - k + en.length) % en.length]; if (en[i] > top * 0.08 && en[i] > 2.2 * (q(2) + q(3) + q(4)) / 3 && !(hit[(i - 1 + en.length) % en.length] || hit[(i - 2 + en.length) % en.length])) hit[i] = 1; }
+    const spec = (a, A) => { for (let i = 0; i < N; i++) { const j = ((a + i) % n + n) % n; A.re[i] = L[j] * w[i]; A.im[i] = R[j] * w[i]; } fft(A.re, A.im); }, Z = () => ({ re: new Float32Array(N), im: new Float32Array(N) }), X = Z(), W = Z(), Y1 = Z(), mag = new Float32Array(h + 1), ph = new Float32Array(h + 1), th = new Float32Array(h + 1), last = new Float32Array(h + 1), pk = new Int32Array(h);
+    // L y R viajan juntos en una sola transformada; la rotación es la misma en los dos, y así no se mueve la imagen estéreo
+    const mid = (A, k) => { const j = (N - k) % N, lr = A.re[k] + A.re[j], li = A.im[k] - A.im[j], rr = A.im[k] + A.im[j], ri = A.re[j] - A.re[k]; const sa = lr + rr, sb = li + ri, da = lr - rr, db = li - ri; return sa * sa + sb * sb >= da * da + db * db ? [sa, sb] : [da, db]; };
+    let was = null; for (let k = -PRE; (k - 1) * H < M + 512; k++) {
+      const c = k * H / f, a = Math.round(c - h), i0 = Math.round((was ?? c - H) / E), i1 = Math.round(c / E); let on = k === -PRE; for (let i = i0; i < i1; i++) if (hit[((i % en.length) + en.length) % en.length]) on = true; was = c; spec(a, X); if (!on) spec(a - H, W);
+      let np = 0; for (let b = 0; b <= h; b++) { const [x, y] = mid(X, b); mag[b] = x * x + y * y; ph[b] = Math.atan2(y, x); }
+      if (on) th.fill(0); else {
+        for (let b = 2; b < h - 2; b++) if (mag[b] > mag[b - 1] && mag[b] >= mag[b + 1] && mag[b] > mag[b - 2] && mag[b] >= mag[b + 2]) pk[np++] = b;
+        for (let p = 0, b = 0; p < np; p++) { const q = pk[p], [x, y] = mid(W, q), end = p < np - 1 ? (q + pk[p + 1]) >> 1 : h, r = last[q] + (ph[q] - Math.atan2(y, x)) - ph[q]; for (; b <= end; b++) th[b] = r; }
+      }
+      for (let b = 0; b <= h; b++) { last[b] = th[b] + ph[b]; const c = Math.cos(th[b]), s = Math.sin(th[b]), j = (N - b) % N; Y1.re[b] = X.re[b] * c - X.im[b] * s; Y1.im[b] = X.re[b] * s + X.im[b] * c; if (j !== b) { Y1.re[j] = X.re[j] * c + X.im[j] * s; Y1.im[j] = X.im[j] * c - X.re[j] * s; } }
+      fft(Y1.re, Y1.im, true); const o = k * H - h + N, g = 1 / N / 1.5; for (let i = 0; i < N; i++) { const q = o + i; if (q >= 0 && q < M + N * 2) { out[0][q] += Y1.re[i] * w[i] * g; out[1][q] += Y1.im[i] * w[i] * g; } }
+      if ((k & 15) === 0) await pause();
+    }
+    return out.map(x => { const y = x.slice(N, N + M), e = 512; for (let i = 0; i < e; i++) { const q = i / e; y[M - e + i] = y[M - e + i] * Math.cos(q * Math.PI / 2) + x[N - e + i] * Math.sin(q * Math.PI / 2); } return y; });
+  }
+
+  Y.dsp = { restretch, fft, stretch, FAB, fab, rng, biquad, KITS, renderKit, cymbal, reverbIR, lufs, limit, slices };
 })();

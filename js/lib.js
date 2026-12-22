@@ -1,10 +1,13 @@
 /* Biblioteca: catálogo de sonidos y carga bajo demanda.
    Banco propio:  b:id instrumento · k:id caja · k:id:fila golpe · l:id bucle     Grabados: o:grupo:n golpe     u:id audio del usuario
+   Un bucle con tono (piano, guitarra, bajo…) dura cuatro compases y sabe su tono y sus acordes; troceado es S:~id, y cada trozo, s:~id:n
    Voces:  s:paquete:n  una frase · S:id  juego de siete frases (cada fila, una)
    Solo para canciones antiguas:  g:piano  instrumento grabado · w:120  onda · o:kick:3  golpe grabado · f:K:27  golpe de fábrica */
 window.Y = window.Y || {};
 (() => {
   const L = Y.LIB || { waves: [], inst: [], one: {} }, B = Y.BANK, find = (t, id) => B[t].find(x => x[0] === id), dsp = Y.dsp, SR = 44100, ready = new Map(), busy = new Map(), files = new Map();
+  const meta = id => (id?.startsWith('l:') ? find('loop', id.slice(2))?.[6] : null) || null; // { key, ch, r: papel, f: familia }
+  const voz = a => { if (a[0] !== '~') return find('voz', a); const x = find('loop', a.slice(1)); return x && [a, x[1], x[2], x[6].key, x[3], Array.from({ length: 8 }, (_, i) => ['Trozo ' + (i + 1), 0, 0, 120 / x[3]])]; };
   let ac; const mem = () => (ac ||= new OfflineAudioContext(1, 1, SR));
 
   // Pide solo el trozo necesario; si el servidor no sabe, guarda el archivo entero
@@ -34,6 +37,7 @@ window.Y = window.Y || {};
     if (k === 'b') { const ab = await bytes(a + '.mp3', null, 0, 'bank/'); return Promise.all(find('inst', a)[5].map(async ([m, o, l]) => ({ m, buf: await decode(ab.slice(o, o + l), 2) }))); }
     if (k === 'k') { const ab = await bytes(`kit-${a}.mp3`, null, 0, 'bank/'), R = find('kit', a)[3], one = async r => decode(ab.slice(R[r][0], R[r][0] + R[r][1]), 2); return n ? one(n) : Object.fromEntries(await Promise.all(Object.keys(R).map(async r => [r, await one(r)]))); }
     if (k === 'S') return true;
+    if (k === 's' && a[0] === '~') { if (!await load('l:' + a.slice(1))) throw new Error(a); const b = ready.get('l:' + a.slice(1)), v = voz(a), L = Math.floor(b.length / 8), o = mem().createBuffer(b.numberOfChannels, L, SR), st = +n * L - 260; for (let c = 0; c < b.numberOfChannels; c++) { const x = b.getChannelData(c), y = o.getChannelData(c); for (let i = 0; i < L; i++) y[i] = x[(st + i + b.length) % b.length] * Math.min(1, i / 90, (L - i) / 400); } return { buf: o, key: v[3], bpm: null }; }
     if (k === 's') { const v = find('voz', a), [, off, len] = v[5][+n]; return { buf: await decode(await bytes(`v-${a}.mp3`, off, len, 'bank/')), key: v[3], bpm: v[4] }; }
     if (k === 'l' && find('loop', a)[4]) { // MP3 con un clic de referencia: se corta en la muestra exacta
       const N = find('loop', a)[5], b = await mem().decodeAudioData((await bytes(`x-${a}.mp3`, null, 0, 'bank/')).slice(0)), x = b.getChannelData(0); let p = 0; while (p < 7000 && Math.abs(x[p]) < 0.3) p++; for (let i = p, e = p + 40; i < e; i++) if (Math.abs(x[i]) > Math.abs(x[p])) p = i; // el primero, no el mayor: un bombo puede ganarle
@@ -56,11 +60,26 @@ window.Y = window.Y || {};
   let own = () => Promise.reject(); // lo pone la interfaz: lee el audio guardado
   function load(id) {
     if (!id || id[1] !== ':' || ready.has(id)) return Promise.resolve(true);
-    if (!busy.has(id)) busy.set(id, fetchSound(id).then(v => { ready.set(id, v); return true; }, () => false).finally(() => busy.delete(id)));
+    if (!busy.has(id)) busy.set(id, fetchSound(id).then(v => { ready.set(id, v); if (meta(id)) room(id); return true; }, () => false).finally(() => busy.delete(id)));
     return busy.get(id);
   }
+  // Los bucles largos pesan: se guardan los últimos y los que usa la canción
+  const recent = [], room = id => { recent.push(id); const P = Y.engine?.live?.P, keep = new Set(P?.tr ? used(P) : []); for (let i = 0; recent.length > 24 && i < recent.length - 1;) { if (keep.has(recent[i])) i++; else { const x = recent.splice(i, 1)[0]; ready.delete(x); fitted.delete(x); } } };
   const used = P => Object.values(P.tr).flatMap(t => [t.snd, ...Object.values(t.smp || {})]);
-  const ensure = async P => { const ok = (await Promise.all(used(P).map(load))).every(Boolean); for (const id of used(P)) if (id?.startsWith('s:')) { phrase(id, P); await new Promise(r => setTimeout(r)); } return ok; };
+  const ensure = async P => { const ok = (await Promise.all(used(P).map(load))).every(Boolean); for (const id of used(P)) if (id?.startsWith('s:')) { phrase(id, P); await new Promise(r => setTimeout(r)); } for (const id of used(P)) if (meta(id)) await fit(id, P); return ok; };
+  // Un bucle con tono se lleva al tono y al tempo de la canción por separado: ni ardilla ni monstruo
+  const fitted = new Map(), cooking = new Map(); let line = Promise.resolve();
+  const want = (id, P) => { const m = meta(id), semi = wrap(P.key - m.key), M = Math.round(960 / P.bpm * SR * Math.pow(2, semi / 12)); return { M, semi }; };
+  function fit(id, P) {
+    const { M } = want(id, P), b = ready.get(id), have = fitted.get(id); if (have?.M === M) return Promise.resolve(true); const k = id + M; if (cooking.has(k)) return cooking.get(k);
+    const p = line = line.then(() => load(id)).then(async () => {
+      const b = ready.get(id); if (!b) return false; if (want(id, P).M !== M) return true; // ya han cambiado el tono o el tempo otra vez
+      if (Math.abs(M / b.length - 1) < 0.004) { fitted.set(id, { M, buf: b }); return true; }
+      const y = await dsp.restretch([b.getChannelData(0), b.getChannelData(b.numberOfChannels - 1)], M, () => new Promise(r => setTimeout(r))), o = mem().createBuffer(2, M, SR); y.forEach((x, c) => o.getChannelData(c).set(x)); fitted.set(id, { M, buf: o }); return true;
+    }).finally(() => cooking.delete(k)); cooking.set(k, p); return p;
+  }
+  // Mientras se prepara suena la última versión buena, o nada si la que hay desafinaría
+  function loop(id, P) { if (!meta(id)) return ready.get(id) || (load(id), null); const h = fitted.get(id); if (h && h.M === want(id, P).M) return h.buf; fit(id, P); return null; }
 
   // Onda de un ciclo → osciladores sin aliasing
   const pw = new WeakMap();
@@ -88,8 +107,8 @@ window.Y = window.Y || {};
     if (k === 'b') return find('inst', a)?.[1] || a;
     if (k === 'k') { const x = find('kit', a); return !x ? a : /^bombos/.test(a) ? `Bombo ${+n + 1 + (a === 'bombos2' ? 8 : 0)}` : n ? `${ROW[n]}, ${x[1]}` : x[1]; }
     if (k === 'l') return find('loop', a)?.[1] || a;
-    if (k === 'S') return a === 'mix' ? 'Tus samples' : SETS.find(x => x[0] === a)?.[1] || a;
-    if (k === 's') return find('voz', a)?.[5][+n]?.[0] || a;
+    if (k === 'S') return a === 'mix' ? 'Tus samples' : a[0] === '~' ? voz(a)[1] + ', troceado' : SETS.find(x => x[0] === a)?.[1] || a;
+    if (k === 's') return voz(a)?.[5][+n]?.[0] || a;
     if (k === 'u') return ownNames[a] || 'Tu audio';
     if (k === 'g') return instRow(id)?.[1] || a;
     if (k === 'w') return (waveName[a] || ['Onda', a]).join(' ');
@@ -105,17 +124,20 @@ window.Y = window.Y || {};
   ];
   const kindOf = id => (/^e[a-df-gm]$|^ee$/.test(id) ? 'Etéreas' : /^(fisk|norf|south|dinw)/.test(id) ? 'Góspel antiguo' : /^(grito|sus|lat|dis|reb)/.test(id) ? 'Voz hablada' : 'Cantantes');
   const SETS = B.voz.map(v => { const L = v[5], w = V7.find(x => x[0] === v[0])?.[1].split('|').map(n => { let i = L.findIndex(x => x[0] === n); if (i < 0) i = L.findIndex(x => x[0].startsWith(n.replace(/ \d$/, ''))); return i; }).filter(i => i >= 0); return [v[0], v[1], v[2], kindOf(v[0]), (w || L.map((_, i) => i)).slice(0, 7)]; });
-  const setRows = id => Object.fromEntries((SETS.find(x => 'S:' + x[0] === id)?.[4] || []).map((n, r) => [r, `s:${id.slice(2)}:${n}`]));
+  const setRows = id => id[2] === '~' ? Object.fromEntries([0, 1, 2, 3, 4, 5, 6].map(r => [r, `s:${id.slice(2)}:${r}`])) : Object.fromEntries((SETS.find(x => 'S:' + x[0] === id)?.[4] || []).map((n, r) => [r, `s:${id.slice(2)}:${n}`]));
   const secs = d => d.toFixed(1).replace('.', ',') + ' s', phrases = () => { // las siete elegidas de cada sesión van delante; etéreas y góspel, en una carpeta cada una
     const by = new Map(); for (const v of B.voz) { const s = SETS.find(x => x[0] === v[0]), g = /Etéreas|Góspel/.test(s[3]) ? s[3] : v[1], it = v[5].map((x, i) => [`s:${v[0]}:${i}`, x[0], `${v[1]}, ${secs(x[3])}`]); if (!by.has(g)) by.set(g, []); by.get(g).push(...s[4].map(i => it[i]), ...it.filter((_, i) => !s[4].includes(i))); }
     return [...by].map(([n, items]) => ({ n, items }));
   };
-  const loops = () => { const by = new Map(); for (const x of B.loop) { const c = x[4] || 'Percusión a mano'; if (!by.has(c)) by.set(c, []); by.get(c).push(['l:' + x[0], x[1], x[2]]); } return [...by].map(([n, items]) => ({ n, items })); };
+  const TONAL = ['Piano', 'Rhodes y Wurli', 'Órgano', 'Guitarra', 'Bajo', 'Cuerdas', 'Vientos', 'Arpegios', 'Discos'];
+  const loops = tonal => { const by = new Map(tonal ? TONAL.map(n => [n, []]) : []); for (const x of B.loop) { if (!!x[6] !== !!tonal) continue; const c = x[4] || 'Percusión a mano'; if (!by.has(c)) by.set(c, []); by.get(c).push(['l:' + x[0], x[1], tonal ? `${x[2]}. ${Y.data.NOTES[Math.round(x[6].key) % 12]} menor, ${Math.round(x[3])}` : x[2]]); } return [...by].filter(x => x[1].length).map(([n, items]) => ({ n, items })); };
+  // ¿Cuánto comparten las notas del bucle con los acordes de la canción, compás a compás? 1 = calcado
+  const suits = (id, P) => { const m = meta(id); if (!m) return 0; let s = 0; for (let i = 0; i < 4; i++) { const a = Y.data.tones(P, m.ch[i]).slice(0, 4), b = Y.data.tones(P, P.chords[i]).slice(0, 4); s += a.filter(x => b.includes(x)).length / 4; } return s / 4; };
   // Todo lo que se puede soltar en una canción, para el explorador de samples
   let all;
   const samples = () => all ||= [
-    ...phrases().map(g => ({ ...g, h: 'Voces' })), ...loops().map(g => ({ ...g, h: 'Bucles' })),
-    ...[['loop', 'Trozos grabados', 'Bucles'], ['fx', 'Texturas y efectos', 'Texturas']].map(([g, n, h]) => ({ n, h, items: L.one[g].map((x, i) => [`o:${g}:${i}`, x[0], 'se trocea en siete filas']) })),
+    ...phrases().map(g => ({ ...g, h: 'Voces' })), ...loops(true).map(g => ({ ...g, h: 'Melodías' })), ...loops().map(g => ({ ...g, h: 'Baterías' })),
+    ...[['loop', 'Trozos grabados', 'Baterías'], ['fx', 'Texturas y efectos', 'Texturas']].map(([g, n, h]) => ({ n, h, items: L.one[g].map((x, i) => [`o:${g}:${i}`, x[0], 'se trocea en siete filas']) })),
     ...[['K', 'Bombos'], ['c', 'Palmas'], ['s', 'Cajas'], ['h', 'Charles'], ['k', 'Shakers'], ['p', 'Percusión aguda'], ['q', 'Percusión grave']].map(([r, n]) => ({ n, h: 'Golpes', row: r, items: catalog(r === 'K' ? 'kick' : 'rhythm', r).slice(1).flatMap(g => g.items).map(x => [x[0], x[1], x[2] || '']) })),
   ];
   // Una frase, en el tono y al tempo de la canción
@@ -123,10 +145,10 @@ window.Y = window.Y || {};
   function phrase(id, P) {
     const v = ready.get(id); if (!v) { load(id); return null; }
     const semi = v.key == null ? 0 : wrap(P.key - v.key), rate = Math.pow(2, semi / 12), f = slow(v.bpm, P) * rate, k = `${id}|${semi}|${f.toFixed(3)}`; if (cooked.has(k)) return cooked.get(k);
-    let buf = v.buf; if (Math.abs(f - 1) > 0.02) { const y = dsp.stretch(buf.getChannelData(0), f); buf = mem().createBuffer(1, y.length, buf.sampleRate); buf.getChannelData(0).set(y); }
+    let buf = v.buf; if (Math.abs(f - 1) > 0.02 && id[2] !== '~') { const y = dsp.stretch(buf.getChannelData(0), f); buf = mem().createBuffer(1, y.length, buf.sampleRate); buf.getChannelData(0).set(y); }
     const r = { buf, rate, dur: buf.duration / rate }; if (cooked.size > 80) cooked.delete(cooked.keys().next().value); cooked.set(k, r); return r;
   }
-  const steps = (id, P) => { const [, a, n] = (id || '::').split(':'), v = find('voz', a); return v ? Math.max(1, Math.min(32, Math.ceil(v[5][+n][3] * slow(v[4], P) / (15 / P.bpm) - 0.35))) : 4; };
+  const steps = (id, P) => { const [, a, n] = (id || '::').split(':'), v = a && voz(a); return a[0] === '~' ? 8 : v ? Math.max(1, Math.min(32, Math.ceil(v[5][+n][3] * slow(v[4], P) / (15 / P.bpm) - 0.35))) : 4; };
 
   // [{ n: carpeta, items: [[id, nombre, descripción]] }]
   const memo = {}, CATS = { bass: ['Bajos'], chords: ['Teclas', 'Órganos', 'Stabs', 'Cuerdas y pads', 'Melodías'], lead: ['Melodías', 'Teclas', 'Órganos', 'Cuerdas y pads'], vox: ['Voces'] };
@@ -138,7 +160,7 @@ window.Y = window.Y || {};
       if (k === 'kick') out.push({ n: 'Más bombos', items: Object.keys(find('kit', 'bombos')[3]).map((_, i) => ['k:bombos:' + i, 'Bombo ' + (i + 1), ['largo y suave', 'corto, con pegada', 'subgrave', 'seco, a 12 bits', 'sucio', 'gordo', 'de cinta', 'con aire'][i]]).concat(Object.keys(find('kit', 'bombos2')[3]).map((_, i) => ['k:bombos2:' + i, 'Bombo ' + (i + 9), 'de pack de house'])) });
       for (const [g, re, n] of FROM[r] || []) out.push({ n, items: (L.one[g] || []).map((x, i) => [`o:${g}:${i}`, x[0], '']).filter(x => re.test(x[1])) });
     } else if (k === 'rhythm') out.push({ n: 'Cajas enteras', items: kits.map(x => ['k:' + x[0], x[1], x[2]]) });
-    else if (k === 'loop') out.push(...loops());
+    else if (k === 'loop') out.push(...loops(true), ...loops());
     else if (k === 'vox' && row != null) out.push(...phrases());
     else if (k === 'vox') { for (const c of ['Cantantes', 'Etéreas', 'Góspel antiguo', 'Voz hablada']) out.push({ n: c, items: SETS.filter(x => x[3] === c).map(x => ['S:' + x[0], x[1], x[2]]) }); out.push({ n: 'Sintéticas', items: B.inst.filter(x => x[3] === 'Voces').map(x => ['b:' + x[0], x[1], x[2]]) }); }
     else for (const c of CATS[k]) out.push({ n: c, items: B.inst.filter(x => x[3] === c).map(x => ['b:' + x[0], x[1], x[2]]) });
@@ -146,7 +168,7 @@ window.Y = window.Y || {};
   }
 
   Y.lib = {
-    load, ensure, name, catalog, samples, phrase, steps, setRows, wave, meta: id => find('inst', id.slice(2))[4],
+    load, ensure, loop, fit, tune: meta, suits, loops, name, catalog, samples, phrase, steps, setRows, wave, meta: id => find('inst', id.slice(2))[4],
     setOwn(fn, names) { own = fn; ownNames = names; }, forget: id => ready.delete(id),
     buffer: id => ready.get(id) || (load(id), null), inst: id => ready.get(id) || (load(id), null),
     sliced: id => (/^(o:(loop|fx)|u):/.test(id) ? ready.get(id) || (load(id), null) : null),

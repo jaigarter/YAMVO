@@ -30,7 +30,7 @@ window.Y = window.Y || {};
         first = false;
       } else for (const n of V.notes) {
         if (n.s !== i) continue;
-        if (k === 'loop') { ev.push({ t, k, r: 0, s: n.s, l: fake ? 1 : n.l, v: 1 }); continue; }
+        if (k === 'loop') { ev.push({ t, k, r: 0, s: n.s, l: fake ? 1 : n.l, v: 1, bar }); continue; }
         let midi = k === 'chords' ? D.voicings(P)[bar % 4] : [k === 'bass' ? D.bassMidi(P, deg, n.r) : D.leadMidi(P, n.r)];
         if (T.arp && k === 'chords') midi = [arp(T.arp, midi, V.notes.filter(x => x.s < n.s).length)];
         if (T.oct) midi = midi.map(x => x + 12 * T.oct);
@@ -277,10 +277,11 @@ window.Y = window.Y || {};
 
     const HPF = { chords: 150, lead: 220, vox: 180, loop: 120 };
     G.track = (t, k) => { // cada pista se crea la primera vez que hace falta
-      if (G.in[t]) return G.in[t];
+      const m = k === 'loop' ? Y.lib.tune(G.P?.tr[t]?.snd) : null, way = m ? (m.r === 'bajo' ? 'bass' : 'chords') : k; // un piano grabado se mezcla como un piano, no como una batería
+      if (G.in[t]) { if (G.in[t].way === way) return G.in[t]; G.in[t].level.disconnect(); delete G.in[t]; } const kind = k; k = way;
       const level = gn(1, k === 'fx' ? G.pre : k === 'kick' || k === 'rhythm' || k === 'loop' ? G.drv : k === 'bass' ? G.duckB : G.duck);
       const pan = ctx.createStereoPanner(), tone = bq('lowpass', 20000, 0.4, pan); pan.connect(level);
-      const cut = k === 'kick' || k === 'fx' ? null : bq('highpass', HPF[k] || 10, 0.6, tone), T = { level, tone, pan, cut, in: gn(1, cut || tone) };
+      const cut = k === 'kick' || k === 'fx' ? null : bq('highpass', m ? 30 : HPF[kind] || 10, 0.6, tone), T = { way, level, tone, pan, cut, in: gn(1, cut || tone) };
       T.rev = gn(0, G.rev); level.connect(T.rev); T.dly = gn(0, G.dly); level.connect(T.dly);
       return (G.in[t] = T);
     };
@@ -288,13 +289,13 @@ window.Y = window.Y || {};
     if (ctx.createAnalyser && master && !(ctx instanceof OfflineAudioContext)) { G.an = ctx.createAnalyser(); G.an.fftSize = 1024; G.out.connect(G.an); }
     G.set = (P, now) => {
       const set = (p, v) => (now ? (p.cancelScheduledValues(0), p.value = v) : p.setTargetAtTime(v, ctx.currentTime, 0.02));
-      for (const t in G.in) if (t !== 'fx' && !P.tr[t]) { G.in[t].level.disconnect(); delete G.in[t]; }
+      G.P = P; for (const t in G.in) if (t !== 'fx' && !P.tr[t]) { G.in[t].level.disconnect(); delete G.in[t]; }
       for (const t of P.order) {
-        const q = P.tr[t], k = q.k, isNew = !G.in[t], T = G.track(t, k), put = isNew ? (p, v) => (p.value = v) : set, mute = k === 'loop' && (!q.on || (P.solo && P.solo !== t));
+        const q = P.tr[t], k = q.k, old = G.in[t], T = G.track(t, k), isNew = T !== old, tuned = k === 'loop' && Y.lib.tune(q.snd), put = isNew ? (p, v) => (p.value = v) : set, mute = k === 'loop' && (!q.on || (P.solo && P.solo !== t));
         put(T.level.gain, mute ? 0 : Math.pow(q.vol / 0.8, 2) * ((TRIM[k] || {})[q.snd] ?? 1));
         put(T.tone.frequency, k === 'kick' ? 20000 : Math.min(20000, 250 * Math.pow(2, q.tone * 6.35)));
-        put(T.pan.pan, q.pan || 0); if (T.cut) put(T.cut.frequency, q.hp || HPF[k] || 10);
-        put(T.rev.gain, q.space * P.mac.space * 1.5); put(T.dly.gain, k === 'loop' ? 0 : q.space * P.mac.space * (k === 'rhythm' || k === 'chords' ? 0.35 : 0.9));
+        put(T.pan.pan, q.pan || 0); if (T.cut) put(T.cut.frequency, q.hp || (tuned ? 30 : HPF[k]) || 10);
+        put(T.rev.gain, q.space * P.mac.space * 1.5); put(T.dly.gain, k === 'loop' ? (tuned && tuned.r !== 'bajo' ? q.space * P.mac.space * 0.35 : 0) : q.space * P.mac.space * (k === 'rhythm' || k === 'chords' ? 0.35 : 0.9));
       }
       const d = P.mac.punch; set(G.drv.gain, 0.5 + d * 0.7); set(G.drvOut.gain, 1.05 - d * 0.35);
       G.duckDepth = 0.75 - d * 0.6;
@@ -345,7 +346,12 @@ window.Y = window.Y || {};
     }
     const sd = stepDur(P), d = e.l * sd * 0.96, snd = Q.snd, fs = e.midi?.map(hz);
     if (e.k === 'loop') { // el bucle se acelera o frena con el tempo, como en un sampler viejo
-      const b = Y.lib.buffer(snd); if (!b) return; const len = e.l * sd, off = e.s / 32 * b.duration;
+      const b = Y.lib.loop(snd, P); if (!b) return; const len = e.l * sd;
+      if (Y.lib.tune(snd)) { // cuatro compases; cada tramo se funde con el siguiente, que es la misma música
+        const X = 0.006, off = (((e.bar || 0) >> 1) % 2 * 32 + e.s) / 64 * b.duration, s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; s.loop = true; s.playbackRate.value = b.duration / (64 * sd); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.5, t + X); g.gain.setValueAtTime(0.5, t + len); g.gain.linearRampToValueAtTime(0, t + len + X);
+        s.connect(g); g.connect(T.in); trash(ctx, g, t + len + 0.2); s.start(t, off); s.stop(t + len + 0.03); if (e.join) try { G.loops?.[e.t]?.stop(t + X); } catch { /* ya había acabado */ } (G.loops ||= {})[e.t] = s; return;
+      }
+      const off = e.s / 32 * b.duration;
       const V = voice(ctx, T.in, t, len - 0.004, 0.004), s = ctx.createBufferSource(); s.buffer = b; s.playbackRate.value = b.duration / (32 * sd); s.connect(V.amp(0.5, off ? 0.003 : 0.0005, 0, 1)); s.start(t, off); s.stop(t + len + 0.03); if (e.join) try { G.loops?.[e.t]?.stop(t); } catch { /* ya había acabado */ } (G.loops ||= {})[e.t] = s; return;
     }
     if (snd[0] === 'S' && snd[1] === ':') { // frases cantadas: una sola garganta, la nueva calla a la anterior
@@ -460,7 +466,8 @@ window.Y = window.Y || {};
       if (live.step === 0 && live.bar === 0 && (live.mode === 'song' || live.fresh)) { if (live.fresh) try { G.riser?.stop(live.next); } catch { /* ya parado */ } still(G, live.next); enter(G, P, sec, live.next); live.fresh = false; }
       if (sec?.m && live.step === 0 && live.bar === sec.bars - 1) moment(G, P, sec.m, live.next);
       const at = live.next + swingOff(P, live.step), ev = stepEvents(P, sec, live.bar, live.step), i = (live.bar % 2) * 16 + live.step;
-      for (const t of joins) { const n = P.tr[t]?.on && sec.on[t] && Y.lib.buffer(P.tr[t].snd) && P.tr[t].notes.find(n => n.s < i && i < n.s + n.l); if (n) ev.push({ t, k: 'loop', r: 0, s: i, l: n.s + n.l - i, v: 1, join: true }); } joins.clear();
+      const tune = P.key + '|' + P.bpm; if (live.tune !== tune) { if (live.tune) for (const t of P.order) if (Y.lib.tune(P.tr[t].snd)) joins.add(t); live.tune = tune; } // cambió el tono: los bucles se vuelven a preparar y entran por donde vaya
+      for (const t of joins) { const on = P.tr[t]?.on && P.tr[t].notes && sec.on[t]; if (on && !Y.lib.loop(P.tr[t].snd, P)) continue; joins.delete(t); const n = on && P.tr[t].notes.find(n => n.s < i && i < n.s + n.l); if (n) ev.push({ t, k: 'loop', r: 0, s: i, l: n.s + n.l - i, v: 1, bar: live.bar, join: true }); }
       for (const e of ev) play(G, P, e, at);
       live.vis.push({ t: at, step: live.step, bar: live.bar, sec: live.mode === 'song' ? live.sec : -1, d: stepDur(P), ev: ev.map(e => e.t) });
       live.next += stepDur(P);
@@ -487,10 +494,10 @@ window.Y = window.Y || {};
   // Escuchar un sample del explorador sin meterlo en la canción; los bucles entran a compás si algo suena
   let pre = null;
   const hush = () => { if (pre) { const { g, s } = pre; pre = null; g.gain.setTargetAtTime(0, live.ctx.currentTime, 0.01); s.stop(live.ctx.currentTime + 0.08); } };
-  function preview(id, d) {
+  function preview(id, d, raw) { // raw: tal como se grabó, sin llevarlo al tono de la canción
     boot(); live.ctx.resume(); hush(); const { ctx, G, P } = live, s = ctx.createBufferSource(), g = ctx.createGain(); let t = ctx.currentTime + 0.01, off = 0, v = 0.5;
     if (id[0] === 's') { const p = Y.lib.phrase(id, P); if (!p) return; s.buffer = p.buf; s.playbackRate.value = p.rate; v = PHRASE; }
-    else { let b = Y.lib.buffer(id); if (!b) return; if (b.buf) b = b.buf; s.buffer = b; if (id[0] === 'l') { s.playbackRate.value = b.duration / (32 * stepDur(P)); if (live.playing) { t = live.next; off = ((live.bar % 2) * 16 + live.step) / 32 * b.duration; } } else v = 0.8 * (DRUMGAIN[d] || 0.8); }
+    else { let b = id[0] === 'l' && !raw ? Y.lib.loop(id, P) : Y.lib.buffer(id); if (!b) return; if (b.buf) b = b.buf; s.buffer = b; if (id[0] === 'l' && !raw) { const n = Y.lib.tune(id) ? 4 : 2; s.playbackRate.value = b.duration / (n * 16 * stepDur(P)); if (live.playing) { t = live.next; off = ((live.bar % n) * 16 + live.step) / (n * 16) * b.duration; } } else v = 0.8 * (DRUMGAIN[d] || 0.8); }
     g.gain.value = v; s.connect(g); g.connect(G.pre); trash(ctx, g, t + s.buffer.duration * 1.5 + 0.2); s.start(t, off); pre = { s, g };
   }
 

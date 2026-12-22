@@ -59,7 +59,7 @@ window.Y = window.Y || {};
 
   // Escribe la parte de una pista sabiendo qué hacen las otras
   function write(P, id, S = D.scene(P)) {
-    const T = P.tr[id], r = D.roleOf(P, id), k = T.k, voz = r === 'voz' ? [] : partOf(P, 'voz'), kick = P.order.map(t => P.tr[t]).find(x => x.k === 'kick')?.pat?.K || []; delete T.like; delete T.b;
+    const T = P.tr[id], r = D.roleOf(P, id), k = T.k, voz = r === 'voz' ? [] : partOf(P, 'voz'), kick = P.order.map(t => P.tr[t]).find(x => x.k === 'kick')?.pat?.K || []; delete T.like; delete T.b; if (/^S:~/.test(T.snd)) return D.sing(P, T);
     if (k === 'kick') { D.idea(P, id, S); const K = [...(T.pat.K || [])]; if (K[24]) { K[28] = 0; K[30] = pick([0, 0.8]); K[31] = 0; T.b = { pat: { K } }; } return; }
     if (k === 'rhythm') {
       D.idea(P, id, S); const b = JSON.parse(JSON.stringify(T.pat)), s = b.s ||= Array(32).fill(0); for (const [i, v] of pick([[[22, 0.4], [27, 0.55], [30, 0.7]], [[23, 0.4], [26, 0.5], [29, 0.6], [31, 0.8]], [[19, 0.35], [27, 0.6], [30, 0.5]]])) s[i] ||= v;
@@ -95,22 +95,38 @@ window.Y = window.Y || {};
   const sceneOf = k => (D.SCENES[k] ? k : pick(Object.keys(D.SCENES)));
   function addRole(P, r, snd, S) {
     const bajo = P.tr[P.order.find(t => D.roleOf(P, t) === 'bajo')]; if (r === 'sub') snd = LOW.test(bajo?.snd || '') ? 'b:se10' : 'b:subsuelo';
-    const id = D.add(P, KIND[r], snd, r === 'colchon' ? 'pad' : undefined), T = P.tr[id]; T.role = r; T.y = 1; place(P, id, true); if (r === 'sub' && snd === 'b:se10') Object.assign(T, { hp: 200, tone: 0.7, vol: 0.62, oct: 1 }); write(P, id, S); return id;
+    const id = D.add(P, snd.startsWith('l:') ? 'loop' : KIND[r], snd, r === 'colchon' ? 'pad' : undefined), T = P.tr[id]; T.role = r; T.y = 1; place(P, id, true); if (r === 'sub' && snd === 'b:se10') Object.assign(T, { hp: 200, tone: 0.7, vol: 0.62, oct: 1 }); write(P, id, S); return id;
   }
   function place(P, id, all) { const T = P.tr[id], M = MIX[D.roleOf(P, id)], sub = P.order.some(t => D.roleOf(P, t) === 'sub'); for (const k of ['vol', 'tone', 'space']) if (all && M[k] != null) T[k] = M[k] * (k === 'vol' && /^k:(chicago|cinta)$/.test(T.snd) ? 0.74 : 1); // esas dos cajas vienen muy apretadas
     T.pan ??= M.pan; T.hp ??= M.hp; if (D.roleOf(P, id) === 'bajo' && sub && !LOW.test(T.snd)) T.hp = 85; }
   const sort = P => { const at = t => ROLES.indexOf(D.roleOf(P, t)); P.order = [...P.order].sort((a, b) => at(a) - at(b)); };
   const NAMES = ['Kiosco de guardia', 'Última ronda', 'Llaves en el buzón', 'Sudor en la pared', 'Taxi a las siete', 'La vecina de abajo', 'Humo azul', 'Portal 14', 'Se nos hace de día', 'Hielo picado', 'Baja al sótano', 'Tu chaqueta en mi silla', 'Persiana a medias', 'Agosto cerrado', 'La última y nos vamos', 'Neón de farmacia', 'Dos trenes', 'Nadie llama al timbre', 'Pisos vacíos', 'Suelo pegajoso', 'Ropa de ayer', 'Mañana te llamo', 'Doble fondo', 'Cinta sin nombre'];
 
+  // Un sample tocado de verdad que haga ese papel; si la canción ya tiene acordes, uno que los respete
+  const REAL = { acordes: /^(Piano|Rhodes|Órgano|Guitarra|Discos)/, colchon: /^Cuerdas/, arpegio: /^Arpegios/, melodia: /^(Vientos|Guitarra)/, contra: /^(Vientos|Guitarra)/, bajo: /^Bajo/ };
+  function sample(P, r, { free, cat, bpm = P.bpm } = {}) {
+    const L = Y.BANK.loop.filter(x => x[6] && (cat || REAL[r]).test(x[4]) && (x[6].r === (r === 'contra' ? 'melodia' : r) || (r === 'acordes' && x[6].r === 'disco'))); if (!L.length) return null;
+    const S = L.map(x => { const id = 'l:' + x[0]; return [(free ? Math.min(1, new Set(x[6].ch).size / 3) : 3 * Y.lib.suits(id, P)) - Math.abs(Math.log2(x[3] / bpm)) * 2.5 + rnd() * 0.7, id]; }).sort((a, b) => b[0] - a[0]);
+    return !free && Y.lib.suits(S[0][1], P) < 0.7 ? null : S[0][1];
+  }
+  // '?Piano' = «el que mejor vaya de esa carpeta»
+  const CAT = ['Piano', 'Rhodes', 'Órgano', 'Guitarra', 'Discos'], find = (P, r, snd, free) => (snd?.[0] === '?' ? sample(P, r, { free, cat: new RegExp('^' + snd.slice(1)) }) || PAL[sceneOf(P.style)][r] : snd);
+  const drop = (P, t) => { P.order.splice(P.order.indexOf(t), 1); delete P.tr[t]; for (const s of P.song) delete s.on[t]; };
+  const RID = { jersey: /^(Órgano|Piano)/, azotea: /^(Rhodes|Guitarra)/, chicago: /^Piano/, detroit: /^Rhodes/, rimini: /^Piano/, pirata: /^Rhodes/, sheffield: /^Rhodes/, niebla: /^(Rhodes|Órgano)/, domingo: /^(Órgano|Piano)/, filtro: /^(Guitarra|Discos)/ };
+
   // Añade todas las capas que falten alrededor de lo que ya hay. o: {a, b} sitios que se cruzan, {snd} sonidos por papel, {sin} papeles que no
   function build(P, o = {}) {
     const a = sceneOf(o.a || P.style), b = o.b ? sceneOf(o.b) : a, A = D.SCENES[a], B = D.SCENES[b], empty = !P.order.length, had = P.order.filter(t => !P.tr[t].y).length;
     if (empty) { P.style = a; P.bpm = o.bpm || Math.round(b === a ? A.bpm : A.bpm * 0.7 + B.bpm * 0.3); P.swing = A.sw; P.mac = { filter: 0, space: (A.mac.space + B.mac.space) / 2, punch: A.mac.punch }; if (o.key != null) P.key = o.key; if (o.chords) P.chords = [...o.chords]; else D.chords(P, B); }
+    if (o.snd) { const snd = {}; for (const r in o.snd) snd[r] = find(P, r, o.snd[r], !o.chords && (empty || o.auto)); o = { ...o, snd }; }
+    // Casi la mitad de las canciones nacen de un sample: primero se elige la grabación y todo lo demás sigue sus acordes
+    const base = Object.values(o.snd || {}).find(x => Y.lib.tune(x)); if (base && !P.order.some(t => Y.lib.tune(P.tr[t].snd))) P.chords = [...Y.lib.tune(base).ch];
+    else if (!o.chords && !o.snd?.acordes && !o.sin?.includes('acordes') && (empty || o.fresh) && rnd() < 0.45) { const id = sample(P, 'acordes', { free: true, cat: RID[b] }); if (id) { for (const t of P.order.filter(t => D.roleOf(P, t) === 'acordes' && P.tr[t].y)) drop(P, t); o = { ...o, snd: { ...o.snd, acordes: id } }; P.chords = [...Y.lib.tune(id).ch]; for (const t of P.order) if (P.tr[t].k === 'lead' && P.tr[t].y && !P.tr[t].lock) P.tr[t].notes = []; } }
     if (P.order.length < 4 || o.auto) P.auto = true;
     for (const t of P.order) { const T = P.tr[t]; T.role = D.roleOf(P, t); }
     const rhythm = /bombo|bateria|break|percu|bajo|sub/, have = new Set(P.order.map(t => P.tr[t].role)), made = [];
     for (const r of ['bombo', 'bateria', 'bajo', 'sub', 'voz', 'melodia', 'acordes', 'colchon', 'arpegio', 'contra', 'coros', 'break', 'percu', 'textura']) {
-      if (have.has(r) || o.sin?.includes(r) || P.order.length >= 24) continue; const from = rhythm.test(r) ? a : b, snd = o.snd?.[r] || PAL[from][r]; made.push(addRole(P, r, snd, D.SCENES[from]));
+      if (have.has(r) || o.sin?.includes(r) || P.order.length >= 24 || (r === 'sub' && P.order.some(t => P.tr[t].k === 'loop' && P.tr[t].role === 'bajo'))) continue; const from = rhythm.test(r) ? a : b, snd = o.snd?.[r] || PAL[from][r]; made.push(addRole(P, r, snd, D.SCENES[from]));
     }
     for (const t of P.order) { const T = P.tr[t]; if (!made.includes(t)) { place(P, t, !!T.y); if (T.like) continue; if (T.pat ? !Object.keys(T.pat).length : !T.notes.length) write(P, t, A); else if (!T.lock && !T.b && T.k !== 'loop') { const keep = JSON.stringify(T.notes || T.pat), T2 = JSON.parse(JSON.stringify(P)); write(T2, t, A); if (T.k === 'lead') T.b = { notes: hook(P, { first: T.notes, avoid: occ(partOf(P, 'voz')) }) }; else if (T.k === 'bass') T.b = { notes: tail(JSON.parse(keep), T2.tr[t].b.notes) }; else if (/^S:/.test(T.snd) || T.k === 'rhythm') T.b = T2.tr[t].b; } } }
     sort(P); P.song = D.song(P, o.form || 'corta'); if (o.mom) { let i = 0; for (const s of P.song) if (s.m) s.m = o.mom[i++ % o.mom.length]; }
@@ -119,8 +135,8 @@ window.Y = window.Y || {};
   // Otra versión: reescribe lo que puso el productor. Lo tuyo y lo fijado no se toca
   function again(P, o = {}) {
     const free = P.order.filter(t => P.tr[t].y && !P.tr[t].lock), S = D.SCENES[sceneOf(P.style)], alt = PAL[pick(Object.keys(PAL))];
-    if (!P.order.some(t => P.tr[t].lock && ['bass', 'chords', 'lead'].includes(P.tr[t].k))) D.chords(P, S);
-    for (const t of free) { const T = P.tr[t], r = T.role; if (/arpegio|contra|coros|percu|break|colchon/.test(r) && rnd() < 0.5) { T.snd = alt[r]; if (/^S:/.test(T.snd)) T.smp = Y.lib.setRows(T.snd); } }
+    if (!P.order.some(t => P.tr[t].lock && ['bass', 'chords', 'lead'].includes(P.tr[t].k))) { const L = P.order.find(t => Y.lib.tune(P.tr[t].snd) && D.roleOf(P, t) === 'acordes'), id = L && free.includes(L) && sample(P, 'acordes', { free: true }); if (id) { P.tr[L].snd = id; P.chords = [...Y.lib.tune(id).ch]; } else if (!L) D.chords(P, S); }
+    for (const t of free) { const T = P.tr[t], r = T.role; if (/arpegio|contra|coros|percu|break|colchon/.test(r) && !Y.lib.tune(T.snd) && rnd() < 0.5) { T.snd = alt[r]; if (/^S:/.test(T.snd)) T.smp = Y.lib.setRows(T.snd); } }
     const at = ['bombo', 'bateria', 'bajo', 'sub', 'voz', 'melodia']; for (const t of [...free].sort((x, y) => (at.indexOf(P.tr[x].role) + 20) % 20 - (at.indexOf(P.tr[y].role) + 20) % 20)) write(P, t, S);
     P.song = D.song(P, o.form || (P.song.reduce((s, x) => s + x.bars, 0) > 130 ? 'club' : 'corta')); return free.length;
   }
@@ -129,7 +145,7 @@ window.Y = window.Y || {};
   function cross(P, b) {
     const S = D.SCENES[b], pal = PAL[b]; for (const t of P.order) P.tr[t].role = D.roleOf(P, t); const go = P.order.filter(t => /acordes|colchon|arpegio|melodia|contra|voz|coros/.test(P.tr[t].role) && !P.tr[t].lock && P.tr[t].snd[0] !== 'u');
     if (!P.order.some(t => P.tr[t].lock && ['bass', 'chords', 'lead'].includes(P.tr[t].k))) D.chords(P, S); P.mac.space = (P.mac.space + S.mac.space) / 2;
-    for (const t of go) { const T = P.tr[t]; T.snd = pal[T.role]; T.smp = /^S:/.test(T.snd) ? Y.lib.setRows(T.snd) : {}; delete T.arp; delete T.src; if (T.role === 'colchon') T.src = 'pad'; }
+    for (const t of go) { const T = P.tr[t]; if (T.k === 'loop') { T.k = KIND[T.role]; T.notes = []; delete T.b; } T.snd = pal[T.role]; T.smp = /^S:/.test(T.snd) ? Y.lib.setRows(T.snd) : {}; delete T.arp; delete T.src; if (T.role === 'colchon') T.src = 'pad'; }
     for (const r of ['voz', 'melodia', 'acordes', 'colchon', 'arpegio', 'contra', 'coros']) for (const t of go) if (P.tr[t].role === r) write(P, t, S); build(P);
   }
 
@@ -192,7 +208,7 @@ window.Y = window.Y || {};
   // ---------- Entender lo que se pide (sin conexión; con Claude, lo hace él) ----------
   const flat = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const WORDS = { chicago: 'acid|sotano|crudo|chicago|sucio|duro|rave|almacen|techno', niebla: 'oscur|dub|humo|niebla|hipnot|profund|lento|flot', rimini: 'playa|verano|sol|mar|feliz|italo|rimini|alegre|piano|euforic|amanecer', jersey: 'gospel|iglesia|organo|jersey|clasic|90|noventa|soul|diva', azotea: 'conga|latin|afro|jazz|azotea|bronx|flauta|deep|tribal|calid', pirata: '2-step|2step|dos pasos|garage|ukg|londres|pirata|uk ', domingo: 'speed|bassline|domingo|warp|gamberr|bajo gordo|pogo', detroit: 'detroit|triste|melanc|lluvia|nostalg|maquina|futur|espaci', sheffield: 'bleep|sheffield|minimal|vaci|subgrave|frio', filtro: 'disco|paris|frances|filtr|funk|daft|guitarr' };
-  const SND = [['piano', 'acordes', 'b:steinway'], ['rhodes', 'acordes', 'b:rhodes'], ['wurli', 'acordes', 'b:wurli'], ['organo', 'acordes', 'b:jersey'], ['stab', 'acordes', 'b:jack-m9'], ['cuerdas', 'colchon', 'b:solina'], ['saxo', 'melodia', 'b:saxo'], ['flauta', 'melodia', 'b:flauta'], ['vibrafono', 'melodia', 'b:vibra'], ['campana', 'melodia', 'b:campana'], ['marimba', 'melodia', 'b:marimba'], ['kalimba', 'melodia', 'b:kalimba'], ['arpa', 'arpegio', 'b:arpa'], ['acid', 'bajo', 'b:acido'], ['bajo sucio', 'bajo', 'b:se32'], ['bajo gordo', 'bajo', 'b:se02'], ['gospel', 'voz', 'S:norfolk'], ['iglesia', 'voz', 'S:fisk1909'], ['espanol', 'voz', 'S:latina'], ['susurr', 'voz', 'S:susurro'], ['discurso', 'voz', 'S:discurso'], ['eterea', 'voz', 'S:eg'], ['conga', 'percu', 'l:tumbao'], ['bongo', 'percu', 'l:bongos'], ['909', 'break', 'l:t9-4']];
+  const SND = [['piano', 'acordes', 'b:steinway'], ['rhodes', 'acordes', 'b:rhodes'], ['wurli', 'acordes', 'b:wurli'], ['organo', 'acordes', 'b:jersey'], ['stab', 'acordes', 'b:jack-m9'], ['cuerdas', 'colchon', 'b:solina'], ['saxo', 'melodia', 'b:saxo'], ['flauta', 'melodia', 'b:flauta'], ['guitarra', 'acordes', '?Guitarra'], ['disco viejo', 'acordes', '?Discos'], ['vinilo', 'acordes', '?Discos'], ['vibrafono', 'melodia', 'b:vibra'], ['campana', 'melodia', 'b:campana'], ['marimba', 'melodia', 'b:marimba'], ['kalimba', 'melodia', 'b:kalimba'], ['arpa', 'arpegio', 'b:arpa'], ['acid', 'bajo', 'b:acido'], ['bajo sucio', 'bajo', 'b:se32'], ['bajo gordo', 'bajo', 'b:se02'], ['gospel', 'voz', 'S:norfolk'], ['iglesia', 'voz', 'S:fisk1909'], ['espanol', 'voz', 'S:latina'], ['susurr', 'voz', 'S:susurro'], ['discurso', 'voz', 'S:discurso'], ['eterea', 'voz', 'S:eg'], ['conga', 'percu', 'l:tumbao'], ['bongo', 'percu', 'l:bongos'], ['909', 'break', 'l:t9-4']];
   const OUT = [['voz|voces|cantar', ['voz', 'coros']], ['bateria', ['bateria', 'break']], ['bombo', ['bombo']], ['bajo', ['bajo', 'sub']], ['melodia', ['melodia', 'contra']], ['percusion', ['percu']], ['piano|acordes', ['acordes']], ['ruido|vinilo', ['textura']], ['arpegio', ['arpegio']], ['coros', ['coros']]];
   function understand(text) {
     const s = ' ' + flat(text) + ' ', sin = [], snd = {}; let r = s; for (const [w, L] of OUT) { const m = new RegExp(`(sin|quita|fuera|nada de)( la| el| los| las)? (${w})`); if (m.test(r)) { sin.push(...L); r = r.replace(m, ' '); } }
@@ -202,7 +218,7 @@ window.Y = window.Y || {};
     return { bright, space, a, b, snd, sin, bpm, key: key < 0 ? null : key, form: /club|pinchar|larga/.test(s) ? 'club' : 'corta' };
   }
   // Lo que se le cuenta a Claude, y cómo se comprueba lo que contesta
-  const menu = r => Y.lib.catalog(KIND[r]).flatMap(g => g.items.filter(x => (KIND[r] !== 'chords' || (g.n === 'Cuerdas y pads') === (r === 'colchon')) && (r === 'arpegio' ? g.n === 'Melodías' : KIND[r] !== 'chords' || g.n !== 'Melodías') && (KIND[r] !== 'lead' || g.n === 'Melodías')).map(x => `${x[0]} (${x[1]}${x[2] ? ': ' + x[2] : ''})`)).join('; ');
+  const menu = r => (KIND[r] === 'loop' ? Y.lib.loops().map(g => ({ ...g, items: g.items.slice(0, 7) })) : Y.lib.catalog(KIND[r])).flatMap(g => g.items.filter(x => (KIND[r] !== 'chords' || (g.n === 'Cuerdas y pads') === (r === 'colchon')) && (r === 'arpegio' ? g.n === 'Melodías' : KIND[r] !== 'chords' || g.n !== 'Melodías') && (KIND[r] !== 'lead' || g.n === 'Melodías')).map(x => `${x[0]} (${x[1]}${x[2] ? ': ' + x[2] : ''})`)).join('; ');
   function prompt(P, text) {
     const now = P.order.length ? `La canción ahora: ${P.bpm} BPM, ${D.NOTES[P.key]} menor, acordes [${P.chords}], capas: ${P.order.map(t => `${D.roleOf(P, t)}=${P.tr[t].snd}`).join(', ')}.` : 'La canción está vacía.';
     return `Eres el productor de un estudio de house, garage, deep, acid, Detroit y 2-step con sabor de los 90. Alguien te pide algo y tú eliges los sonidos. Tienes gusto: nada de lo obvio, pero que funcione en la pista.
@@ -217,12 +233,13 @@ Contesta solo con un objeto JSON:
 En "cambia" pon solo lo que haya que cambiar y "digo".
 Sitios: ${Object.entries(D.SCENES).map(([k, s]) => `${k} (${s.n}: ${s.d}, ${s.bpm} BPM)`).join('; ')}.
 Papeles: ${ROLES.join(', ')}.
+En "acordes" también vale un sample grabado, y es lo que más carácter da: ${CAT.map(x => '"?' + x + '"').join(', ')}. La canción se adapta a sus acordes, así que entonces no pongas "acordes" en grados.
 Sonidos por papel (usa los id tal cual):
 ${[['bombo'], ['bateria'], ['break', 'percu', 'textura'], ['bajo'], ['acordes'], ['colchon'], ['arpegio'], ['melodia', 'contra'], ['voz', 'coros']].map(L => `${L.join(', ')}: ${menu(L[0])}`).join('\n')}`;
   }
   function check(j) {
     const num = (v, a, b) => (Number.isFinite(+v) && v !== null && v !== '' ? Math.max(a, Math.min(b, +v)) : null), snd = {}, str = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
-    for (const r in j?.sonidos || {}) if (KIND[r] && Y.lib.catalog(KIND[r]).some(g => g.items.some(x => x[0] === j.sonidos[r]))) snd[r] = j.sonidos[r];
+    for (const r in j?.sonidos || {}) if (r === 'acordes' && CAT.includes(String(j.sonidos[r]).slice(1)) && j.sonidos[r][0] === '?') snd[r] = j.sonidos[r]; else if (KIND[r] && !Y.lib.tune(j.sonidos[r]) && Y.lib.catalog(KIND[r]).some(g => g.items.some(x => x[0] === j.sonidos[r]))) snd[r] = j.sonidos[r];
     const c = Array.isArray(j?.acordes) && j.acordes.length === 4 && j.acordes.every(x => D.DEG.includes(x)) ? j.acordes : null, n = num(j?.tono, 0, 11);
     return { edit: j?.modo === 'cambia', a: D.SCENES[j?.ritmo] ? j.ritmo : undefined, b: D.SCENES[j?.armonia] ? j.armonia : undefined, bpm: Math.round(num(j?.bpm, 100, 150) || 0) || null, key: n == null ? null : Math.round(n), chords: c, snd, sin: (Array.isArray(j?.quitar) ? j.quitar : []).filter(r => KIND[r]), mom: (Array.isArray(j?.momentos) ? j.momentos : []).filter(m => D.MOM[m]), bright: num(j?.brillo, -1, 1), space: num(j?.espacio, 0, 1), name: str(j?.nombre, 40), say: str(j?.digo, 220) };
   }
@@ -233,7 +250,10 @@ ${[['bombo'], ['bateria'], ['break', 'percu', 'textura'], ['bajo'], ['acordes'],
     if (o.bright != null && o.bright !== 0) for (const t of P.order) if (/chords|lead|bass|rhythm/.test(P.tr[t].k)) P.tr[t].tone = Math.max(0.2, Math.min(1, P.tr[t].tone + o.bright * 0.25)); if (o.mom?.length) { let i = 0; P.song.forEach((s, k) => { const n = P.song[k + 1]?.t; if (s.m || (n && n !== s.t && /drop|break/.test(n))) s.m = o.mom[i++ % o.mom.length]; }); }
     for (const t of P.order) if (P.tr[t].like && !P.tr[P.tr[t].like]) delete P.tr[t].like;
   }
-  function setSnd(P, t, snd) { const T = P.tr[t], was = /^S:/.test(T.snd); T.snd = snd; T.smp = /^S:/.test(snd) ? Y.lib.setRows(snd) : {}; if (T.k === 'vox') write(P, t); return was; }
+  function setSnd(P, t, snd) {
+    const T = P.tr[t], was = /^S:/.test(T.snd), r = D.roleOf(P, t); snd = find(P, r, snd, !P.order.some(x => x !== t && Y.lib.tune(P.tr[x].snd))); const k = snd.startsWith('l:') ? 'loop' : KIND[r];
+    if (k !== T.k) { T.role = r; T.k = k; delete T.b; delete T.arp; delete T.like; delete T.src; T.notes = k === 'loop' ? [{ s: 0, l: 32, r: 0 }] : []; T.snd = snd; if (k !== 'loop') write(P, t); } T.snd = snd; if (k === 'loop' && D.follow(P, t)) for (const x of P.order) if (P.tr[x].k === 'lead' && P.tr[x].y && !P.tr[x].lock) write(P, x);
+    T.smp = /^S:/.test(snd) ? Y.lib.setRows(snd) : {}; if (T.k === 'vox') write(P, t); return was; }
 
-  Y.producer = { build, again, cross, write, vary, hook, advice, listen, mix, understand, prompt, check, change, put, place, PAL, MIX, WANT, ROLES, KIND, top, layers };
+  Y.producer = { sample, build, again, cross, write, vary, hook, advice, listen, mix, understand, prompt, check, change, put, place, PAL, MIX, WANT, ROLES, KIND, top, layers };
 })();

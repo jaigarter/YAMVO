@@ -252,7 +252,14 @@ window.Y = window.Y || {};
   }
   // Con frases cantadas la gracia está en los huecos: una larga que dice algo y cortas que contestan
   const PHR = [[[0, 'L']], [[0, 'L'], [28, 'S']], [[0, 'S', 2], [3, 'S', 2], [6, 'S'], [16, 'L']], [[4, 'S'], [16, 'L']], [[8, 'L'], [28, 'S']], [[0, 'L'], [16, 'L2'], [28, 'S']], [[14, 'S', 2], [16, 'L'], [30, 'S', 2]], [[0, 'S', 3], [6, 'S', 3], [12, 'S'], [22, 'S', 2], [25, 'S', 2], [28, 'S']]];
+  // Un sample troceado: los trozos de los dos primeros compases van en A y los de los otros dos en B, y así cada uno cae sobre su acorde
+  const CHOPS = ['a--a--b-a--b--b-', 'a-----a-b---b-b-', 'a--a--a-b-----bb', '..a---a---b---b-', 'a-aa--b---b-a---', 'a-------b--b--b-', 'a--b--a---b-b-..', 'a-a---b-..a---bb'];
+  function chop(T) {
+    const cell = (p, r0) => { const o = []; [...p].forEach((c, s) => { if (c === '-') { if (o.length) o.at(-1).l++; } else if (c !== '.') o.push({ s, l: 1, r: Math.min(6, r0 + (c === 'b' ? 1 : 0)) }); }); return o; }, at = (a, b, r) => [...cell(a, r), ...cell(b, r + 2).map(n => ({ ...n, s: n.s + 16 }))];
+    const a = pick(CHOPS), b = Math.random() < 0.6 ? a : pick(CHOPS), z = pick(CHOPS); T.notes = at(a, b, 0); T.b = { notes: at(a, z, 4) };
+  }
   function sing(P, T) {
+    if (T.snd[2] === '~') return chop(T);
     const R = Object.keys(T.smp || {}).map(r => [+r, Y.lib.steps(T.smp[r], P)]); if (!R.length) return; const shuf = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
     const by = [...R].sort((a, b) => a[1] - b[1]), h = Math.ceil(by.length / 2), S = shuf(by.slice(0, h))[0], [A, B] = shuf(by.slice(-h)), rows = { S, L: A, L2: B || A }; T.i = other(PHR, T.i); const F = PHR[T.i];
     T.notes = F.map(([s, x, cut], i) => ({ s, l: Math.max(1, Math.min(cut || 32, rows[x][1], (F[i + 1]?.[0] ?? 32) - s)), r: rows[x][0] }));
@@ -268,12 +275,19 @@ window.Y = window.Y || {};
     P.order.push(id); for (const s of P.song) s.on[id] = true;
     return id;
   }
+  // La canción sigue al sample: se pone en sus acordes y, si aún no había nada con notas, en su tono. Devuelve qué ha cambiado
+  function follow(P, id) {
+    const m = Y.lib.tune(P.tr[id].snd); if (!m) return null; const pitched = P.order.filter(t => t !== id && (['bass', 'chords', 'lead'].includes(P.tr[t].k) || Y.lib.tune(P.tr[t].snd))), firm = P.order.some(t => t !== id && Y.lib.tune(P.tr[t].snd)); let what = null;
+    if (!pitched.length) { const k = Math.round(m.key) % 12; if (P.key !== k) { P.key = k; what = 'tono'; } }
+    if (!firm && !/melodia|arpegio/.test(m.r) && P.chords.join() !== m.ch.join()) { P.chords = [...m.ch]; what = what || 'acordes'; }
+    return what;
+  }
   // Monta las pistas de una escena sobre un proyecto
   function fill(P, S) {
     P.bpm = S.bpm; P.swing = S.sw; P.mac = { filter: 0, ...S.mac }; P.auto = true; chords(P, S);
     for (const [k, snd, src] of S.tracks) { const id = add(P, k, snd, src); P.tr[id].y = 1; if (k !== 'loop') idea(P, id, S); } // y: puesto por el productor
     P.song = song(P, 'corta');
-    Y.producer?.build(P); // y las capas que faltan
+    Y.producer?.build(P, { fresh: true }); // y las capas que faltan
   }
   function create(style, keep) {
     const P = { v: 2, id: keep?.id || uid(), name: keep?.name || 'Sin título', style, bpm: 122, key: keep?.key ?? pick([5, 7, 9, 0, 2, 4]), swing: 0.57, rich: true, chords: [0, 0, 5, 7], mac: { filter: 0, space: 0.5, punch: 0.45 }, auto: false, order: [], tr: {}, song: [{ t: 'groove', bars: 8, on: {} }] };
@@ -296,7 +310,7 @@ window.Y = window.Y || {};
   };
   const roleOf = (P, id) => {
     const T = P.tr[id], k = T.k, s = T.snd, before = P.order.slice(0, P.order.indexOf(id)).filter(t => P.tr[t].k === k && !P.tr[t].role).length; if (T.role) return T.role;
-    return k === 'kick' ? 'bombo' : k === 'rhythm' ? 'bateria' : k === 'loop' ? (s === 'l:polvo' ? 'textura' : /^l:(br|t9|h[sq])-/.test(s) ? 'break' : 'percu') : k === 'bass' ? (before ? 'sub' : 'bajo')
+    return k === 'kick' ? 'bombo' : k === 'rhythm' ? 'bateria' : k === 'loop' ? (Y.lib.tune(s) ? (Y.lib.tune(s).r === 'disco' ? 'acordes' : Y.lib.tune(s).r) : s === 'l:polvo' ? 'textura' : /^l:(br|t9|h[sq]|tr8|rtro|jaz)-/.test(s) ? 'break' : 'percu') : k === 'bass' ? (before ? 'sub' : 'bajo')
       : k === 'chords' ? (T.arp ? 'arpegio' : T.src === 'pad' ? 'colchon' : 'acordes') : k === 'lead' ? (before ? 'contra' : 'melodia') : before ? 'coros' : 'voz';
   };
   const ON = {
@@ -325,5 +339,5 @@ window.Y = window.Y || {};
     return FORM[kind].map(([t, bars, on, m]) => ({ ...mk(P, t, bars, on), ...(m && P.auto ? { m: mom(m) } : {}) }));
   }
 
-  Y.data = { SCENES, NOTES, noteName, DEG, INFO, KINDS, DRUM, SEC, chordName, voicings, bassMidi, leadMidi, idea, chords, create, add, fill, migrate, song, section: mk, uid, ROLE, roleOf, MOM, PENTA, parseNotes, parseHits, sing, pick, scene, PAD, CHOP, tones: (P, d) => RICH[d][1].map(i => (d + i) % 12) };
+  Y.data = { SCENES, NOTES, noteName, DEG, INFO, KINDS, DRUM, SEC, chordName, voicings, bassMidi, leadMidi, idea, chords, create, add, follow, fill, migrate, song, section: mk, uid, ROLE, roleOf, MOM, PENTA, parseNotes, parseHits, sing, pick, scene, PAD, CHOP, tones: (P, d) => RICH[d][1].map(i => (d + i) % 12) };
 })();

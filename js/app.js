@@ -8,7 +8,7 @@
     prev: '<svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>', next: '<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>',
     lock: '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>', dots: '<svg viewBox="0 0 24 24"><path class="f" d="M4 10.3h3.400v3.400H4zM10.3 10.3h3.400v3.400h-3.400zM16.600 10.3H20v3.400h-3.400z"/></svg>',
   };
-  const K = t => P.tr[t]?.k || 'master', NM = t => (t === 'master' ? 'Máster' : D.ROLE[P.tr[t].role] || D.INFO[K(t)].n), drumK = t => !!D.DRUM[K(t)];
+  const K = t => P.tr[t]?.k || 'master', NM = t => (t === 'master' ? 'Máster' : D.ROLE[P.tr[t].role || (LB.tune(P.tr[t].snd) && D.roleOf(P, t))] || D.INFO[K(t)].n), drumK = t => !!D.DRUM[K(t)];
 
   let P = D.create('vacio'), cur = 'master', sel = 0, cycle = true, page = 0, rowSel = 'c', undo = [], redo = [], dirty = false, inStudio = false, side = 0;
   // Lo que se ve y se edita de una pista: su patrón A o la vuelta B. Una capa que sigue al bajo se suelta al tocarla
@@ -166,7 +166,7 @@
   addEventListener('pointerdown', e => { if (!$('pop').hidden && !e.target.closest('#pop, .secs, [data-addt], [data-a=more]')) $('pop').hidden = true; });
 
   // ---------- Pistas: añadir, duplicar, mover, borrar ----------
-  const kinds = () => `<button data-add="samples" class="smp" style="--c:var(--lead)"><span class="ic">${A.icon('samples')}</span><span><b>Samples</b><small>Más de 2.000: escucha y suelta</small></span></button>` + D.KINDS.map(k => `<button data-add="${k}" style="--c:var(--${k})"><span class="ic">${A.icon(k)}</span><span><b>${D.INFO[k].n}</b><small>${D.INFO[k].d}</small></span></button>`).join('') + `<button data-add="audio" style="--c:var(--vox)"><span class="ic">${A.icon('audio')}</span><span><b>Tu audio</b><small>Un sample tuyo. También puedes arrastrarlo aquí</small></span></button>`;
+  const kinds = () => `<button data-add="samples" class="smp" style="--c:var(--lead)"><span class="ic">${A.icon('samples')}</span><span><b>Samples</b><small>Pianos, guitarras, voces: escucha y suelta</small></span></button>` + D.KINDS.map(k => `<button data-add="${k}" style="--c:var(--${k})"><span class="ic">${A.icon(k)}</span><span><b>${D.INFO[k].n}</b><small>${D.INFO[k].d}</small></span></button>`).join('') + `<button data-add="audio" style="--c:var(--vox)"><span class="ic">${A.icon('audio')}</span><span><b>Tu audio</b><small>Un sample tuyo. También puedes arrastrarlo aquí</small></span></button>`;
   $('empty').innerHTML = `<h2>Está vacío. ¿Qué entra primero?</h2><button class="txt go big" data-prod>Que lo monte el productor</button><div class="kinds">${kinds()}</div>`;
   $('empty').addEventListener('click', e => { if (e.target.closest('[data-prod]')) return openProd(); const b = e.target.closest('[data-add]'); if (b) addTrack(b.dataset.add); });
   function addMenu(b) { const p = $('pop'), r = b.getBoundingClientRect(); p.innerHTML = `<div class="kinds">${kinds()}</div>`; p.className = 'big'; p.setAttribute('aria-label', 'Añadir pista'); p.hidden = false; const sr = $('studio').getBoundingClientRect(); p.style.left = Math.max(8, Math.min(innerWidth - p.offsetWidth - 8, r.left - sr.left + 8)) + 'px'; p.style.top = Math.max(8, Math.min(innerHeight - p.offsetHeight - 8, r.bottom - sr.top + 6)) + 'px'; }
@@ -215,7 +215,7 @@
     h += `<div class="edit"><div class="tools"><span>${T.like ? 'Sigue al bajo nota a nota. Si la tocas, va por libre' : side ? 'La vuelta: suena al final de cada frase, para que no se repita' : k === 'rhythm' ? 'Toca un nombre para cambiar su sonido' : isS(t) ? 'Cada fila es una frase. Toca su nombre para cambiarla' : k === 'loop' ? 'Corta el bucle: solo suena donde hay color' : drum ? 'Toca para poner o quitar golpes' : 'Toca para poner, arrastra para alargar'}</span>
       <div class="seg" role="group" aria-label="Patrón"><button data-a="A" aria-pressed="${!side}" title="El patrón de siempre">A</button><button data-a="B" aria-pressed="${!!side}" title="La vuelta: suena al final de cada frase">B${T.b || P.tr[T.like]?.b ? '' : ' +'}</button></div><button class="txt mutem" data-a="mute" aria-pressed="${!T.on}">Silenciar</button>${n === 16 ? `<div class="seg">${[1, 2].map(i => `<button data-a="page" data-i="${i - 1}" aria-pressed="${page === i - 1}">Compás ${i}</button>`).join('')}</div>` : ''}
       ${!drum && /^[gw]:/.test(T.snd) ? `<div class="seg"><button data-a="short" aria-pressed="${!T.long}">Corto</button><button data-a="long" aria-pressed="${!!T.long}">Largo</button></div>` : ''}
-      ${k === 'chords' ? `<button class="txt" data-a="rich" aria-pressed="${P.rich}">Jazzy</button><button class="txt" data-a="prog">Otros acordes</button><button class="txt" data-a="arp" aria-pressed="${!!T.arp}" title="Toca las notas del acorde de una en una">Arpegio</button>` : ''}${k === 'vox' ? '<button class="txt" data-a="upload">Subir audio</button>' : ''}
+      ${k === 'chords' ? `<button class="txt" data-a="rich" aria-pressed="${P.rich}">Jazzy</button><button class="txt" data-a="prog">Otros acordes</button><button class="txt" data-a="arp" aria-pressed="${!!T.arp}" title="Toca las notas del acorde de una en una">Arpegio</button>` : ''}${k === 'vox' ? '<button class="txt" data-a="upload">Subir audio</button>' : ''}${LB.tune(T.snd) ? '<button class="txt" data-a="chop" title="Corta el sample en siete trozos para tocarlo a tu manera">Trocear</button>' : /^S:~/.test(T.snd) ? '<button class="txt" data-a="whole">Entero</button>' : ''}
       <button class="txt" data-a="solo" aria-pressed="${P.solo === t}">Solo</button><button class="txt" data-a="clear">Vaciar</button></div>`;
     if (k === 'chords') h += `<div class="prog">${P.chords.map((d, i) => `<select id="ch-${i}" data-ch="${i}" aria-label="Acorde del compás ${i + 1}">${D.DEG.map(x => `<option value="${x}"${x === d ? ' selected' : ''}>${D.chordName(P, x)}</option>`).join('')}</select>`).join('')}</div>`;
     const cell = (r, s, c, lab) => `<button class="c${s % 8 < 4 ? '' : ' q'}${s % 4 ? '' : ' b'} ${c}" data-r="${r}" data-s="${s}" aria-label="${lab}, paso ${s + 1}" aria-pressed="${/on|hold/.test(c)}"></button>`;
@@ -239,16 +239,18 @@
   const isS = t => /^S:/.test(P.tr[t]?.snd || '');
   const demo = (t, k, r = 3, l = 6) => { const x = K(t); if (L.playing || !P.tr[t]) return; if (isS(t)) { const id = P.tr[t].smp?.[r] || Object.values(P.tr[t].smp || {})[0]; return id && E.preview(id); } if (x === 'loop') return E.audition({ t, k: x, s: 0, l: 32, r: 0 }); E.audition(x === 'kick' ? { t, k: x, d: 'K' } : x === 'rhythm' ? { t, k: x, d: k || 'c' } : { t, k: x, r, l, root: root(P.chords[0]), midi: x === 'chords' ? D.voicings(P)[0] : [x === 'bass' ? D.bassMidi(P, P.chords[0], r === 3 ? 0 : r) : D.leadMidi(P, r)] }); };
   let smpl = false, phr = null; // explorador de samples abierto · fila de voz que se está cambiando
-  let tab = 'Voces'; const TABS = ['Voces', 'Bucles', 'Golpes', 'Texturas'], group = id => LB.samples().find(g => g.items.some(x => x[0] === id));
-  const cat = () => (smpl ? LB.samples().filter(g => g.h === tab) : LB.catalog(K(cur), K(cur) === 'rhythm' ? rowSel : isS(cur) ? phr : null));
+  let tab = 'Melodías'; const TABS = ['Melodías', 'Voces', 'Baterías', 'Golpes', 'Texturas'], group = id => LB.samples().find(g => g.items.some(x => x[0] === id));
+  // Con la canción empezada, primero los que ya van con sus acordes
+  const pitched = () => P.order.some(t => ['bass', 'chords', 'lead'].includes(K(t)) || LB.tune(P.tr[t].snd)), suited = L => { if (!pitched()) return L; const S = L.map(x => [LB.suits(x[0], P), x]); return [...S.filter(x => x[0] >= 0.75).sort((a, b) => b[0] - a[0]).map(x => [x[1][0], x[1][1], 'Encaja. ' + x[1][2]]), ...S.filter(x => x[0] < 0.75).map(x => x[1])]; };
+  const cat = () => (smpl ? LB.samples().filter(g => g.h === tab).map(g => (tab === 'Melodías' ? { ...g, items: suited(g.items) } : g)) : LB.catalog(K(cur), K(cur) === 'rhythm' ? rowSel : isS(cur) ? phr : null));
   const usedId = () => { if (smpl) return heard; const T = P.tr[cur]; if (isS(cur)) return phr == null ? T.snd : T.smp?.[phr]; return K(cur) === 'rhythm' ? T.smp?.[rowSel] || T.snd : K(cur) === 'kick' ? T.smp?.K || T.snd : T.snd; };
   let want = 0, heard = null;
   async function use(id) { // suena en cuanto termina de cargar; si eliges otro antes, gana el último
-    const t = cur, k = K(t) === 'kick' ? 'K' : rowSel, me = ++want; if (smpl) { heard = id; rows(); } if (!await LB.load(id)) return toast('No se ha podido cargar ese sonido. Comprueba la conexión.');
-    if (me !== want) return; if (smpl) return E.preview(id, group(id)?.row); if (!P.tr[t]) return;
+    const t = cur, k = K(t) === 'kick' ? 'K' : rowSel, me = ++want; if (smpl) { heard = id; rows(); } if (!await LB.load(id)) return toast('No se ha podido cargar ese sonido. Comprueba la conexión.'); const raw = smpl && !!LB.tune(id) && !L.playing && !pitched(); if (LB.tune(id) && !raw) await LB.fit(id, P);
+    if (me !== want) return; if (smpl) return E.preview(id, group(id)?.row, raw); if (!P.tr[t]) return;
     if (id.startsWith('s:')) { const r = phr; edit(() => ((P.tr[t].smp ||= {})[r] = id)); return E.preview(id); }
     if (K(t) === 'vox' && (id[0] === 'S' || isS(t))) { const smp = LB.setRows(id); await Promise.all(Object.values(smp).map(LB.load)); if (me !== want || !P.tr[t]) return; edit(() => { const T = P.tr[t], had = T.notes.length, was = isS(t); T.snd = id; T.smp = smp; if (had && !(was && id[0] === 'S')) D.idea(P, t); }); return demo(t, null, 0); }
-    edit(() => { const T = P.tr[t]; if (drumK(t) && !/^k:[^:]+$/.test(id)) (T.smp ||= {})[k] = id; else { T.snd = id; T.smp = {}; } }); if (K(t) === 'loop') E.join(t);
+    edit(() => { const T = P.tr[t]; if (drumK(t) && !/^k:[^:]+$/.test(id)) (T.smp ||= {})[k] = id; else { T.snd = id; T.smp = {}; } if (LB.tune(id)) D.follow(P, t); }); if (K(t) === 'loop') { if (LB.tune(id)) await LB.fit(id, P); E.join(t); }
     demo(t, k);
   }
   function step(d) { smpl = false; phr = null; const c = LB.catalog(K(cur)), id = K(cur) === 'rhythm' ? P.tr[cur].snd : usedId(), g = c.find(g => g.items.some(x => x[0] === id)) || c[0], i = g.items.findIndex(x => x[0] === id); use(g.items[(i + d + g.items.length) % g.items.length][0]); }
@@ -260,7 +262,7 @@
   function openSamples() { smpl = true; heard = null; lc = 0; $('lib').hidden = false; $('lib-q').value = ''; list(true); }
   function closeLib() { $('lib').hidden = true; smpl = false; E.hush(); }
   async function drop(id) { // del explorador a la canción
-    if (!await LB.load(id)) return toast('No se ha podido cargar ese sonido. Comprueba la conexión.'); const row = group(id)?.row, room = () => P.order.length < 24 || (toast('Ya hay 24 pistas. Borra alguna para añadir más.'), false), nm = LB.name(id); let msg = '';
+    if (!await LB.load(id)) return toast('No se ha podido cargar ese sonido. Comprueba la conexión.'); const row = group(id)?.row, room = () => P.order.length < 24 || (toast('Ya hay 24 pistas. Borra alguna para añadir más.'), false), nm = LB.name(id); let msg = '', had = null;
     if (id[0] === 's') {
       const free = t => [0, 1, 2, 3, 4, 5, 6].find(r => !P.tr[t].smp?.[r]), mix = t => P.tr[t]?.snd === 'S:mix' && free(t) != null, t = mix(cur) ? cur : P.order.find(mix); if (!t && !room()) return;
       edit(() => { cur = t || D.add(P, 'vox', 'S:mix'); const T = P.tr[cur], r = free(cur), n = LB.steps(id, P); (T.smp ||= {})[r] = id; const busy = s => T.notes.some(x => s >= x.s && s < x.s + x.l), gap = s => { let l = 0; while (s + l < 32 && l < n && !busy(s + l)) l++; return l; }; const s = [0, 16, 8, 24, 4, 12, 20, 28].find(s => gap(s) >= Math.min(n, 4)); if (s != null) T.notes.push({ s, l: gap(s), r }); }); msg = `«${nm}», en la fila ${free(cur) == null ? 7 : free(cur)} de Tus samples.`;
@@ -268,7 +270,8 @@
       const k = row === 'K' ? 'kick' : 'rhythm', t = K(cur) === k ? cur : P.order.find(t => K(t) === k); if (!t && !room()) return;
       edit(() => { cur = t || D.add(P, k, 'k:club'); (P.tr[cur].smp ||= {})[row] = id; }); msg = `«${nm}» ya es tu ${row === 'K' ? 'bombo' : 'sonido de ' + D.INFO.rhythm.rows.find(x => x[0] === row)[1].toLowerCase()}. ${t ? '' : 'Pon los golpes en la rejilla.'}`; LB.load(P.tr[cur].snd);
     } else {
-      if (!room()) return; edit(() => { cur = D.add(P, id[0] === 'l' ? 'loop' : 'vox', id); if (id[0] !== 'l') P.tr[cur].notes = [0, 1, 2, 3].map(i => ({ s: i * 8, l: 8, r: i })); }); msg = `«${nm}», en pista nueva.`;
+      if (!room()) return; edit(() => { cur = D.add(P, id[0] === 'l' ? 'loop' : 'vox', id); if (id[0] !== 'l') P.tr[cur].notes = [0, 1, 2, 3].map(i => ({ s: i * 8, l: 8, r: i })); const m = LB.tune(id); if (m) { const M = PR.MIX[D.roleOf(P, cur)]; P.tr[cur].vol = m.r === 'bajo' ? 0.8 : Math.min(0.75, M.vol); P.tr[cur].space = m.r === 'bajo' ? 0 : 0.15; had = D.follow(P, cur); } });
+      msg = `«${nm}», en pista nueva.` + (had ? ` La canción sigue ahora sus acordes${had === 'tono' ? ` y su tono, ${D.NOTES[P.key]} menor` : ''}.` : ''); if (LB.tune(id)) await LB.fit(id, P);
     }
     E.hush(); toast(msg); if (id[0] === 'l') E.join(cur); if (!L.playing && id[0] !== 'k') play();
   }
@@ -292,10 +295,12 @@
   $('lib-c').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; lc = +b.dataset.c; $('lib-q').value = ''; $('lib-l').scrollTop = 0; list(false); });
   $('lib-r').addEventListener('click', e => { const n = e.target.dataset.tab; if (n) { tab = n; lc = 0; $('lib-q').value = ''; return list(true); } const r = e.target.dataset.row; if (r != null) openLib(r === '' ? undefined : r); });
 
-  $('panel').addEventListener('click', e => {
+  $('panel').addEventListener('click', async e => {
     const r = e.target.closest('[data-row]'); if (r) return openLib(r.dataset.row);
     const b = e.target.closest('[data-a]'); if (!b) return; const t = cur, T = P.tr[t], a = b.dataset.a;
     if (a === 'lib') return $('lib').hidden ? openLib() : closeLib();
+    if (a === 'chop') { mark(); const r = D.roleOf(P, t); Object.assign(T, { k: 'vox', snd: 'S:~' + T.snd.slice(2), role: r, space: 0.2 }); T.smp = LB.setRows(T.snd); D.sing(P, T); changed(); LB.ensure(P); return toast('Cada fila es un trozo de medio compás. Muévelos, repítelos o pide otra idea.'); }
+    if (a === 'whole') { mark(); Object.assign(T, { k: 'loop', snd: 'l:' + T.snd.slice(3), smp: {}, notes: [{ s: 0, l: 32, r: 0 }] }); delete T.b; changed(); await LB.fit(T.snd, P); return E.join(t); }
     if (a === 'prev' || a === 'next') return step(a === 'next' ? 1 : -1);
     if (a === 'page') { page = +b.dataset.i; return panel(); } if (a === 'A') { side = 0; return panel(); } if (a === 'B') { side = 1; if (!(T.b || P.tr[T.like]?.b)) edit(() => PR.vary(P, t)); return panel(); }
     if (a === 'solo') { P.solo = P.solo === t ? null : t; return render(); }
