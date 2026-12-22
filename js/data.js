@@ -271,8 +271,9 @@ window.Y = window.Y || {};
   // Monta las pistas de una escena sobre un proyecto
   function fill(P, S) {
     P.bpm = S.bpm; P.swing = S.sw; P.mac = { filter: 0, ...S.mac }; P.auto = true; chords(P, S);
-    for (const [k, snd, src] of S.tracks) { const id = add(P, k, snd, src); if (k !== 'loop') idea(P, id, S); }
+    for (const [k, snd, src] of S.tracks) { const id = add(P, k, snd, src); P.tr[id].y = 1; if (k !== 'loop') idea(P, id, S); } // y: puesto por el productor
     P.song = song(P, 'corta');
+    Y.producer?.build(P); // y las capas que faltan
   }
   function create(style, keep) {
     const P = { v: 2, id: keep?.id || uid(), name: keep?.name || 'Sin título', style, bpm: 122, key: keep?.key ?? pick([5, 7, 9, 0, 2, 4]), swing: 0.57, rich: true, chords: [0, 0, 5, 7], mac: { filter: 0, space: 0.5, punch: 0.45 }, auto: false, order: [], tr: {}, song: [{ t: 'groove', bars: 8, on: {} }] };
@@ -288,21 +289,41 @@ window.Y = window.Y || {};
   }
 
   const SEC = { intro: 'Intro', groove: 'Groove', break: 'Break', subida: 'Subida', drop: 'Drop', outro: 'Outro' };
-  const ON = {
-    intro: 'kick rhythm loop', groove: 'kick rhythm loop bass', break: 'loop chords vox lead', subida: 'rhythm loop chords vox',
-    drop: 'kick rhythm loop bass chords lead vox', outro: 'kick rhythm loop bass',
+  // El papel de cada capa. Una canción seria tiene muchas, y cada una hace una sola cosa
+  const ROLE = {
+    bombo: 'Bombo', bateria: 'Batería', break: 'Break', percu: 'Percusión', textura: 'Textura', bajo: 'Bajo', sub: 'Capa del bajo', acordes: 'Acordes', colchon: 'Colchón',
+    arpegio: 'Arpegio', melodia: 'Melodía', contra: 'Contestación', voz: 'Voz', coros: 'Coros',
   };
-  const mk = (P, t, bars, on = ON[t]) => ({ t, bars, on: Object.fromEntries(P.order.map(id => [id, on.split(' ').includes(P.tr[id].k)])) });
+  const roleOf = (P, id) => {
+    const T = P.tr[id], k = T.k, s = T.snd, before = P.order.slice(0, P.order.indexOf(id)).filter(t => P.tr[t].k === k && !P.tr[t].role).length; if (T.role) return T.role;
+    return k === 'kick' ? 'bombo' : k === 'rhythm' ? 'bateria' : k === 'loop' ? (s === 'l:polvo' ? 'textura' : /^l:(br|t9|h[sq])-/.test(s) ? 'break' : 'percu') : k === 'bass' ? (before ? 'sub' : 'bajo')
+      : k === 'chords' ? (T.arp ? 'arpegio' : T.src === 'pad' ? 'colchon' : 'acordes') : k === 'lead' ? (before ? 'contra' : 'melodia') : before ? 'coros' : 'voz';
+  };
+  const ON = {
+    intro: 'bombo bateria percu textura', groove: 'bombo bateria break percu textura bajo sub', break: 'break percu textura colchon acordes voz melodia', subida: 'bateria break percu colchon arpegio acordes voz coros',
+    drop: Object.keys(ROLE).join(' '), outro: 'bombo bateria break percu textura bajo sub',
+  };
+  const mk = (P, t, bars, on = ON[t]) => {
+    const L = on.split(' '), s = { t, bars, on: Object.fromEntries(P.order.map(id => [id, L.includes(roleOf(P, id))])) };
+    if (P.order.length && !Object.values(s.on).some(Boolean)) for (const id of P.order) s.on[id] = P.tr[id].k !== 'kick' || P.order.length === 1; // nunca un hueco mudo
+    return s;
+  };
+  // Algo entra o se va cada ocho compases; el gancho está desde el primer segundo
+  const RIT = 'bombo bateria break bajo sub percu', FORM = {
+    corta: [['intro', 8, 'voz percu textura bombo', 1], ['groove', 8, 'bombo bateria bajo sub percu textura coros'], ['groove', 8, RIT + ' textura acordes coros', 1], ['break', 8, 'voz colchon acordes textura arpegio'], ['subida', 8, 'voz coros bateria percu break colchon arpegio', 2],
+      ['drop', 8, RIT + ' acordes voz coros'], ['drop', 8, RIT + ' acordes voz coros melodia colchon arpegio', 1], ['groove', 8, 'bombo bateria bajo sub percu textura melodia contra', 1], ['break', 8, 'voz colchon contra textura'], ['subida', 8, 'voz coros bateria break colchon arpegio contra', 2],
+      ['drop', 8, RIT + ' acordes voz coros melodia arpegio'], ['drop', 8, ON.drop], ['outro', 8, 'bombo bateria percu break textura bajo sub coros']],
+    club: [['intro', 16, 'bombo bateria percu textura'], ['groove', 8, 'bombo bateria bajo sub percu textura'], ['groove', 16, RIT + ' textura coros', 1], ['groove', 16, RIT + ' acordes coros', 1], ['break', 16, 'voz colchon acordes textura arpegio'], ['subida', 8, 'voz coros bateria percu break colchon arpegio', 2],
+      ['drop', 16, RIT + ' acordes voz coros'], ['drop', 16, RIT + ' acordes voz coros melodia colchon arpegio', 1], ['groove', 16, 'bombo bateria bajo sub percu textura melodia contra', 1], ['break', 16, 'voz colchon contra textura'], ['subida', 8, 'voz coros bateria break colchon arpegio contra', 2],
+      ['drop', 16, RIT + ' acordes voz coros melodia arpegio'], ['drop', 16, ON.drop], ['outro', 8, 'bombo bateria percu break textura bajo sub'], ['outro', 8, 'bombo bateria percu textura']],
+  };
+  // Cómo se pasa de una sección a la siguiente
+  const MOM = { corte: ['Silencio', 'todo calla un instante'], cinta: ['Frenazo de cinta', 'la canción se hunde como un plato parado'], tarta: ['Disco rayado', 'se atasca, cada vez más corto'], eco: ['Eco al vacío', 'el último golpe se va lejos'], reves: ['Voz del revés', 'la frase que viene, aspirada hacia atrás'], falso: ['Falsa entrada', 'parece que cae… y solo queda la voz'], agua: ['Bajo el agua', 'se tapa todo y se abre de golpe'] };
+  const TO = { 1: ['cinta', 'eco', 'reves', 'agua'], 2: ['corte', 'falso', 'tarta', 'corte'] };
   function song(P, kind) {
-    const section = (...a) => mk(P, ...a);
-    return kind === 'club' ? [
-      section('intro', 16), section('groove', 16), section('groove', 16, 'kick rhythm bass chords'), section('break', 16), section('subida', 8),
-      section('drop', 32), section('break', 16, 'chords vox'), section('subida', 8), section('drop', 32), section('outro', 16),
-    ] : [
-      section('intro', 8), section('groove', 8), section('break', 8), section('subida', 8), section('drop', 16),
-      section('break', 8, 'chords vox'), section('subida', 8), section('drop', 16), section('outro', 8),
-    ];
+    const last = {}, mom = n => { const L = TO[n].filter(x => x !== last[n]); return (last[n] = pick(L)); };
+    return FORM[kind].map(([t, bars, on, m]) => ({ ...mk(P, t, bars, on), ...(m && P.auto ? { m: mom(m) } : {}) }));
   }
 
-  Y.data = { SCENES, NOTES, noteName, DEG, INFO, KINDS, DRUM, SEC, chordName, voicings, bassMidi, leadMidi, idea, chords, create, add, fill, migrate, song, section: mk, uid };
+  Y.data = { SCENES, NOTES, noteName, DEG, INFO, KINDS, DRUM, SEC, chordName, voicings, bassMidi, leadMidi, idea, chords, create, add, fill, migrate, song, section: mk, uid, ROLE, roleOf, MOM, PENTA, parseNotes, parseHits, sing, pick, scene, PAD, CHOP, tones: (P, d) => RICH[d][1].map(i => (d + i) % 12) };
 })();

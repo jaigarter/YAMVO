@@ -10,6 +10,7 @@
 <body>
 <div id="home" class="screen" inert>
   <header class="who"><span class="ava" aria-hidden="true">Y</span><div><h1>Yamvo</h1><p id="stats"></p></div></header>
+  <form id="ask" class="ask"><label for="ask-q">¿Qué quieres que suene?</label><div><input id="ask-q" maxlength="400" autocomplete="off" placeholder="Garage de sótano, con góspel y un saxo a lo lejos"><button class="txt go">Móntala</button></div></form>
   <section><h2>Canción nueva</h2><div id="new" class="tiles row"></div></section>
   <section><h2>Tus canciones</h2><div id="songs" class="tiles"></div></section>
 </div>
@@ -30,7 +31,7 @@
     </div>
     <div class="acts">
       <button id="undo" aria-label="Deshacer" title="Deshacer"><svg viewBox="0 0 24 24"><path d="M8 5 3.5 9.5 8 14M4 9.5h10a5.5 5.5 0 0 1 0 11h-3"/></svg></button>
-      <button id="surprise" aria-label="Sorpréndeme" title="Sorpréndeme: ideas nuevas en las pistas sin fijar"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path class="f" d="M8.5 7.3a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zM15.5 7.3a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zM12 10.7a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zM8.5 14.1a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zM15.5 14.1a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z"/></svg></button>
+      <button id="prod-b" class="txt go">Productor</button>
       <button id="export" class="txt">Exportar</button>
     </div>
   </header>
@@ -41,6 +42,7 @@
     <div id="empty" hidden></div>
   </main>
 
+  <section id="tip" aria-live="polite" hidden><span class="ear" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 9.5a5.5 5.5 0 0 1 11 0c0 4-3.5 4.5-3.5 8a3 3 0 0 1-5.5 1.5M10 10a2.5 2.5 0 0 1 5 0c0 1.800-2 2-2 3.800"/></svg></span><p><b id="tip-t"></b><span id="tip-w"></span></p><button id="tip-go" class="txt go"></button><button id="tip-no" class="txt">Otra cosa</button></section>
   <section id="panel" aria-label="Pista elegida"></section>
   <aside id="lib" aria-label="Biblioteca" hidden>
     <header><b id="lib-t"></b><button id="lib-x" aria-label="Cerrar biblioteca"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
@@ -53,12 +55,27 @@
 
 <button id="lock" aria-label="Entrar en el estudio"><span class="disc"><span class="spin"></span><span class="shine"></span><span class="label"><b>Yamvo</b><i></i></span></span><span class="tip">Toca para entrar</span></button>
 
+<dialog id="d-prod" aria-labelledby="pr-t">
+  <h2 id="pr-t" tabindex="-1" autofocus>Productor</h2>
+  <div id="pr-main">
+    <form id="pr-ask" class="ask"><label for="pr-q">Pídeselo con tus palabras</label><div><input id="pr-q" maxlength="400" autocomplete="off"><button class="txt go">Hazlo</button></div></form>
+    <p class="lab" id="pr-l"></p><div id="pr-p" class="chips"></div>
+    <button id="pr-go" class="txt go big"></button>
+    <div class="two"><button class="opt" data-hum="mel"><b>Tararea</b><span>Canta algo y lo toca un instrumento</span></button><button class="opt" data-hum="rit"><b>Hazlo con la boca</b><span>Pum, ka, ts: tu ritmo en la batería</span></button></div>
+  </div>
+  <div id="pr-hum" hidden><div class="mic" id="hum-v"><b id="hum-n"></b><i id="hum-l"></i></div><p id="hum-m" role="status"></p><div class="btns"><button id="hum-go" class="txt go"></button><button id="hum-up" class="txt">Subir una nota de voz</button><button id="hum-x" class="txt">Volver</button></div></div>
+  <div id="pr-work" hidden><p id="pr-m" role="status"></p><progress id="pr-b" max="1"></progress><button id="pr-stop" class="txt">Parar</button></div>
+  <button class="close txt">Cerrar</button>
+</dialog>
+<input type="file" id="hum-f" accept="audio/*,.wav,.mp3,.m4a,.ogg,.webm" hidden>
+
 <dialog id="d-export" aria-labelledby="ex-t">
   <h2 id="ex-t">Exportar</h2>
   <button class="opt" data-ex="mp3"><b>MP3</b><span>Para mandarlo y escucharlo en cualquier sitio</span></button>
+  <button class="opt" data-ex="clip"><b>Vídeo vertical</b><span>Medio minuto con el drop, para TikTok, Reels y Shorts</span></button>
   <button class="opt" data-ex="wav"><b>WAV</b><span>Máxima calidad, 24 bits, listo para pinchar o distribuir</span></button>
   <button class="opt" data-ex="stems"><b>Pistas y MIDI</b><span>Cada pista por separado, sin masterizar, para seguir en Logic</span></button>
-  <div id="ex-p" hidden><p id="ex-m" role="status"></p><progress id="ex-b" max="1" value="0"></progress><button id="ex-s" class="txt" hidden>Guardar archivo</button></div>
+  <canvas id="ex-c" hidden aria-label="Vista del vídeo"></canvas><div id="ex-p" hidden><p id="ex-m" role="status"></p><progress id="ex-b" max="1" value="0"></progress><button id="ex-s" class="txt" hidden>Guardar archivo</button></div>
   <details><summary>Créditos de los sonidos</summary><p>Voces: Producer Space (CC0). Góspel de 1902 a 1923: discos en dominio público, por Internet Archive. Batería de estudio: Virtuosity Drums de Versilian Studios (CC0). Rhodes Mark I: <a href="https://github.com/sfzinstruments/jlearman.jrhodes3d">jRhodes3</a> de Jeff Learman (CC BY 4.0). Wurlitzer, CP-80 y Pianet: <a href="https://github.com/sfzinstruments/gregsullivan.e-pianos">E-Pianos</a> de Greg Sullivan (CC BY 3.0). Bajos SE-1, bucles de 909, de house y percusión del mundo: <a href="https://github.com/patchbanks">WaivOps</a> de Patchbanks (CC BY 4.0). Todo recortado, afinado y procesado para Yamvo.</p><p>Banco propio de Yamvo, con grabaciones de VCSL de Versilian Studios (CC0): Steinway B, piano Knight, saxello, flauta, arpa, vibráfono, congas y platos. Golpes sueltos: VCSL y Sonic Pi (CC0). Solo en canciones antiguas: FluidR3 GM de Frank Wen, por <a href="https://github.com/gleitz/midi-js-soundfonts">midi-js-soundfonts</a> (CC BY 3.0), y ondas AKWF de Adventure Kid (CC0). MP3: LAME.</p></details>
   <button class="close txt">Cerrar</button>
 </dialog>
@@ -72,8 +89,11 @@
 <script src="js/lib.js"></script>
 <script src="js/data.js"></script>
 <script src="js/engine.js"></script>
+<script src="js/producer.js"></script>
+<script src="js/hum.js"></script>
 <script src="js/export.js"></script>
 <script src="js/art.js"></script>
+<script src="js/clip.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

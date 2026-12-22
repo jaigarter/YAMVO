@@ -2,12 +2,16 @@
 
 Estudio de música en el navegador para hacer house y UK garage sin pelearse con botones.
 
+0. **Dilo con palabras**: «garage de sótano con góspel y un saxo». El productor monta una canción de 14 capas, escucha cada una por separado y la mezcla.
 1. Toca el vinilo para entrar. Abre un **Proyecto vacío** y ve añadiendo pistas, o entra en una escena que ya suena (Jersey 1992, Sótano de Chicago, Rímini a las seis…).
 2. **Añadir pista**: bombo, batería, bucle, bajo, acordes, melodía, voz o tu propio audio (también arrastrándolo). Hasta 24, repitiendo las que quieras.
    **Samples** los junta todos: toca para escuchar (en el tono y al tempo de tu canción) y pulsa **+** para meterlo.
 3. Escribe las notas abajo, o pide **Dame una idea**.
 4. En la línea de tiempo, toca un hueco para encender una pista en esa sección y toca la región elegida para apagarla. Toca dos veces el nombre de una sección para cambiarla.
-5. **Exporta** MP3, WAV masterizado o pistas sueltas con MIDI para seguir en Logic.
+5. La barra de **lo siguiente** dice qué le falta a la canción, por qué, y lo arregla con un botón.
+6. **Productor**: pedir cambios con palabras, cruzar la canción con otro sitio, otra versión (lo tuyo y lo fijado no se toca), tararear una melodía o hacer el ritmo con la boca.
+7. Cada pista tiene un patrón **A** y una vuelta **B**. Entre secciones se elige un **momento**: silencio, frenazo de cinta, disco rayado, eco al vacío, voz del revés, falsa entrada o bajo el agua.
+8. **Exporta** vídeo vertical, MP3, WAV masterizado o pistas sueltas con MIDI para seguir en Logic.
 
 Atajos: espacio = play/parar, C = repetir sección, flechas = cambiar de pista, 1–6 = silenciar, Ctrl/Cmd+Z = deshacer.
 
@@ -29,13 +33,16 @@ y abre http://localhost:8000. No hay nada que compilar.
 | `js/dsp.js` | Batería sintetizada, reverb, medidor LUFS, limitador |
 | `js/lib.js` | Catálogo de sonidos y carga bajo demanda |
 | `js/engine.js` | Secuenciador, sintetizadores, mezcla, directo y render |
+| `js/producer.js` | El productor: papeles de cada capa, escritura de partes, consejos, medida y mezcla, y el plan que devuelve Claude (con alternativa local si no está) |
+| `js/hum.js` | De la voz a notas y de la boca a batería, todo en el aparato |
+| `js/clip.js` | Vídeo vertical del mejor momento |
 | `js/export.js` | WAV, MP3, ZIP, MIDI |
 | `js/art.js` | Portadas e iconos |
 | `js/app.js` | Interfaz |
 | `bank/` | Banco propio: instrumentos, stabs, cajas y bucles. Lo fabrican `tools/forja.js` y `tools/packs.js`, que elige y prepara los packs descargados (`tools/dsp90.js` son sus filtros, chorus, placa, cinta y sampler) |
 | `lib/` | Golpes grabados y sonidos de canciones antiguas (`tools/build-lib.py`) |
 
-Pruebas (necesitan Playwright): `test/ui.js` recorre la app, `test/banco.js` examina la afinación y el brillo del banco, `test/library.js` mide el volumen de cada sonido en la app, `test/mix.js` mide la mezcla por escena, `test/club.js` masteriza una canción completa.
+Pruebas (necesitan Playwright): `test/ui.js` recorre la app, `test/banco.js` examina la afinación y el brillo del banco, `test/library.js` mide el volumen de cada sonido en la app, `test/mix.js` mide la mezcla por escena, `test/club.js` masteriza una canción completa, `test/prod.js` recorre el productor (con micro y Claude simulados), `test/hum.js` tararea notas conocidas y `test/moments.js` comprueba los momentos y la armonía.
 
 ## Sonidos y licencias
 

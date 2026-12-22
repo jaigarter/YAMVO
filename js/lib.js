@@ -129,7 +129,7 @@ window.Y = window.Y || {};
   const steps = (id, P) => { const [, a, n] = (id || '::').split(':'), v = find('voz', a); return v ? Math.max(1, Math.min(32, Math.ceil(v[5][+n][3] * slow(v[4], P) / (15 / P.bpm) - 0.35))) : 4; };
 
   // [{ n: carpeta, items: [[id, nombre, descripción]] }]
-  const memo = {}, CATS = { bass: ['Bajos'], chords: ['Teclas', 'Órganos', 'Stabs', 'Cuerdas y pads'], lead: ['Melodías', 'Teclas', 'Órganos', 'Cuerdas y pads'], vox: ['Voces'] };
+  const memo = {}, CATS = { bass: ['Bajos'], chords: ['Teclas', 'Órganos', 'Stabs', 'Cuerdas y pads', 'Melodías'], lead: ['Melodías', 'Teclas', 'Órganos', 'Cuerdas y pads'], vox: ['Voces'] };
   function catalog(k, row) {
     const key = k + (row || ''); if (memo[key]) return memo[key]; const kits = B.kit.filter(x => !/^bombos/.test(x[0])), out = [];
     if (k === 'kick' || (k === 'rhythm' && row)) {
