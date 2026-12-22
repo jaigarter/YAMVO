@@ -34,6 +34,7 @@ y abre http://localhost:8000. No hay nada que compilar.
 | `js/lib.js` | Catálogo de sonidos y carga bajo demanda |
 | `js/engine.js` | Secuenciador, sintetizadores, mezcla, directo y render |
 | `bank/frases.js` | Samples con tono y baterías nuevas. `tools/frases.js` toca y graba las familias; `tools/cosecha.py` elige y recorta grabaciones ajenas (`tools/armonia.py` les saca tono y acordes) |
+| `bank/frases-*.mp3` | Los samples de `bank/frases.js`, juntos de cinco en cinco (`tools/juntar.js`): la página admite 512 archivos |
 | `js/producer.js` | El productor: papeles de cada capa, escritura de partes, consejos, medida y mezcla, y el plan que devuelve Claude (con alternativa local si no está) |
 | `js/hum.js` | De la voz a notas y de la boca a batería, todo en el aparato |
 | `js/clip.js` | Vídeo vertical del mejor momento |

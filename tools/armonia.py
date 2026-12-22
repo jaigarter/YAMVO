@@ -49,6 +49,6 @@ if __name__=='__main__':
     for l in open('/home/user/YAMVO/bank/frases.js'):
         if l[0]!='[': continue
         r=json.loads(l.strip().rstrip(');').rstrip(',')); 
-        h=harmony(cut(f'/home/user/YAMVO/bank/x-{r[0]}.mp3')); g=r[6]; kk=h['key']==g['key']; k+=kk;n+=1; m=sum((h['key']+a)%12==(g['key']+b)%12 for a,b in zip(h['ch'],g['ch'])); t+=m
+        h=harmony(cut(f'/home/user/YAMVO/tomas/x-{r[0]}.mp3')); g=r[6]; kk=h['key']==g['key']; k+=kk;n+=1; m=sum((h['key']+a)%12==(g['key']+b)%12 for a,b in zip(h['ch'],g['ch'])); t+=m
         print(r[0],g['key'],g['ch'],'→',h['key'],h['ch'],h['conf'],h['enc'],h['det'],'acordes',m)
     print('tono',k,'/',n,'acordes',t,'/',n*4)
