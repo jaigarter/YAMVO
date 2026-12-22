@@ -1,0 +1,119 @@
+acoustic_grand_piano|Piano de cola|Teclas
+bright_acoustic_piano|Piano brillante|Teclas
+electric_grand_piano|Piano eléctrico de cola|Teclas
+honkytonk_piano|Piano de bar|Teclas
+electric_piano_1|Rhodes real|Teclas
+electric_piano_2|Piano eléctrico FM|Teclas
+harpsichord|Clavecín|Teclas
+clavinet|Clavinet|Teclas
+celesta|Celesta|Mazas
+glockenspiel|Glockenspiel|Mazas
+music_box|Caja de música|Mazas
+vibraphone|Vibráfono|Mazas
+marimba|Marimba|Mazas
+xylophone|Xilófono|Mazas
+tubular_bells|Campanas tubulares|Mazas
+dulcimer|Dulcimer|Mundo
+drawbar_organ|Hammond|Órganos
+percussive_organ|Órgano percusivo|Órganos
+rock_organ|Órgano rock|Órganos
+church_organ|Órgano de iglesia|Órganos
+reed_organ|Armonio|Órganos
+accordion|Acordeón|Órganos
+harmonica|Armónica|Viento
+tango_accordion|Bandoneón|Órganos
+acoustic_guitar_nylon|Guitarra española|Guitarras
+acoustic_guitar_steel|Guitarra acústica|Guitarras
+electric_guitar_jazz|Guitarra jazz|Guitarras
+electric_guitar_clean|Guitarra limpia|Guitarras
+electric_guitar_muted|Guitarra apagada|Guitarras
+overdriven_guitar|Guitarra saturada|Guitarras
+distortion_guitar|Guitarra distorsión|Guitarras
+guitar_harmonics|Armónicos de guitarra|Guitarras
+acoustic_bass|Contrabajo pizzicato|Bajos
+electric_bass_finger|Bajo de dedo|Bajos
+electric_bass_pick|Bajo de púa|Bajos
+fretless_bass|Bajo sin trastes|Bajos
+slap_bass_1|Bajo slap 1|Bajos
+slap_bass_2|Bajo slap 2|Bajos
+synth_bass_1|Bajo sintetizador 1|Bajos
+synth_bass_2|Bajo sintetizador 2|Bajos
+violin|Violín|Cuerdas
+viola|Viola|Cuerdas
+cello|Chelo|Cuerdas
+contrabass|Contrabajo con arco|Cuerdas
+tremolo_strings|Cuerdas trémolo|Cuerdas
+pizzicato_strings|Cuerdas pizzicato|Cuerdas
+orchestral_harp|Arpa|Cuerdas
+timpani|Timbales|Mazas
+string_ensemble_1|Orquesta de cuerda|Cuerdas
+string_ensemble_2|Cuerdas lentas|Cuerdas
+synth_strings_1|Cuerdas sintéticas 1|Cuerdas
+synth_strings_2|Cuerdas sintéticas 2|Cuerdas
+choir_aahs|Coro aah|Voces
+voice_oohs|Voces ooh|Voces
+synth_choir|Coro sintético|Voces
+orchestra_hit|Orchestra hit|Sintes
+trumpet|Trompeta|Metales
+trombone|Trombón|Metales
+tuba|Tuba|Metales
+muted_trumpet|Trompeta con sordina|Metales
+french_horn|Trompa|Metales
+brass_section|Sección de metales|Metales
+synth_brass_1|Metales sintéticos 1|Metales
+synth_brass_2|Metales sintéticos 2|Metales
+soprano_sax|Saxo soprano|Viento
+alto_sax|Saxo alto|Viento
+tenor_sax|Saxo tenor|Viento
+baritone_sax|Saxo barítono|Viento
+oboe|Oboe|Viento
+english_horn|Corno inglés|Viento
+bassoon|Fagot|Viento
+clarinet|Clarinete|Viento
+piccolo|Flautín|Viento
+flute|Flauta travesera|Viento
+recorder|Flauta dulce|Viento
+pan_flute|Flauta de pan|Viento
+blown_bottle|Botella soplada|Viento
+shakuhachi|Shakuhachi|Mundo
+whistle|Silbido|Viento
+ocarina|Ocarina|Viento
+lead_1_square|Lead cuadrado|Sintes
+lead_2_sawtooth|Lead sierra|Sintes
+lead_3_calliope|Lead calliope|Sintes
+lead_4_chiff|Lead chiff|Sintes
+lead_5_charang|Lead charang|Sintes
+lead_6_voice|Lead vocal|Voces
+lead_7_fifths|Lead en quintas|Sintes
+lead_8_bass__lead|Bajo y lead|Bajos
+pad_1_new_age|Pad new age|Colchones
+pad_2_warm|Pad cálido|Colchones
+pad_3_polysynth|Polysynth|Colchones
+pad_4_choir|Pad de coro|Voces
+pad_5_bowed|Pad de arco|Colchones
+pad_6_metallic|Pad metálico|Colchones
+pad_7_halo|Pad halo|Colchones
+pad_8_sweep|Pad barrido|Colchones
+fx_1_rain|Lluvia|Colchones
+fx_2_soundtrack|Banda sonora|Colchones
+fx_3_crystal|Cristal|Mazas
+fx_4_atmosphere|Atmósfera|Colchones
+fx_5_brightness|Claridad|Colchones
+fx_6_goblins|Duendes|Colchones
+fx_7_echoes|Ecos|Colchones
+fx_8_scifi|Ciencia ficción|Colchones
+sitar|Sitar|Mundo
+banjo|Banjo|Mundo
+shamisen|Shamisen|Mundo
+koto|Koto|Mundo
+kalimba|Kalimba|Mundo
+bagpipe|Gaita|Mundo
+fiddle|Violín folk|Mundo
+shanai|Shanai|Mundo
+tinkle_bell|Campanita|Mazas
+agogo|Agogó afinado|Mundo
+steel_drums|Steel drum|Mundo
+woodblock|Caja china afinada|Mazas
+taiko_drum|Taiko|Mazas
+melodic_tom|Tom melódico|Mazas
+synth_drum|Tambor sintético|Sintes

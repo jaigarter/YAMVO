@@ -3,82 +3,74 @@
 <head>
 <meta charset="utf-8">
 <title>Yamvo estudio</title>
-<meta name="claude:search" content="Estudio de música en el navegador para hacer house, UK garage, speed garage, tech house y bassline sin saber producir. Eliges estilo, pulsas play y cambias seis pistas de color: bombo, ritmo, bajo, acordes, melodía y voz. Monta la canción por secciones y exporta MP3, WAV, pistas y MIDI. Groovebox, secuenciador, DAW sencillo, alternativa fácil a Logic.">
+<meta name="claude:search" content="Estudio de música en el navegador para hacer house, UK garage, speed garage, tech house y bassline sin saber producir. Se entra con un zoom a la pantalla de inicio con tus canciones; dentro hay una línea de tiempo gris oscuro al estilo de Logic con seis pistas, piano roll y una biblioteca de miles de sonidos. Exporta MP3, WAV, pistas y MIDI. Groovebox, secuenciador, DAW sencillo.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <strong class="logo">Yamvo</strong>
-  <input id="name" aria-label="Nombre del tema" maxlength="60" autocomplete="off" spellcheck="false">
-  <div class="acts">
-    <button id="undo" aria-label="Deshacer" title="Deshacer"><svg viewBox="0 0 24 24"><path d="M8 5 3 10l5 5M3 10h11a6 6 0 0 1 0 12h-3"/></svg></button>
-    <button id="redo" aria-label="Rehacer" title="Rehacer"><svg viewBox="0 0 24 24"><path d="m16 5 5 5-5 5M21 10H10a6 6 0 0 0 0 12h3"/></svg></button>
-    <button id="songs">Mis temas</button>
-    <button id="export" class="hot">Exportar</button>
-  </div>
-</header>
+<div id="home" class="screen" inert>
+  <header class="who"><span class="ava" aria-hidden="true">Y</span><div><h1>Yamvo</h1><p id="stats"></p></div></header>
+  <section><h2>Canción nueva</h2><div id="new" class="tiles row"></div></section>
+  <section><h2>Tus canciones</h2><div id="songs" class="tiles"></div></section>
+</div>
 
-<nav id="styles" class="scroll" aria-label="Estilo"></nav>
+<div id="studio" class="screen" hidden>
+  <header id="bar">
+    <button id="back" aria-label="Volver a tus canciones" title="Tus canciones"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+    <input id="name" aria-label="Nombre de la canción" maxlength="60" autocomplete="off" spellcheck="false">
+    <div class="trans">
+      <button id="rew" aria-label="Ir al principio" title="Al principio"><svg viewBox="0 0 24 24"><path class="f" d="M7 6h2.5v12H7zM19 6v12l-8.5-6z"/></svg></button>
+      <button id="play" aria-label="Reproducir" title="Reproducir (espacio)"><svg viewBox="0 0 24 24"><path class="f i-play" d="M7 4.5v15L19.5 12z"/><path class="f i-stop" d="M6.5 6.5h11v11h-11z"/></svg></button>
+      <button id="cycle" aria-label="Repetir la sección elegida" title="Repetir sección (C)"><svg viewBox="0 0 24 24"><path d="M17 3l3.5 3.5L17 10M20 6.5H8a5 5 0 0 0-5 5M7 21l-3.5-3.5L7 14M4 17.5h12a5 5 0 0 0 5-5"/></svg></button>
+    </div>
+    <div class="lcd">
+      <div class="pos"><output id="pos">1.1</output><small id="where">Drop</small></div>
+      <label><input id="bpm" type="number" min="100" max="150" step="1" inputmode="numeric"><small>Tempo</small></label>
+      <label><select id="key"></select><small>Tonalidad</small></label>
+    </div>
+    <div class="acts">
+      <button id="undo" aria-label="Deshacer" title="Deshacer"><svg viewBox="0 0 24 24"><path d="M8 5 3.5 9.5 8 14M4 9.5h10a5.5 5.5 0 0 1 0 11h-3"/></svg></button>
+      <button id="surprise" aria-label="Sorpréndeme" title="Sorpréndeme: ideas nuevas en las pistas sin fijar"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path class="f" d="M8.5 7.3a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zM15.5 7.3a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zM12 10.7a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zM8.5 14.1a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zM15.5 14.1a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z"/></svg></button>
+      <button id="export" class="txt">Exportar</button>
+    </div>
+  </header>
 
-<main id="idea">
-  <div id="bands"></div>
-  <section class="macros" aria-label="Toque general">
-    <label>Filtro<input type="range" id="m-filter" min="-1" max="1" step="0.01"><small><span>Oscuro</span><span>Fino</span></small></label>
-    <label>Espacio<input type="range" id="m-space" min="0" max="1" step="0.01"><small><span>Seco</span><span>Enorme</span></small></label>
-    <label>Pegada<input type="range" id="m-punch" min="0" max="1" step="0.01"><small><span>Suave</span><span>Club</span></small></label>
-    <label>Swing<input type="range" id="m-swing" min="0.5" max="0.66" step="0.005"><small><span>Recto</span><span>Garage</span></small></label>
-  </section>
-</main>
+  <main id="arr">
+    <div id="heads"></div>
+    <div id="scroll"><div id="time"></div></div>
+  </main>
 
-<main id="cancion" hidden>
-  <div class="songtop">
-    <p id="dur"></p>
-    <button data-tpl="corta">Montar versión corta</button>
-    <button data-tpl="club">Montar versión club</button>
-  </div>
-  <div class="scroll"><div id="matrix"></div></div>
-  <div id="sectools"></div>
-</main>
+  <section id="panel" aria-label="Pista elegida"></section>
+  <aside id="lib" aria-label="Biblioteca" hidden>
+    <header><b id="lib-t"></b><button id="lib-x" aria-label="Cerrar biblioteca"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+    <div id="lib-r" class="seg"></div>
+    <input id="lib-q" type="search" placeholder="Buscar sonido" aria-label="Buscar sonido" autocomplete="off">
+    <div class="cols"><nav id="lib-c"></nav><div id="lib-l" tabindex="0" role="listbox" aria-label="Sonidos"></div></div>
+  </aside>
+  <div id="pop" role="dialog" aria-label="Sección" hidden></div>
+</div>
 
-<footer>
-  <button id="play" aria-label="Reproducir"><svg viewBox="0 0 24 24"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-stop" d="M7 7h10v10H7z"/></svg></button>
-  <div class="tabs" role="tablist">
-    <button role="tab" id="t-idea" aria-controls="idea">Idea</button>
-    <button role="tab" id="t-cancion" aria-controls="cancion">Canción</button>
-  </div>
-  <button id="surprise">Sorpréndeme</button>
-  <div class="tempo">
-    <button id="bpm-" aria-label="Más lento">−</button><output id="bpm"></output><button id="bpm+" aria-label="Más rápido">+</button>
-    <select id="key" aria-label="Tonalidad"></select>
-  </div>
-</footer>
+<button id="lock" aria-label="Entrar en el estudio"><span class="disc"><span class="spin"></span><span class="shine"></span><span class="label"><b>Yamvo</b><i></i></span></span><span class="tip">Toca para entrar</span></button>
 
 <dialog id="d-export" aria-labelledby="ex-t">
   <h2 id="ex-t">Exportar</h2>
   <button class="opt" data-ex="mp3"><b>MP3</b><span>Para mandarlo y escucharlo en cualquier sitio</span></button>
   <button class="opt" data-ex="wav"><b>WAV</b><span>Máxima calidad, 24 bits, listo para pinchar o distribuir</span></button>
   <button class="opt" data-ex="stems"><b>Pistas y MIDI</b><span>Cada pista por separado, sin masterizar, para seguir en Logic</span></button>
-  <div id="ex-p" hidden><p id="ex-m" role="status"></p><progress id="ex-b" max="1" value="0"></progress><button id="ex-s" class="hot" hidden>Guardar archivo</button></div>
-  <button class="close">Cerrar</button>
+  <div id="ex-p" hidden><p id="ex-m" role="status"></p><progress id="ex-b" max="1" value="0"></progress><button id="ex-s" class="txt" hidden>Guardar archivo</button></div>
+  <details><summary>Créditos de los sonidos</summary><p>Instrumentos General MIDI: FluidR3 GM de Frank Wen, muestras de <a href="https://github.com/gleitz/midi-js-soundfonts">midi-js-soundfonts</a> (CC BY 3.0). Ondas: AKWF de Adventure Kid (CC0). Percusión e instrumentos: VCSL de Versilian Studios (CC0) y Sonic Pi (CC0). MP3: LAME.</p></details>
+  <button class="close txt">Cerrar</button>
 </dialog>
-
-<dialog id="d-songs" aria-labelledby="so-t">
-  <h2 id="so-t">Mis temas</h2>
-  <button id="new" class="hot">Tema nuevo</button>
-  <ul id="list"></ul>
-  <button class="close">Cerrar</button>
-</dialog>
-
 <input type="file" id="file" accept="audio/*,.wav,.mp3,.m4a,.aif,.aiff,.flac,.ogg" hidden>
 <p id="toast" role="status" hidden></p>
 
 <script src="js/dsp.js"></script>
+<script src="lib/index.js"></script>
+<script src="js/lib.js"></script>
 <script src="js/data.js"></script>
 <script src="js/engine.js"></script>
 <script src="js/export.js"></script>
+<script src="js/art.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

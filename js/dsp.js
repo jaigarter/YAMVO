@@ -171,6 +171,18 @@ window.Y = window.Y || {};
     return r;
   }
 
+  // Fábrica: miles de golpes posibles a partir de una semilla. El nombre describe cómo suena.
+  const FAB = { K: 420, c: 260, s: 260, h: 260, o: 180, p: 180 };
+  function fab(type, seed) {
+    const r = rng(seed * 7919 + type.charCodeAt(0)), u = (a, b) => a + (b - a) * r(), w = (v, a, b, n) => n[Math.min(n.length - 1, Math.floor((v - a) / (b - a) * n.length))];
+    if (type === 'K') { const p = { f: u(42, 60), sweep: u(70, 260), pd: u(0.012, 0.045), snap: u(100, 900), dec: u(0.06, 0.2), click: u(0.05, 1), drive: u(0.2, 4), lp: r() < 0.35 ? u(3500, 9000) : 0 }; return { n: `${w(p.dec, 0.06, 0.2, ['Seco', 'Redondo', 'Largo'])} ${w(p.drive, 0.2, 4, ['limpio', 'gordo', 'sucio'])}`, mk: sr => kick(sr, p) }; }
+    if (type === 'c') { const p = { f: u(800, 1900), dec: u(0.03, 0.14), air: u(0.1, 0.9), lp: u(7000, 16000) }; return { n: `${w(p.dec, 0.03, 0.14, ['Corta', 'Media', 'Amplia'])} ${w(p.f, 800, 1900, ['grave', 'natural', 'aguda'])}`, mk: sr => clap(sr, p) }; }
+    if (type === 's') { const p = { f: u(140, 330), dec: u(0.03, 0.13), noise: u(0.5, 1.5), lp: u(7000, 16000) }; return { n: `${w(p.dec, 0.03, 0.13, ['Chasquido', 'Seca', 'Abierta'])} ${w(p.f, 140, 330, ['grave', 'media', 'aguda'])}`, mk: sr => snare(sr, p) }; }
+    if (type === 'p') { const f = u(120, 620), d = u(0.03, 0.16); return { n: `${w(f, 120, 620, ['Grave', 'Media', 'Aguda'])} ${w(d, 0.03, 0.16, ['seca', 'redonda', 'larga'])}`, mk: sr => conga(sr, f, d) }; }
+    const o = type === 'o', p = { tune: u(1.1, 2.6), dec: o ? u(0.05, 0.2) : u(0.01, 0.045), hold: o ? u(0.02, 0.08) : 0, hp: u(5000, 9500), lp: u(10500, 16000) };
+    return { n: `${w(p.dec, o ? 0.05 : 0.01, o ? 0.2 : 0.045, ['Fino', 'Medio', 'Largo'])} ${w(p.hp, 5000, 9500, ['oscuro', 'metálico', 'brillante'])}`, mk: sr => hat(sr, p) };
+  }
+
   function reverbIR(sr, secs) {
     return [71, 79].map(s => {
       const n = rng(s), pre = 0.014; let lp = 0;
@@ -251,5 +263,5 @@ window.Y = window.Y || {};
     return pick.sort((a, b) => a - b).map(i => Math.max(0, (i - 1) * 0.01));
   }
 
-  Y.dsp = { rng, biquad, KITS, renderKit, cymbal, reverbIR, lufs, limit, slices };
+  Y.dsp = { FAB, fab, rng, biquad, KITS, renderKit, cymbal, reverbIR, lufs, limit, slices };
 })();
