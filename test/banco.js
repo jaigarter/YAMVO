@@ -1,6 +1,6 @@
 // Examina bank/: afinación, brillo, duración, estéreo y silencios de cada sonido forjado.
 const fs = require('fs'), path = require('path'), T = require('../tools/dsp90.js'), B = path.join(__dirname, '../bank'), { SR } = T, tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'banco-'));
-global.window = global; require(B + '/index.js'); const L = global.Y.BANK; let bad = 0;
+global.window = global; require(B + '/index.js'); global.Y.BANK.voz = []; global.Y = global.window.Y; require(B + '/packs.js'); const L = global.Y.BANK; let bad = 0;
 const get = (f, o, n) => { const p = path.join(tmp, 'x.mp3'); fs.writeFileSync(p, fs.readFileSync(path.join(B, f)).subarray(o, n ? o + n : undefined)); return T.onset(T.read(p), .01, 0); };
 const rms = (x, a, b) => { let s = 0; for (let i = a; i < b; i++) s += (x[i] || 0) ** 2; return Math.sqrt(s / (b - a)); };
 function stats(s) { const m = s[0].map((v, i) => (v + s[1][i]) / 2), d = s[0].map((v, i) => (v - s[1][i]) / 2), n = Math.min(m.length, SR * .4 | 0), lo = T.bq(m.slice(), 'lp', 250), hi = T.bq(m.slice(), 'hp', 4000), dB = x => Math.round(20 * Math.log10(x + 1e-6)); return { m, seg: +(m.length / SR).toFixed(1), rms: dB(rms(m, 0, n)), gr: dB(rms(lo, 0, n)), ag: dB(rms(hi, 0, n)), lat: dB(rms(d, 0, n) / rms(m, 0, n)), caida: dB(rms(m, SR * .8 | 0, SR * .9 | 0) / rms(m, 0, SR * .1 | 0)) }; }

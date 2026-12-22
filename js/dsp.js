@@ -263,5 +263,23 @@ window.Y = window.Y || {};
     return pick.sort((a, b) => a - b).map(i => Math.max(0, (i - 1) * 0.01));
   }
 
-  Y.dsp = { FAB, fab, rng, biquad, KITS, renderKit, cymbal, reverbIR, lufs, limit, slices };
+  // Estira la voz sin cambiarle el tono (WSOLA): cada ventana se engancha donde mejor encaja con la anterior
+  function stretch(x, f) {
+    const W = 1536, H = W / 2, S = 420, N = Math.round(x.length * f), o = new Float32Array(N + W), w = Float32Array.from({ length: W }, (_, i) => 0.5 - 0.5 * Math.cos(2 * Math.PI * (i + 0.5) / W));
+    let pos = 0; for (let i = 0; i < H; i++) o[i] = x[i] * (1 - w[i]) || 0;
+    for (let k = 0, q = 0; q < N; k++, q += H) {
+      let a = Math.round(q / f);
+      if (k) { // busca el parecido con lo que venía sonando
+        const ref = pos + H; let best = -Infinity, bi = 0;
+        const sim = d => { let c = 0, e = 1e-6; for (let i = 0; i < H; i += 4) { const u = x[a + d + i] || 0; c += u * (x[ref + i] || 0); e += u * u; } return c / Math.sqrt(e); };
+        for (let d = -S; d <= S; d += 6) { const c = sim(d); if (c > best) { best = c; bi = d; } }
+        const c0 = bi; for (let d = c0 - 5; d <= c0 + 5; d++) { const c = sim(d); if (c > best) { best = c; bi = d; } }
+        a += bi;
+      }
+      for (let i = 0; i < W; i++) o[q + i] += (x[a + i] || 0) * w[i]; pos = a;
+    }
+    return o.subarray(0, N);
+  }
+
+  Y.dsp = { stretch, FAB, fab, rng, biquad, KITS, renderKit, cymbal, reverbIR, lufs, limit, slices };
 })();

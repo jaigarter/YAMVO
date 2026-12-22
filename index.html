@@ -59,7 +59,7 @@
   <button class="opt" data-ex="wav"><b>WAV</b><span>Máxima calidad, 24 bits, listo para pinchar o distribuir</span></button>
   <button class="opt" data-ex="stems"><b>Pistas y MIDI</b><span>Cada pista por separado, sin masterizar, para seguir en Logic</span></button>
   <div id="ex-p" hidden><p id="ex-m" role="status"></p><progress id="ex-b" max="1" value="0"></progress><button id="ex-s" class="txt" hidden>Guardar archivo</button></div>
-  <details><summary>Créditos de los sonidos</summary><p>Banco propio de Yamvo, con grabaciones de VCSL de Versilian Studios (CC0): Steinway B, piano Knight, saxello, flauta, arpa, vibráfono, congas y platos. Golpes sueltos: VCSL y Sonic Pi (CC0). Solo en canciones antiguas: FluidR3 GM de Frank Wen, por <a href="https://github.com/gleitz/midi-js-soundfonts">midi-js-soundfonts</a> (CC BY 3.0), y ondas AKWF de Adventure Kid (CC0). MP3: LAME.</p></details>
+  <details><summary>Créditos de los sonidos</summary><p>Voces: Producer Space (CC0). Góspel de 1902 a 1923: discos en dominio público, por Internet Archive. Batería de estudio: Virtuosity Drums de Versilian Studios (CC0). Rhodes Mark I: <a href="https://github.com/sfzinstruments/jlearman.jrhodes3d">jRhodes3</a> de Jeff Learman (CC BY 4.0). Wurlitzer, CP-80 y Pianet: <a href="https://github.com/sfzinstruments/gregsullivan.e-pianos">E-Pianos</a> de Greg Sullivan (CC BY 3.0). Bajos SE-1, bucles de 909, de house y percusión del mundo: <a href="https://github.com/patchbanks">WaivOps</a> de Patchbanks (CC BY 4.0). Todo recortado, afinado y procesado para Yamvo.</p><p>Banco propio de Yamvo, con grabaciones de VCSL de Versilian Studios (CC0): Steinway B, piano Knight, saxello, flauta, arpa, vibráfono, congas y platos. Golpes sueltos: VCSL y Sonic Pi (CC0). Solo en canciones antiguas: FluidR3 GM de Frank Wen, por <a href="https://github.com/gleitz/midi-js-soundfonts">midi-js-soundfonts</a> (CC BY 3.0), y ondas AKWF de Adventure Kid (CC0). MP3: LAME.</p></details>
   <button class="close txt">Cerrar</button>
 </dialog>
 <input type="file" id="file" accept="audio/*,.wav,.mp3,.m4a,.aif,.aiff,.flac,.ogg" hidden>
@@ -68,6 +68,7 @@
 <script src="js/dsp.js"></script>
 <script src="lib/index.js"></script>
 <script src="bank/index.js"></script>
+<script src="bank/packs.js"></script>
 <script src="js/lib.js"></script>
 <script src="js/data.js"></script>
 <script src="js/engine.js"></script>

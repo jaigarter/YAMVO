@@ -11,7 +11,7 @@ window.Y = window.Y || {};
   const SCENES = {
     jersey: {
       n: 'Jersey, 1992', d: 'Órgano, góspel y sudor', bpm: 122, sw: 0.59, mac: { space: 0.45, punch: 0.45 },
-      tracks: [['kick', 'k:jersey'], ['rhythm', 'k:jersey'], ['bass', 'b:organo90'], ['chords', 'b:garaje-m9'], ['chords', 'b:barrasluz', 'pad'], ['lead', 'b:vibra'], ['vox', 'b:vyeah']],
+      tracks: [['kick', 'k:jersey'], ['rhythm', 'k:jersey'], ['bass', 'b:organo90'], ['chords', 'b:garaje-m9'], ['chords', 'b:barrasluz', 'pad'], ['lead', 'b:vibra'], ['vox', 'S:fs']],
       kick: [FOUR, 'X...X...X...X...X...X...X..xX...'],
       grooves: [
         { c: '....X.......X...', o: '..x...x...x...x.', h: 'x.oxx.oxx.oxx.ox', r: '.......o..o.....' },
@@ -26,7 +26,7 @@ window.Y = window.Y || {};
     },
     azotea: {
       n: 'Azotea en el Bronx', d: 'Congas de verdad y Rhodes', bpm: 124, sw: 0.57, mac: { space: 0.5, punch: 0.4 },
-      tracks: [['kick', 'k:azotea'], ['rhythm', 'k:azotea'], ['loop', 'l:tumbao'], ['bass', 'b:zapatilla'], ['chords', 'b:rhodesfase'], ['lead', 'b:flauta']],
+      tracks: [['kick', 'k:azotea'], ['rhythm', 'k:azotea'], ['loop', 'l:pm-3'], ['bass', 'b:zapatilla'], ['chords', 'b:rhodesfase'], ['lead', 'b:flauta']],
       kick: [FOUR, 'X...X...X...X..oX...X...X...X...'],
       grooves: [
         { c: '....x.......x...', o: '..x...x...x...x.', h: 'o.ooo.ooo.ooo.oo', k: 'x.o.x.o.x.o.x.o.' },
@@ -40,7 +40,7 @@ window.Y = window.Y || {};
     },
     chicago: {
       n: 'Sótano de Chicago', d: 'Crudo, ácido, 1987', bpm: 121, sw: 0.54, mac: { space: 0.3, punch: 0.75 },
-      tracks: [['kick', 'k:chicago'], ['rhythm', 'k:chicago'], ['bass', 'b:acido'], ['chords', 'b:jack-m7'], ['chords', 'b:coro', 'pad'], ['vox', 'b:vey']],
+      tracks: [['kick', 'k:chicago'], ['rhythm', 'k:chicago'], ['bass', 'b:acido'], ['chords', 'b:jack-m7'], ['chords', 'b:coro', 'pad'], ['vox', 'S:grito']],
       kick: [FOUR, 'X...X...X...X.x.', 'X...X...X...X...X...X..xX..xX...'],
       grooves: [
         { c: '....X.......X...', o: '..x...x...x...x.', h: 'x.xxx.xxx.xxx.xx' },
@@ -69,7 +69,7 @@ window.Y = window.Y || {};
     },
     rimini: {
       n: 'Rímini, seis de la mañana', d: 'Piano, mar y resaca feliz', bpm: 119, sw: 0.56, mac: { space: 0.7, punch: 0.35 },
-      tracks: [['kick', 'k:jersey'], ['rhythm', 'k:azotea'], ['loop', 'l:shaker'], ['bass', 'b:traste'], ['chords', 'b:steinway'], ['chords', 'b:alba', 'pad'], ['lead', 'b:saxolargo']],
+      tracks: [['kick', 'k:jersey'], ['rhythm', 'k:azotea'], ['loop', 'l:shaker'], ['bass', 'b:traste'], ['chords', 'b:steinway'], ['chords', 'b:alba', 'pad'], ['lead', 'b:saxolargo'], ['vox', 'S:es']],
       kick: [FOUR],
       grooves: [
         { c: '....x.......x...', o: '..x...x...x...x.', p: '...o..x....o..x.' },
@@ -82,7 +82,7 @@ window.Y = window.Y || {};
     },
     pirata: {
       n: 'Antena pirata', d: 'Londres, 2-step de tejado', bpm: 132, sw: 0.63, mac: { space: 0.4, punch: 0.5 },
-      tracks: [['kick', 'k:pirata'], ['rhythm', 'k:pirata'], ['bass', 'b:pirata'], ['chords', 'b:vinilo-m9'], ['lead', 'b:pluck'], ['vox', 'b:voye']],
+      tracks: [['kick', 'k:pirata'], ['rhythm', 'k:pirata'], ['loop', 'l:br-azulejo'], ['bass', 'b:pirata'], ['chords', 'b:vinilo-m9'], ['lead', 'b:pluck'], ['vox', 'S:f']],
       kick: ['X.........x.....', 'X.........x.....X......x..x.....', 'X..x......x.....X.........x..o..'],
       grooves: [
         { s: '....X.......X...', h: 'x.xoo.xox.xoo.xo', r: '.......x..x....x', o: '..............x.' },
@@ -110,7 +110,7 @@ window.Y = window.Y || {};
     },
     niebla: {
       n: 'Niebla', d: 'Dub que no se acaba nunca', bpm: 121, sw: 0.54, mac: { space: 0.75, punch: 0.4 },
-      tracks: [['kick', 'k:selva'], ['rhythm', 'k:cinta'], ['loop', 'l:polvo'], ['loop', 'l:madera'], ['bass', 'b:subsuelo'], ['chords', 'b:niebla-m7'], ['lead', 'b:kalimba']],
+      tracks: [['kick', 'k:selva'], ['rhythm', 'k:cinta'], ['loop', 'l:polvo'], ['loop', 'l:br-trapecio'], ['bass', 'b:subsuelo'], ['chords', 'b:niebla-m7'], ['lead', 'b:kalimba'], ['vox', 'S:norfolk']],
       kick: [FOUR],
       grooves: [
         { o: '..x...x...x...x.', k: 'o.ooo.ooo.ooo.oo', r: '...........x....' },
@@ -123,7 +123,7 @@ window.Y = window.Y || {};
     },
     domingo: {
       n: 'Domingo, sur del río', d: 'Speed garage con el sol fuera', bpm: 133, sw: 0.6, mac: { space: 0.35, punch: 0.65 },
-      tracks: [['kick', 'k:almacen'], ['rhythm', 'k:almacen'], ['loop', 'l:platos'], ['bass', 'b:warp'], ['chords', 'b:garaje-m7'], ['lead', 'b:saxo'], ['vox', 'b:vah']],
+      tracks: [['kick', 'k:almacen'], ['rhythm', 'k:almacen'], ['loop', 'l:br-patio'], ['bass', 'b:warp'], ['chords', 'b:garaje-m7'], ['lead', 'b:saxo'], ['vox', 'S:e']],
       kick: [FOUR, 'X...X...X...X..oX...X...X..xX...'],
       grooves: [
         { c: '....X.......X...', s: '.......o.o.....o', r: '...x..x...x..x..' },
@@ -137,7 +137,7 @@ window.Y = window.Y || {};
     },
     filtro: {
       n: 'Filtro abierto', d: 'París, discos de segunda mano', bpm: 125, sw: 0.57, mac: { space: 0.4, punch: 0.7 },
-      tracks: [['kick', 'k:cinta'], ['rhythm', 'k:cinta'], ['loop', 'l:pandereta'], ['bass', 'b:goma'], ['chords', 'b:metal-m9'], ['chords', 'b:muteada', 'rasgueo'], ['lead', 'b:cristal']],
+      tracks: [['kick', 'k:cinta'], ['rhythm', 'k:cinta'], ['loop', 'l:pandereta'], ['bass', 'b:se02'], ['chords', 'b:metal-m9'], ['chords', 'b:muteada', 'rasgueo'], ['lead', 'b:cristal'], ['vox', 'S:ab']],
       kick: [FOUR, 'X...X...X...X.x.'],
       grooves: [
         { c: '....X.......X...', o: '..x...x...x...x.', h: 'xoxoxoxoxoxoxoxo' },
@@ -217,11 +217,11 @@ window.Y = window.Y || {};
   const INFO = {
     kick: { n: 'Bombo', d: 'El pulso', rows: [['K', 'Bombo']] },
     rhythm: { n: 'Batería', d: 'Palmas, caja, charles y percusión', rows: [['R', 'Ride'], ['o', 'Hat abierto'], ['h', 'Hat cerrado'], ['k', 'Shaker'], ['r', 'Aro'], ['p', 'Percu aguda'], ['q', 'Percu grave'], ['s', 'Caja'], ['c', 'Palmas']] },
-    loop: { n: 'Bucle', d: 'Congas, shakers, platos tocados a mano', rows: ['Suena'] },
-    bass: { n: 'Bajo', d: 'Órgano, FM, analógico, ácido', rows: ['Raíz', 'Tercera', 'Quinta', 'Séptima', 'Octava'] },
-    chords: { n: 'Acordes', d: 'Piano, Rhodes, órgano, cuerdas, stabs', rows: ['Acorde'] },
+    loop: { n: 'Bucle', d: 'Breaks, 909, house, percusión', rows: ['Suena'] },
+    bass: { n: 'Bajo', d: 'SE-1 analógico, órgano, FM, ácido', rows: ['Raíz', 'Tercera', 'Quinta', 'Séptima', 'Octava'] },
+    chords: { n: 'Acordes', d: 'Rhodes, Wurlitzer, piano, órgano, stabs', rows: ['Acorde'] },
     lead: { n: 'Melodía', d: 'Vibráfono, flauta, saxo, campanas', rows: 10 },
-    vox: { n: 'Voz', d: 'Voces, o tu propio audio troceado', rows: 7 },
+    vox: { n: 'Voz', d: 'Cantantes de verdad, góspel, consignas', rows: 7 },
   };
   const KINDS = Object.keys(INFO), DRUM = { kick: 1, rhythm: 1 };
 
@@ -238,7 +238,8 @@ window.Y = window.Y || {};
       const g = { ...S.grooves[T.i] };
       if (Math.random() < 0.45) { const g2 = pick(S.grooves), x = pick(['r', 'p', 'q', 'k', 'h']); if (g2[x]) g[x] = g2[x]; }
       T.pat = {}; for (const x in g) T.pat[x] = parseHits(g[x]);
-    } else {
+    } else if (/^S:/.test(T.snd)) sing(P, T);
+    else {
       const L = k === 'loop' ? CHOP : T.src === 'pad' ? PAD : (T.src && S[T.src]) || S[k] || pick(Object.values(SCENES).filter(s => s[k]))[k];
       T.i = other(L, T.i);
       let n = parseNotes(L[T.i]);
@@ -249,12 +250,20 @@ window.Y = window.Y || {};
       T.notes = n;
     }
   }
+  // Con frases cantadas la gracia está en los huecos: una larga que dice algo y cortas que contestan
+  const PHR = [[[0, 'L']], [[0, 'L'], [28, 'S']], [[0, 'S', 2], [3, 'S', 2], [6, 'S'], [16, 'L']], [[4, 'S'], [16, 'L']], [[8, 'L'], [28, 'S']], [[0, 'L'], [16, 'L2'], [28, 'S']], [[14, 'S', 2], [16, 'L'], [30, 'S', 2]], [[0, 'S', 3], [6, 'S', 3], [12, 'S'], [22, 'S', 2], [25, 'S', 2], [28, 'S']]];
+  function sing(P, T) {
+    const R = Object.keys(T.smp || {}).map(r => [+r, Y.lib.steps(T.smp[r], P)]); if (!R.length) return; const shuf = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
+    const by = [...R].sort((a, b) => a[1] - b[1]), h = Math.ceil(by.length / 2), S = shuf(by.slice(0, h))[0], [A, B] = shuf(by.slice(-h)), rows = { S, L: A, L2: B || A }; T.i = other(PHR, T.i); const F = PHR[T.i];
+    T.notes = F.map(([s, x, cut], i) => ({ s, l: Math.max(1, Math.min(cut || 32, rows[x][1], (F[i + 1]?.[0] ?? 32) - s)), r: rows[x][0] }));
+  }
   const chords = (P, S = scene(P)) => { P.pi = other(S.prog, P.pi); P.chords = [...S.prog[P.pi]]; };
 
   const VOL = { kick: 0.8, rhythm: 0.8, loop: 0.7, bass: 0.8, chords: 0.8, lead: 0.75, vox: 0.75 };
   const SPACE = { kick: 0, rhythm: 0.1, loop: 0.1, bass: 0, chords: 0.35, lead: 0.5, vox: 0.5 };
   function add(P, k, snd, src) { // pista nueva, vacía, encendida en todas las secciones
     const id = k + '-' + uid(), T = P.tr[id] = { k, snd, on: true, vol: src === 'pad' ? 0.6 : VOL[k], tone: DRUM[k] || k === 'loop' ? 1 : 0.85, space: SPACE[k], ...(src ? { src } : {}) };
+    if (/^S:/.test(snd)) T.smp = Y.lib.setRows(snd);
     if (DRUM[k]) T.pat = {}; else T.notes = k === 'loop' ? [{ s: 0, l: 32, r: 0 }] : [];
     P.order.push(id); for (const s of P.song) s.on[id] = true;
     return id;

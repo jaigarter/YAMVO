@@ -29,6 +29,7 @@ window.Y = window.Y || {};
     return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="100" fill="${a}"/>${D[st](r, b, Object.values(P.tr || {}).find(t => t.k === 'kick' || t.pat?.K)?.pat?.K || [])}</svg>`;
   }
   const ICON = {
+    samples: '<path d="M4 8.5h16M4 12h10M4 15.5h7M17 12.5v7M13.5 16h7"/><rect x="2.5" y="4" width="19" height="1.2" rx=".6"/>',
     loop: '<circle cx="12" cy="12" r="8.5"/><path d="M7.5 10.5v3M10.5 8v8M13.5 9.5v5M16.5 11v2"/>', audio: '<path d="M12 15.5V4M7.5 8.5L12 4l4.5 4.5M4 15v5h16v-5"/>',
     kick: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><path d="M12 3.5V6M12 18v2.5M3.5 12H6M18 12h2.5"/>',
     rhythm: '<path d="M3 9.5c0-1.2 4-2 9-2s9 .8 9 2-4 2-9 2-9-.8-9-2zM3 12.5c0 1.2 4 2 9 2s9-.8 9-2M12 7.5V4M12 14.5V21"/>',

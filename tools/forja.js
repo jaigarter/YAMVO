@@ -78,9 +78,6 @@ ins('traste', 'Sin trastes', 'canta y vibra, deep de madrugada', 'Bajos', { rel:
 
 rec('steinway', 'Piano de Rímini', 'Steinway por un sampler: el piano del italo', 'Teclas', { rel: .13, min: .15 }, () => real(Z + 'Grand Piano, Steinway B/NoSus', /vl4/, KEYS, 3, s => { eq(s, 'hp', 110); eq(s, 'pk', 420, .8, -2.5); eq(s, 'pk', 2300, .7, 5); eq(s, 'hs', 6000, .7, 4); s = sat(comp(s, { th: -24, ratio: 4, att: .001, rel: .2 }), 2); return wetp(sampler(s, { rate: 31250, lp: 13000 }), .1, { secs: 1.1 }); }));
 rec('knight', 'Piano del bar', 'vertical Knight, cinta y madera', 'Teclas', { rel: .16, min: .15 }, () => real(Z + 'Upright Piano, Knight/Sustains', /vl2/, KEYS, 3, s => { eq(s, 'hp', 90); return wetp(tape(comp(s, { th: -16, ratio: 3 }), { drive: 1.5, wow: .55, lp: 6800 }), .08, { secs: .8 }); }));
-ins('rhodes', 'Rhodes de humo', 'cálido, el tremolo va de lado a lado', 'Teclas', { rel: .12, min: .13 }, KEYS, 3.4, syn(G.rhodes, s => { eq(s, 'pk', 220, .7, 2.5); eq(s, 'hs', 3500, .7, -2); return wetp(trem(sat(s, 1.3), 4.7, .42), .09, { secs: 1.4 }); }));
-ins('rhodesfase', 'Rhodes con fase', 'girando despacio, muy de los Masters', 'Teclas', { rel: .14, min: .13 }, KEYS, 3.4, syn(m => G.rhodes(m, 3.4, .95), s => wetp(chorus(phaser(sat(s, 1.5)), { ...J, wet: .4 }), .12, { secs: 1.7 })));
-ins('wurli', 'Wurli gastado', 'áspero, con mugre', 'Teclas', { rel: .1, min: .12 }, KEYS, 2.6, syn(G.wurli, s => { eq(s, 'hp', 140); eq(s, 'pk', 900, .8, 3); return wetp(trem(tape(s, { drive: 2.1, wow: .3, lp: 7500 }), 5.6, .3), .07, { secs: .9 }); }));
 ins('cristal', 'Cristal FM', 'piano eléctrico digital de balada', 'Teclas', { rel: .14, min: .13 }, KEYS, 3.2, syn(G.cristal, s => wetp(chorus(s, J), .13, { secs: 1.9 })));
 ins('muteada', 'Guitarra callada', 'wah cortita, disco', 'Teclas', { rel: .05 }, KEYS, .9, syn(G.muteada, s => { eq(s, 'hp', 180); return wetp(chorus(sat(s, 1.3), { ...J, wet: .35 }), .1, { secs: .7 }); }));
 

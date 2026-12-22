@@ -327,7 +327,12 @@ window.Y = window.Y || {};
     const sd = stepDur(P), d = e.l * sd * 0.96, snd = Q.snd, fs = e.midi?.map(hz);
     if (e.k === 'loop') { // el bucle se acelera o frena con el tempo, como en un sampler viejo
       const b = Y.lib.buffer(snd); if (!b) return; const len = e.l * sd, off = e.s / 32 * b.duration;
-      const V = voice(ctx, T.in, t, len - 0.004, 0.004), s = ctx.createBufferSource(); s.buffer = b; s.playbackRate.value = b.duration / (32 * sd); s.connect(V.amp(0.5, off ? 0.003 : 0.0005, 0, 1)); s.start(t, off); s.stop(t + len + 0.03); return;
+      const V = voice(ctx, T.in, t, len - 0.004, 0.004), s = ctx.createBufferSource(); s.buffer = b; s.playbackRate.value = b.duration / (32 * sd); s.connect(V.amp(0.5, off ? 0.003 : 0.0005, 0, 1)); s.start(t, off); s.stop(t + len + 0.03); if (e.join) try { G.loops?.[e.t]?.stop(t); } catch { /* ya había acabado */ } (G.loops ||= {})[e.t] = s; return;
+    }
+    if (snd[0] === 'S' && snd[1] === ':') { // frases cantadas: una sola garganta, la nueva calla a la anterior
+      const id = Q.smp?.[e.r], p = id && Y.lib.phrase(id, P); if (!p) return; const O = (G.mouth ||= {}), old = O[e.t]; if (old) { old.gain.cancelScheduledValues(t); old.gain.setTargetAtTime(0, t, 0.012); }
+      const nat = e.l >= Y.lib.steps(id, P), len = nat ? p.dur : Math.min(p.dur, e.l * sd), s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = p.buf; s.playbackRate.value = p.rate; g.gain.setValueAtTime(PHRASE * e.v, t); g.gain.setValueAtTime(PHRASE * e.v, t + Math.max(0, len - 0.02)); g.gain.linearRampToValueAtTime(0, t + len);
+      s.connect(g); g.connect(T.in); trash(ctx, g, t + len + 0.2); s.start(t); s.stop(t + len + 0.05); O[e.t] = g; return;
     }
     const cut = Y.lib.sliced(snd);
     if (cut) {
@@ -344,7 +349,7 @@ window.Y = window.Y || {};
     fn(ctx, T.in, t, e.k === 'chords' ? fs : fs[0], d, e.v);
   }
   // Instrumentos del banco propio (bank/): muestras estéreo por zonas, o un acorde entero en una sola
-  const LV = { bass: 0.235, chords: 0.22, lead: 0.4, vox: 0.43 };
+  const PHRASE = 0.55, LV = { bass: 0.235, chords: 0.22, lead: 0.4, vox: 0.43 };
   function bank(G, e, t, id, d, out) {
     const { ctx } = G, Z = Y.lib.inst(id); if (!Z) return;
     const o = Y.lib.meta(id), one = o.one, notes = one ? [e.k === 'chords' ? e.root : e.midi[0]] : e.midi, dur = Math.max(d, o.min || 0.06), rel = o.rel || 0.06;
@@ -400,6 +405,7 @@ window.Y = window.Y || {};
     live.ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
     live.G = graph(live.ctx, live.P);
   }
+  const joins = new Set(), join = t => { if (live.playing) joins.add(t); }; // un bucle recién puesto entra ya, por donde vaya el compás
   function tick() {
     if (!live.playing) return;
     const { ctx, G } = live, P = live.P;
@@ -415,7 +421,8 @@ window.Y = window.Y || {};
         sec = S[live.sec];
       } else sec = { t: 'loop', bars: Infinity, on: (P.song[live.sel] || P.song[0]).on };
       if (live.step === 0 && live.bar === 0 && (live.mode === 'song' || live.fresh)) { if (live.fresh) try { G.riser?.stop(live.next); } catch { /* ya parado */ } enter(G, P, sec, live.next); live.fresh = false; }
-      const at = live.next + swingOff(P, live.step), ev = stepEvents(P, sec, live.bar, live.step);
+      const at = live.next + swingOff(P, live.step), ev = stepEvents(P, sec, live.bar, live.step), i = (live.bar % 2) * 16 + live.step;
+      for (const t of joins) { const n = P.tr[t]?.on && sec.on[t] && Y.lib.buffer(P.tr[t].snd) && P.tr[t].notes.find(n => n.s < i && i < n.s + n.l); if (n) ev.push({ t, k: 'loop', r: 0, s: i, l: n.s + n.l - i, v: 1, join: true }); } joins.clear();
       for (const e of ev) play(G, P, e, at);
       live.vis.push({ t: at, step: live.step, bar: live.bar, sec: live.mode === 'song' ? live.sec : -1, d: stepDur(P), ev: ev.map(e => e.t) });
       live.next += stepDur(P);
@@ -438,6 +445,16 @@ window.Y = window.Y || {};
   }
   // Escuchar una nota o golpe suelto
   function audition(e) { boot(); live.ctx.resume(); play(live.G, live.P, { v: 0.85, l: 2, ...e }, live.ctx.currentTime + 0.01); }
+
+  // Escuchar un sample del explorador sin meterlo en la canción; los bucles entran a compás si algo suena
+  let pre = null;
+  const hush = () => { if (pre) { const { g, s } = pre; pre = null; g.gain.setTargetAtTime(0, live.ctx.currentTime, 0.01); s.stop(live.ctx.currentTime + 0.08); } };
+  function preview(id, d) {
+    boot(); live.ctx.resume(); hush(); const { ctx, G, P } = live, s = ctx.createBufferSource(), g = ctx.createGain(); let t = ctx.currentTime + 0.01, off = 0, v = 0.5;
+    if (id[0] === 's') { const p = Y.lib.phrase(id, P); if (!p) return; s.buffer = p.buf; s.playbackRate.value = p.rate; v = PHRASE; }
+    else { let b = Y.lib.buffer(id); if (!b) return; if (b.buf) b = b.buf; s.buffer = b; if (id[0] === 'l') { s.playbackRate.value = b.duration / (32 * stepDur(P)); if (live.playing) { t = live.next; off = ((live.bar % 2) * 16 + live.step) / 32 * b.duration; } } else v = 0.8 * (DRUMGAIN[d] || 0.8); }
+    g.gain.value = v; s.connect(g); g.connect(G.pre); trash(ctx, g, t + s.buffer.duration * 1.5 + 0.2); s.start(t, off); pre = { s, g };
+  }
 
   // ---------- Render sin conexión ----------
   async function render(P, { song = true, bars = 8, solo = null, master = true, tail = 2.5, onprogress } = {}) {
@@ -474,5 +491,5 @@ window.Y = window.Y || {};
   }
 
   const wake = () => { boot(); live.ctx.resume(); };
-  Y.engine = { wake, live, start, stop, audition, render, stepEvents, stepDur, swingOff, withNext, soundList, decodeOwn, SOUNDS };
+  Y.engine = { wake, live, start, stop, join, audition, preview, hush, render, stepEvents, stepDur, swingOff, withNext, soundList, decodeOwn, SOUNDS };
 })();
