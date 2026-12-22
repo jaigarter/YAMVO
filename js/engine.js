@@ -66,25 +66,34 @@ window.Y = window.Y || {};
     cache.set(ctx, w); return w;
   };
 
+  // Las voces terminadas se desconectan a mano: si no, se acumulan y el render se vuelve cada vez más lento
+  const bins = new WeakMap();
+  const trash = (ctx, node, at) => { if (!bins.has(ctx)) bins.set(ctx, []); bins.get(ctx).push([at, node]); };
+  function sweep(ctx, now) {
+    const l = bins.get(ctx); if (!l) return;
+    bins.set(ctx, l.filter(([at, n]) => at > now || (n.disconnect(), false)));
+  }
+
   // Ayudante de voz: osciladores y envolventes que se limpian solos
   function voice(ctx, out, t, dur, rel) {
     const end = t + dur + rel * 7 + 0.02;
+    const link = (n, to) => { n.connect(to); if (to === out) trash(ctx, n, end + 0.1); return n; };
     const V = {
       osc(type, f, det = 0, to = out) {
         const o = ctx.createOscillator();
         if (typeof type === 'string') o.type = type; else o.setPeriodicWave(type);
-        o.frequency.value = f; o.detune.value = det; o.connect(to); o.start(t); o.stop(end); return o;
+        o.frequency.value = f; o.detune.value = det; link(o, to); o.start(t); o.stop(end); return o;
       },
-      gain(v, to = out) { const g = ctx.createGain(); g.gain.value = v; g.connect(to); return g; },
+      gain(v, to = out) { const g = ctx.createGain(); g.gain.value = v; return link(g, to); },
       amp(peak, a, d, s, to = out) {
         const g = ctx.createGain(), p = g.gain, off = Math.max(t + dur, t + a + 0.005);
         p.setValueAtTime(0, t); p.linearRampToValueAtTime(peak, t + a);
         if (d) p.setTargetAtTime(peak * s, t + a, d);
-        p.setTargetAtTime(0, off, rel); g.connect(to); return g;
+        p.setTargetAtTime(0, off, rel); return link(g, to);
       },
-      filt(type, f, q, to = out) { const b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; b.connect(to); return b; },
+      filt(type, f, q, to = out) { const b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; return link(b, to); },
       env(param, from, to, d, at = t) { param.setValueAtTime(from, t); param.setTargetAtTime(to, at, d); },
-      pan(v, to = out) { if (!ctx.createStereoPanner) return V.gain(0.7, to); const p = ctx.createStereoPanner(); p.pan.value = v; p.connect(to); return p; },
+      pan(v, to = out) { if (!ctx.createStereoPanner) return V.gain(0.7, to); const p = ctx.createStereoPanner(); p.pan.value = v; return link(p, to); },
     };
     return V;
   }
@@ -302,7 +311,7 @@ window.Y = window.Y || {};
       n.buffer = noise(ctx); n.loop = true; b.type = 'bandpass'; b.Q.value = 1.6;
       b.frequency.setValueAtTime(300, t); b.frequency.exponentialRampToValueAtTime(8500, t + len);
       g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.2, t + len * 0.97); g.gain.linearRampToValueAtTime(0, t + len);
-      n.connect(b); b.connect(g); g.connect(T.in); n.start(t); n.stop(t + len + 0.05); G.riser = n; return;
+      n.connect(b); b.connect(g); g.connect(T.in); trash(ctx, g, t + len + 0.2); n.start(t); n.stop(t + len + 0.05); G.riser = n; return;
     }
     if (e.d === 'I') {
       const V = voice(ctx, T.in, t, 0.1, 0.28), o = V.osc('sine', 60, 0, V.amp(0.4, 0.004, 0, 1)); o.frequency.setTargetAtTime(34, t, 0.25); return;
@@ -310,7 +319,7 @@ window.Y = window.Y || {};
     if (e.d) {
       const K = kit(ctx, P.tr[e.t === 'kick' ? 'kick' : 'rhythm'].snd), s = ctx.createBufferSource(), g = ctx.createGain();
       s.buffer = K[e.d] || kits.fx[e.d]; g.gain.value = DRUMGAIN[e.d] * Math.pow(e.v, 1.3); s.connect(g);
-      if (DRUMPAN[e.d] && ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = DRUMPAN[e.d]; g.connect(p); p.connect(T.in); } else g.connect(T.in);
+      if (DRUMPAN[e.d] && ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = DRUMPAN[e.d]; g.connect(p); p.connect(T.in); trash(ctx, p, t + s.buffer.duration + 0.1); } else { g.connect(T.in); trash(ctx, g, t + s.buffer.duration + 0.1); }
       if (e.d === 'h' && G.open) { G.open.gain.setTargetAtTime(0, t, 0.008); G.open = null; } // el cerrado corta al abierto
       if (e.d === 'o') G.open = g;
       s.start(t); return;
@@ -321,7 +330,7 @@ window.Y = window.Y || {};
       const len = Math.min(Math.max(d, 0.12), sample.buf.duration - st);
       s.buffer = sample.buf; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.75 * e.v, t + 0.004);
       g.gain.setValueAtTime(0.75 * e.v, t + len); g.gain.linearRampToValueAtTime(0, t + len + 0.03);
-      s.connect(g); g.connect(T.in); s.start(t, st, len + 0.05); return;
+      s.connect(g); g.connect(T.in); trash(ctx, g, t + len + 0.2); s.start(t, st, len + 0.05); return;
     }
     const S = SOUNDS[e.t], fn = (S[snd] && S[snd][1]) || S.ah[1];
     fn(ctx, T.in, t, e.t === 'chords' ? fs : fs[0], d, e.v);
@@ -354,6 +363,7 @@ window.Y = window.Y || {};
   function tick() {
     if (!live.playing) return;
     const { ctx, G } = live, P = live.P;
+    if (live.step === 0) sweep(ctx, ctx.currentTime);
     if (live.next < ctx.currentTime - 0.3) live.next = ctx.currentTime + 0.05; // la pestaña estuvo dormida
     while (live.next < ctx.currentTime + 0.18) {
       if (live.step === 0 && live.want !== live.mode) { live.mode = live.want; live.bar = 0; if (live.jump != null) live.sec = live.jump; live.jump = null; live.fresh = true; }
@@ -408,7 +418,7 @@ window.Y = window.Y || {};
     if (ctx.suspend) { // por trozos: rápido y con progreso real
       const hop = 1;
       feed(hop + 0.2);
-      for (let t = hop; t < n * sd; t += hop) ctx.suspend(t).then(() => { feed(t + hop + 0.2); ctx.resume(); });
+      for (let t = hop; t < n * sd; t += hop) ctx.suspend(t).then(() => { sweep(ctx, t); feed(t + hop + 0.2); ctx.resume(); });
     } else feed(Infinity);
     const buf = await ctx.startRendering();
     return { sr, chs: [buf.getChannelData(0), buf.getChannelData(1)] };

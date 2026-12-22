@@ -112,12 +112,14 @@
       <button data-s="left" aria-label="Mover antes">${I.prev}</button><button data-s="right" aria-label="Mover después">${I.next}</button><button data-s="dup">Duplicar</button><button data-s="del">Borrar</button>`;
   }
   let shown = null;
+  const center = () => { const n = $('styles'), b = n.querySelector('[aria-pressed=true]'); n.scrollLeft = b.offsetLeft - (n.clientWidth - b.offsetWidth) / 2; };
+  document.fonts?.ready.then(center);
   function render() {
     const f = document.activeElement?.id;
     document.querySelectorAll('#styles button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === P.style));
     if (document.activeElement !== $('name')) $('name').value = P.name;
     $('undo').disabled = !undo.length; $('redo').disabled = !redo.length;
-    if (shown !== P.style) { shown = P.style; const b = document.querySelector('#styles [aria-pressed=true]'); $('styles').scrollLeft = b.offsetLeft - 16; }
+    if (shown !== P.style) { shown = P.style; center(); }
     $('bpm').textContent = P.bpm + ' BPM'; $('key').value = P.key;
     for (const k of ['filter', 'space', 'punch']) $('m-' + k).value = P.mac[k]; $('m-swing').value = P.swing;
     $('idea').hidden = tab !== 'idea'; $('cancion').hidden = tab !== 'cancion';

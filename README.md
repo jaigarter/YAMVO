@@ -25,6 +25,6 @@ Abre `index.html` en el navegador. No hay nada que instalar ni compilar.
 
 Todo el sonido es síntesis propia, sin samples de terceros.
 
-Pruebas (necesitan Playwright): `node test/ui.js` recorre la app, `node test/mix.js` mide la mezcla por estilo, `node test/calibrate.js` iguala el volumen de los sonidos.
+Pruebas (necesitan Playwright): `node test/ui.js` recorre la app, `node test/club.js` masteriza una canción completa y la mide, `node test/mix.js` mide la mezcla por estilo, `node test/calibrate.js` iguala el volumen de los sonidos.
 
 `vendor/lame.min.js` es [lamejs](https://github.com/zhuker/lamejs) 1.2.1 (LAME, LGPL, lame.sourceforge.net).

@@ -65,7 +65,7 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
 .off .chip[aria-pressed=true] { background: var(--c); color: var(--ink); }
 .prog { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; max-width: 720px; }
 select { appearance: none; -webkit-appearance: none; border: 0; border-radius: 10px; height: 48px; padding: 0 12px; background-color: var(--ink); color: var(--c, var(--text)); font-weight: 700; cursor: pointer; text-overflow: ellipsis; padding-right: 30px;
-  background-image: linear-gradient(45deg, #0000 50%, currentColor 50%), linear-gradient(-45deg, #0000 50%, currentColor 50%); background-size: 7px 7px; background-position: right 11px center, right 17px center; background-repeat: no-repeat; }
+  background-image: linear-gradient(45deg, #0000 50%, currentColor 50%), linear-gradient(-45deg, #0000 50%, currentColor 50%); background-size: 7px 7px; background-position: right 18px center, right 11px center; background-repeat: no-repeat; }
 option { background: var(--ink); color: var(--text); }
 .grid { display: grid; grid-template-columns: 104px repeat(var(--n), minmax(0, 1fr)); gap: 3px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .grid span { font-size: 14px; align-self: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
