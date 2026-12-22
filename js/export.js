@@ -42,8 +42,9 @@ window.Y = window.Y || {};
     return new Blob([...parts, ...dir, e.buffer], { type: 'application/zip' });
   }
 
+  const title = (P, t) => `${D.INFO[P.tr[t].k].n}, ${Y.lib.name(P.tr[t].snd, P.tr[t].k)}`.replace(/[\\/:*?"<>|]/g, '');
   function midi(P) {
-    const TPQ = 480, S = TPQ / 4, tracks = Object.fromEntries(D.TR.map(t => [t, []])), GM = { K: 36, c: 39, s: 38, h: 42, o: 46, k: 70, r: 37, p: 63, q: 64, R: 51 };
+    const TPQ = 480, S = TPQ / 4, L = P.order.filter(t => P.tr[t].k !== 'loop'), tracks = Object.fromEntries(L.map(t => [t, []])), GM = { K: 36, c: 39, s: 38, h: 42, o: 46, k: 70, r: 37, p: 63, q: 64, R: 51 };
     let n = 0;
     for (const s of E.withNext(P.song)) for (let b = 0; b < s.bars; b++) for (let k = 0; k < 16; k++, n++)
       for (const e of E.stepEvents(P, s, b, k)) {
@@ -55,9 +56,9 @@ window.Y = window.Y || {};
     const str = t => [...new TextEncoder().encode(t)], u32 = x => [x >>> 24, x >>> 16 & 255, x >>> 8 & 255, x & 255];
     const chunk = d => [...str('MTrk'), ...u32(d.length + 4), ...d, 0, 255, 47, 0];
     const us = Math.round(6e7 / P.bpm);
-    let out = [...str('MThd'), 0, 0, 0, 6, 0, 1, 0, 7, TPQ >> 8, TPQ & 255].concat(chunk([0, 255, 81, 3, us >> 16, us >> 8 & 255, us & 255]));
-    D.TR.forEach((t, i) => {
-      const ch = t === 'kick' || t === 'rhythm' ? 9 : i, nm = str(D.INFO[t].n), d = [0, 255, 3, nm.length, ...nm]; let last = 0;
+    let out = [...str('MThd'), 0, 0, 0, 6, 0, 1, 0, L.length + 1, TPQ >> 8, TPQ & 255].concat(chunk([0, 255, 81, 3, us >> 16, us >> 8 & 255, us & 255]));
+    L.forEach((t, i) => {
+      const ch = D.DRUM[P.tr[t].k] ? 9 : i % 9, nm = str(title(P, t)), d = [0, 255, 3, nm.length, ...nm]; let last = 0;
       for (const [at, on, m, v] of tracks[t].sort((a, b) => a[0] - b[0] || a[1] - b[1])) { d.push(...vlq(at - last), (on ? 144 : 128) | ch, m, v); last = at; }
       out = out.concat(chunk(d));
     });
@@ -75,10 +76,10 @@ window.Y = window.Y || {};
   }
   async function stems(P, onp) {
     P = { ...P, solo: null };
-    const files = [], L = [...D.TR, 'fx'], act = L.filter(t => t === 'fx' || (P.tr[t].on && P.song.some(s => s.on[t])));
+    const files = [], L = P.auto ? [...P.order, 'fx'] : P.order, act = L.filter(t => t === 'fx' || (P.tr[t].on && P.song.some(s => s.on[t])));
     for (let i = 0; i < act.length; i++) {
       const t = act[i], r = await E.render(P, { solo: t, master: false, onprogress: p => onp?.((i + p) / act.length) });
-      files.push([`${String(i + 1).padStart(2, '0')} ${t === 'fx' ? 'Efectos' : D.INFO[t].n}.wav`, wav(r.chs, r.sr)]);
+      files.push([`${String(i + 1).padStart(2, '0')} ${t === 'fx' ? 'Efectos' : title(P, t)}.wav`, wav(r.chs, r.sr)]);
       await pause();
     }
     files.push(['MIDI.mid', midi(P)]);

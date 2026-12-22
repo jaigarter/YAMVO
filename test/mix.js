@@ -1,10 +1,11 @@
-// Mide la mezcla completa de cada estilo: sonoridad, pico y reparto por bandas.
+// Mide la mezcla completa de cada escena: sonoridad, pico y reparto por bandas.
 (async () => {
   const { b, p } = await require('./page').open();
   const r = await p.evaluate(async () => {
-    const out = [], db = x => +(20 * Math.log10(x + 1e-9)).toFixed(1);
-    for (const st of Object.keys(Y.data.STYLES)) {
-      const P = Y.data.create(st), t0 = performance.now(); P.tr.vox.on = true;
+    const out = [], wait = await Promise.all(Object.keys(Y.data.SCENES).map(k => Y.lib.ensure(Y.data.create(k)))); if (wait.some(x => !x)) out.push({ st: 'FALTAN SONIDOS' });
+    const db = x => +(20 * Math.log10(x + 1e-9)).toFixed(1);
+    for (const st of Object.keys(Y.data.SCENES)) {
+      const P = Y.data.create(st), t0 = performance.now();
       const { chs, sr } = await Y.engine.render(P, { song: false, bars: 4, tail: 0.1 });
       const ms = Math.round(performance.now() - t0), rms = a => Math.sqrt(a.reduce((s, v) => s + v * v, 0) / a.length);
       const L = chs[0], R = chs[1], mid = L.map((v, i) => (v + R[i]) / 2), side = L.map((v, i) => (v - R[i]) / 2);

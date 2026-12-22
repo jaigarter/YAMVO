@@ -1,29 +1,34 @@
 /* Biblioteca: catálogo de sonidos y carga bajo demanda.
-   Identificadores:  g:piano  instrumento grabado · w:120  onda · o:kick:3  golpe grabado · f:K:27  golpe de fábrica */
+   Banco propio:  b:id instrumento · k:id caja · k:id:fila golpe · l:id bucle     Grabados: o:grupo:n golpe     u:id audio del usuario
+   Solo para canciones antiguas:  g:piano  instrumento grabado · w:120  onda · o:kick:3  golpe grabado · f:K:27  golpe de fábrica */
 window.Y = window.Y || {};
 (() => {
-  const L = Y.LIB || { waves: [], inst: [], one: {} }, dsp = Y.dsp, SR = 44100, ready = new Map(), busy = new Map(), files = new Map();
+  const L = Y.LIB || { waves: [], inst: [], one: {} }, B = Y.BANK, find = (t, id) => B[t].find(x => x[0] === id), dsp = Y.dsp, SR = 44100, ready = new Map(), busy = new Map(), files = new Map();
   let ac; const mem = () => (ac ||= new OfflineAudioContext(1, 1, SR));
 
   // Pide solo el trozo necesario; si el servidor no sabe, guarda el archivo entero
-  async function bytes(file, off, len) {
+  async function bytes(file, off, len, dir = 'lib/') {
     if (!files.has(file)) {
-      const r = await fetch('lib/' + file, off == null ? {} : { headers: { Range: `bytes=${off}-${off + len - 1}` } });
+      const r = await fetch(dir + file, off == null ? {} : { headers: { Range: `bytes=${off}-${off + len - 1}` } });
       if (!r.ok) throw new Error(file);
       const ab = await r.arrayBuffer(); if (r.status === 206) return ab;
       files.set(file, ab);
     }
     const f = files.get(file); return off == null ? f : f.slice(off, off + len);
   }
-  async function decode(ab) { // quita el silencio que añade el MP3 al principio
-    const b = await mem().decodeAudioData(ab), x = b.getChannelData(0); let pk = 0; for (const v of x) pk = Math.max(pk, Math.abs(v));
-    let i = 0; while (i < x.length && Math.abs(x[i]) < pk * 0.02) i++;
-    i = Math.max(0, i - 24); const o = mem().createBuffer(1, Math.max(1, b.length - i), b.sampleRate); o.getChannelData(0).set(x.subarray(i)); return o;
+  async function decode(ab, ch = 1) { // quita el silencio que añade el MP3 al principio
+    const b = await mem().decodeAudioData(ab), C = Math.min(ch, b.numberOfChannels), xs = Array.from({ length: C }, (_, c) => b.getChannelData(c)); let pk = 0; for (const x of xs) for (const v of x) pk = Math.max(pk, Math.abs(v));
+    let i = 0; while (i < b.length && xs.every(x => Math.abs(x[i]) < pk * 0.02)) i++;
+    i = Math.max(0, i - 24); const o = mem().createBuffer(C, Math.max(1, b.length - i), b.sampleRate); xs.forEach((x, c) => o.getChannelData(c).set(x.subarray(i))); return o;
   }
   const instRow = id => L.inst.find(x => x[0] === id.slice(2));
 
   async function fetchSound(id) {
     const [k, a, n] = id.split(':');
+    if (k === 'b') { const ab = await bytes(a + '.mp3', null, 0, 'bank/'); return Promise.all(find('inst', a)[5].map(async ([m, o, l]) => ({ m, buf: await decode(ab.slice(o, o + l), 2) }))); }
+    if (k === 'k') { const ab = await bytes(`kit-${a}.mp3`, null, 0, 'bank/'), R = find('kit', a)[3], one = async r => decode(ab.slice(R[r][0], R[r][0] + R[r][1]), 2); return n ? one(n) : Object.fromEntries(await Promise.all(Object.keys(R).map(async r => [r, await one(r)]))); }
+    if (k === 'l') return mem().decodeAudioData((await bytes(`loop-${a}.wav`, null, 0, 'bank/')).slice(0));
+    if (k === 'u') return own(a);
     if (k === 'g') {
       const row = instRow(id), ab = await bytes(`gm/${a}.mp3`);
       return Promise.all(row[3].map(async ([m, off, len]) => {
@@ -36,6 +41,7 @@ window.Y = window.Y || {};
     const [, off, len] = L.one[a][+n], buf = await decode(await bytes(`one/${a}.mp3`, off, len));
     return a === 'loop' || a === 'fx' ? { buf, slices: dsp.slices(buf.getChannelData(0), buf.sampleRate, 7) } : buf;
   }
+  let own = () => Promise.reject(); // lo pone la interfaz: lee el audio guardado
   function load(id) {
     if (!id || id[1] !== ':' || ready.has(id)) return Promise.resolve(true);
     if (!busy.has(id)) busy.set(id, fetchSound(id).then(v => { ready.set(id, v); return true; }, () => false).finally(() => busy.delete(id)));
@@ -56,45 +62,45 @@ window.Y = window.Y || {};
   }
 
   // ---------- Catálogo ----------
+  // Golpes grabados que merecen la pena para cada fila
+  const REAL = { p: /^(Conga|Bong|Darbuka|Agog|Claves|Cencerro|Caja china|Tri|Cajón)/, q: /^(Conga|Bong|Darbuka|Cajón|Pandero|Tambor de madera|Tom)/, r: /^(Claves|Caja china|Cencerro|Agog)/ };
+  const FROM = { k: [['shaker', /^(?!Carraca)/, 'Shakers grabados']], h: [['hat', /^(Hi-hat|Pandereta)/, 'Platos grabados']], o: [['hat', /^(Hi-hat|Pandereta)/, 'Platos grabados']], s: [['snare', /^Caja/, 'Cajas grabadas']], c: [['clap', /^(Palmas|Chasquido)/, 'Palmas grabadas']] };
+  for (const r in REAL) FROM[r] = [['perc', REAL[r], 'Percusión grabada']];
+  const ROW = { K: 'Bombo', c: 'Palmas', s: 'Caja', h: 'Charles', o: 'Charles abierto', k: 'Shaker', r: 'Aro', p: 'Percusión', q: 'Percusión', R: 'Ride', C: 'Crash' };
   const waveName = {}; for (const [g, a, n] of L.waves) for (let i = 0; i < n; i++) waveName[a + i] = [g, i + 1];
-  const FN = { K: 'Bombo', c: 'Palmas', s: 'Caja', h: 'Hat', o: 'Hat abierto', p: 'Conga' };
-  const ONE = { K: ['kick'], c: ['clap', 'snare'], s: ['snare', 'clap'], h: ['hat', 'shaker'], o: ['hat'], k: ['shaker', 'hat'], r: ['perc', 'clap'], p: ['perc'], q: ['perc'] };
-  const GN = { kick: 'Bombos', snare: 'Cajas', clap: 'Palmas', hat: 'Hats', shaker: 'Shakers', perc: 'Percusión', fx: 'Texturas', loop: 'Bucles' };
-  const FAB = { K: 'K', c: 'c', s: 's', h: 'h', o: 'o', p: 'p', q: 'p', r: 'p' };
+  let ownNames = {};
   function name(id, t) {
     if (!id) return '';
     if (id[1] !== ':') return Y.engine.soundList(t).find(x => x[0] === id)?.[1] || id;
     const [k, a, n] = id.split(':');
+    if (k === 'b') return find('inst', a)?.[1] || a;
+    if (k === 'k') { const x = find('kit', a); return !x ? a : a === 'bombos' ? `Bombo ${+n + 1}` : n ? `${ROW[n]}, ${x[1]}` : x[1]; }
+    if (k === 'l') return find('loop', a)?.[1] || a;
+    if (k === 'u') return ownNames[a] || 'Tu audio';
     if (k === 'g') return instRow(id)?.[1] || a;
     if (k === 'w') return (waveName[a] || ['Onda', a]).join(' ');
     if (k === 'f') return `${dsp.fab(a, +n).n} ${+n + 1}`;
     return L.one[a]?.[+n]?.[0] || id;
   }
-  // [{ h: familia, n: carpeta, items: [[id, nombre]] }]
-  const memo = {};
-  function catalog(t, row) {
-    const key = t + (row || ''), out = [];
-    if (memo[key]) return memo[key];
-    if (t === 'kick' || t === 'rhythm') {
-      const r = row || 'K', f = FAB[r];
-      out.push({ h: 'Yamvo', n: 'Kits', kit: true, items: Y.engine.soundList(t) });
-      if (f) out.push({ h: 'Yamvo', n: 'Fábrica', items: Array.from({ length: dsp.FAB[f] }, (_, i) => [`f:${f}:${i}`, name(`f:${f}:${i}`)]) });
-      for (const g of ONE[r]) out.push({ h: 'Grabados', n: GN[g], items: (L.one[g] || []).map((x, i) => [`o:${g}:${i}`, x[0]]) });
-    } else {
-      out.push({ h: 'Yamvo', n: 'Sintes', items: Y.engine.soundList(t).filter(x => x[0] !== 'mio') });
-      if (t === 'vox') for (const g of ['loop', 'fx']) out.push({ h: 'Se trocean solos', n: GN[g], items: (L.one[g] || []).map((x, i) => [`o:${g}:${i}`, x[0]]) });
-      const first = { bass: 'Bajos', chords: 'Teclas', lead: 'Mazas', vox: 'Voces' }[t], cats = [...new Set(L.inst.map(x => x[2]))].sort((a, b) => (b === first) - (a === first));
-      for (const c of cats) out.push({ h: 'Grabados', n: c, items: L.inst.filter(x => x[2] === c).map(x => ['g:' + x[0], x[1]]) });
-      for (const [g, a, n] of L.waves) out.push({ h: 'Ondas', n: g, items: Array.from({ length: n }, (_, i) => ['w:' + (a + i), `${g} ${i + 1}`]) });
-    }
+  // [{ n: carpeta, items: [[id, nombre, descripción]] }]
+  const memo = {}, CATS = { bass: ['Bajos'], chords: ['Teclas', 'Órganos', 'Stabs', 'Cuerdas y pads'], lead: ['Melodías', 'Teclas', 'Órganos', 'Cuerdas y pads'], vox: ['Voces'] };
+  function catalog(k, row) {
+    const key = k + (row || ''); if (memo[key]) return memo[key]; const kits = B.kit.filter(x => x[0] !== 'bombos'), out = [];
+    if (k === 'kick' || (k === 'rhythm' && row)) {
+      const r = k === 'kick' ? 'K' : row;
+      out.push({ n: 'Cajas enteras', items: kits.map(x => ['k:' + x[0], x[1], x[2]]) }, { n: ROW[r] + ' de cada caja', items: kits.map(x => [`k:${x[0]}:${r}`, x[1], '']) });
+      if (k === 'kick') out.push({ n: 'Más bombos', items: Object.keys(find('kit', 'bombos')[3]).map((_, i) => ['k:bombos:' + i, 'Bombo ' + (i + 1), ['largo y suave', 'corto, con pegada', 'subgrave', 'seco, a 12 bits', 'sucio', 'gordo', 'de cinta', 'con aire'][i]]) });
+      for (const [g, re, n] of FROM[r] || []) out.push({ n, items: (L.one[g] || []).map((x, i) => [`o:${g}:${i}`, x[0], '']).filter(x => re.test(x[1])) });
+    } else if (k === 'rhythm') out.push({ n: 'Cajas enteras', items: kits.map(x => ['k:' + x[0], x[1], x[2]]) });
+    else if (k === 'loop') out.push({ n: 'Bucles tocados a mano', items: B.loop.map(x => ['l:' + x[0], x[1], x[2]]) });
+    else for (const c of CATS[k]) out.push({ n: c, items: B.inst.filter(x => x[3] === c).map(x => ['b:' + x[0], x[1], x[2]]) });
     return (memo[key] = out);
   }
-  const total = L.waves.reduce((s, x) => s + x[2], 0) + L.inst.length + Object.values(L.one).reduce((s, x) => s + x.length, 0) + Object.values(dsp.FAB).reduce((a, b) => a + b, 0);
 
   Y.lib = {
-    sustained: id => id[0] === 'g' && ['Colchones', 'Cuerdas', 'Voces'].includes(instRow(id)?.[2]),
-    load, ensure, name, catalog, wave, total,
+    load, ensure, name, catalog, wave, meta: id => find('inst', id.slice(2))[4],
+    setOwn(fn, names) { own = fn; ownNames = names; }, forget: id => ready.delete(id),
     buffer: id => ready.get(id) || (load(id), null), inst: id => ready.get(id) || (load(id), null),
-    sliced: id => (/^o:(loop|fx):/.test(id) ? ready.get(id) || (load(id), null) : null),
+    sliced: id => (/^(o:(loop|fx)|u):/.test(id) ? ready.get(id) || (load(id), null) : null),
   };
 })();
