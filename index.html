@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Yamvo estudio</title>
+<meta name="claude:search" content="Estudio de música en el navegador para hacer house, UK garage, speed garage, tech house y bassline sin saber producir. Eliges estilo, pulsas play y cambias seis pistas de color: bombo, ritmo, bajo, acordes, melodía y voz. Monta la canción por secciones y exporta MP3, WAV, pistas y MIDI. Groovebox, secuenciador, DAW sencillo, alternativa fácil a Logic.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <strong class="logo">Yamvo</strong>
+  <input id="name" aria-label="Nombre del tema" maxlength="60" autocomplete="off" spellcheck="false">
+  <div class="acts">
+    <button id="undo" aria-label="Deshacer" title="Deshacer"><svg viewBox="0 0 24 24"><path d="M8 5 3 10l5 5M3 10h11a6 6 0 0 1 0 12h-3"/></svg></button>
+    <button id="redo" aria-label="Rehacer" title="Rehacer"><svg viewBox="0 0 24 24"><path d="m16 5 5 5-5 5M21 10H10a6 6 0 0 0 0 12h3"/></svg></button>
+    <button id="songs">Mis temas</button>
+    <button id="export" class="hot">Exportar</button>
+  </div>
+</header>
+
+<nav id="styles" class="scroll" aria-label="Estilo"></nav>
+
+<main id="idea">
+  <div id="bands"></div>
+  <section class="macros" aria-label="Toque general">
+    <label>Filtro<input type="range" id="m-filter" min="-1" max="1" step="0.01"><small><span>Oscuro</span><span>Fino</span></small></label>
+    <label>Espacio<input type="range" id="m-space" min="0" max="1" step="0.01"><small><span>Seco</span><span>Enorme</span></small></label>
+    <label>Pegada<input type="range" id="m-punch" min="0" max="1" step="0.01"><small><span>Suave</span><span>Club</span></small></label>
+    <label>Swing<input type="range" id="m-swing" min="0.5" max="0.66" step="0.005"><small><span>Recto</span><span>Garage</span></small></label>
+  </section>
+</main>
+
+<main id="cancion" hidden>
+  <div class="songtop">
+    <p id="dur"></p>
+    <button data-tpl="corta">Montar versión corta</button>
+    <button data-tpl="club">Montar versión club</button>
+  </div>
+  <div class="scroll"><div id="matrix"></div></div>
+  <div id="sectools"></div>
+</main>
+
+<footer>
+  <button id="play" aria-label="Reproducir"><svg viewBox="0 0 24 24"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-stop" d="M7 7h10v10H7z"/></svg></button>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-idea" aria-controls="idea">Idea</button>
+    <button role="tab" id="t-cancion" aria-controls="cancion">Canción</button>
+  </div>
+  <button id="surprise">Sorpréndeme</button>
+  <div class="tempo">
+    <button id="bpm-" aria-label="Más lento">−</button><output id="bpm"></output><button id="bpm+" aria-label="Más rápido">+</button>
+    <select id="key" aria-label="Tonalidad"></select>
+  </div>
+</footer>
+
+<dialog id="d-export" aria-labelledby="ex-t">
+  <h2 id="ex-t">Exportar</h2>
+  <button class="opt" data-ex="mp3"><b>MP3</b><span>Para mandarlo y escucharlo en cualquier sitio</span></button>
+  <button class="opt" data-ex="wav"><b>WAV</b><span>Máxima calidad, 24 bits, listo para pinchar o distribuir</span></button>
+  <button class="opt" data-ex="stems"><b>Pistas y MIDI</b><span>Cada pista por separado, sin masterizar, para seguir en Logic</span></button>
+  <div id="ex-p" hidden><p id="ex-m" role="status"></p><progress id="ex-b" max="1" value="0"></progress><button id="ex-s" class="hot" hidden>Guardar archivo</button></div>
+  <button class="close">Cerrar</button>
+</dialog>
+
+<dialog id="d-songs" aria-labelledby="so-t">
+  <h2 id="so-t">Mis temas</h2>
+  <button id="new" class="hot">Tema nuevo</button>
+  <ul id="list"></ul>
+  <button class="close">Cerrar</button>
+</dialog>
+
+<input type="file" id="file" accept="audio/*,.wav,.mp3,.m4a,.aif,.aiff,.flac,.ogg" hidden>
+<p id="toast" role="status" hidden></p>
+
+<script src="js/dsp.js"></script>
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/export.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
