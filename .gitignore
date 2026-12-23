@@ -1,2 +1,6 @@
 __pycache__/
 tomas/
+# audios que sueltan las pruebas
+/*.wav
+/*.raw
+/*.mp3
