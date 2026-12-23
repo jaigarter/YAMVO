@@ -59,14 +59,14 @@ window.Y = window.Y || {};
   }
   let own = () => Promise.reject(); // lo pone la interfaz: lee el audio guardado
   function load(id) {
-    if (!id || id[1] !== ':' || ready.has(id)) return Promise.resolve(true);
+    if (!id || id[1] !== ':' || ready.has(id)) return Promise.resolve(true); if (id[0] === 'p') return Y.pieza.get(id.split(':')[1]).then(() => true, () => false);
     if (!busy.has(id)) busy.set(id, fetchSound(id).then(v => { ready.set(id, v); if (meta(id)) room(id); return true; }, () => false).finally(() => busy.delete(id)));
     return busy.get(id);
   }
   // Los bucles largos pesan: se guardan los últimos y los que usa la canción
   const recent = [], room = id => { recent.push(id); const P = Y.engine?.live?.P, keep = new Set(P?.tr ? used(P) : []); for (let i = 0; recent.length > 24 && i < recent.length - 1;) { if (keep.has(recent[i])) i++; else { const x = recent.splice(i, 1)[0]; ready.delete(x); fitted.delete(x); } } };
   const used = P => Object.values(P.tr).flatMap(t => [t.snd, ...Object.values(t.smp || {})]);
-  const ensure = async P => { const ok = (await Promise.all(used(P).map(load))).every(Boolean); for (const id of used(P)) if (id?.startsWith('s:')) { phrase(id, P); await new Promise(r => setTimeout(r)); } for (const id of used(P)) if (meta(id)) await fit(id, P); return ok; };
+  const ensure = async P => { const ok = (await Promise.all(used(P).map(load))).every(Boolean); for (const id of used(P)) if (id?.startsWith('s:')) { phrase(id, P); await new Promise(r => setTimeout(r)); } for (const id of used(P)) if (meta(id)) await fit(id, P); if (used(P).some(id => id?.startsWith('p:')) && !await Y.pieza.cook(P)) return false; return ok; };
   // Un bucle con tono se lleva al tono y al tempo de la canción por separado: ni ardilla ni monstruo
   const fitted = new Map(), cooking = new Map(); let line = Promise.resolve();
   const want = (id, P) => { const m = meta(id), semi = wrap(P.key - m.key), M = Math.round(960 / P.bpm * SR * Math.pow(2, semi / 12)); return { M, semi }; };
@@ -79,7 +79,7 @@ window.Y = window.Y || {};
     }).finally(() => cooking.delete(k)); cooking.set(k, p); return p;
   }
   // Mientras se prepara suena la última versión buena, o nada si la que hay desafinaría
-  function loop(id, P) { if (!meta(id)) return ready.get(id) || (load(id), null); const h = fitted.get(id); if (h && h.M === want(id, P).M) return h.buf; fit(id, P); return null; }
+  function loop(id, P) { if (id[0] === 'p') return null; if (!meta(id)) return ready.get(id) || (load(id), null); const h = fitted.get(id); if (h && h.M === want(id, P).M) return h.buf; fit(id, P); return null; }
 
   // Onda de un ciclo → osciladores sin aliasing
   const pw = new WeakMap();
@@ -107,6 +107,7 @@ window.Y = window.Y || {};
     if (k === 'b') return find('inst', a)?.[1] || a;
     if (k === 'k') { const x = find('kit', a); return !x ? a : /^bombos/.test(a) ? `Bombo ${+n + 1 + (a === 'bombos2' ? 8 : 0)}` : n ? `${ROW[n]}, ${x[1]}` : x[1]; }
     if (k === 'l') return find('loop', a)?.[1] || a;
+    if (k === 'p') return Y.pieza.name(id);
     if (k === 'S') return a === 'mix' ? 'Tus samples' : a[0] === '~' ? voz(a)[1] + ', troceado' : SETS.find(x => x[0] === a)?.[1] || a;
     if (k === 's') return voz(a)?.[5][+n]?.[0] || a;
     if (k === 'u') return ownNames[a] || 'Tu audio';

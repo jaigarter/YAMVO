@@ -2,7 +2,7 @@
    escuchando a las demás, mide la mezcla y dice qué le falta a la canción. */
 window.Y = window.Y || {};
 (() => {
-  const D = Y.data, pick = D.pick, rnd = Math.random, ROLES = Object.keys(D.ROLE), KIND = { bombo: 'kick', bateria: 'rhythm', break: 'loop', percu: 'loop', textura: 'loop', bajo: 'bass', sub: 'bass', acordes: 'chords', colchon: 'chords', arpegio: 'chords', melodia: 'lead', contra: 'lead', voz: 'vox', coros: 'vox' };
+  const D = Y.data, pick = D.pick, rnd = Math.random, ROLES = Object.keys(D.ROLE).filter(r => r !== 'original'), KIND = { original: 'loop', bombo: 'kick', bateria: 'rhythm', break: 'loop', percu: 'loop', textura: 'loop', bajo: 'bass', sub: 'bass', acordes: 'chords', colchon: 'chords', arpegio: 'chords', melodia: 'lead', contra: 'lead', voz: 'vox', coros: 'vox' };
   // Con qué viste cada sitio las capas que su escena no trae
   const PAL = {
     jersey: 'break l:hq-1 percu l:pandereta colchon b:barrasluz arpegio b:cristal contra b:saxo coros S:grito voz S:fs melodia b:vibra',
@@ -27,7 +27,7 @@ window.Y = window.Y || {};
   const MIX = {
     bombo: { vol: 0.8, pan: 0 }, bateria: { vol: 0.76, pan: 0 }, break: { vol: 0.52, pan: 0.1, hp: 240 }, percu: { vol: 0.46, pan: -0.3, hp: 260 }, textura: { vol: 0.42, pan: 0.2, hp: 420 },
     bajo: { vol: 1, pan: 0 }, sub: { vol: 0.8, pan: 0, tone: 0.2 }, acordes: { vol: 0.7, pan: 0.12, hp: 190, space: 0.3 }, colchon: { vol: 0.42, pan: -0.08, hp: 280, space: 0.5 }, arpegio: { vol: 0.55, pan: 0.42, hp: 340, space: 0.45, tone: 0.75 },
-    melodia: { vol: 0.68, pan: -0.14, space: 0.45 }, contra: { vol: 0.46, pan: -0.42, hp: 300, space: 0.6 }, voz: { vol: 0.86, pan: 0, space: 0.4 }, coros: { vol: 0.66, pan: 0.36, hp: 320, space: 0.6 },
+    melodia: { vol: 0.68, pan: -0.14, space: 0.45 }, contra: { vol: 0.46, pan: -0.42, hp: 300, space: 0.6 }, original: { vol: 0.6, pan: 0, hp: 160, space: 0.12 }, voz: { vol: 0.86, pan: 0, space: 0.4 }, coros: { vol: 0.66, pan: 0.36, hp: 320, space: 0.6 },
   };
 
   // ---------- Escribir ----------
@@ -103,7 +103,7 @@ window.Y = window.Y || {};
   }
   function place(P, id, all) { const T = P.tr[id], M = MIX[D.roleOf(P, id)], sub = P.order.some(t => D.roleOf(P, t) === 'sub'); for (const k of ['vol', 'tone', 'space']) if (all && M[k] != null) T[k] = M[k] * (k === 'vol' && /^k:(chicago|cinta)$/.test(T.snd) ? 0.74 : 1); // esas dos cajas vienen muy apretadas
     T.pan ??= M.pan; T.hp ??= M.hp; if (D.roleOf(P, id) === 'bajo' && sub && !LOW.test(T.snd)) T.hp = 85; }
-  const sort = P => { const at = t => ROLES.indexOf(D.roleOf(P, t)); P.order = [...P.order].sort((a, b) => at(a) - at(b)); };
+  const sort = P => { const at = t => (P.tr[t].snd[0] === 'p' ? -1 : ROLES.indexOf(D.roleOf(P, t))); P.order = [...P.order].sort((a, b) => at(a) - at(b)); };
   const NAMES = ['Kiosco de guardia', 'Última ronda', 'Llaves en el buzón', 'Sudor en la pared', 'Taxi a las siete', 'La vecina de abajo', 'Humo azul', 'Portal 14', 'Se nos hace de día', 'Hielo picado', 'Baja al sótano', 'Tu chaqueta en mi silla', 'Persiana a medias', 'Agosto cerrado', 'La última y nos vamos', 'Neón de farmacia', 'Dos trenes', 'Nadie llama al timbre', 'Pisos vacíos', 'Suelo pegajoso', 'Ropa de ayer', 'Mañana te llamo', 'Doble fondo', 'Cinta sin nombre'];
 
   // Un sample tocado de verdad que haga ese papel; si la canción ya tiene acordes, uno que los respete
@@ -184,18 +184,18 @@ window.Y = window.Y || {};
   function vary(P, t) { const T = P.tr[t], Q = JSON.parse(JSON.stringify(P)); write(Q, t); const N = Q.tr[t]; if (T.pat) T.b = { pat: { ...JSON.parse(JSON.stringify(T.pat)), ...(N.b?.pat?.s && T.k === 'rhythm' ? { s: N.b.pat.s } : {}) } }; else if (T.k === 'lead') T.b = { notes: hook(P, { first: T.notes, avoid: occ(partOf(P, 'voz')) }) }; else T.b = { notes: tail(T.notes, (N.b?.notes || N.notes).filter(n => n.s >= 16)) }; }
 
   // Lo que debería pesar cada capa, respecto al bombo (dB, medido con la misma vara que usan las plataformas)
-  const WANT = { bombo: 0, bateria: -2, break: -8.5, percu: -9.5, textura: -20, bajo: -2.5, sub: -6, acordes: -5.5, colchon: -9.5, arpegio: -11, melodia: -6, contra: -10.5, voz: -3, coros: -9 };
+  const WANT = { bombo: 0, bateria: -2, break: -8.5, percu: -9.5, textura: -20, bajo: -2.5, sub: -6, acordes: -5.5, colchon: -9.5, arpegio: -11, melodia: -6, contra: -10.5, voz: -3, coros: -9, original: -8 };
   async function listen(P, onp) { // graba cada pista a solas en el momento más lleno y la mide
     const s = top(P), L = layers(P, s).filter(t => P.tr[t].snd[0] !== 'u' || Y.lib.buffer(P.tr[t].snd)), out = {}; let i = 0, sum = null, sr;
     const one = async t => {
-      const r = await Y.engine.render({ ...P, solo: null }, { from: [{ t: 'loop', bars: 4, on: { ...s.on } }], solo: t, master: false, tail: 0.05 }); sr = r.sr;
+      const r = await Y.engine.render({ ...P, solo: null }, { from: [{ t: 'loop', bars: 4, on: { ...s.on }, at: s.at, ch: s.ch }], solo: t, master: false, tail: 0.05 }); sr = r.sr;
       const l = Y.dsp.lufs(r.chs, r.sr), m = r.chs[0].map((v, i) => (v + r.chs[1][i]) / 2), rms = x => { let e = 0; for (const v of x) e += v * v; return 10 * Math.log10(e / x.length + 1e-12); }, B = (x, t, f) => Y.dsp.biquad(Y.dsp.biquad(x.slice(), r.sr, t, f), r.sr, t, f);
       out[t] = { l, low: rms(B(m, 'lp', 120)), mid: rms(B(B(m, 'hp', 1000), 'lp', 4000)), air: rms(B(m, 'hp', 6500)) }; if (!sum) sum = r.chs.map(c => c.slice()); else r.chs.forEach((c, k) => { for (let j = 0; j < c.length; j++) sum[k][j] += c[j]; }); onp?.(++i / L.length);
     };
     const q = [...L]; await Promise.all([0, 1, 2].map(async () => { while (q.length) await one(q.shift()); })); return { out, L, sum, sr };
   }
   function mix(P, M) { // convierte lo medido en ajustes, y los cuenta en cristiano
-    const said = [], heard = M.L.filter(t => M.out[t].l > -60 && !P.tr[t].lock); if (heard.length < 2) return said;
+    const said = [], heard = M.L.filter(t => M.out[t].l > -60 && (!P.tr[t].lock || P.tr[t].snd[0] === 'p')); if (heard.length < 2) return said;
     const mates = {}; for (const t of heard) (mates[D.roleOf(P, t)] ||= []).push(t); // si dos hacen lo mismo, se reparten el sitio
     const off = t => M.out[t].l - (WANT[D.roleOf(P, t)] - 10 * Math.log10(mates[D.roleOf(P, t)].length)), L = heard.map(off).sort((a, b) => a - b), ref = L[L.length >> 1], tot = p => 10 * Math.log10(p.reduce((s, x) => s + 10 ** (x / 10), 0) + 1e-12), db = x => Math.abs(x).toFixed(1).replace('.', ',') + ' dB';
     const gain = {}; for (const t of heard) { let d = Math.max(-9, Math.min(9, ref - off(t))); gain[t] = d; }

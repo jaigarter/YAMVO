@@ -355,11 +355,11 @@ window.Y = window.Y || {};
   // El papel de cada capa. Una canción seria tiene muchas, y cada una hace una sola cosa
   const ROLE = {
     bombo: 'Bombo', bateria: 'Batería', break: 'Break', percu: 'Percusión', textura: 'Textura', bajo: 'Bajo', sub: 'Capa del bajo', acordes: 'Acordes', colchon: 'Colchón',
-    arpegio: 'Arpegio', melodia: 'Melodía', contra: 'Contestación', voz: 'Voz', coros: 'Coros',
+    arpegio: 'Arpegio', melodia: 'Melodía', contra: 'Contestación', voz: 'Voz', coros: 'Coros', original: 'Canción original',
   };
   const roleOf = (P, id) => {
     const T = P.tr[id], k = T.k, s = T.snd, before = P.order.slice(0, P.order.indexOf(id)).filter(t => P.tr[t].k === k && !P.tr[t].role).length; if (T.role) return T.role;
-    return k === 'kick' ? 'bombo' : k === 'rhythm' ? 'bateria' : k === 'loop' ? (Y.lib.tune(s) ? (Y.lib.tune(s).r === 'disco' ? 'acordes' : Y.lib.tune(s).r) : s === 'l:polvo' ? 'textura' : /^l:(br|t9|h[sq]|tr8|rtro|jaz)-/.test(s) ? 'break' : 'percu') : k === 'bass' ? (before ? 'sub' : 'bajo')
+    return k === 'kick' ? 'bombo' : k === 'rhythm' ? 'bateria' : k === 'loop' ? (Y.lib.tune(s) ? (Y.lib.tune(s).r === 'disco' ? 'acordes' : Y.lib.tune(s).r) : s === 'l:polvo' ? 'textura' : /^l:(br|t9|h[sq]|hse|tr[89]|rtro|jaz|lofi|bbap|rok)-/.test(s) ? 'break' : 'percu') : k === 'bass' ? (before ? 'sub' : 'bajo')
       : k === 'chords' ? (T.arp ? 'arpegio' : T.src === 'pad' ? 'colchon' : 'acordes') : k === 'lead' ? (before ? 'contra' : 'melodia') : before ? 'coros' : 'voz';
   };
   const ON = {
@@ -383,11 +383,15 @@ window.Y = window.Y || {};
   // Hip hop: el sample solo, y luego estrofas de dieciséis y estribillos de ocho
   const BB = 'bombo bateria bajo acordes textura'; FORM.calle = [['intro', 4, 'acordes textura coros', 1], ['groove', 8, BB], ['groove', 8, BB + ' percu contra', 1], ['drop', 8, BB + ' percu sub melodia voz coros colchon', 1], ['groove', 8, BB + ' percu'], ['groove', 8, BB + ' percu contra arpegio', 1],
     ['drop', 8, BB + ' percu sub melodia voz coros colchon'], ['break', 4, 'acordes colchon melodia textura voz', 2], ['drop', 8, ON.drop], ['outro', 8, 'bombo bateria acordes textura contra']];
+  // Remixes: la canción de verdad manda; primero se oye de lejos, luego la voz con ritmo nuevo, y el estribillo en el drop
+  const RB = 'bombo bateria bajo percu voz'; FORM.remix = [['intro', 8, 'bombo bateria percu textura original', 1], ['groove', 8, RB + ' break'], ['groove', 8, RB + ' break sub acordes', 1], ['break', 8, 'voz original colchon textura'], ['subida', 4, 'bateria voz original arpegio', 2], ['drop', 8, 'bombo bateria bajo sub percu break acordes arpegio voz original melodia'], ['drop', 8, 'bombo bateria bajo sub percu break acordes arpegio colchon voz original melodia', 1],
+    ['groove', 8, RB + ' break sub acordes', 1], ['break', 8, 'voz original colchon textura'], ['subida', 4, 'bateria voz original arpegio', 2], ['drop', 8, 'bombo bateria bajo sub percu break acordes arpegio voz original melodia'], ['drop', 8, 'bombo bateria bajo sub percu break acordes arpegio colchon voz original melodia'], ['outro', 8, 'bombo bateria percu bajo textura original']];
+  FORM.remixcalle = [['intro', 4, 'original textura voz', 1], ['groove', 8, RB + ' break acordes'], ['groove', 8, RB + ' break acordes textura', 1], ['drop', 8, RB + ' sub break acordes colchon original', 1], ['groove', 8, RB + ' break acordes'], ['drop', 8, RB + ' sub break acordes colchon original', 1], ['break', 4, 'original voz colchon textura'], ['drop', 8, RB + ' sub break acordes colchon arpegio original'], ['outro', 4, 'bombo bateria original textura']];
   // Cómo se pasa de una sección a la siguiente
   const MOM = { corte: ['Silencio', 'todo calla un instante'], cinta: ['Frenazo de cinta', 'la canción se hunde como un plato parado'], tarta: ['Disco rayado', 'se atasca, cada vez más corto'], eco: ['Eco al vacío', 'el último golpe se va lejos'], reves: ['Voz del revés', 'la frase que viene, aspirada hacia atrás'], falso: ['Falsa entrada', 'parece que cae… y solo queda la voz'], agua: ['Bajo el agua', 'se tapa todo y se abre de golpe'] };
   const TO = { 1: ['cinta', 'eco', 'reves', 'agua'], 2: ['corte', 'falso', 'tarta', 'corte'] };
   function song(P, kind) {
-    if (P.hop && (kind === 'corta' || kind === 'club')) kind = 'calle';
+    if (P.hop && (kind === 'corta' || kind === 'club')) kind = 'calle'; if (P.hop && kind === 'remix') kind = 'remixcalle';
     const last = {}, mom = n => { const L = (P.hop ? ['corte', 'tarta', 'cinta', 'reves', 'corte'] : TO[n]).filter(x => x !== last[n]); return (last[n] = pick(L)); };
     return FORM[kind].map(([t, bars, on, m]) => ({ ...mk(P, t, bars, on), ...(m && P.auto ? { m: mom(m) } : {}) }));
   }
