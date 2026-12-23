@@ -475,7 +475,8 @@ window.Y = window.Y || {};
     const own = SCENES[P.style]?.form; if (own && /^(corta|club|viral)$/.test(kind)) kind = own; if (P.hop && (kind === 'corta' || kind === 'club')) kind = 'calle'; if (P.hop && /^(remix|viral)$/.test(kind)) kind += 'calle';
     const last = {}, mom = n => { const L = (P.hop ? ['corte', 'tarta', 'cinta', 'reves', 'corte'] : TO[n]).filter(x => x !== last[n]); return (last[n] = pick(L)); };
     const vs = P.order.find(t => /^v:/.test(P.tr[t].snd) && Y.canto.stanzas(P.tr[t].let).verse.length); // quien canta letra canta también las estrofas, y ahí la melodía se calla
-    return FORM[kind].map(([t, bars, on, m]) => { const s = { ...mk(P, t, bars, on), ...(m && P.auto ? { m: mom(m) } : {}) }; if (vs && t === 'groove') { s.on[vs] = true; for (const x of P.order) if (/melodia|coros/.test(roleOf(P, x)) && x !== vs) s.on[x] = false; } return s; });
+    let L = FORM[kind]; if (/^viral/.test(kind) && P.bpm > 132) { const i = L.findLastIndex(x => x[0] === 'break'); L = [...L.slice(0, i), L.find(x => x[0] === 'groove'), L.find(x => x[0] === 'drop'), ...L.slice(i)]; } // a esta velocidad se haría corta
+    return L.map(([t, bars, on, m]) => { const s = { ...mk(P, t, bars, on), ...(m && P.auto ? { m: mom(m) } : {}) }; if (vs && t === 'groove') { s.on[vs] = true; for (const x of P.order) if (/melodia|coros/.test(roleOf(P, x)) && x !== vs) s.on[x] = false; } return s; });
   }
 
   Y.data = { SCENES, NOTES, noteName, DEG, INFO, KINDS, DRUM, SEC, secName, FORM, chordName, voicings, bassMidi, leadMidi, idea, chords, create, add, follow, fill, migrate, song, section: mk, uid, ROLE, roleOf, MOM, PENTA, parseNotes, parseHits, slides, sing, pick, scene, PAD, CHOP, tones: (P, d) => RICH[d][1].map(i => (d + i) % 12) };

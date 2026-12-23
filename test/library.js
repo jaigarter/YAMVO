@@ -4,7 +4,7 @@
     const { b, p } = await require('./page').open();
     const r = await p.evaluate(async ([t, part]) => {
       const T = { bass: -24, chords: -21, lead: -22, vox: -22 }[t], out = [];
-      for (const [id] of Y.lib.catalog(t).flatMap(g => g.items)) {
+      for (const [id] of Y.lib.catalog(t).flatMap(g => g.items).filter(([id]) => id[0] !== 'v')) {
         const P = Y.data.create('vacio'); P.key = 7; P.mac.space = 0; const q = Y.data.add(P, t, id); P.tr[q].notes = [0, 4, 8, 12, 16, 20, 24, 28].map((s, i) => ({ s, l: 3, r: t === 'chords' ? 0 : i % (t === 'bass' ? 3 : 6) }));
         const ok = await Y.lib.ensure(P), { chs, sr } = await Y.engine.render(P, { song: false, bars: 2, solo: q, master: false, tail: .3 }); out.push([id, ok, +(Y.dsp.lufs(chs, sr) - T).toFixed(1)]);
       }

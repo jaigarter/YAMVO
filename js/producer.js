@@ -157,7 +157,7 @@ window.Y = window.Y || {};
   function again(P, o = {}) {
     const free = P.order.filter(t => P.tr[t].y && !P.tr[t].lock), S = D.SCENES[sceneOf(P.style)], alt = PAL[pick(Object.keys(PAL))];
     if (!P.order.some(t => P.tr[t].lock && ['bass', 'chords', 'lead'].includes(P.tr[t].k))) { const L = P.order.find(t => Y.lib.tune(P.tr[t].snd) && D.roleOf(P, t) === 'acordes'), id = L && free.includes(L) && sample(P, 'acordes', { free: true }); if (id) { P.tr[L].snd = id; P.chords = [...Y.lib.tune(id).ch]; } else if (!L) D.chords(P, S); }
-    for (const t of free) { const T = P.tr[t], r = T.role; if (/arpegio|contra|coros|percu|break|colchon/.test(r) && !Y.lib.tune(T.snd) && rnd() < 0.5) { T.snd = alt[r]; if (/^S:/.test(T.snd)) T.smp = Y.lib.setRows(T.snd); } }
+    for (const t of free) { const T = P.tr[t], r = T.role; if (/arpegio|contra|coros|percu|break|colchon/.test(r) && !Y.lib.tune(T.snd) && alt[r] && rnd() < 0.5) { T.snd = alt[r]; if (/^S:/.test(T.snd)) T.smp = Y.lib.setRows(T.snd); } }
     const at = ['bombo', 'bateria', 'bajo', 'sub', 'voz', 'melodia']; for (const t of [...free].sort((x, y) => (at.indexOf(P.tr[x].role) + 20) % 20 - (at.indexOf(P.tr[y].role) + 20) % 20)) write(P, t, S);
     P.song = D.song(P, o.form || (P.song.reduce((s, x) => s + x.bars, 0) > 130 ? 'club' : 'corta')); return free.length;
   }
@@ -166,7 +166,7 @@ window.Y = window.Y || {};
   function cross(P, b) {
     const S = D.SCENES[b], pal = PAL[b]; for (const t of P.order) P.tr[t].role = D.roleOf(P, t); const go = P.order.filter(t => /acordes|colchon|arpegio|melodia|contra|voz|coros/.test(P.tr[t].role) && !P.tr[t].lock && P.tr[t].snd[0] !== 'u');
     if (!P.order.some(t => P.tr[t].lock && ['bass', 'chords', 'lead'].includes(P.tr[t].k))) D.chords(P, S); P.mac.space = (P.mac.space + S.mac.space) / 2;
-    for (const t of go) { const T = P.tr[t]; if (T.k === 'loop') { T.k = KIND[T.role]; T.notes = []; delete T.b; } T.snd = pal[T.role]; T.smp = /^S:/.test(T.snd) ? Y.lib.setRows(T.snd) : {}; delete T.arp; delete T.src; if (T.role === 'colchon') T.src = 'pad'; }
+    for (const t of go) { const T = P.tr[t]; if (T.k === 'loop') { T.k = KIND[T.role]; T.notes = []; delete T.b; } T.snd = pal[T.role] || pick(Object.values(PAL).map(x => x[T.role]).filter(Boolean)); /* no todos los sitios tienen todos los papeles */ T.smp = /^S:/.test(T.snd) ? Y.lib.setRows(T.snd) : {}; delete T.arp; delete T.src; if (T.role === 'colchon') T.src = 'pad'; }
     for (const r of ['voz', 'melodia', 'acordes', 'colchon', 'arpegio', 'contra', 'coros']) for (const t of go) if (P.tr[t].role === r) write(P, t, S); build(P);
   }
 
@@ -241,7 +241,7 @@ window.Y = window.Y || {};
   }
   // Lo que se le cuenta a Claude, y cómo se comprueba lo que contesta
   const some = L => { const seen = {}; return (L.length > 16 ? [0.1, 0.5, 0.85].map(q => L[L.length * q | 0]) : L.slice(0, 4)).map(x => { const w = x[2].split(', ')[0], y = seen[w] ? x[2].split(', ').slice(1).join(', ') : x[2]; seen[w] = 1; return [x[0], x[1], y]; }); }; // de cada carpeta, uno vacío, uno medio y uno lleno
-  const menu = r => (KIND[r] === 'loop' ? Y.lib.loops().map(g => ({ ...g, items: some(g.items) })) : Y.lib.catalog(KIND[r])).flatMap(g => g.items.filter(x => (KIND[r] !== 'chords' || (g.n === 'Cuerdas y pads') === (r === 'colchon')) && (r === 'arpegio' ? g.n === 'Melodías' : KIND[r] !== 'chords' || g.n !== 'Melodías') && (KIND[r] !== 'lead' || g.n === 'Melodías')).map(x => `${x[0]} (${x[1]}${x[2] ? ': ' + x[2] : ''})`)).join('; ');
+  const menu = r => (KIND[r] === 'loop' ? Y.lib.loops().map(g => ({ ...g, items: some(g.items) })) : Y.lib.catalog(KIND[r])).flatMap(g => g.items.filter(x => (KIND[r] !== 'chords' || (g.n === 'Cuerdas y pads') === (r === 'colchon')) && (r === 'arpegio' ? g.n === 'Melodías' : KIND[r] !== 'chords' || g.n !== 'Melodías') && (KIND[r] !== 'lead' || g.n === 'Melodías')).map(x => `${x[0]} (${x[1]}${x[2] ? ': ' + brief(x[2]) : ''})`)).join('; '), brief = s => { const L = s.split(', '); let o = L[0]; for (const x of L.slice(1)) if (o.length + x.length < 26) o += ', ' + x; return o; };
   function prompt(P, text) {
     const now = P.order.length ? `La canción ahora: ${P.bpm} BPM, ${D.NOTES[P.key]} menor, acordes [${P.chords}], capas: ${P.order.map(t => `${D.roleOf(P, t)}=${P.tr[t].snd}`).join(', ')}.` : 'La canción está vacía.';
     const like = Y.gusto?.any() ? `\nLo que le suele gustar: ${[Y.gusto.sum(), Y.gusto.G.fuera?.frase].filter(Boolean).join(' ')} Tíralo hacia ahí si la petición no dice otra cosa.` : '';
