@@ -11,7 +11,7 @@ window.Y = window.Y || {};
   const SCENES = {
     jersey: {
       n: 'Jersey, 1992', d: 'Órgano, góspel y sudor', bpm: 122, sw: 0.59, mac: { space: 0.45, punch: 0.45 },
-      tracks: [['kick', 'k:jersey'], ['rhythm', 'k:jersey'], ['bass', 'b:organo90'], ['chords', 'b:garaje-m9'], ['chords', 'b:barrasluz', 'pad'], ['lead', 'b:vibra'], ['vox', 'S:fs']],
+      tracks: [['kick', 'k:jersey'], ['rhythm', 'k:jersey'], ['bass', 'b:organo90'], ['chords', 'b:garaje-m9'], ['chords', 'b:barrasluz', 'pad'], ['lead', 'b:saxo'], ['vox', 'S:fs']],
       kick: [FOUR, 'X...X...X...X...X...X...X..xX...'],
       grooves: [
         { c: '....X.......X...', o: '..x...x...x...x.', h: 'x.oxx.oxx.oxx.ox', r: '.......o..o.....' },
@@ -55,7 +55,7 @@ window.Y = window.Y || {};
     },
     detroit: {
       n: 'Detroit con lluvia', d: 'Cuerdas y máquinas tristes', bpm: 126, sw: 0.52, mac: { space: 0.6, punch: 0.45 },
-      tracks: [['kick', 'k:lluvia'], ['rhythm', 'k:lluvia'], ['bass', 'b:nueva'], ['chords', 'b:motor-m9'], ['chords', 'b:solina', 'pad'], ['lead', 'b:campana']],
+      tracks: [['kick', 'k:lluvia'], ['rhythm', 'k:lluvia'], ['bass', 'b:nueva'], ['chords', 'b:motor-m9'], ['chords', 'b:solina', 'pad'], ['lead', 'b:silbido']],
       kick: [FOUR, 'X...X...X...X...X...X.x.X...X...'],
       grooves: [
         { c: '....x.......x...', h: 'x.xox.xox.xox.xo', o: '..x...x...x...x.', r: '...x..x..x....x.' },
@@ -110,7 +110,7 @@ window.Y = window.Y || {};
     },
     niebla: {
       n: 'Niebla', d: 'Dub que no se acaba nunca', bpm: 121, sw: 0.54, mac: { space: 0.75, punch: 0.4 },
-      tracks: [['kick', 'k:selva'], ['rhythm', 'k:cinta'], ['loop', 'l:polvo'], ['loop', 'l:br-trapecio'], ['bass', 'b:subsuelo'], ['chords', 'b:niebla-m7'], ['lead', 'b:kalimba'], ['vox', 'S:norfolk']],
+      tracks: [['kick', 'k:selva'], ['rhythm', 'k:cinta'], ['loop', 'l:br-trapecio'], ['bass', 'b:subsuelo'], ['chords', 'b:niebla-m7'], ['lead', 'b:sordina'], ['vox', 'S:norfolk']],
       kick: [FOUR],
       grooves: [
         { o: '..x...x...x...x.', k: 'o.ooo.ooo.ooo.oo', r: '...........x....' },
@@ -137,7 +137,7 @@ window.Y = window.Y || {};
     },
     filtro: {
       n: 'Filtro abierto', d: 'París, discos de segunda mano', bpm: 125, sw: 0.57, mac: { space: 0.4, punch: 0.7 },
-      tracks: [['kick', 'k:cinta'], ['rhythm', 'k:cinta'], ['loop', 'l:pandereta'], ['bass', 'b:se02'], ['chords', 'b:metal-m9'], ['chords', 'b:muteada', 'rasgueo'], ['lead', 'b:cristal'], ['vox', 'S:ab']],
+      tracks: [['kick', 'k:cinta'], ['rhythm', 'k:cinta'], ['loop', 'l:pandereta'], ['bass', 'b:se02'], ['chords', 'b:metal-m9'], ['chords', 'b:muteada', 'rasgueo'], ['lead', 'b:muteada'], ['vox', 'S:ab']],
       kick: [FOUR, 'X...X...X...X.x.'],
       grooves: [
         { c: '....X.......X...', o: '..x...x...x...x.', h: 'xoxoxoxoxoxoxoxo' },
@@ -152,7 +152,7 @@ window.Y = window.Y || {};
     // ---------- Hip hop: el ritmo lo toca un batería (js/grooves.js) y la canción va por estrofas y estribillos ----------
     escalera: {
       n: 'Escalera C, 1994', d: 'Piano oscuro, bombo y caja', bpm: 90, sw: 0.56, hop: 1, mac: { space: 0.32, punch: 0.6 },
-      tracks: [['kick', 'k:callejon'], ['rhythm', 'k:callejon'], ['loop', 'l:polvo'], ['bass', 'b:filtrado'], ['chords', 'b:vertical'], ['vox', 'S:rebelde']],
+      tracks: [['kick', 'k:callejon'], ['rhythm', 'k:callejon'], ['bass', 'b:filtrado'], ['chords', 'b:vertical'], ['vox', 'S:rebelde']],
       kick: ['X......x..X.....X..x...x..X.....'],
       grooves: [{ s: '....X.......X...', h: 'x.x.x.x.x.x.x.x.' }, { s: '....X..o....X...', h: 'x.xox.x.x.x.x.xo' }],
       bass: ['0--..0-...3-....0--..0-.....2-3-', '0-----..0-....4-0-----..3-..2-..', '0--....0..0--...0--....0..3--.2-', '0-..0---....3-..0-..0---......4-'],
@@ -174,7 +174,7 @@ window.Y = window.Y || {};
     },
     mascara: {
       n: 'Máscara de hierro', d: 'Soul troceado y villanos de cómic', bpm: 86, sw: 0.57, hop: 1, mac: { space: 0.3, punch: 0.55 },
-      tracks: [['kick', 'k:mpc'], ['rhythm', 'k:callejon'], ['loop', 'l:polvo'], ['bass', 'b:filtrado'], ['chords', 'b:vinilo-m9'], ['lead', 'b:travesera'], ['vox', 'S:discurso']],
+      tracks: [['kick', 'k:mpc'], ['rhythm', 'k:callejon'], ['bass', 'b:filtrado'], ['chords', 'b:vinilo-m9'], ['lead', 'b:travesera'], ['vox', 'S:discurso']],
       kick: ['X......x..X..x..X......x..X.....'],
       grooves: [{ s: '....X.......X...', h: 'x.x.x.x.x.x.x.x.' }, { s: '....X.......X.o.', h: '..x...x...x...x.' }],
       bass: ['0-----0-..0-....0-----0-..3-2-..', '0---....0---3---0---....0---2---', '0-..0-......3-4-0-..0-......2-1-'],
@@ -198,7 +198,7 @@ window.Y = window.Y || {};
     // slide: el bajo resbala · roll: los charles se atropellan · plain: acordes sencillos · sin: papeles que sobran · form: su manera de contar la canción
     bloque: {
       n: 'Bloque 9, sin ascensor', d: 'Drill: 808 que resbala y piano helado', bpm: 142, sw: 0.5, hop: 2, slide: 1, roll: 1, sin: ['sub'], mac: { space: 0.4, punch: 0.7 },
-      tracks: [['kick', 'k:bloque'], ['rhythm', 'k:bloque'], ['bass', 'b:ocho'], ['chords', 'b:grancola'], ['chords', 'b:coroah', 'pad'], ['lead', 'b:campana'], ['vox', 'S:eg']],
+      tracks: [['kick', 'k:bloque'], ['rhythm', 'k:bloque'], ['bass', 'b:ocho'], ['chords', 'b:grancola'], ['chords', 'b:coroah', 'pad'], ['lead', 'b:violin'], ['vox', 'S:eg']],
       kick: ['X.....X...X.....X..X......X.....', 'X..X......X.....X.....X...X..X..', 'X.........X..X....X.......X.....', 'X.....X......X..X..X..X...X.....'],
       grooves: [
         { s: '........X...................X...', h: 'x..x..x.x..x..x.x..x..x.x..x.xx.', p: '......................x.........' },
@@ -224,7 +224,7 @@ window.Y = window.Y || {};
     },
     carta: {
       n: 'Carta sin enviar', d: 'Guitarra, piano de fieltro y nudo en la garganta', bpm: 96, sw: 0.53, hop: 2, plain: 1, form: 'carta', sin: ['sub', 'break'], mac: { space: 0.7, punch: 0.25 },
-      tracks: [['kick', 'k:carta'], ['rhythm', 'k:carta'], ['loop', 'l:polvo'], ['bass', 'b:traste'], ['chords', 'b:cuarto'], ['chords', 'b:corouh', 'pad'], ['lead', 'b:fieltro'], ['vox', 'S:eb']],
+      tracks: [['kick', 'k:carta'], ['rhythm', 'k:carta'], ['bass', 'b:traste'], ['chords', 'b:cuarto'], ['chords', 'b:corouh', 'pad'], ['lead', 'b:fieltro'], ['vox', 'S:eb']],
       kick: ['X.....x.X.......X.....x.X...x...', 'X.......x.X.....X.......x.X.....', 'X..x....X.......X..x....X.....x.'],
       grooves: [{ s: '....X.......X...', h: 'x.x.x.x.x.x.x.x.' }, { s: '....X.......X..o', h: 'xoxoxoxoxoxoxoxo' }, { r: '....x.......x...', k: 'x.o.x.o.x.o.x.o.' }],
       bass: ['0-------0-----2-0-------0-----4-', '0-----0-0-------0-----0-0---2-3-', '0-----------2---0-----------4---'],
@@ -249,8 +249,8 @@ window.Y = window.Y || {};
       prog: [[0, 0, 0, 0], [0, 0, 8, 10], [0, 0, 1, 0], [0, 3, 8, 10]],
     },
     baile: {
-      n: 'Baile del morro', d: 'Funk brasileño: tambor, cencerro y grave roto', bpm: 130, sw: 0.5, sin: ['sub', 'colchon'], slide: 1, mac: { space: 0.25, punch: 0.9 },
-      tracks: [['kick', 'k:morro'], ['rhythm', 'k:morro'], ['bass', 'b:roto'], ['lead', 'b:cencerro'], ['chords', 'b:rave-m7'], ['vox', 'S:latina']],
+      n: 'Baile del morro', d: 'Funk brasileño: tambor y grave roto', bpm: 130, sw: 0.5, sin: ['sub', 'colchon'], slide: 1, mac: { space: 0.25, punch: 0.9 },
+      tracks: [['kick', 'k:morro'], ['rhythm', 'k:morro'], ['bass', 'b:roto'], ['lead', 'b:silbido'], ['chords', 'b:rave-m7'], ['vox', 'S:latina']],
       kick: ['X.......X.X.....', 'X.......X.X...x.', 'X...X...X...X...', 'X..x....X.X.....X..x....X.X..xX.'],
       grooves: [
         { s: '...X..X.....X...', p: '..o..o..o.o..o.o', k: 'x.x.x.x.x.x.x.x.' },
@@ -334,7 +334,7 @@ window.Y = window.Y || {};
     loop: { n: 'Bucle', d: 'Breaks, 909, house, percusión', rows: ['Suena'] },
     bass: { n: 'Bajo', d: 'SE-1 analógico, órgano, FM, ácido', rows: ['Raíz', 'Tercera', 'Quinta', 'Séptima', 'Octava'] },
     chords: { n: 'Acordes', d: 'Rhodes, Wurlitzer, piano, órgano, stabs', rows: ['Acorde'] },
-    lead: { n: 'Melodía', d: 'Vibráfono, flauta, saxo, campanas', rows: 10 },
+    lead: { n: 'Melodía', d: 'Flauta, saxo, trompeta, violín', rows: 10 },
     vox: { n: 'Voz', d: 'Cantantes de verdad, góspel, consignas', rows: 7 },
   };
   const KINDS = Object.keys(INFO), DRUM = { kick: 1, rhythm: 1 };
@@ -461,6 +461,9 @@ window.Y = window.Y || {};
   // Remixes: la canción de verdad manda; primero se oye de lejos, luego la voz con ritmo nuevo, y el estribillo en el drop
   const RB = 'bombo bateria bajo percu voz'; FORM.remix = [['intro', 8, 'bombo bateria percu textura original', 1], ['groove', 8, RB + ' break'], ['groove', 8, RB + ' break sub acordes', 1], ['break', 8, 'voz original colchon textura'], ['subida', 4, 'bateria voz original arpegio', 2], ['drop', 8, 'bombo bateria bajo sub percu break acordes arpegio voz original melodia'], ['drop', 8, 'bombo bateria bajo sub percu break acordes arpegio colchon voz original melodia', 1],
     ['groove', 8, RB + ' break sub acordes', 1], ['break', 8, 'voz original colchon textura'], ['subida', 4, 'bateria voz original arpegio', 2], ['drop', 8, 'bombo bateria bajo sub percu break acordes arpegio voz original melodia'], ['drop', 8, 'bombo bateria bajo sub percu break acordes arpegio colchon voz original melodia'], ['outro', 8, 'bombo bateria percu bajo textura original']];
+  // Cuando la canción enseña el estribillo enseguida, el remix también: voz sola, subida y adentro
+  FORM.remixya = [['intro', 4, 'voz original', 2], ['drop', 8, RB + ' sub break acordes arpegio original'], ['groove', 8, RB + ' break sub acordes', 1], ['break', 8, 'voz original colchon'], ['subida', 4, 'bateria voz original arpegio', 2], ['drop', 8, RB + ' sub break acordes arpegio original'], ['drop', 8, RB + ' sub break acordes colchon original', 1],
+    ['groove', 8, 'bombo bateria bajo percu voz', 1], ['break', 4, 'voz original colchon', 2], ['drop', 8, RB + ' sub break acordes arpegio original'], ['drop', 8, RB + ' sub break acordes colchon original'], ['outro', 8, 'bombo bateria percu bajo original']];
   // Para un vídeo: el estribillo entra ya, y en un minuto está todo dicho
   FORM.edit = [['intro', 2, 'voz original textura', 2], ['drop', 8, 'bombo bateria bajo sub percu break acordes arpegio voz original'], ['drop', 8, 'bombo bateria bajo sub percu break acordes arpegio colchon voz original melodia', 1], ['break', 4, 'voz original colchon textura', 2], ['drop', 8, 'bombo bateria bajo sub percu break acordes arpegio colchon voz original melodia'], ['outro', 2, 'bombo bateria bajo voz textura original']];
   FORM.remixcalle = [['intro', 4, 'original textura voz', 1], ['groove', 8, RB + ' break acordes'], ['groove', 8, RB + ' break acordes textura', 1], ['drop', 8, RB + ' sub break acordes colchon original', 1], ['groove', 8, RB + ' break acordes'], ['drop', 8, RB + ' sub break acordes colchon original', 1], ['break', 4, 'original voz colchon textura'], ['drop', 8, RB + ' sub break acordes colchon arpegio original'], ['outro', 4, 'bombo bateria original textura']];

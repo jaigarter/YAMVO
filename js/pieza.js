@@ -144,16 +144,65 @@ window.Y = window.Y || {};
   // Quién suena dónde y qué trozo de la canción se oye en cada sección
   const chordsAt = (p, at, k) => { const b = Math.max(0, Math.min(p.bars - 1, Math.floor(at * k))); return [0, 1, 2, 3].map(i => p.fours[b][0][Math.floor(i * k) % 4]); };
   function move(P, s, at) { const p = mem.get(P.rmx.id); s.at = at; if (p && P.rmx.good) s.ch = chordsAt(p, at, P.rmx.k); }
+  /* Estudiar la canción: dónde caen, dentro de dos compases, su bombo, su caja, sus platos, su bajo, sus acordes y las sílabas de quien canta.
+     «at» y «bars» van en compases del remix; k, cuántos pulsos de la canción caben en uno del remix. Cada lista tiene 32 pasos, de 0 a 1 */
+  function study(p, at, bars, k) {
+    const A = Math.max(0, Math.floor(pos(p, p.bar0 + at * 4 * k)) - 2000), Z = Math.min(p.n, Math.ceil(pos(p, p.bar0 + (at + bars) * 4 * k)) + 2000), cut = (s, ...f) => { const [l, r] = p.st[s], y = new Float32Array(Math.max(0, Z - A)); for (let i = 0; i < y.length; i++) y[i] = (l[A + i] + r[A + i]) * SC / 2; for (const [t, h] of f) dsp.biquad(y, SR, t, h); return y; };
+    const fold = x => {
+      const g = new Float32Array(32), e = (q, n) => { let v = 0, c = 0; for (let i = Math.max(0, q); i < Math.min(x.length, q + n); i += 2) { v += x[i] * x[i]; c++; } return c ? Math.sqrt(v / c) : 0; };
+      for (let b = 0; b < bars; b++) for (let s = 0; s < 16; s++) { const u = p.bar0 + (at + b) * 4 * k + s / 4 * k, q = Math.round(pos(p, u)) - A, w = Math.max(400, Math.round((pos(p, u + k / 4) - pos(p, u)) * 0.8)); g[(b % 2) * 16 + s] += Math.max(0, e(q - 250, w) - 0.8 * e(q - 250 - (w >> 1), w >> 1)); }
+      const m = Math.max(...g, 1e-9); return [...g].map(v => v / m);
+    };
+    return { K: fold(cut('d', ['lp', 120])), S: fold(cut('d', ['hp', 350], ['lp', 4500])), H: fold(cut('d', ['hp', 7500])), B: fold(cut('b', ['lp', 400])), M: fold(cut('m', ['hp', 180])), V: fold(cut('v', ['hp', 180])) };
+  }
+  const tile = v => Array.from({ length: 32 }, (_, i) => v[i % v.length] || 0), alike = (a, b) => { let c = 0, e = 1e-9, f = 1e-9; for (let i = 0; i < 32; i++) { c += a[i] * b[i]; e += a[i] ** 2; f += b[i] ** 2; } return c / Math.sqrt(e * f); }, hits = N => { const o = Array(32).fill(0); for (const n of N) o[n.s] = 1; return o; };
+  /* Un ritmo para esta canción y ninguna otra. El sitio pone el idioma (qué golpes son suyos); la canción, el acento: los golpes sueltos van donde ella empuja,
+     la percusión contesta donde la voz respira y el bajo pisa donde pisaba el suyo */
+  function beat(P, S, X, Y2) {
+    const T = r => P.tr[P.order.find(t => P.tr[t].role === r && P.tr[t].y)], gap = X.V.map((v, i) => 0.7 * (1 - v) * (i % 2 ? 0.8 : 1) + 0.5 * X.M[i]), mean = L => { const o = Array(32).fill(0); for (const x of L) tile(x).forEach((v, i) => (o[i] += v / L.length)); return o; };
+    const top = (score, n, ok = () => true) => { const out = []; for (const [i] of score.map((v, i) => [i, v]).sort((a, b) => b[1] - a[1])) if (out.length < n && score[i] > 0.12 && ok(i, out)) out.push(i); return out; };
+    const kick = T('bombo'), PK = S.kick.map(D.parseHits), pr = mean(PK), four = [0, 4, 8, 12, 16, 20, 24, 28].every(i => pr[i] > 0.8);
+    if (kick?.pat) {
+      const make = (x, more) => { const K = Array(32).fill(0); if (four) { for (let i = 0; i < 32; i += 4) K[i] = 1; for (const i of top(x.K.map((v, i) => (i % 4 && i % 16 > 5 && (more || i > 15) ? v + 0.4 * x.B[i] : 0)), more ? 3 : 1)) K[i] = 0.55; } else { const n = Math.round(PK.reduce((s, q) => s + tile(q).filter(Boolean).length, 0) / PK.length) + (more ? 1 : 0); K[0] = 1; for (const i of top(pr.map((v, i) => 0.6 * v + 0.55 * x.K[i] + 0.15 * x.B[i] - (i % 2 ? 0.12 : 0)), n - 1, (i, o) => i && ![...o, 0].some(j => Math.abs(j - i) < 2))) K[i] = Math.min(1, 0.7 + 0.3 * x.K[i]); } return K; };
+      delete kick.mt; kick.pat = { K: make(X) }; kick.b = { pat: { K: make(Y2, true) } };
+    }
+    const dr = T('bateria'); if (dr?.pat) {
+      const G = D.pick(S.grooves), rows = [...new Set(S.grooves.flatMap(g => Object.keys(g)))].filter(r => G[r] || Math.random() < 0.35), make = (x, more) => { const g2 = x.V.map((v, i) => 0.7 * (1 - v) + 0.5 * x.M[i]), pat = {}; for (const r of rows) {
+        const L = S.grooves.filter(g => g[r]).map(g => D.parseHits(g[r])), q = mean(L), n = tile(D.pick(L)).filter(Boolean).length, src = /[cs]/.test(r) ? x.S : /[ohk]/.test(r) ? x.H : g2, main = q.map(v => v > 0.75), v = Array(32).fill(0); q.forEach((a, i) => { if (main[i]) v[i] = a; });
+        const w = /[ohkcs]/.test(r) ? 0.45 : 0.8; for (const i of top(q.map((a, i) => (main[i] ? 0 : a * 0.8 + w * src[i] - (/[cs]/.test(r) && !a ? 0.35 : !a ? 0.15 : 0))), Math.max(0, n - main.filter(Boolean).length) + (more && /[srpq]/.test(r) ? 1 : 0))) v[i] = Math.min(0.9, 0.3 + 0.3 * q[i] + 0.35 * src[i]);
+        if (v.some(Boolean)) pat[r] = v; } return pat; };
+      delete dr.mt; dr.pat = make(X); dr.b = { pat: make(Y2, true) };
+    }
+    if (X.solo) return gap; // de tu gusto se aprende el pulso; las notas las pone el productor
+    const ba = T('bajo'); if (ba?.notes && !ba.like) {
+      const K = kick?.pat?.K || [], C = S.bass.map(D.parseNotes), make = x => { const base = C.map(n => [alike(hits(n), x.B) + Math.random() * 0.12, n]).sort((a, b) => b[0] - a[0])[0][1], N = base.filter(n => n.s === 0 || x.B[n.s] > 0.08 || n.s % 8 === 0).map(n => ({ ...n }));
+        for (const i of top(x.B.map((v, i) => (v > 0.45 && !N.some(n => Math.abs(n.s - i) < 2) ? v - (K[i] ? 0.25 : 0) : 0)), 3)) { const a = [...N].reverse().find(n => n.s < i) || N[0]; N.push({ s: i, l: 1, r: a?.r || 0 }); } N.sort((a, b) => a.s - b.s); return N.map((n, i) => ({ ...n, l: Math.max(1, Math.min(n.l, (N[i + 1]?.s ?? 32) - n.s)) })); };
+      ba.notes = make(X); ba.b = { notes: make(Y2) }; if (S.slide) { D.slides(ba.notes); D.slides(ba.b.notes); }
+    }
+    const ac = T('acordes'); if (ac?.notes && ac.k === 'chords') { const make = x => { const C = S.chords.map(D.parseNotes).map(n => [n.reduce((s, z) => s - x.V[z.s] + 0.6 * x.M[z.s], 0) / n.length + Math.random() * 0.1, n]).sort((a, b) => b[0] - a[0])[0][1], N = C.filter(z => z.s === 0 || x.V[z.s] < 0.75); return N.length > 1 ? N : C; }; ac.notes = make(X); ac.b = { notes: make(Y2) }; }
+    return gap;
+  }
+  // El gancho del remix sale de su propia voz: las dos sílabas con más ataque del estribillo, tocadas en los huecos
+  function chop(p, at, k, gap) {
+    const on = []; for (let b = 0; b < 8; b++) { const s = study(p, at + b, 1, k).V, u = q => Math.round(pos(p, p.bar0 + (at + b) * 4 * k + q / 4 * k)), e = q => { let v = 0; for (let i = u(q); i < u(q + 2); i += 4) v += (p.st.v[0][i] * SC) ** 2; return Math.sqrt(v); }; for (let i = 0; i < 14; i++) if (s[i] > 0.5) on.push({ b, f: i, w: s[i] * e(i) }); } on.sort((a, b) => b.w - a.w); if (on.length < 2) return null;
+    const A = on[0], B = on.find(x => x.b !== A.b || Math.abs(x.f - A.f) > 3) || on[1], S = gap.map((v, i) => [v + (i % 4 === 2 ? 0.25 : i % 4 === 3 ? 0.18 : i % 8 === 0 ? 0.2 : 0) + Math.random() * 0.2, i]).sort((a, b) => b[0] - a[0]), pick = []; for (const [, i] of S) if (pick.length < 5 && i < 16 && !pick.some(j => Math.abs(i - j) < 2)) pick.push(i); pick.sort((a, b) => a - b);
+    const L = [...pick, ...pick.map((i, j) => (j === pick.length - 1 ? Math.min(30, i + 14) : i + 16))].filter((v, i, a) => !i || v > a[i - 1]); return L.map((s, i) => { const c = i % pick.length === pick.length - 2 || i === L.length - 1 ? B : A; return { s, b: c.b, f: c.f, l: Math.max(1, Math.min(3, (L[i + 1] ?? 32) - s)) }; });
+  }
   function remix(P, p, style, o = {}) {
-    const S = D.SCENES[style], T = o.bpm || (base => Math.round(Math.max(base * 0.955, Math.min(base * 1.045, p.bpm / ratio(p, base)))))(S.bpm), k = ratio(p, T), L = p.bars / k, src = b => b / k, H = src(p.hook), W = src(p.verse), good = (p.fours[p.hook]?.[1] + p.fours[p.verse]?.[1]) / 2 > 0.95, bare = good ? [] : ['acordes', 'colchon', 'arpegio'];
-    Y.producer.build(P, { a: style, b: style, bpm: T, key: (p.key + (o.tono || 0) + 12) % 12, chords: good ? p.four : [0, 0, 0, 0], sin: ['voz', 'coros', 'melodia', 'contra', ...bare], auto: true, form: o.corto ? 'edit' : 'remix', name: o.name || `${p.name} (${o.corto ? 'edit' : 'remix'} ${S.n.split(',')[0]})`.slice(0, 60) });
-    P.rmx = { id: p.id, name: p.name, k, good }; const form = P.song, put = (r, s) => { const t = D.add(P, 'loop', `p:${p.id}:${s}`); P.order.splice(P.order.indexOf(t), 1); P.order.unshift(t); Object.assign(P.tr[t], { role: r, vol: r === 'voz' ? 0.86 : 0.6, pan: 0, space: r === 'voz' ? 0.32 : 0.12, hp: r === 'voz' ? 0 : 160, lock: true, ...(r === 'voz' && !P.hop ? { tart: 1 } : {}) }); return t; };
-    const m = put('original', 'm'), v = p.sung ? put('voz', 'v') : null, sing = b => { let s = 0, n = 0; for (let i = Math.floor(b * k); i < Math.min(p.bars, (b + 8) * k); i++) { s += p.act.v[i]; n++; } return n ? s / n : 0; }; let g = 0, d = 0;
-    form.forEach((s, i) => {
-      let at = H; if (s.t === 'groove') { at = W + 8 * (g++ % 2); if (at + s.bars > L || (v && sing(at) < 0.25)) at = W; } else if (s.t === 'drop') { if (form[i - 1]?.t !== 'drop') d = 0; at = H + 8 * d++; if (at + s.bars > L || (v && sing(at) < 0.4)) at = H; } else if (s.t === 'subida' || (o.corto && s.t === 'intro')) at = o.corto ? H : H + 4; if (o.corto && s.t === 'outro') at = H; if (at + s.bars > L) at = Math.max(0, Math.min(at, Math.floor(L - s.bars))); move(P, s, at);
-      const on = (t, x) => { if (t) s.on[t] = !!x; }; on(v, o.corto || !/intro|outro/.test(s.t) || (P.hop && s.t === 'intro')); on(m, !good || !v ? s.t !== 'subida' : /intro|break|subida|outro/.test(s.t) || (P.hop && s.t === 'drop'));
+    const S = D.SCENES[style], T = o.bpm || (base => Math.round(Math.max(base * 0.955, Math.min(base * 1.045, p.bpm / ratio(p, base)))))(S.bpm), k = ratio(p, T), L = p.bars / k, src = b => b / k, H = src(p.hook), W = src(p.verse);
+    // ¿Me fío de los acordes que he oído? Si los compases sueltos no dicen lo mismo que la vuelta de cuatro, mejor los suyos: su armonía y su bajo, con batería nueva
+    const F = p.fours[p.hook]?.[0] || [0, 0, 0, 0], N = Math.min(8, p.bars - p.hook), agree = N > 0 ? Array.from({ length: N }, (_, i) => p.ch[p.hook + i] === F[i % 4]).filter(Boolean).length / N : 0, good = (p.fours[p.hook]?.[1] + p.fours[p.verse]?.[1]) / 2 > 0.95 && agree >= 0.7, bare = good ? [] : ['acordes', 'colchon', 'arpegio', 'bajo', 'sub'];
+    const form = o.corto ? 'edit' : p.sung && !S.hop && p.hook < p.bars * 0.3 ? 'remixya' : 'remix';
+    Y.producer.build(P, { a: style, b: style, bpm: T, key: (p.key + (o.tono || 0) + 12) % 12, chords: good ? p.four : [0, 0, 0, 0], sin: ['voz', 'coros', 'melodia', 'contra', ...bare], auto: true, form, name: o.name || `${p.name} (${o.corto ? 'edit' : 'remix'} ${S.n.split(',')[0]})`.slice(0, 60) });
+    const fit = (a, n) => Math.max(0, Math.min(a, Math.floor(L - n))), X = study(p, fit(H, 8), Math.min(8, Math.floor(L)), k), X2 = study(p, fit(W, 8), Math.min(8, Math.floor(L)), k), gap = beat(P, S, X, X2);
+    P.rmx = { id: p.id, name: p.name, k, good }; const song = P.song, put = (r, s, more) => { const t = D.add(P, 'loop', `p:${p.id}:${s}`); P.order.splice(P.order.indexOf(t), 1); P.order.unshift(t); Object.assign(P.tr[t], { role: r, vol: { voz: 0.86, bajo: 0.9, coros: 0.7 }[r] || 0.6, pan: 0, space: { voz: 0.32, bajo: 0, coros: 0.5 }[r] ?? 0.12, hp: { voz: 0, bajo: 0, coros: 220 }[r] ?? 160, lock: true, ...more }); return t; };
+    const m = put('original', 'm'), low = good ? null : put('bajo', 'b'), bits = p.sung && !o.corto && chop(p, fit(H, 8), k, gap), cut = bits ? put('coros', 'v', { trozos: bits }) : null, v = p.sung ? put('voz', 'v', P.hop ? {} : { tart: 1 }) : null, sing = b => { let s = 0, n = 0; for (let i = Math.floor(b * k); i < Math.min(p.bars, (b + 8) * k); i++) { s += p.act.v[i]; n++; } return n ? s / n : 0; }; let g = 0, d = 0;
+    song.forEach((s, i) => {
+      let at = H; const again = cut && s.t === 'drop' && song[i - 1]?.t === 'drop'; // el segundo drop de cada pareja lo canta su voz troceada
+      if (s.t === 'groove') { at = W + 8 * (g++ % 2); if (at + s.bars > L || (v && sing(at) < 0.25)) at = W; } else if (s.t === 'drop' && !again) { if (song[i - 1]?.t !== 'drop') d = 0; at = H + 8 * d++; if (at + s.bars > L || (v && sing(at) < 0.4)) at = H; } else if (s.t === 'subida' || (o.corto && s.t === 'intro')) at = o.corto ? H : H + 4; if (o.corto && s.t === 'outro') at = H; if (at + s.bars > L) at = fit(at, s.bars); move(P, s, at);
+      const on = (t, x) => { if (t) s.on[t] = !!x; }; on(cut, again); on(v, !again && (o.corto || !/intro|outro/.test(s.t) || (form === 'remixya' && s.t === 'intro') || (P.hop && s.t === 'intro'))); on(m, !good || !v ? s.t !== 'subida' : /intro|break|subida|outro/.test(s.t) || (P.hop && s.t === 'drop')); on(low, /groove|drop|outro/.test(s.t));
     });
-    return P;
+    Y.producer.turns(P); return P;
   }
   // La canción entera otra vez, más rápida o más lenta, como circula por TikTok
   // corto: solo desde el estribillo, dieciséis compases y un fundido
@@ -167,5 +216,5 @@ window.Y = window.Y || {};
   }
   const stem = (p, ks) => { const o = [0, 1].map(() => new Float32Array(p.n)); for (const k of ks) for (let c = 0; c < 2; c++) { const x = p.st[k][c]; for (let i = 0; i < p.n; i++) o[c][i] += x[i] * SC; } let pk = 0; for (const c of o) for (const v of c) pk = Math.max(pk, Math.abs(v)); if (pk > 0.98) for (const c of o) for (let i = 0; i < c.length; i++) c[i] *= 0.98 / pk; return o; };
 
-  Y.pieza = { move, split, analyse, make, get, cook, bar, remix, speed, stem, ratio, NAME, KIND, X, mem, setDisk: d => (disk = d), name: id => { const [, a, s] = id.split(':'), p = mem.get(a); return `${NAME[s]}${p ? ' de ' + p.name : ''}`; } };
+  Y.pieza = { study, beat, move, split, analyse, make, get, cook, bar, remix, speed, stem, ratio, NAME, KIND, X, mem, setDisk: d => (disk = d), name: id => { const [, a, s] = id.split(':'), p = mem.get(a); return `${NAME[s]}${p ? ' de ' + p.name : ''}`; } };
 }

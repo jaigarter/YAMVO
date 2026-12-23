@@ -156,7 +156,7 @@
     edit(() => {
       if (d.ty) P.auto ? (S[sel] = D.section(P, d.ty, S[sel].bars)) : (S[sel].t = d.ty); if (d.bars) S[sel].bars = +d.bars; if ('dup' in d) S.splice(++sel, 0, JSON.parse(JSON.stringify(S[sel - 1]))); if ('del' in d) S.splice(sel, 1);
       if (d.mv) { const j = sel + +d.mv; if (S[j]) { [S[sel], S[j]] = [S[j], S[sel]]; sel = j; } }
-      if ('club' in d) { P.song = D.song(P, total() > 130 ? 'corta' : 'club'); sel = P.song.findIndex(s => s.t === 'drop'); }
+      if ('club' in d) { P.song = D.song(P, total() > 130 ? 'corta' : 'club'); PR.turns(P); sel = P.song.findIndex(s => s.t === 'drop'); }
       sel = Math.min(sel, P.song.length - 1); point(); fit();
     });
     'del' in d || 'club' in d ? ($('pop').hidden = true) : popover();
@@ -408,12 +408,14 @@
   async function spLook(q, name) {
     spC?.abort(); const c = (spC = new AbortController()); spV = q; spL = []; spOn = -1; spShow('main'); spList(); dS.classList.add('wait'); $('sp-m').textContent = name ? `Busco «${name}»…` : 'Miro tu Spotify…';
     try { if (!mcp) throw Object.assign(new Error(), { code: window.claude?.use ? 'server_not_connected' : 'x' }); const L = await SP.find(mcp, q, c.signal); if (c !== spC) return; spL = L; $('sp-m').textContent = L.length ? (L.length > 17 ? 'Spotify me da veinte cada vez. Si falta alguna, búscala.' : '') : q === 'ahora' ? 'Ahora mismo no suena nada en tu Spotify.' : 'No ha salido nada. Prueba con otras palabras.'; if (L.length === 1) spOn = 0; }
-    catch (x) { if (c !== spC || x?.code === 'cancelled') return; $('sp-m').textContent = window.claude?.use ? SP.why(x) : 'Esto solo funciona dentro de claude.ai, con tu Spotify conectado.'; }
+    catch (x) { if (c !== spC || x?.code === 'cancelled') return; $('sp-pg').open = true; $('sp-m').textContent = window.claude?.use ? SP.why(x) : 'Esto solo funciona dentro de claude.ai, con tu Spotify conectado.'; }
     dS.classList.remove('wait'); spList();
   }
   const spOpen = () => { dU.open && dU.close(); spShow('main'); if (!dS.open) dS.showModal(); if (!spL.length) spLook('gustan'); };
   $('go-spo').onclick = spOpen; $('gu-sp').onclick = spOpen; q('.close', dS).onclick = () => dS.close(); dS.addEventListener('click', e => e.target === dS && dS.close()); dS.addEventListener('close', () => { spC?.abort(); dS.classList.remove('wait'); });
   $('sp-v').onclick = e => { const v = e.target.closest('[data-sv]')?.dataset.sv; if (v) spLook(v); }; $('sp-q').onsubmit = e => { e.preventDefault(); const t = $('sp-i').value.trim(); if (t) spLook(t, t); };
+  let spH = ''; $('sp-ta').addEventListener('paste', e => { spH = e.clipboardData?.getData('text/html') || ''; }); $('sp-ta').addEventListener('input', e => { if (!/paste/i.test(e.inputType || '')) spH = ''; });
+  $('sp-pb').onclick = () => { const L = SP.paste($('sp-ta').value, spH); if (!L.length) { $('sp-m').textContent = 'No he encontrado canciones ahí. Prueba con una por línea: título - artista.'; return; } spC?.abort(); dS.classList.remove('wait'); spV = ''; spL = L; spOn = -1; $('sp-m').textContent = `${L.length} ${L.length === 1 ? 'canción' : 'canciones'} de tu lista. Toca una.`; $('sp-pg').open = false; spList(); $('sp-t').focus(); };
   $('sp-l').onclick = async e => {
     const i = e.target.closest('[data-si]')?.dataset.si, a = e.target.closest('[data-sa]')?.dataset.sa; if (i != null) { spOn = +i === spOn ? -1 : +i; spList(); return q(`[data-si="${i}"]`, dS)?.focus(); } if (!a) return; const x = spL[spOn];
     if (a === 'lista') return spLook(`las canciones de mi playlist "${x.name}"`, x.name);
@@ -681,7 +683,7 @@
     try { for (const st of S) { $('pz-m').textContent = `Remix ${n + 1} de 3: ${D.SCENES[st].n}`; $('pz-b').value = n / 3; await new Promise(r => setTimeout(r, 40)); const N = D.create('vacio', { name: p.name }); Z.remix(N, p, st, zo); N.name = freeName(N.name, songs()); await LB.ensure(N); if (c.signal.aborted) break; const M = await PR.listen(N, x => ($('pz-b').value = (n + x) / 3)); if (c.signal.aborted) break; PR.mix(N, M); await X.tune(N); N.ts = Date.now(); keep(N); n++; } } catch { /* se queda con los que hayan salido */ }
     zCtl = null; home(); if (!n) { pzV('one'); return zSay(c.signal.aborted ? '' : 'No me ha salido ninguno. Prueba otra vez.'); } dP.close(); toast(`${n} ${n === 1 ? 'remix nuevo' : 'remixes nuevos'} en Tus canciones.`); $('songs').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'center' });
   };
-  $('pz-go').onclick = async () => { hush(); const p = pz, st = zst; dP.close(); await open(D.create('vacio', { name: p.name }), $('go-rmx'), true); produce(N => { Z.remix(N, p, st, zo); N.name = freeName(N.name, songs()); return { t: N.name, w: `La canción iba a ${Math.round(p.bpm)} BPM y ahora va a ${N.bpm}. ${N.rmx.good ? 'El tema nuevo sigue sus acordes. ' : 'Sus acordes no estaban claros, así que mando yo solo en el ritmo y el bajo. '}Toca «${NMof(N, 'voz') || 'Canción original'}» para elegir qué trozo suena en cada sección.` }; }); };
+  $('pz-go').onclick = async () => { hush(); const p = pz, st = zst; dP.close(); await open(D.create('vacio', { name: p.name }), $('go-rmx'), true); produce(N => { Z.remix(N, p, st, zo); N.name = freeName(N.name, songs()); return { t: N.name, w: `El ritmo sale de esta canción: los golpes van donde ella empuja. Iba a ${Math.round(p.bpm)} BPM y ahora va a ${N.bpm}. ${N.rmx.good ? 'El tema nuevo sigue sus acordes. ' : 'Sus acordes no estaban claros, así que dejo su armonía y su bajo de verdad y le hago la batería nueva. '}Toca «${NMof(N, 'voz') || 'Canción original'}» para elegir qué trozo suena en cada sección.` }; }); };
   const NMof = (N, r) => (N.order.some(t => N.tr[t].role === r) ? D.ROLE[r] : '');
 
   { const old = store.get('cur'), all = store.get('songs') || {}; if (old?.tr && old.ts && !all[old.id]) { all[old.id] = old; store.set('songs', all); } }

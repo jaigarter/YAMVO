@@ -5,25 +5,25 @@ window.Y = window.Y || {};
   const D = Y.data, pick = D.pick, rnd = Math.random, ROLES = Object.keys(D.ROLE).filter(r => r !== 'original'), KIND = { original: 'loop', bombo: 'kick', bateria: 'rhythm', break: 'loop', percu: 'loop', textura: 'loop', bajo: 'bass', sub: 'bass', acordes: 'chords', colchon: 'chords', arpegio: 'chords', melodia: 'lead', contra: 'lead', voz: 'vox', coros: 'vox' };
   // Con qué viste cada sitio las capas que su escena no trae
   const PAL = {
-    jersey: 'break l:hq-1 percu l:pandereta colchon b:barrasluz arpegio b:cristal contra b:saxo coros S:grito voz S:fs melodia b:vibra',
-    azotea: 'break l:br-trapecio percu l:pm-3 colchon b:coro arpegio b:kalimba contra b:vibra voz S:ab coros S:latina melodia b:flauta',
-    chicago: 'break l:t9-3 percu l:latas colchon b:coro melodia b:pitido8 arpegio b:pluck contra b:campana voz S:rebelde coros S:grito',
-    detroit: 'break l:t9-5 percu l:pm-4 colchon b:solina arpegio b:pluck contra b:flauta voz S:ea coros S:susurro melodia b:campana',
-    rimini: 'break l:hq-3 percu l:shaker colchon b:alba arpegio b:arpa contra b:vibra voz S:es coros S:latina melodia b:saxolargo',
-    pirata: 'break l:br-azulejo percu l:dosporcuatro colchon b:juno arpegio b:cristal contra b:campana voz S:f coros S:grito2 melodia b:pluck',
-    sheffield: 'break l:t9-4 percu l:madera colchon b:coro voz S:discurso coros S:grito contra b:campana arpegio b:pluck melodia b:pitido8',
-    niebla: 'break l:br-trapecio percu l:pm-13 colchon b:tubos contra b:flauta arpegio b:marimba voz S:norfolk coros S:susurro melodia b:kalimba',
-    domingo: 'break l:br-patio percu l:bongos colchon b:solina arpegio b:pluck contra b:cristal voz S:e coros S:grito2 melodia b:saxo',
-    filtro: 'break l:hq-5 percu l:pandereta colchon b:solina arpegio b:arpa contra b:saxo voz S:ab coros S:grito melodia b:cristal',
+    jersey: 'break l:hq-1 percu l:pandereta colchon b:barrasluz arpegio b:muteada contra b:trompatap coros S:grito voz S:fs melodia b:saxo',
+    azotea: 'break l:br-trapecio percu l:pm-3 colchon b:coro arpegio b:muteada contra b:alto voz S:ab coros S:latina melodia b:flauta',
+    chicago: 'break l:t9-3 percu l:latas colchon b:coro melodia b:pitido8 arpegio b:pluck contra b:staccato voz S:rebelde coros S:grito',
+    detroit: 'break l:t9-5 percu l:pm-4 colchon b:solina arpegio b:pluck contra b:flauta voz S:ea coros S:susurro melodia b:silbido',
+    rimini: 'break l:hq-3 percu l:shaker colchon b:alba arpegio b:arpa contra b:violin voz S:es coros S:latina melodia b:saxolargo',
+    pirata: 'break l:br-azulejo percu l:dosporcuatro colchon b:juno arpegio b:clavi contra b:pizzicato voz S:f coros S:grito2 melodia b:pluck',
+    sheffield: 'break l:t9-4 percu l:madera colchon b:coro voz S:discurso coros S:grito contra b:staccato arpegio b:pluck melodia b:pitido8',
+    niebla: 'break l:br-trapecio percu l:pm-13 colchon b:tubos contra b:flauta arpegio b:pluck voz S:norfolk coros S:susurro melodia b:sordina',
+    domingo: 'break l:br-patio percu l:bongos colchon b:solina arpegio b:pluck contra b:flauta voz S:e coros S:grito2 melodia b:saxo',
+    filtro: 'break l:hq-5 percu l:pandereta colchon b:solina arpegio b:arpa contra b:saxo voz S:ab coros S:grito melodia b:muteada',
     escalera: 'break l:jaz-3 percu l:rtro-4 colchon b:chelos arpegio b:pizzicato contra b:sordina voz S:rebelde coros S:grito melodia b:vertical',
-    tienda: 'break l:jaz-1 percu l:bongos colchon b:orquesta arpegio b:vibra contra b:trompeta voz S:grito coros S:grito2 melodia b:sordina',
+    tienda: 'break l:jaz-1 percu l:bongos colchon b:orquesta arpegio b:cuarto contra b:trompeta voz S:grito coros S:grito2 melodia b:sordina',
     mascara: 'break l:rtro-2 percu l:pandereta colchon b:orquesta arpegio b:arpa contra b:clarinete voz S:discurso coros S:grito2 melodia b:travesera',
     parque: 'break l:rtro-7 percu l:latas colchon b:juno arpegio b:pluck contra b:trombon voz S:grito2 coros S:grito melodia b:trompeta',
-    bloque: 'break l:tr8-7 percu l:madera colchon b:coroah arpegio b:staccato contra b:violin voz S:eg coros S:rebelde melodia b:campana',
-    buhardilla: 'break l:jaz-5 percu l:madrugada colchon b:violas arpegio b:vibra contra b:fliscorno voz S:discurso coros S:ea melodia b:alto',
-    carta: 'percu l:shaker colchon b:corouh arpegio b:glock contra b:violin voz S:eb coros S:ec melodia b:fieltro',
+    bloque: 'break l:tr8-7 percu l:madera colchon b:coroah arpegio b:pizzicato contra b:staccato voz S:eg coros S:rebelde melodia b:violin',
+    buhardilla: 'break l:jaz-5 percu l:madrugada colchon b:violas arpegio b:cuarto contra b:fliscorno voz S:discurso coros S:ea melodia b:alto',
+    carta: 'percu l:shaker colchon b:corouh arpegio b:arpa contra b:violin voz S:eb coros S:ec melodia b:fieltro',
     fundicion: 'break l:te-5 percu l:latas colchon b:solina arpegio b:pluck contra b:silbido voz S:e coros S:grito melodia b:hoover',
-    baile: 'break l:smb-3 percu l:tumbao arpegio b:balafon contra b:travesera voz S:latina coros S:grito2 melodia b:cencerro',
+    baile: 'break l:smb-3 percu l:tumbao arpegio b:muteada contra b:travesera voz S:latina coros S:grito2 melodia b:silbido',
   };
   for (const k in PAL) { const a = PAL[k].split(' '), o = {}; for (let i = 0; i < a.length; i += 2) o[a[i]] = a[i + 1]; for (const [kind, snd, src] of D.SCENES[k].tracks) { const r = { kick: 'bombo', rhythm: 'bateria', bass: 'bajo', chords: src === 'pad' ? 'colchon' : 'acordes', lead: 'melodia', vox: 'voz' }[kind]; if (r && !(r === 'acordes' && o.acordes)) o[r] = snd; } o.acordes ||= 'b:steinway'; o.textura = 'l:polvo'; PAL[k] = o; }
   const LOW = /subsuelo|pitido$|se35|filtrado|ocho|retumbo|roto/; // bajos que ya son casi todo grave: la segunda capa va por arriba
@@ -31,7 +31,7 @@ window.Y = window.Y || {};
   // Sitio de cada capa en la mezcla: volumen, panorama, por dónde se corta y cuánto eco lleva
   const MIX = {
     bombo: { vol: 0.8, pan: 0 }, bateria: { vol: 0.76, pan: 0 }, break: { vol: 0.52, pan: 0.1, hp: 240 }, percu: { vol: 0.46, pan: -0.3, hp: 260 }, textura: { vol: 0.42, pan: 0.2, hp: 420 },
-    bajo: { vol: 1, pan: 0 }, sub: { vol: 0.8, pan: 0, tone: 0.2 }, acordes: { vol: 0.7, pan: 0.12, hp: 190, space: 0.3 }, colchon: { vol: 0.42, pan: -0.08, hp: 280, space: 0.5 }, arpegio: { vol: 0.55, pan: 0.42, hp: 340, space: 0.45, tone: 0.75 },
+    bajo: { vol: 1, pan: 0 }, sub: { vol: 0.8, pan: 0, tone: 0.2 }, acordes: { vol: 0.7, pan: 0.12, hp: 190, space: 0.3 }, colchon: { vol: 0.42, pan: -0.08, hp: 280, space: 0.5, tone: 0.72 }, arpegio: { vol: 0.55, pan: 0.42, hp: 340, space: 0.45, tone: 0.75 },
     melodia: { vol: 0.68, pan: -0.14, space: 0.45 }, contra: { vol: 0.46, pan: -0.42, hp: 300, space: 0.6 }, original: { vol: 0.6, pan: 0, hp: 160, space: 0.12 }, voz: { vol: 0.86, pan: 0, space: 0.4 }, coros: { vol: 0.66, pan: 0.36, hp: 320, space: 0.6 },
   };
 
@@ -122,6 +122,7 @@ window.Y = window.Y || {};
     return !free && Y.lib.suits(S[0][1], P) < 0.7 ? null : S[0][1];
   }
   // Otro sonido que haga lo mismo: de la misma familia, y si es un bucle, de un tempo parecido. Solo grabaciones que se puedan publicar
+  const BELL = /^b:(campana|glock|cristal|tubulares|chimes|cencerro|xilofono|balafon|marimba|mbira|kalimba)$/; // de lata si nadie las pide
   const OLD = /^S:(fisk|norfolk|south|dinw)/, fam = (id, k) => Y.lib.catalog(k).find(g => g.items.some(x => x[0] === id))?.items;
   function vari(P, r, snd) {
     const k = KIND[r]; if (r === 'break' || r === 'percu') {
@@ -130,7 +131,7 @@ window.Y = window.Y || {};
     }
     if (/colchon|arpegio|melodia|contra/.test(r) && rnd() < 0.4) { const id = sample(P, r); if (id) return id; }
     if (/^[vt]:/.test(snd)) return snd; if (snd.startsWith('S:')) { const g = Y.lib.catalog('vox').find(g => g.items.some(x => x[0] === snd)); return Y.gusto.choose((OLD.test(snd) ? Y.lib.catalog('vox').find(x => x.n === 'Cantantes') : g).items.filter(x => !OLD.test(x[0])))[0]; }
-    if (!snd.startsWith('b:')) return snd; const L = (fam(snd, k) || []).filter(x => x[0] !== snd); if (r === 'acordes' && /-(m9|m7|m11|maj7|sus)$/.test(snd)) return pick(L.filter(x => x[0].endsWith(snd.match(/-\w+$/)[0])).concat([[snd]]))[0]; return L.length ? Y.gusto.choose(L)[0] : snd;
+    if (!snd.startsWith('b:')) return snd; const L = (fam(snd, k) || []).filter(x => x[0] !== snd && !BELL.test(x[0])); if (r === 'acordes' && /-(m9|m7|m11|maj7|sus)$/.test(snd)) return pick(L.filter(x => x[0].endsWith(snd.match(/-\w+$/)[0])).concat([[snd]]))[0]; return L.length ? Y.gusto.choose(L)[0] : snd;
   }
   // '?Piano' = «el que mejor vaya de esa carpeta»
   const CAT = ['Piano', 'Rhodes', 'Órgano', 'Guitarra', 'Discos'], find = (P, r, snd, free) => (snd?.[0] === '?' ? sample(P, r, { free, cat: new RegExp('^' + snd.slice(1)) }) || PAL[sceneOf(P.style)][r] : snd);
@@ -150,11 +151,23 @@ window.Y = window.Y || {};
     for (const t of P.order) { const T = P.tr[t]; T.role = D.roleOf(P, t); }
     const rhythm = /bombo|bateria|break|percu|bajo|sub/, have = new Set(P.order.map(t => P.tr[t].role)), made = [];
     for (const r of ['bombo', 'bateria', 'bajo', 'sub', 'voz', 'melodia', 'acordes', 'colchon', 'arpegio', 'contra', 'coros', 'break', 'percu', 'textura']) {
-      if (have.has(r) || o.sin?.includes(r) || (A.sin?.includes(r) && !o.snd?.[r]) || P.order.length >= 24 || (r === 'sub' && P.order.some(t => P.tr[t].k === 'loop' && P.tr[t].role === 'bajo'))) continue; const from = rhythm.test(r) ? a : b; let snd = o.snd?.[r] || PAL[from][r]; if (!o.snd?.[r] && r !== 'textura' && r !== 'sub' && rnd() < (o.vary ? (/bombo|bateria/.test(r) ? 0.3 : 0.7) : empty && /break|percu|arpegio|contra|coros/.test(r) ? 0.4 : 0)) snd = vari(P, r, snd); if (o.vary && OLD.test(snd)) snd = vari(P, r, snd); made.push(addRole(P, r, snd, D.SCENES[from]));
+      if (have.has(r) || (r === 'textura' && !o.snd?.textura) /* el ruido de vinilo, solo si se pide */ || o.sin?.includes(r) || (A.sin?.includes(r) && !o.snd?.[r]) || P.order.length >= 24 || (r === 'sub' && P.order.some(t => P.tr[t].k === 'loop' && P.tr[t].role === 'bajo'))) continue; const from = rhythm.test(r) ? a : b; let snd = o.snd?.[r] || PAL[from][r]; if (!o.snd?.[r] && r !== 'textura' && r !== 'sub' && rnd() < (o.vary ? (/bombo|bateria/.test(r) ? 0.3 : 0.7) : empty && /break|percu|arpegio|contra|coros/.test(r) ? 0.4 : 0)) snd = vari(P, r, snd); if (o.vary && OLD.test(snd)) snd = vari(P, r, snd); made.push(addRole(P, r, snd, D.SCENES[from]));
     }
     for (const t of P.order) { const T = P.tr[t]; if (!made.includes(t)) { place(P, t, !!T.y); if (T.like) continue; if (T.pat ? !Object.keys(T.pat).length : !T.notes.length) write(P, t, A); else if (!T.lock && !T.b && T.k !== 'loop') { const keep = JSON.stringify(T.notes || T.pat), T2 = JSON.parse(JSON.stringify(P)); write(T2, t, A); if (T.k === 'lead') T.b = { notes: hook(P, { first: T.notes, avoid: occ(partOf(P, 'voz')) }) }; else if (T.k === 'bass') T.b = { notes: tail(JSON.parse(keep), T2.tr[t].b.notes) }; else if (/^S:/.test(T.snd) || T.k === 'rhythm') T.b = T2.tr[t].b; } } }
     sort(P); P.song = D.song(P, o.form || 'corta'); if (o.mom) { let i = 0; for (const s of P.song) if (s.m) s.m = o.mom[i++ % o.mom.length]; }
-    if (/^Mi tema/.test(P.name) || o.name) P.name = o.name || pick(NAMES); return { made: made.length, had };
+    const F = empty && o.gusto && A.hop !== 1 && Y.gusto.feel(a); if (F) Y.pieza.beat(P, A, F, F);
+    turns(P); if (/^Mi tema/.test(P.name) || o.name) P.name = o.name || pick(NAMES); return { made: made.length, had };
+  }
+  /* Que no hablen todos a la vez: en cada sección canta uno y contesta otro, la armonía la llevan dos como mucho y al ritmo le acompaña uno.
+     Las capas siguen ahí, pero se turnan. Lo tuyo y lo fijado no se toca */
+  function turns(P) {
+    let n = 0; const seen = {}; P.song.forEach((s, i) => {
+      const at = r => P.order.filter(t => s.on[t] && P.tr[t].on && D.roleOf(P, t) === r), off = (...R) => { for (const r of R) for (const t of at(r)) if (P.tr[t].y && !P.tr[t].lock) { s.on[t] = false; n++; } }, has = r => at(r).length > 0;
+      const k = (seen[s.t] = (seen[s.t] || 0) + 1), last = s.t === 'drop' && !P.song.slice(i + 1).some(x => x.t === 'drop');
+      if (has('voz')) { if (has('melodia') && !last) off('melodia'); if (last && has('melodia')) off('contra', 'coros'); else off(k % 2 && has('coros') ? 'contra' : has('contra') ? 'coros' : 'contra'); } else if (has('melodia')) off(has('contra') ? 'coros' : 'contra');
+      if (has('original') && has('acordes')) off('colchon', 'arpegio'); else if (has('acordes') || has('original')) off(!has('arpegio') || (has('colchon') && (s.t === 'break' || k % 2 === 0)) ? 'arpegio' : 'colchon');
+      if (has('break') && has('percu') && !last) off(k % 2 ? 'percu' : 'break');
+    }); return n;
   }
   // Otra versión: reescribe lo que puso el productor. Lo tuyo y lo fijado no se toca
   function again(P, o = {}) {
@@ -162,7 +175,7 @@ window.Y = window.Y || {};
     if (!P.order.some(t => P.tr[t].lock && ['bass', 'chords', 'lead'].includes(P.tr[t].k))) { const L = P.order.find(t => Y.lib.tune(P.tr[t].snd) && D.roleOf(P, t) === 'acordes'), id = L && free.includes(L) && sample(P, 'acordes', { free: true }); if (id) { P.tr[L].snd = id; P.chords = [...Y.lib.tune(id).ch]; } else if (!L) D.chords(P, S); }
     for (const t of free) { const T = P.tr[t], r = T.role; if (/arpegio|contra|coros|percu|break|colchon/.test(r) && !Y.lib.tune(T.snd) && alt[r] && rnd() < 0.5) { T.snd = alt[r]; if (/^S:/.test(T.snd)) T.smp = Y.lib.setRows(T.snd); } }
     const at = ['bombo', 'bateria', 'bajo', 'sub', 'voz', 'melodia']; for (const t of [...free].sort((x, y) => (at.indexOf(P.tr[x].role) + 20) % 20 - (at.indexOf(P.tr[y].role) + 20) % 20)) write(P, t, S);
-    P.song = D.song(P, o.form || (P.song.reduce((s, x) => s + x.bars, 0) > 130 ? 'club' : 'corta')); return free.length;
+    P.song = D.song(P, o.form || (P.song.reduce((s, x) => s + x.bars, 0) > 130 ? 'club' : 'corta')); turns(P); return free.length;
   }
 
   // Cruce: el ritmo se queda; armonía, melodía y voces pasan a sonar a otro sitio
@@ -179,11 +192,12 @@ window.Y = window.Y || {};
   const roles = P => new Set(P.order.filter(t => P.tr[t].on).map(t => D.roleOf(P, t)));
   const put = (P, r) => { const id = addRole(P, r, PAL[sceneOf(P.style)][r]), L = D.song(P, 'corta'); for (const t of P.order) if (!P.tr[t].role) P.tr[t].role = D.roleOf(P, t); P.song.forEach(s => { s.on[id] = L.some(x => x.t === s.t && x.on[id]) && !(s.t === 'intro' && r !== 'voz' && r !== 'percu' && r !== 'textura'); }); sort(P); return id; };
   // Cada consejo: qué pasa, por qué importa, cómo se arregla. El primero de la lista es lo siguiente que hay que hacer
-  const NEED = [['bombo', 'No hay bombo', 'Sin él no se sabe dónde pisar.'], ['bateria', 'Faltan palmas y charles', 'Son lo que empuja entre bombo y bombo.'], ['bajo', 'No hay bajo', 'Es la mitad de una canción de house.'], ['acordes', 'Faltan acordes', 'Dan la emoción: sin ellos es solo ritmo.'], ['voz', 'No hay ninguna voz', 'Lo que la gente canta al salir suele ser una voz.'], ['percu', 'El ritmo va muy solo', 'Una percusión tocada a mano lo hace humano.'], ['melodia', 'No hay una melodía que se quede', 'Algo que puedas silbar mañana.'], ['colchon', 'Hay hueco detrás', 'Un colchón suave llena la sala sin que se note.'], ['coros', 'La voz no tiene quien le conteste', 'Pregunta y respuesta: el truco más viejo del garage.'], ['sub', 'Al bajo le falta cuerpo', 'Una segunda capa que lo sigue nota a nota.'], ['arpegio', 'Falta algo que brille arriba', 'Un arpegio que sigue tus acordes él solo.'], ['break', 'La batería suena a máquina', 'Un break de verdad por debajo le da vida.'], ['contra', 'La melodía habla sola', 'Otra que le conteste en los huecos.'], ['textura', 'Suena muy limpio', 'Un poco de polvo de vinilo lo pega todo.']];
+  const NEED = [['bombo', 'No hay bombo', 'Sin él no se sabe dónde pisar.'], ['bateria', 'Faltan palmas y charles', 'Son lo que empuja entre bombo y bombo.'], ['bajo', 'No hay bajo', 'Es la mitad de una canción de house.'], ['acordes', 'Faltan acordes', 'Dan la emoción: sin ellos es solo ritmo.'], ['voz', 'No hay ninguna voz', 'Lo que la gente canta al salir suele ser una voz.'], ['percu', 'El ritmo va muy solo', 'Una percusión tocada a mano lo hace humano.'], ['melodia', 'No hay una melodía que se quede', 'Algo que puedas silbar mañana.'], ['colchon', 'Hay hueco detrás', 'Un colchón suave llena la sala sin que se note.'], ['coros', 'La voz no tiene quien le conteste', 'Pregunta y respuesta: el truco más viejo del garage.'], ['sub', 'Al bajo le falta cuerpo', 'Una segunda capa que lo sigue nota a nota.'], ['arpegio', 'Falta algo que brille arriba', 'Un arpegio que sigue tus acordes él solo.'], ['break', 'La batería suena a máquina', 'Un break de verdad por debajo le da vida.'], ['contra', 'La melodía habla sola', 'Otra que le conteste en los huecos.']];
   function advice(P) {
     const A = [], R = roles(P), no = new Set(P.no || []), say = (id, t, w, go, b) => no.has(id) || A.push({ id, t, w, go, b }); if (!P.order.length) return A;
     const S = P.song, len = S.reduce((s, x) => s + x.bars, 0), T = top(P), n = layers(P, T).length;
     for (const [r, t, w] of NEED.slice(0, 5)) if (!R.has(r)) say(r, t, w, P => { put(P, r); return D.ROLE[r]; });
+    const dust = P.order.find(t => P.tr[t].on && P.tr[t].snd === 'l:polvo' && !P.tr[t].lock); if (dust) say('ruido', 'Hay ruido de vinilo de fondo', 'Va por debajo de toda la canción. Sin él se oye más limpia.', P => { P.tr[dust].on = false; return 'Sin ruido de fondo'; }, 'Quítalo');
     const mute = P.order.find(t => P.tr[t].on && !P.tr[t].like && (P.tr[t].pat ? !Object.values(P.tr[t].pat).some(x => x.some(Boolean)) : !P.tr[t].notes.length)); if (mute) say('muda' + mute, `${name(P, mute)} está vacía`, 'La pista existe, pero no toca nada.', P => { write(P, mute); return 'Escrita'; });
     if (S.length < 4) say('forma', 'Todavía es un bucle', 'Con entrada, parón y subida ya cuenta algo.', P => { for (const t of P.order) P.tr[t].role = D.roleOf(P, t); P.auto = true; P.song = D.song(P, 'corta'); return 'Canción montada'; });
     else {
@@ -218,7 +232,7 @@ window.Y = window.Y || {};
   function mix(P, M) { // convierte lo medido en ajustes, y los cuenta en cristiano
     const said = [], heard = M.L.filter(t => M.out[t].l > -60 && (!P.tr[t].lock || P.tr[t].snd[0] === 'p')); if (heard.length < 2) return said;
     const mates = {}; for (const t of heard) (mates[D.roleOf(P, t)] ||= []).push(t); // si dos hacen lo mismo, se reparten el sitio
-    const off = t => M.out[t].l - (WANT[D.roleOf(P, t)] + lean(P, D.roleOf(P, t)) - (/bombo|bajo/.test(D.roleOf(P, t)) ? 0 : heavy(P)) - 10 * Math.log10(mates[D.roleOf(P, t)].length)), L = heard.map(off).sort((a, b) => a - b), ref = L[L.length >> 1], tot = p => 10 * Math.log10(p.reduce((s, x) => s + 10 ** (x / 10), 0) + 1e-12), db = x => Math.abs(x).toFixed(1).replace('.', ',') + ' dB';
+    const off = t => M.out[t].l - (WANT[D.roleOf(P, t)] + (P.tr[t].trozos ? 4 : 0) + lean(P, D.roleOf(P, t)) - (/bombo|bajo/.test(D.roleOf(P, t)) ? 0 : heavy(P)) - 10 * Math.log10(mates[D.roleOf(P, t)].length)), L = heard.map(off).sort((a, b) => a - b), ref = L[L.length >> 1], tot = p => 10 * Math.log10(p.reduce((s, x) => s + 10 ** (x / 10), 0) + 1e-12), db = x => Math.abs(x).toFixed(1).replace('.', ',') + ' dB';
     const gain = {}; for (const t of heard) { let d = Math.max(-9, Math.min(9, ref - off(t))); gain[t] = d; }
     const vox = heard.find(t => D.roleOf(P, t) === 'voz'); if (vox) { const rest = heard.filter(t => /acordes|arpegio|melodia|colchon|coros|break/.test(D.roleOf(P, t))), g = M.out[vox].mid + gain[vox] - tot(rest.map(t => M.out[t].mid + gain[t])); if (rest.length && g < -3) { const d = Math.min(3, (-3 - g) / 2); gain[vox] += d * 0.8; for (const t of rest) gain[t] -= d * 0.8; said.push('La voz estaba tapada. Le he abierto sitio entre los acordes y la melodía.'); } }
     const mud = heard.filter(t => !/bombo|bajo|sub/.test(D.roleOf(P, t)) && M.out[t].low + gain[t] > M.out[t].l - 9 && M.out[t].low > -48 && (P.tr[t].hp || 0) < 200); for (const t of mud) P.tr[t].hp = D.roleOf(P, t) === 'bateria' ? 110 : 220; if (mud.length) said.push(`${list(mud.map(t => name(P, t)))}: tenían grave que se peleaba con el bajo. Se lo he quitado.`);
@@ -283,5 +297,5 @@ ${[['bombo'], ['bateria'], ['break', 'percu', 'textura'], ['bajo'], ['acordes'],
     if (k !== T.k) { T.role = r; T.k = k; delete T.b; delete T.arp; delete T.like; delete T.src; T.notes = k === 'loop' ? [{ s: 0, l: 32, r: 0 }] : []; T.snd = snd; if (k !== 'loop') write(P, t); } T.snd = snd; if (k === 'loop' && D.follow(P, t)) for (const x of P.order) if (P.tr[x].k === 'lead' && P.tr[x].y && !P.tr[x].lock) write(P, x);
     T.smp = /^S:/.test(snd) ? Y.lib.setRows(snd) : {}; if (T.k === 'vox') write(P, t); return was; }
 
-  Y.producer = { vari, NAMES, OLD, sample, build, again, cross, write, vary, hook, advice, listen, mix, understand, prompt, check, change, put, place, PAL, MIX, WANT, ROLES, KIND, top, layers };
+  Y.producer = { turns, vari, NAMES, OLD, sample, build, again, cross, write, vary, hook, advice, listen, mix, understand, prompt, check, change, put, place, PAL, MIX, WANT, ROLES, KIND, top, layers };
 })();

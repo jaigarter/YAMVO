@@ -33,6 +33,14 @@ window.Y = window.Y || {};
   }
   const instRow = id => L.inst.find(x => x[0] === id.slice(2));
 
+  /* El soplido de los discos y las salas: se busca cuánto hay cuando nadie toca, y ahí se cierran solo los agudos. Los golpes pasan enteros */
+  function hush(o) {
+    const n = o.length, C = o.numberOfChannels, W = 256, m = Math.ceil(n / W); if (m < 40) return; const hi = Array.from({ length: C }, (_, c) => { const x = o.getChannelData(c), l = dsp.biquad(x.slice(), SR, 'lp', 3200, 0.5); return x.map((v, i) => v - l[i]); }), e = new Float32Array(m);
+    for (let i = 0; i < m; i++) { let s = 0; for (const h of hi) for (let j = i * W; j < Math.min(n, (i + 1) * W); j++) s += h[j] * h[j]; e[i] = Math.sqrt(s / W / C); }
+    const S = [...e].sort((a, b) => a - b), floor = S[m * 0.08 | 0], top = S[m * 0.97 | 0]; if (floor < 1e-5 || top < floor * 5) return; // si suena siempre igual de fuerte no es soplido: es música
+    const G = e.map(v => Math.min(1, Math.max(0.12, (v / (floor * 3)) ** 1.6))); let g = G[0]; const X = hi.map((_, c) => o.getChannelData(c)); for (let i = 0; i < n; i++) { const k = i / W | 0, t = Math.max(G[k], G[Math.min(m - 1, k + 1)]); g += (t - g) * (t > g ? 0.02 : 0.0009); for (let c = 0; c < C; c++) X[c][i] -= hi[c][i] * (1 - g); }
+  }
+
   async function fetchSound(id) {
     const [k, a, n] = id.split(':');
     if (k === 'b') { const ab = await bytes(a + '.mp3', null, 0, 'bank/'); return Promise.all(find('inst', a)[5].map(async ([m, o, l, v]) => ({ m, v, buf: await decode(ab.slice(o, o + l), 2) }))); }
@@ -46,7 +54,7 @@ window.Y = window.Y || {};
     if (k === 's') { const v = find('voz', a), [, off, len] = v[5][+n]; return { buf: await decode(await bytes(`v-${a}.mp3`, off, len, 'bank/')), key: v[3], bpm: v[4] }; }
     if (k === 'l') { // MP3 con un clic de referencia: se corta en la muestra exacta
       const N = find('loop', a)[5], [pk, off, len] = B.pack?.[a] || [], b = await mem().decodeAudioData((await (pk ? bytes(`frases-${pk}.mp3`, off, len, 'bank/') : bytes(`x-${a}.mp3`, null, 0, 'bank/'))).slice(0)), x = b.getChannelData(0); let p = 0; while (p < 7000 && Math.abs(x[p]) < 0.3) p++; for (let i = p, e = p + 40; i < e; i++) if (Math.abs(x[i]) > Math.abs(x[p])) p = i; // el primero, no el mayor: un bombo puede ganarle
-      const st = p + 1764, o = mem().createBuffer(b.numberOfChannels, N, SR); for (let c = 0; c < o.numberOfChannels; c++) o.getChannelData(c).set(b.getChannelData(c).subarray(st, st + N)); return o;
+      const st = p + 1764, o = mem().createBuffer(b.numberOfChannels, N, SR); for (let c = 0; c < o.numberOfChannels; c++) o.getChannelData(c).set(b.getChannelData(c).subarray(st, st + N)); if (a !== 'polvo') hush(o); return o;
     }
     if (k === 'u') return own(a);
     if (k === 't') { const p = await takeOf(a), o = mem().createBuffer(2, p.l.length, SR); [p.l, p.r].forEach((x, c) => { const y = o.getChannelData(c); for (let i = 0; i < x.length; i++) y[i] = x[i] / 32767; }); return o; }
