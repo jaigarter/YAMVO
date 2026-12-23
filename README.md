@@ -4,6 +4,9 @@ Estudio de música en el navegador para hacer house y UK garage sin pelearse con
 
 - **Tu artista**: invéntate un personaje (nombre, cara y sitios que toca). Escribe doce ideas, toca las cuatro mejores, mide el gancho y el sonido, y se queda con una. **Lanzamiento completo** te da un ZIP con el máster WAV de 24 bits, MP3, portada de 3000×3000, trozo de 22 segundos, vídeo vertical y una ficha con créditos, declaración de IA y los pasos para subirlo. No sube nada solo: Spotify solo admite música a través de una distribuidora.
 - **Remix de una canción**: sube un MP3 y lo separa en voz, batería, bajo y resto sin que salga de tu dispositivo. Guarda la instrumental, la voz o las cuatro partes, sácala acelerada o lenta con eco, o deja que le monte otro tema debajo siguiendo su tempo, su tono y sus acordes. Un remix de otra persona necesita su permiso para publicarse, así que esos temas no tienen lanzamiento.
+- **Que cante**: escribe una letra (o pídela) y la cantan Lola o Dani, sílaba a sílaba en el tono de tu canción. O canta tú: te afina, te dobla y te pone coro.
+- **A tu gusto**: sube canciones que te molan y aprende tempo, tono, estilo y color de sonido. Con el conector de Spotify lee además los nombres de lo que escuchas (solo nombres, nunca audio). El corazón de cada canción también le enseña.
+- **Cinco estilos nuevos**: drill, jazz rap británico, triste de TikTok, hard techno con house y funk brasileño.
 - **Hip hop de los 80 y 90**: cuatro escenas, con ritmos tocados por baterías de verdad, contrabajo, discos troceados y scratch.
 
 0. **Dilo con palabras**: «garage de sótano con góspel y un saxo». El productor monta una canción de 14 capas, escucha cada una por separado y la mezcla.
@@ -45,6 +48,9 @@ y abre http://localhost:8000. No hay nada que compilar.
 | `js/separa.js`, `js/separa-wasm.js` | La red que separa, en un hilo aparte. `tools/separa/` la compila |
 | `js/grooves.js` | Ritmos humanos sacados de Groove MIDI |
 | `js/hum.js` | De la voz a notas y de la boca a batería, todo en el aparato |
+| `js/toma.js` | Tu voz: afinado, dobles y coro |
+| `js/gusto.js` | Lo que aprende de las canciones que te gustan (solo guarda números) |
+| `js/canto.js`, `bank/canto*` | Las voces que cantan letras, por sílabas (`tools/voz.py`) |
 | `js/clip.js` | Vídeo vertical del mejor momento |
 | `js/export.js` | WAV, MP3, ZIP, MIDI |
 | `js/art.js` | Portadas e iconos |
@@ -52,7 +58,7 @@ y abre http://localhost:8000. No hay nada que compilar.
 | `bank/` | Banco propio: instrumentos, stabs, cajas y bucles. Lo fabrican `tools/forja.js` y `tools/packs.js`, que elige y prepara los packs descargados (`tools/dsp90.js` son sus filtros, chorus, placa, cinta y sampler) |
 | `lib/` | Golpes grabados y sonidos de canciones antiguas (`tools/build-lib.py`) |
 
-Pruebas (necesitan Playwright): `test/ui.js` recorre la app, `test/banco.js` examina la afinación y el brillo del banco, `test/library.js` mide el volumen de cada sonido en la app, `test/mix.js` mide la mezcla por escena, `test/club.js` masteriza una canción completa, `test/prod.js` recorre el productor (con micro y Claude simulados), `test/hum.js` tararea notas conocidas `test/moments.js` comprueba los momentos y la armonía, `test/samples.js` carga todos los samples y mide empalme, tono y tempo, y `test/sampler.js` recorre el explorador.
+Pruebas (necesitan Playwright): `test/ui.js` recorre la app, `test/voces.js` lo que canta, lo que aprende y los remixes desde la interfaz, `test/gusto.js` lo que oye y el afinador, `test/banco.js` examina la afinación y el brillo del banco, `test/library.js` mide el volumen de cada sonido en la app, `test/mix.js` mide la mezcla por escena, `test/club.js` masteriza una canción completa, `test/prod.js` recorre el productor (con micro y Claude simulados), `test/hum.js` tararea notas conocidas `test/moments.js` comprueba los momentos y la armonía, `test/samples.js` carga todos los samples y mide empalme, tono y tempo, y `test/sampler.js` recorre el explorador.
 
 ## Sonidos y licencias
 
@@ -80,6 +86,8 @@ Pruebas (necesitan Playwright): `test/ui.js` recorre la app, `test/banco.js` exa
 | [Freesound Loop Dataset](https://zenodo.org/records/3967852) | Bucles sueltos, autores abajo | CC0 y CC BY 3.0 |
 | Internet Archive | Góspel: Dinwiddie 1902, Fisk 1909 y 1912, Southern Four 1921, Norfolk 1923 | Dominio público (EE. UU.) |
 | [Sonic Pi](https://github.com/sonic-pi-net/sonic-pi/tree/dev/etc/samples) | Golpes sueltos | CC0 |
+| [Sharvard](https://datashare.ed.ac.uk/handle/10283/574), Universidad de Edimburgo | La voz de la que nace Lola, que canta tu letra (sílabas hechas con Piper) | CC BY 3.0 |
+| davefx, con [Piper](https://github.com/rhasspy/piper) | La voz de la que nace Dani | CC0 |
 | [FluidR3 GM](https://github.com/gleitz/midi-js-soundfonts), Frank Wen | Instrumentos General MIDI (solo canciones antiguas) | CC BY 3.0 |
 | [lamejs](https://github.com/zhuker/lamejs) | Codificador MP3 (LAME, lame.sourceforge.net) | LGPL |
 

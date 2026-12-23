@@ -20,7 +20,7 @@ window.Y = window.Y || {};
       const T = P.tr[t], k = T.k; if (!on(t) || (gap && k !== 'vox') || (fake && step && k !== 'vox')) continue;
       const W = P.tr[T.like]?.notes ? P.tr[T.like] : T, V = W.b && bar % B_EVERY(k) >= B_EVERY(k) - 2 ? W.b : W; // la vuelta: otro patrón para que no se repita
       if (T.snd[1] === ':' && T.snd[0] === 'p') { // una pista de una canción de verdad: compás a compás, desde donde diga la sección
-        const cut = last && sec && k !== 'vox' && !T.snd.endsWith(':v') && (m ? m === 'corte' || m === 'falso' : auto && sec.next === 'drop'); if (step === 0) ev.push({ t, k, p: 1, at: (sec?.at || 0) + (sec?.len ? bar % sec.len : bar), l: fake && !T.snd.endsWith(':v') ? 1 : cut ? 12 : 16, v: 1 }); continue;
+        const cut = last && sec && k !== 'vox' && !T.snd.endsWith(':v') && (m ? m === 'corte' || m === 'falso' : auto && sec.next === 'drop'); const tart = T.tart && sec?.t === 'drop' && bar % 4 === 3 && !last; if (tart && step >= 8 && (step < 12 ? step % 2 === 0 : true)) ev.push({ t, k, p: 1, at: (sec?.at || 0) + bar, from: 8, l: step < 12 ? 2 : 1, v: 1 }); /* la voz se atasca al final de la frase */ if (step === 0) ev.push({ t, k, p: 1, at: (sec?.at || 0) + (sec?.len ? bar % sec.len : bar), l: fake && !T.snd.endsWith(':v') ? 1 : tart ? 8 : cut ? 12 : 16, v: 1 }); continue;
       }
       if (T.snd[0] === 'v' && T.snd[1] === ':') { // canta la letra: cada nota lleva su sílaba y sabe cuál viene detrás
         if (gap && !fake && m !== 'corte' && m !== 'falso') continue; const L = Y.canto.part(T, sec, bar), key = n => D.leadMidi(P, n.r) + 12 * ((T.oct || 0) - (T.snd === 'v:dani' ? 1 : 0));
@@ -371,7 +371,7 @@ window.Y = window.Y || {};
     }
     if (e.p) {
       const b = Y.pieza?.bar(Q.snd, P, e.at); if (!b) return; const X = Y.pieza.X, len = e.l * stepDur(P), s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b.buf; s.playbackRate.value = b.rate; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + X); g.gain.setValueAtTime(1, t + len); g.gain.linearRampToValueAtTime(0, t + len + X);
-      s.connect(g); g.connect(T.in); trash(ctx, g, t + len + 0.2); s.start(t, b.off); s.stop(t + len + X + 0.01); return;
+      s.connect(g); g.connect(T.in); trash(ctx, g, t + len + 0.2); s.start(t, b.off + (e.from || 0) / 16 * b.bar); s.stop(t + len + X + 0.01); return;
     }
     const sd = stepDur(P), d = e.l * sd * 0.96, snd = Q.snd, fs = e.midi?.map(hz);
     if (e.y) { // una sílaba: la voz, sus dobles a los lados y, si se quiere, un coro con las notas del acorde

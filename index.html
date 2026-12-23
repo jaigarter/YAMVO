@@ -3,20 +3,22 @@
 <head>
 <meta charset="utf-8">
 <title>Yamvo estudio</title>
-<meta name="claude:search" content="Estudio de música en el navegador para hacer house, garage, deep, acid, Detroit, dub y 2-step con sonido de los 90. También hip hop de los 80 y 90. Remix de canciones reales: separa voz, batería, bajo e instrumental. Un artista propio que compone temas y prepara el lanzamiento para Spotify y TikTok. Se empieza de cero en un proyecto vacío añadiendo instrumentos y samples de piano, Rhodes, órgano, guitarra, bajo, cuerdas y voces, o pidiéndole la canción con palabras. Línea de tiempo gris oscuro al estilo de Logic, piano roll y exportación a MP3, WAV, pistas y MIDI. Groovebox, secuenciador, DAW sencillo.">
+<meta name="claude:search" content="Estudio de música en el navegador para hacer house, garage, deep, acid, Detroit, dub y 2-step con sonido de los 90. También hip hop de los 80 y 90, drill, jazz rap británico, canciones tristes de TikTok, hard techno con house y funk brasileño. Voces que cantan tu letra, y tu propia voz afinada con coros. Aprende de las canciones que te gustan, subiéndolas o con Spotify. Remix de canciones reales: separa voz, batería, bajo e instrumental. Un artista propio que compone temas y prepara el lanzamiento para Spotify y TikTok. Se empieza de cero en un proyecto vacío añadiendo instrumentos y samples de piano, Rhodes, órgano, guitarra, bajo, cuerdas y voces, o pidiéndole la canción con palabras. Línea de tiempo gris oscuro al estilo de Logic, piano roll y exportación a MP3, WAV, pistas y MIDI. Groovebox, secuenciador, DAW sencillo.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><radialGradient id="kg" cx=".35" cy=".25" r=".9"><stop stop-color="#fff" stop-opacity=".5"/><stop offset=".55" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></radialGradient></defs></svg>
 <div id="home" class="screen" inert>
   <header class="who"><span class="ava" aria-hidden="true">Y</span><div><h1>Yamvo</h1><p id="stats"></p></div></header>
   <form id="ask" class="ask"><label for="ask-q">¿Qué quieres que suene?</label><div><input id="ask-q" maxlength="400" autocomplete="off" placeholder="Garage de sótano, con góspel y un saxo a lo lejos"><button class="txt go">Móntala</button></div></form>
-  <div class="doors"><button id="go-art" class="door"></button><button id="go-rmx" class="door"><span class="art cut" aria-hidden="true"><svg viewBox="0 0 100 100"></svg></span><span><b>Remix de una canción</b><small>Súbela: saco la instrumental o la voz y le monto otro tema debajo</small></span></button></div>
+  <div class="doors"><button id="go-art" class="door"></button><button id="go-rmx" class="door"><span class="art cut" aria-hidden="true"><svg viewBox="0 0 100 100"></svg></span><span><b>Remix de una canción</b><small>Súbela: saco la instrumental o la voz y le monto otro tema debajo</small></span></button><button id="go-gus" class="door"></button></div>
   <section><h2>Canción nueva</h2><div id="new" class="tiles row"></div></section>
   <section><h2>Tus canciones</h2><div id="songs" class="tiles"></div></section>
 </div>
 
 <div id="studio" class="screen" hidden>
+  <i id="pulse" aria-hidden="true"></i>
   <header id="bar">
     <button id="back" aria-label="Volver a tus canciones" title="Tus canciones"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
     <input id="name" aria-label="Nombre de la canción" maxlength="60" autocomplete="off" spellcheck="false">
@@ -32,8 +34,9 @@
     </div>
     <div class="acts">
       <button id="undo" aria-label="Deshacer" title="Deshacer"><svg viewBox="0 0 24 24"><path d="M8 5 3.5 9.5 8 14M4 9.5h10a5.5 5.5 0 0 1 0 11h-3"/></svg></button>
+      <button id="heart" aria-pressed="false" aria-label="Me gusta: que aprenda de esta" title="Me gusta: que aprenda de esta"><svg viewBox="0 0 24 24"><path d="M12 20C5 15.500 3.500 12 3.500 9A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8.500 2c0 3-1.500 6.500-8.500 11z"/></svg></button>
       <button id="prod-b" class="txt go">Productor</button>
-      <button id="export" class="txt">Exportar</button>
+      <button id="export" class="txt" aria-label="Exportar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.500 8.500 12 4l4.500 4.500M5 13v6h14v-6"/></svg><span>Exportar</span></button>
     </div>
   </header>
 
@@ -54,7 +57,7 @@
   <div id="pop" role="dialog" aria-label="Sección" hidden></div>
 </div>
 
-<button id="lock" aria-label="Entrar en el estudio"><span class="disc"><span class="spin"></span><span class="shine"></span><span class="label"><b>Yamvo</b><i></i></span></span><span class="tip">Toca para entrar</span></button>
+<button id="lock" aria-label="Entrar en el estudio"><span class="disc"><span class="spin"></span><span class="shine"></span><span class="label"><b>Yamvo</b><i></i></span></span><span class="tip"><span>Toca para entrar</span></span></button>
 
 <dialog id="d-prod" aria-labelledby="pr-t">
   <h2 id="pr-t" tabindex="-1" autofocus>Productor</h2>
@@ -62,9 +65,9 @@
     <form id="pr-ask" class="ask"><label for="pr-q">Pídeselo con tus palabras</label><div><input id="pr-q" maxlength="400" autocomplete="off"><button class="txt go">Hazlo</button></div></form>
     <p class="lab" id="pr-l"></p><div id="pr-p" class="chips"></div>
     <button id="pr-go" class="txt go big"></button>
-    <div class="two"><button class="opt" data-hum="mel"><b>Tararea</b><span>Canta algo y lo toca un instrumento</span></button><button class="opt" data-hum="rit"><b>Hazlo con la boca</b><span>Pum, ka, ts: tu ritmo en la batería</span></button></div>
+    <div class="two"><button class="opt wide" data-hum="voz"><b>Canta tú</b><span>Te afino la voz, te pongo dobles y, si quieres, un coro</span></button><button class="opt" data-hum="mel"><b>Tararea</b><span>Canta algo y lo toca un instrumento</span></button><button class="opt" data-hum="rit"><b>Hazlo con la boca</b><span>Pum, ka, ts: tu ritmo en la batería</span></button></div>
   </div>
-  <div id="pr-hum" hidden><div class="mic" id="hum-v"><b id="hum-n"></b><i id="hum-l"></i></div><p id="hum-m" role="status"></p><div class="btns"><button id="hum-go" class="txt go"></button><button id="hum-up" class="txt">Subir una nota de voz</button><button id="hum-x" class="txt">Volver</button></div></div>
+  <div id="pr-hum" hidden><div class="mic" id="hum-v"><b id="hum-n"></b><i id="hum-l"></i></div><p id="hum-m" role="status"></p><label id="hum-bed" class="check" hidden><input type="checkbox" id="hum-b"><span>Llevo cascos: ponme la canción mientras canto</span></label><div class="btns"><button id="hum-go" class="txt go"></button><button id="hum-up" class="txt">Subir una nota de voz</button><button id="hum-x" class="txt">Volver</button></div></div>
   <div id="pr-work" hidden><p id="pr-m" role="status"></p><progress id="pr-b" max="1"></progress><button id="pr-stop" class="txt">Parar</button></div>
   <button class="close txt">Cerrar</button>
 </dialog>
@@ -101,15 +104,32 @@
     <div class="deck"><button id="pz-play" class="txt go" aria-label="Escuchar">Escuchar</button><input id="pz-pos" type="range" min="0" max="1000" value="0" aria-label="Posición"></div>
     <div id="pz-st" class="stems" role="group" aria-label="Partes de la canción"></div>
     <div class="btns"><button class="txt" data-pz="inst">Guardar instrumental</button><button class="txt" data-pz="voz">Guardar voz</button><button class="txt" data-pz="todo">Las cuatro partes</button></div>
-    <p class="lab">Móntale otro tema debajo. ¿Cuál?</p><div id="pz-s" class="chips"></div>
-    <button id="pz-go" class="txt go big">Haz el remix</button>
-    <p class="lab">O tal como circulan por TikTok</p>
-    <div class="two"><button class="opt" data-pz="rapida"><b>Acelerada</b><span>Más rápida y más aguda</span></button><button class="opt" data-pz="lenta"><b>Lenta con eco</b><span>Más grave, con sala grande</span></button></div>
+    <p class="lab">Móntale otro tema debajo. ¿Cuál?</p><div id="pz-s" class="sites"></div>
+    <div class="picks"><div class="seg" id="pz-len" role="group" aria-label="Duración"><button data-n="1" aria-pressed="true">Para un vídeo</button><button data-n="0" aria-pressed="false">Canción entera</button></div><div class="seg" id="pz-ton" role="group" aria-label="Tono de la voz"><button data-n="-3" aria-pressed="false">Más grave</button><button data-n="0" aria-pressed="true">Su tono</button><button data-n="3" aria-pressed="false">Más aguda</button></div></div>
+    <button id="pz-go" class="txt go big">Haz el remix</button><button id="pz-tres" class="txt">Hazme tres distintos y elijo</button>
+    <p class="lab">O tal como circulan por TikTok</p><label class="check"><input type="checkbox" id="pz-c" checked><span>Solo el estribillo, para un edit</span></label>
+    <div class="two"><button class="opt" data-pz="rapida"><b>Acelerada</b><span>Más rápida y más aguda</span></button><button class="opt" data-pz="lenta"><b>Lenta con eco</b><span>Más grave, con sala grande</span></button><button class="opt" data-pz="graves"><b>Reventada</b><span>El bajo por delante y saturado</span></button><button class="opt" data-pz="cuarto"><b>Desde otra habitación</b><span>Como oírla detrás de una puerta</span></button></div>
     <p id="pz-say" role="status"></p>
   </div>
   <div class="btns end"><button id="pz-back" class="txt" hidden>Mis canciones subidas</button><button class="close txt">Cerrar</button></div>
 </dialog>
 <input type="file" id="pz-f" accept="audio/*,.wav,.mp3,.m4a,.aif,.aiff,.flac,.ogg" hidden>
+
+<dialog id="d-gusto" aria-labelledby="gu-t">
+  <h2 id="gu-t" tabindex="-1" autofocus>Tu gusto</h2>
+  <div id="gu-main">
+    <p id="gu-sum" class="lead"></p>
+    <button id="gu-go" class="txt go big">Hazme una a mi gusto</button>
+    <button id="gu-up" class="opt drop"><b>Sube canciones que te gusten</b><span>Una o varias. Aprendo su tempo, tono, acordes, golpe y sonido</span></button>
+    <button id="gu-sp" class="opt" hidden><b>Mira mi Spotify</b><span id="gu-spt">Leo los nombres de lo que escuchas para saber qué te va</span></button>
+    <div id="gu-list"></div>
+    <label class="check"><input type="checkbox" id="gu-on"><span>Tenerlo en cuenta al componer y al masterizar</span></label>
+    <p class="fine">Las canciones se escuchan en tu dispositivo y no se guardan: solo me quedo con los números. Y cada vez que marques un tema con el corazón, aprendo también de él.</p>
+  </div>
+  <div id="gu-work" hidden><p id="gu-m" role="status"></p><progress id="gu-b" max="1"></progress><button id="gu-stop" class="txt">Parar</button></div>
+  <button class="close txt">Cerrar</button>
+</dialog>
+<input type="file" id="gu-f" accept="audio/*,.wav,.mp3,.m4a,.aif,.aiff,.flac,.ogg" multiple hidden>
 
 <dialog id="d-export" aria-labelledby="ex-t">
   <h2 id="ex-t">Exportar</h2>
@@ -119,7 +139,7 @@
   <button class="opt" data-ex="wav"><b>WAV</b><span>Máxima calidad, 24 bits, listo para pinchar o distribuir</span></button>
   <button class="opt" data-ex="stems"><b>Pistas y MIDI</b><span>Cada pista por separado, sin masterizar, para seguir en Logic</span></button>
   <canvas id="ex-c" hidden aria-label="Vista del vídeo"></canvas><div id="ex-p" hidden><p id="ex-m" role="status"></p><progress id="ex-b" max="1" value="0"></progress><button id="ex-s" class="txt" hidden>Guardar archivo</button></div>
-  <details><summary>Créditos de los sonidos</summary><p>Guitarras: <a href="https://zenodo.org/records/3371780">GuitarSet</a> (CC BY 4.0). Soul a piano y eléctrico, 808, samba, baterías de vinilo y de jazz: <a href="https://zenodo.org/records/17819350">WaivOps, Patchbanks</a> (CC BY 4.0). Bucles de Freesound: Derek Lotek, digitalvalues, djduppy, Dodgy C, Goup_1, irrlicht, jim68000, Louderest, LS, M-RED, NenadSimic, nikolat, ontology, raaghav81, ramjac, SSS_Samples, suonho, usinggarageband, visual, waveplay_old, Xinematix (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>); a7643PG, arseniiv, Bronxio, Ceox, chaosdreamer13, chiptraxxx, daatg, deleted_user_984625, drandarko, Greek555, Hoerspielwerkstatt_HEF, Insidebeat, jesuswaffle, josefpres, k2tr, mooncubedesign, MustardPlug, OttoRecV8, Snapper4298, Strever953, Teacoma, UncleSigmund, wehrwolf78 (CC0). Todo recortado y procesado. Techno: <a href="https://zenodo.org/records/17584890">WaivOps EDM-TECH</a> (CC BY 4.0). Ragtime: <a href="https://zenodo.org/records/13335848">RGTM-PNO</a>, de Patchbanks (CC BY 4.0). Voces y riffs escritos: Producer Space (CC0). Góspel de 1902 a 1923: discos en dominio público, por Internet Archive. Batería de estudio: Virtuosity Drums de Versilian Studios (CC0). Rhodes Mark I: <a href="https://github.com/sfzinstruments/jlearman.jrhodes3d">jRhodes3</a> de Jeff Learman (CC BY 4.0). Wurlitzer, CP-80 y Pianet: <a href="https://github.com/sfzinstruments/gregsullivan.e-pianos">E-Pianos</a> de Greg Sullivan (CC BY 3.0). Bajos SE-1, bucles de 909, de house y percusión del mundo: <a href="https://github.com/patchbanks">WaivOps</a> de Patchbanks (CC BY 4.0). Baterías de hip hop y de banda: WaivOps <a href="https://zenodo.org/records/15493892">Lo-Fi Drums</a>, <a href="https://zenodo.org/records/7523435">HH-LFBB</a> y <a href="https://zenodo.org/records/14038284">POP-ROK</a> (CC BY 4.0). Voces cantadas sin letra: <a href="https://zenodo.org/records/1442513">VocalSet</a> (CC BY 4.0). Fliscorno, saxos y tuba: <a href="https://zenodo.org/records/20849469">ChoraleBricks</a> (CC BY 4.0). Percusión brasileña: <a href="https://zenodo.org/records/14051323">BRID</a> (CC BY 4.0). Ritmos tocados por baterías de verdad: <a href="https://magenta.withgoogle.com/datasets/groove">Groove MIDI Dataset</a>, de Google Magenta (CC BY 4.0). Cuerdas y vientos de orquesta: VSCO 2, de Versilian Studios (CC0). Todo recortado, afinado y procesado para Yamvo.</p><p>Separar canciones: red SCNet de <a href="https://github.com/starrytong/SCNet">starrytong</a>, con pesos de <a href="https://github.com/ZFTurbo/Music-Source-Separation-Training">ZFTurbo</a> (MIT). Se ejecuta entera en tu dispositivo.</p><p>Banco propio de Yamvo, con grabaciones de VCSL de Versilian Studios (CC0): Steinway B, piano Knight, saxello, flauta, arpa, vibráfono, congas y platos. Golpes sueltos: VCSL y Sonic Pi (CC0). Solo en canciones antiguas: FluidR3 GM de Frank Wen, por <a href="https://github.com/gleitz/midi-js-soundfonts">midi-js-soundfonts</a> (CC BY 3.0), y ondas AKWF de Adventure Kid (CC0). MP3: LAME.</p></details>
+  <details><summary>Créditos de los sonidos</summary><p>Lola y Dani, las voces que cantan tu letra: Lola nace de <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard</a>, de la Universidad de Edimburgo (CC BY 3.0); Dani, de las grabaciones de davefx (CC0); las dos, con Piper. Guitarras: <a href="https://zenodo.org/records/3371780">GuitarSet</a> (CC BY 4.0). Soul a piano y eléctrico, 808, samba, baterías de vinilo y de jazz: <a href="https://zenodo.org/records/17819350">WaivOps, Patchbanks</a> (CC BY 4.0). Bucles de Freesound: Derek Lotek, digitalvalues, djduppy, Dodgy C, Goup_1, irrlicht, jim68000, Louderest, LS, M-RED, NenadSimic, nikolat, ontology, raaghav81, ramjac, SSS_Samples, suonho, usinggarageband, visual, waveplay_old, Xinematix (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>); a7643PG, arseniiv, Bronxio, Ceox, chaosdreamer13, chiptraxxx, daatg, deleted_user_984625, drandarko, Greek555, Hoerspielwerkstatt_HEF, Insidebeat, jesuswaffle, josefpres, k2tr, mooncubedesign, MustardPlug, OttoRecV8, Snapper4298, Strever953, Teacoma, UncleSigmund, wehrwolf78 (CC0). Todo recortado y procesado. Techno: <a href="https://zenodo.org/records/17584890">WaivOps EDM-TECH</a> (CC BY 4.0). Ragtime: <a href="https://zenodo.org/records/13335848">RGTM-PNO</a>, de Patchbanks (CC BY 4.0). Voces y riffs escritos: Producer Space (CC0). Góspel de 1902 a 1923: discos en dominio público, por Internet Archive. Batería de estudio: Virtuosity Drums de Versilian Studios (CC0). Rhodes Mark I: <a href="https://github.com/sfzinstruments/jlearman.jrhodes3d">jRhodes3</a> de Jeff Learman (CC BY 4.0). Wurlitzer, CP-80 y Pianet: <a href="https://github.com/sfzinstruments/gregsullivan.e-pianos">E-Pianos</a> de Greg Sullivan (CC BY 3.0). Bajos SE-1, bucles de 909, de house y percusión del mundo: <a href="https://github.com/patchbanks">WaivOps</a> de Patchbanks (CC BY 4.0). Baterías de hip hop y de banda: WaivOps <a href="https://zenodo.org/records/15493892">Lo-Fi Drums</a>, <a href="https://zenodo.org/records/7523435">HH-LFBB</a> y <a href="https://zenodo.org/records/14038284">POP-ROK</a> (CC BY 4.0). Voces cantadas sin letra: <a href="https://zenodo.org/records/1442513">VocalSet</a> (CC BY 4.0). Fliscorno, saxos y tuba: <a href="https://zenodo.org/records/20849469">ChoraleBricks</a> (CC BY 4.0). Percusión brasileña: <a href="https://zenodo.org/records/14051323">BRID</a> (CC BY 4.0). Ritmos tocados por baterías de verdad: <a href="https://magenta.withgoogle.com/datasets/groove">Groove MIDI Dataset</a>, de Google Magenta (CC BY 4.0). Cuerdas y vientos de orquesta: VSCO 2, de Versilian Studios (CC0). Todo recortado, afinado y procesado para Yamvo.</p><p>Separar canciones: red SCNet de <a href="https://github.com/starrytong/SCNet">starrytong</a>, con pesos de <a href="https://github.com/ZFTurbo/Music-Source-Separation-Training">ZFTurbo</a> (MIT). Se ejecuta entera en tu dispositivo.</p><p>Banco propio de Yamvo, con grabaciones de VCSL de Versilian Studios (CC0): Steinway B, piano Knight, saxello, flauta, arpa, vibráfono, congas y platos. Golpes sueltos: VCSL y Sonic Pi (CC0). Solo en canciones antiguas: FluidR3 GM de Frank Wen, por <a href="https://github.com/gleitz/midi-js-soundfonts">midi-js-soundfonts</a> (CC BY 3.0), y ondas AKWF de Adventure Kid (CC0). MP3: LAME.</p></details>
   <button class="close txt">Cerrar</button>
 </dialog>
 <input type="file" id="file" accept="audio/*,.wav,.mp3,.m4a,.aif,.aiff,.flac,.ogg" hidden>
@@ -137,8 +157,10 @@
 <script src="js/canto.js"></script>
 <script src="js/engine.js"></script>
 <script src="js/producer.js"></script>
+<script src="js/gusto.js"></script>
 <script src="js/pieza.js"></script>
 <script src="js/hum.js"></script>
+<script src="js/toma.js"></script>
 <script src="js/export.js"></script>
 <script src="js/art.js"></script>
 <script src="js/clip.js"></script>

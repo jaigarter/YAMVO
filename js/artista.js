@@ -21,14 +21,14 @@ window.Y = window.Y || {};
     const B = REF.map(([f], i) => { let e = 1e-12; const z = REF[i + 1]?.[0] || 19000; for (let k = Math.ceil(f * N / sr); k < z * N / sr; k++) e += S[k]; return e; }), tot = B.reduce((a, b) => a + b, 0); let pk = 0, e = 0; for (const c of chs) for (const v of c) { pk = Math.max(pk, Math.abs(v)); e += v * v; }
     return { bands: B.map(b => 10 * Math.log10(b / tot)), crest: 20 * Math.log10(pk / Math.sqrt(e / n / 2)) };
   }
-  const balance = (T, hop) => { let d = 0; T.bands.slice(1, 12).forEach((b, i) => { const x = Math.abs(b - REF[i + 1][1]); d += Math.max(0, x - (hop && i > 8 ? 5 : 1.5)); }); return Math.max(0, 1 - d / 11 / 6); };
+  const balance = (T, hop) => { let d = 0; const REF = Y.gusto.target(); T.bands.slice(1, 12).forEach((b, i) => { const x = Math.abs(b - REF[i + 1][1]); d += Math.max(0, x - (hop && i > 8 ? 5 : 1.5)); }); return Math.max(0, 1 - d / 11 / 6); };
 
   // ---------- Componer ----------
   const used = A => A.hist || (A.hist = []);
   function draft(A, i) {
-    const last = used(A).slice(-4), pool = A.styles.filter(s => A.styles.length < 2 || s !== last.at(-1)?.st), a = pool[i % pool.length], rest = A.styles.filter(s => s !== a && !D.SCENES[s].hop === !D.SCENES[a].hop), b = rest.length && rnd() < 0.35 ? pick(rest) : a, P = D.create('vacio');
+    const last = used(A).slice(-4), pool = A.styles.filter(s => A.styles.length < 2 || s !== last.at(-1)?.st), a = Y.gusto.any() && i % 3 ? Y.gusto.style(pool) : pool[i % pool.length], rest = A.styles.filter(s => s !== a && !D.SCENES[s].hop === !D.SCENES[a].hop), b = rest.length && rnd() < 0.35 ? pick(rest) : a, P = D.create('vacio');
     let key; do key = rnd() * 12 | 0; while (last.some(x => x.key === key)); const voice = A.voice && rnd() < 0.75 ? { voz: A.voice } : {};
-    Y.producer.build(P, { a, b, key, auto: true, vary: 1, form: 'viral', snd: voice }); return P;
+    Y.producer.build(P, { a, b, key, auto: true, vary: 1, form: 'viral', snd: voice, gusto: 1, letra: A.letra }); return P;
   }
   /* Doce ideas sobre el papel; las cuatro mejores se tocan y se miden; la ganadora se mezcla entera. say(texto, 0-1) */
   async function compose(A, { say = () => {}, signal, ideas = 12 } = {}) {

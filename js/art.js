@@ -49,6 +49,7 @@ window.Y = window.Y || {};
     return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="100" fill="${a}"/>${D[st](r, b, Object.values(P.tr || {}).find(t => t.k === 'kick' || t.pat?.K)?.pat?.K || [])}${P.face != null ? `<rect width="100" height="100" fill="${a}" opacity=".62"/>` + mask(P.face, 0.8, [a, b]).art : ''}</svg>`;
   }
   const ICON = {
+    mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>', heart: '<path d="M12 20C5 15.500 3.500 12 3.500 9A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8.500 2c0 3-1.500 6.500-8.500 11z"/>',
     samples: '<path d="M4 8.5h16M4 12h10M4 15.5h7M17 12.5v7M13.5 16h7"/><rect x="2.5" y="4" width="19" height="1.2" rx=".6"/>',
     loop: '<circle cx="12" cy="12" r="8.5"/><path d="M7.5 10.5v3M10.5 8v8M13.5 9.5v5M16.5 11v2"/>', audio: '<path d="M12 15.5V4M7.5 8.5L12 4l4.5 4.5M4 15v5h16v-5"/>',
     kick: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><path d="M12 3.5V6M12 18v2.5M3.5 12H6M18 12h2.5"/>',

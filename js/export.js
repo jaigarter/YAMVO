@@ -67,17 +67,32 @@ window.Y = window.Y || {};
 
   // Acerca el reparto de graves y agudos al de los másteres de referencia: solo lo que se sale, y nunca más de 3 dB
   function match(chs, sr, hop) {
-    const A = Y.artista, C = (a, b) => Math.sqrt(a * b); let G = A.REF.map(() => 0);
-    const { bands } = A.tone(chs, sr), d = A.REF.map(([, r], i) => r - (hop && i > 9 ? 2.5 : 0) - bands[i]), w = i => { const x = [d[i - 1] ?? d[i], d[i], d[i + 1] ?? d[i]]; return x[0] * 0.2 + x[1] * 0.6 + x[2] * 0.2; };
+    const A = Y.artista, REF = Y.gusto?.target() || A.REF, C = (a, b) => Math.sqrt(a * b); let G = A.REF.map(() => 0);
+    const { bands } = A.tone(chs, sr), d = REF.map(([, r], i) => r - (hop && i > 9 ? 2.5 : 0) - bands[i]), w = i => { const x = [d[i - 1] ?? d[i], d[i], d[i + 1] ?? d[i]]; return x[0] * 0.2 + x[1] * 0.6 + x[2] * 0.2; };
     G = G.map((_, i) => { const x = i < 1 || i > 11 ? 0 : w(i); return Math.sign(x) * Math.min(3, Math.max(0, Math.abs(x) - 0.7) * 0.75); });
     G.forEach((g, i) => { if (Math.abs(g) < 0.25) return; const f = C(A.REF[i][0], A.REF[i + 1]?.[0] || 19000); for (const c of chs) Y.dsp.biquad(c, sr, 'pk', f, 1.4, g); }); return G;
+  }
+  /* El acabado, en tres pasos: cada banda se mantiene firme (sube lo que se esconde, sujeta lo que se dispara), el grave se queda en el centro
+     y, si falta aire comparado con los discos de referencia, se fabrica con los armónicos de lo que ya hay arriba */
+  function polish(chs, sr, hop) {
+    const n = chs[0].length, bq = Y.dsp.biquad, H = 64, m = Math.ceil(n / H), k = (a, b) => 1 - Math.exp(-H / (sr * a * b)), REF = Y.gusto?.target() || Y.artista.REF;
+    if (chs[1]) { const S = Float32Array.from(chs[0], (v, i) => (v - chs[1][i]) / 2), lo = bq(bq(S.slice(), sr, 'lp', 120), sr, 'lp', 120); for (let i = 0; i < n; i++) { chs[0][i] -= lo[i]; chs[1][i] += lo[i]; } }
+    const add = chs.map(() => new Float32Array(n));
+    for (const [lo, hi, at, re, up, dn, r] of [[0, 130, 0.045, 0.16, 1.5, 3, 0.3], [130, 750, 0.02, 0.14, 2, 3, 0.35], [750, 4500, 0.012, 0.11, 2.2, 3, 0.35], [4500, 0, 0.006, 0.09, 2.2, 3.5, 0.35]]) {
+      const B = chs.map(c => { const x = c.slice(); if (lo) bq(x, sr, 'hp', lo, 0.6); if (hi) bq(x, sr, 'lp', hi, 0.6); return x; }), E = new Float32Array(m); for (let j = 0; j < m; j++) { let e = 0; for (const x of B) for (let i = j * H; i < Math.min(n, j * H + H); i++) e += x[i] * x[i]; E[j] = e / H / chs.length; }
+      const ka = k(at, 1), kr = k(re, 1); let s = 0; for (let j = 0; j < m; j++) { s += (E[j] - s) * (E[j] > s ? ka : kr); E[j] = Math.sqrt(s); } const Q = [...E].sort((a, b) => a - b), ref = Q[m * 0.7 | 0]; if (ref < 1e-4) continue; let g = 1;
+      const G = E.map(e => { if (e < ref * 0.06) return 1; const d = 20 * Math.log10(ref / e) * r; return 10 ** (Math.max(-dn, Math.min(up, d)) / 20); }); for (let c = 0; c < chs.length; c++) { const x = B[c], y = add[c]; g = G[0]; for (let i = 0; i < n; i++) { g += (G[i / H | 0] - g) * 0.01; y[i] += x[i] * (g - 1); } }
+    }
+    for (let c = 0; c < chs.length; c++) for (let i = 0; i < n; i++) chs[c][i] += add[c][i];
+    const T = Y.artista.tone(chs, sr).bands, miss = Math.min(9, REF[12][1] - T[12]) - (hop ? 4 : 0); if (miss < -2) for (const c of chs) bq(c, sr, 'pk', 16000, 0.8, Math.max(-6, miss + 1)); /* y si sobra, se quita */ if (miss > 1.5) { const g = Math.min(0.5, 10 ** ((miss - 9) / 20)); for (const c of chs) { const x = bq(c.slice(), sr, 'hp', 5500), y = new Float32Array(n); let e = 1e-3; for (let i = 0; i < n; i++) { e = Math.max(Math.abs(x[i]), e * 0.9994); const v = x[i] / (e + 1e-3); y[i] = (Math.tanh(v * 2.6 + 0.35) - 0.336) * e; } bq(bq(y, sr, 'hp', 10500), sr, 'hp', 9500); for (let i = 0; i < n; i++) c[i] += y[i] * g; } }
+    return chs;
   }
   // Máster: sonoridad de pista de club y techo de -1 dB
   async function master(P, onp) {
     P = { ...P, solo: null };
     const r = await E.render(P, { onprogress: onp });
     await pause();
-    match(r.chs, r.sr, P.hop); await pause();
+    match(r.chs, r.sr, P.hop); await pause(); polish(r.chs, r.sr, P.hop); await pause(); match(r.chs, r.sr, P.hop); await pause();
     const g = Math.pow(10, (-9.5 - Y.dsp.lufs(r.chs, r.sr)) / 20);
     Y.dsp.limit(r.chs, r.sr, g);
     return r;
@@ -93,5 +108,5 @@ window.Y = window.Y || {};
     files.push(['MIDI.mid', midi(P)]);
     return zip(files);
   }
-  Y.export = { match, wav, mp3, zip, midi, master, stems };
+  Y.export = { match, polish, wav, mp3, zip, midi, master, stems };
 })();

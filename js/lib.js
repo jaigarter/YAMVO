@@ -6,7 +6,8 @@
 window.Y = window.Y || {};
 (() => {
   const L = Y.LIB || { waves: [], inst: [], one: {} }, B = Y.BANK, find = (t, id) => B[t].find(x => x[0] === id), dsp = Y.dsp, SR = 44100, ready = new Map(), busy = new Map(), files = new Map();
-  const meta = id => (id?.startsWith('l:') ? find('loop', id.slice(2))?.[6] : null) || null; // { key, ch, r: papel, f: familia }
+  let takes = {}, takeOf = () => Promise.reject(); // tomas de tu voz (t:id), ya afinadas
+  const meta = id => (id?.startsWith('t:') ? takes[id.slice(2)] || null : id?.startsWith('l:') ? find('loop', id.slice(2))?.[6] : null) || null; // { key, ch, r: papel, f: familia }
   const voz = a => { if (a[0] !== '~') return find('voz', a); const x = find('loop', a.slice(1)); return x && [a, x[1], x[2], x[6].key, x[3], Array.from({ length: 8 }, (_, i) => ['Trozo ' + (i + 1), 0, 0, 120 / x[3]])]; };
   let ac; const mem = () => (ac ||= new OfflineAudioContext(1, 1, SR));
 
@@ -48,6 +49,7 @@ window.Y = window.Y || {};
       const st = p + 1764, o = mem().createBuffer(b.numberOfChannels, N, SR); for (let c = 0; c < o.numberOfChannels; c++) o.getChannelData(c).set(b.getChannelData(c).subarray(st, st + N)); return o;
     }
     if (k === 'u') return own(a);
+    if (k === 't') { const p = await takeOf(a), o = mem().createBuffer(2, p.l.length, SR); [p.l, p.r].forEach((x, c) => { const y = o.getChannelData(c); for (let i = 0; i < x.length; i++) y[i] = x[i] / 32767; }); return o; }
     if (k === 'g') {
       const row = instRow(id), ab = await bytes(`gm/${a}.mp3`);
       return Promise.all(row[3].map(async ([m, off, len]) => {
@@ -110,7 +112,7 @@ window.Y = window.Y || {};
     if (k === 'b') return find('inst', a)?.[1] || a;
     if (k === 'k') { const x = find('kit', a); return !x ? a : /^bombos/.test(a) ? `Bombo ${+n + 1 + (a === 'bombos2' ? 8 : 0)}` : n ? `${ROW[n]}, ${x[1]}` : x[1]; }
     if (k === 'l') return find('loop', a)?.[1] || a;
-    if (k === 'p') return Y.pieza.name(id); if (k === 'v') return B.canto[a]?.n || a;
+    if (k === 'p') return Y.pieza.name(id); if (k === 'v') return B.canto[a]?.n || a; if (k === 't') return takes[a]?.n || 'Tu voz';
     if (k === 'S') return a === 'mix' ? 'Tus samples' : a[0] === '~' ? voz(a)[1] + ', troceado' : SETS.find(x => x[0] === a)?.[1] || a;
     if (k === 's') return voz(a)?.[5][+n]?.[0] || a;
     if (k === 'u') return ownNames[a] || 'Tu audio';
@@ -176,7 +178,7 @@ window.Y = window.Y || {};
 
   Y.lib = {
     load, ensure, loop, fit, tune: meta, suits, loops, name, catalog, samples, phrase, steps, setRows, wave, meta: id => find('inst', id.slice(2))[4],
-    setOwn(fn, names) { own = fn; ownNames = names; }, forget: id => ready.delete(id),
+    setOwn(fn, names) { own = fn; ownNames = names; }, forget: id => { ready.delete(id); fitted.delete(id); }, setTakes(fn, m) { takeOf = fn; takes = m; },
     voiceBank: id => ready.get(id) || (load(id), null), buffer: id => ready.get(id) || (load(id), null), inst: id => ready.get(id) || (load(id), null),
     sliced: id => (/^(o:(loop|fx)|u):/.test(id) ? ready.get(id) || (load(id), null) : null),
   };

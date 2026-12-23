@@ -1,5 +1,5 @@
 // ¿Entiende las canciones? Se le dan temas de los que sabemos tempo, tono, acordes y dónde cae el uno: node test/oido.js [desde] [hasta]
-const { open } = require('./page.js'), [a = 0, z = 14] = process.argv.slice(2);
+const { open } = require('./page.js'), [a = 0, z = 19] = process.argv.slice(2);
 (async () => {
   const { b, p } = await open(); await p.exposeFunction('guarda', (k, d, m) => { require('fs').writeFileSync(`${process.env.DUMP}/${k}.raw`, Buffer.from(d, 'latin1').length ? Buffer.from(d, 'base64') : ''); require('fs').writeFileSync(`${process.env.DUMP}/${k}.json`, m); }); const r = await p.evaluate(async ([a, z, dump]) => {
     const out = [], D = Y.data; let sd = 5; Math.random = () => { sd = (sd + 0x6D2B79F5) | 0; let t = Math.imul(sd ^ (sd >>> 15), 1 | sd); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };

@@ -59,13 +59,14 @@ window.Y = window.Y || {};
   }
 
   // Micrófono: cuatro golpes de claqueta y graba cuatro compases
-  async function record(P, { onstate, signal } = {}) {
+  async function record(P, { onstate, signal, base } = {}) {
     if (!navigator.mediaDevices?.getUserMedia) throw Object.assign(new Error('sin micro'), { name: 'NotFoundError' }); Y.engine.wake(); const ctx = Y.engine.live.ctx;
     const st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }), src = ctx.createMediaStreamSource(st), sp = ctx.createScriptProcessor(2048, 1, 1), z = ctx.createGain(), got = []; z.gain.value = 0; src.connect(sp); sp.connect(z); z.connect(ctx.destination);
     const beat = 60 / P.bpm, t0 = ctx.currentTime + 0.35, go = t0 + 4 * beat, end = go + 16 * beat; let lv = 0; sp.onaudioprocess = e => { const x = e.inputBuffer.getChannelData(0).slice(); got.push([e.playbackTime - x.length / ctx.sampleRate, x]); lv = Math.max(...x.map(Math.abs)); };
     for (let i = 0; i < 4; i++) { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = i ? 1100 : 1650; g.gain.setValueAtTime(0.25, t0 + i * beat); g.gain.exponentialRampToValueAtTime(0.001, t0 + i * beat + 0.05); o.connect(g); g.connect(ctx.destination); o.start(t0 + i * beat); o.stop(t0 + i * beat + 0.06); }
+    let bed = null; if (base) { bed = ctx.createBufferSource(); const g = ctx.createGain(); g.gain.value = 0.7; bed.buffer = base; bed.connect(g); g.connect(ctx.destination); bed.start(go); bed.stop(end); } // la base, por los cascos
     try { await new Promise((ok, no) => { const iv = setInterval(() => { const t = ctx.currentTime; if (signal?.aborted) { clearInterval(iv); return no(Object.assign(new Error('fuera'), { name: 'AbortError' })); } onstate?.(t < go ? { count: Math.min(4, Math.max(1, 4 - Math.floor((t - t0) / beat))) } : { at: (t - go) / (end - go), level: lv }); if (t > end + 0.25 || signal?.done) { clearInterval(iv); ok(); } }, 40); }); }
-    finally { st.getTracks().forEach(t => t.stop()); src.disconnect(); sp.disconnect(); sp.onaudioprocess = null; }
+    finally { try { bed?.stop(); } catch { /* no había empezado */ } st.getTracks().forEach(t => t.stop()); src.disconnect(); sp.disconnect(); sp.onaudioprocess = null; }
     const sr = ctx.sampleRate, out = new Float32Array(Math.round((ctx.currentTime - go) * sr)); for (const [t, x] of got) { const a = Math.round((t - go) * sr); for (let i = Math.max(0, -a); i < x.length && a + i < out.length; i++) out[a + i] = x[i]; } return { x: out, sr };
   }
   async function file(f) { const ctx = Y.engine.live.ctx || new OfflineAudioContext(1, 1, 44100), b = await ctx.decodeAudioData(await f.arrayBuffer()), n = Math.min(b.length, b.sampleRate * 20), x = b.getChannelData(0).slice(0, n); return { x, sr: b.sampleRate }; }
