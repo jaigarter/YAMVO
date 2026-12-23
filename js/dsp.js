@@ -233,13 +233,16 @@ window.Y = window.Y || {};
   }
 
   // Limitador con anticipación. Modifica in situ; nunca pasa del techo.
-  function limit(chs, sr, gain, ceil = 0.89) {
+  // Entre muestra y muestra la onda sube más: se mira en tres puntos intermedios, como miden las plataformas
+  const TP = [0.25, 0.5, 0.75].map(f => Float32Array.from({ length: 12 }, (_, i) => { const x = i - 5 - f, w = 0.5 + 0.5 * Math.cos(Math.PI * x / 6.5); return Math.sin(Math.PI * x) / (Math.PI * x) * w; }));
+  function limit(chs, sr, gain, ceil = 0.885) {
     const n = chs[0].length, W = Math.floor(sr * 0.003), rel = Math.exp(-1 / (sr * 0.07));
     const need = new Float32Array(n);
     for (let i = 0; i < n; i++) {
       let p = 0; for (const c of chs) p = Math.max(p, Math.abs(c[i]));
       need[i] = Math.min(1, ceil / (p * gain + 1e-12));
     }
+    const near = ceil * 0.6 / gain; for (const c of chs) for (let i = 6; i < n - 7; i++) if (Math.abs(c[i]) > near || Math.abs(c[i + 1]) > near) for (const T of TP) { let v = 0; for (let k = 0; k < 12; k++) v += c[i - 5 + k] * T[k]; v = Math.abs(v) * gain; if (v > ceil) { const g = ceil / v; if (g < need[i]) need[i] = g; if (g < need[i + 1]) need[i + 1] = g; } }
     // mínimo deslizante hacia delante (cola monótona) + media de W muestras
     const dq = new Int32Array(n); let hd = 0, tl = 0, sum = W, g = 1, j = 0;
     const box = new Float32Array(W).fill(1);
