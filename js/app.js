@@ -252,7 +252,7 @@
   const isS = t => /^S:/.test(P.tr[t]?.snd || '');
   const demo = (t, k, r = 3, l = 6) => { const x = K(t); if (L.playing || !P.tr[t]) return; if (isS(t)) { const id = P.tr[t].smp?.[r] || Object.values(P.tr[t].smp || {})[0]; return id && E.preview(id); } if (x === 'loop') return E.audition({ t, k: x, s: 0, l: 32, r: 0 }); E.audition(x === 'kick' ? { t, k: x, d: 'K' } : x === 'rhythm' ? { t, k: x, d: k || 'c' } : { t, k: x, r, l, root: root(P.chords[0]), midi: x === 'chords' ? D.voicings(P)[0] : [x === 'bass' ? D.bassMidi(P, P.chords[0], r === 3 ? 0 : r) : D.leadMidi(P, r)] }); };
   let smpl = false, phr = null; // explorador de samples abierto · fila de voz que se está cambiando
-  let tab = 'Melodías'; const TABS = ['Melodías', 'Voces', 'Baterías', 'Golpes', 'Texturas'], group = id => LB.samples().find(g => g.items.some(x => x[0] === id));
+  let tab = 'Melodías'; const TABS = ['Melodías', 'Voces', 'Baterías', 'Golpes', 'Texturas'], group = id => LB.samples().find(g => !g.dup && g.items.some(x => x[0] === id));
   // Con la canción empezada, primero los que ya van con sus acordes
   const pitched = () => P.order.some(t => ['bass', 'chords', 'lead'].includes(K(t)) || LB.tune(P.tr[t].snd)), suited = L => { if (!pitched()) return L; const S = L.map(x => [LB.suits(x[0], P), x]); return [...S.filter(x => x[0] >= 0.75).sort((a, b) => b[0] - a[0]).map(x => [x[1][0], x[1][1], 'Encaja. ' + x[1][2]]), ...S.filter(x => x[0] < 0.75).map(x => x[1])]; };
   const cat = () => (smpl ? LB.samples().filter(g => g.h === tab).map(g => (tab === 'Melodías' ? { ...g, items: suited(g.items) } : g)) : LB.catalog(K(cur), K(cur) === 'rhythm' ? rowSel : isS(cur) ? phr : null));
@@ -294,7 +294,7 @@
     $('lib').classList.toggle('smp', smpl); $('lib-t').textContent = smpl ? 'Samples' : NM(cur); $('lib-r').innerHTML = smpl ? TABS.map(n => `<button data-tab="${n}" aria-pressed="${!s && n === tab}">${n}</button>`).join('') : isS(cur) ? `<button data-row="" aria-pressed="${phr == null}">Todas</button>` + [0, 1, 2, 3, 4, 5, 6].map(r => `<button data-row="${r}" aria-pressed="${phr === r}">Fila ${r + 1}</button>`).join('') : K(cur) === 'rhythm' ? D.INFO.rhythm.rows.map(([k, n]) => `<button data-row="${k}" aria-pressed="${k === rowSel}">${n}</button>`).reverse().join('') : '';
     c.forEach((g, i) => { h += `<button data-c="${i}" aria-pressed="${!s && i === lc}">${g.n}<small>${g.items.length}</small></button>`; });
     const st = $('lib-c').scrollTop; $('lib-c').innerHTML = h; $('lib-c').scrollTop = st;
-    items = s ? (smpl ? LB.samples() : c).flatMap(g => g.items.filter(x => norm(`${x[1]} ${x[2]} ${g.n}`).includes(norm(s)))) : c[lc].items; const l = $('lib-l');
+    items = s ? (smpl ? LB.samples().filter(g => !g.dup) : c).flatMap(g => g.items.filter(x => norm(`${x[1]} ${x[2]} ${g.n}`).includes(norm(s)))) : c[lc].items; const l = $('lib-l');
     if (reset) { const i = items.findIndex(x => x[0] === usedId()); l.scrollTop = 0; rows(); l.scrollTop = Math.max(0, i * RH - 120); q('#lib-c [aria-pressed=true]')?.scrollIntoView({ block: 'nearest' }); }
     rows();
   }

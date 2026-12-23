@@ -135,8 +135,11 @@ window.Y = window.Y || {};
   const suits = (id, P) => { const m = meta(id); if (!m) return 0; let s = 0; for (let i = 0; i < 4; i++) { const a = Y.data.tones(P, m.ch[i]).slice(0, 4), b = Y.data.tones(P, P.chords[i]).slice(0, 4); s += a.filter(x => b.includes(x)).length / 4; } return s / 4; };
   // Todo lo que se puede soltar en una canción, para el explorador de samples
   let all;
+  const FRESH = /^l:(rf|te|rg|sh|f2|lavapies|malasana|gracia|raval|triana|ruzafa|atocha|zurriola|vallecas|carabanchel|orcasitas|otxarkoaga|tresmil|besos)-/, news = tonal => { // lo último, mezclado para que no salgan veinte pianos seguidos
+    const G = loops(tonal).map(g => g.items.filter(x => FRESH.test(x[0]))), items = []; for (let i = 0; G.some(g => i < g.length); i++) for (const g of G) if (g[i]) items.push(g[i]); return { n: 'Novedades', h: tonal ? 'Melodías' : 'Baterías', items, dup: true };
+  };
   const samples = () => all ||= [
-    ...phrases().map(g => ({ ...g, h: 'Voces' })), ...loops(true).map(g => ({ ...g, h: 'Melodías' })), ...loops().map(g => ({ ...g, h: 'Baterías' })),
+    news(true), news(false), ...phrases().map(g => ({ ...g, h: 'Voces' })), ...loops(true).map(g => ({ ...g, h: 'Melodías' })), ...loops().map(g => ({ ...g, h: 'Baterías' })),
     ...[['loop', 'Trozos grabados', 'Baterías'], ['fx', 'Texturas y efectos', 'Texturas']].map(([g, n, h]) => ({ n, h, items: L.one[g].map((x, i) => [`o:${g}:${i}`, x[0], 'se trocea en siete filas']) })),
     ...[['K', 'Bombos'], ['c', 'Palmas'], ['s', 'Cajas'], ['h', 'Charles'], ['k', 'Shakers'], ['p', 'Percusión aguda'], ['q', 'Percusión grave']].map(([r, n]) => ({ n, h: 'Golpes', row: r, items: catalog(r === 'K' ? 'kick' : 'rhythm', r).slice(1).flatMap(g => g.items).map(x => [x[0], x[1], x[2] || '']) })),
   ];
