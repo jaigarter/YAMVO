@@ -65,11 +65,19 @@ window.Y = window.Y || {};
     return new Uint8Array(out);
   }
 
+  // Acerca el reparto de graves y agudos al de los másteres de referencia: solo lo que se sale, y nunca más de 3 dB
+  function match(chs, sr, hop) {
+    const A = Y.artista, C = (a, b) => Math.sqrt(a * b); let G = A.REF.map(() => 0);
+    const { bands } = A.tone(chs, sr), d = A.REF.map(([, r], i) => r - (hop && i > 9 ? 2.5 : 0) - bands[i]), w = i => { const x = [d[i - 1] ?? d[i], d[i], d[i + 1] ?? d[i]]; return x[0] * 0.2 + x[1] * 0.6 + x[2] * 0.2; };
+    G = G.map((_, i) => { const x = i < 1 || i > 11 ? 0 : w(i); return Math.sign(x) * Math.min(3, Math.max(0, Math.abs(x) - 0.7) * 0.75); });
+    G.forEach((g, i) => { if (Math.abs(g) < 0.25) return; const f = C(A.REF[i][0], A.REF[i + 1]?.[0] || 19000); for (const c of chs) Y.dsp.biquad(c, sr, 'pk', f, 1.4, g); }); return G;
+  }
   // Máster: sonoridad de pista de club y techo de -1 dB
   async function master(P, onp) {
     P = { ...P, solo: null };
     const r = await E.render(P, { onprogress: onp });
     await pause();
+    match(r.chs, r.sr, P.hop); await pause();
     const g = Math.pow(10, (-9.5 - Y.dsp.lufs(r.chs, r.sr)) / 20);
     Y.dsp.limit(r.chs, r.sr, g);
     return r;
@@ -85,5 +93,5 @@ window.Y = window.Y || {};
     files.push(['MIDI.mid', midi(P)]);
     return zip(files);
   }
-  Y.export = { wav, mp3, zip, midi, master, stems };
+  Y.export = { match, wav, mp3, zip, midi, master, stems };
 })();

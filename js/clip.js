@@ -26,7 +26,7 @@ window.Y = window.Y || {};
   }
   async function make(P, canvas, { onprogress, signal } = {}) {
     P = { ...JSON.parse(JSON.stringify(P)), solo: null }; const mime = type(); if (!mime || !canvas.captureStream) throw new Error('novideo');
-    const M = moment(P), a = await E.render(P, { from: M.L, tail: 1.2, onprogress: p => onprogress?.('audio', p) }); Y.dsp.limit(a.chs, a.sr, 10 ** ((-9.5 - Y.dsp.lufs(a.chs, a.sr)) / 20)); for (const c of a.chs) for (let i = Math.floor(M.dur * a.sr), n = c.length - i, k = 0; k < n; k++) c[i + k] *= 1 - k / n;
+    const M = moment(P), a = await E.render(P, { from: M.L, tail: 1.2, onprogress: p => onprogress?.('audio', p) }); Y.export.match(a.chs, a.sr, P.hop); Y.dsp.limit(a.chs, a.sr, 10 ** ((-9.5 - Y.dsp.lufs(a.chs, a.sr)) / 20)); for (const c of a.chs) for (let i = Math.floor(M.dur * a.sr), n = c.length - i, k = 0; k < n; k++) c[i + k] *= 1 - k / n;
     canvas.width = W; canvas.height = H; const g = canvas.getContext('2d'), draw = scene(P, M, await pic(P)), len = M.dur + 1; E.wake(); const ctx = E.live.ctx, buf = ctx.createBuffer(2, a.chs[0].length, a.sr); a.chs.forEach((c, i) => buf.getChannelData(i).set(c));
     draw(g, 0); const out = ctx.createMediaStreamDestination(), s = ctx.createBufferSource(); s.buffer = buf; s.connect(out); s.connect(ctx.destination); const st = canvas.captureStream(30); st.addTrack(out.stream.getAudioTracks()[0]);
     const rec = new MediaRecorder(st, { mimeType: mime, videoBitsPerSecond: 6e6, audioBitsPerSecond: 192000 }), bits = []; rec.ondataavailable = e => e.data.size && bits.push(e.data); const done = new Promise((ok, no) => { rec.onstop = ok; rec.onerror = no; }); rec.start(1000); const t0 = ctx.currentTime + 0.12; s.start(t0);
