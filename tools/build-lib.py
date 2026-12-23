@@ -13,7 +13,7 @@ def dec(f, ch=1, sr=SR):
     r = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', str(ch), '-ar', str(sr), '-f', 'f32le', '-'], capture_output=True).stdout
     return np.frombuffer(r, '<f4').astype(np.float64)
 def enc(x, kb=112, ch=1):
-    p = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', str(ch), '-i', '-', '-c:a', 'libmp3lame', '-b:a', f'{kb}k', '-map_metadata', '-1', '-id3v2_version', '0', '-f', 'mp3', '-'], input=x.astype('<f4').tobytes(), capture_output=True)
+    p = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', str(ch), '-i', '-', '-c:a', 'libmp3lame', '-q:a', '6' if kb < 97 and ch == 1 else '3', '-map_metadata', '-1', '-id3v2_version', '0', '-f', 'mp3', '-'], input=x.astype('<f4').tobytes(), capture_output=True)
     return p.stdout
 def trim(x, mx, peak=.89):
     pk = np.abs(x).max() if len(x) else 0
@@ -117,7 +117,7 @@ for path, name, g, mx in [(ME + 'Bass Drum 1', 'Gran cassa', 'kick', .9), (ME + 
     for f in sorted(glob.glob(f'{V}/{path}/**/*.wav', recursive=True)): G[g].append((name, f, mx))
 LIB['one'] = {}
 def one(it):
-    x = trim(dec(it[1]), it[2]); return None if x is None else ((it[0], round(len(x) / SR, 2)), enc(x, 96))
+    x = trim(dec(it[1]), it[2]); return None if x is None else ((it[0], round(len(x) / SR, 2)), enc(x, 112))
 for g, l in G.items():
     r = [x for x in pool.map(one, l) if x]; tot, seen = {}, {}
     for (n_, d), b in r: tot[n_] = tot.get(n_, 0) + 1

@@ -15,12 +15,13 @@ const LAY = {
 };
 function bank(id) { // zonas de un instrumento del banco
   if (Q[id]) return Q[id]; const r = Y.BANK.inst.find(x => x[0] === id), b = fs.readFileSync(`${OUT}/${id}.mp3`); if (!r) throw new Error('sin ' + id);
-  return (Q[id] = { g: r[4].g || 1, z: r[5].map(([m, o, l]) => { const t = `/tmp/fr-${process.pid}-${id}.mp3`; fs.writeFileSync(t, b.subarray(o, o + l)); const s = onset(read(t), .02, 24); fs.unlinkSync(t); return [m, s]; }) });
+  return (Q[id] = { g: r[4].g || 1, z: r[5].map(([m, o, l, v]) => { const t = `/tmp/fr-${process.pid}-${id}.mp3`; fs.writeFileSync(t, b.subarray(o, o + l)); const s = onset(read(t), .02, 24); fs.unlinkSync(t); return [m, s, v]; }) });
 }
 function layered(id) { // capas de fuerza; cada nota se lee cuando hace falta
   if (Q['*' + id]) return Q['*' + id]; const by = LAY[id](), vs = Object.keys(by).map(Number).sort((a, b) => a - b); if (!vs.length) throw new Error('sin capas ' + id); const C = {};
   return (Q['*' + id] = { get(m, v) { const L = by[vs[Math.min(vs.length - 1, Math.max(0, Math.round((v - .25) / .75 * (vs.length - 1))))]], z = L.reduce((a, b) => (Math.abs(b[0] - m) < Math.abs(a[0] - m) ? b : a)); return [z[0], C[z[1]] ||= (() => { const s = onset(read(z[1]), .008, 30).map(c => c.slice(0, SR * 6)); let e = 0; const n = SR * .4 | 0; for (const c of s) for (let i = 0; i < n; i++) e += (c[i] || 0) ** 2; return scale(s, .14 / Math.sqrt(e / n / s.length + 1e-9)); })()]; } });
 }
+const far = (z, e) => Math.abs(z[0] - e.m) + (z[2] ? Math.abs(z[2] - e.v) * 40 : 0); // primero la fuerza, luego la tecla
 // Toca una lista de notas {s, l, m, v} en semicorcheas y devuelve cuatro compases exactos; la cola del final cae al principio
 function perform(K, ev, inst, { rel = .12, roll = .006, late = 0, drift = 0 } = {}) {
   const N = K.N, big = N * 2, o = [new Float32Array(big), new Float32Array(big)], r = rng(K.seed * 31 + inst.length * 7 + ev.length), raw = inst[0] === '*', B = raw ? layered(inst.slice(1)) : bank(inst);
@@ -28,7 +29,7 @@ function perform(K, ev, inst, { rel = .12, roll = .006, late = 0, drift = 0 } = 
   for (const s in groups) {
     const G = groups[s].sort((a, b) => a.m - b.m), hum = (r() - .5) * .008 + late;
     G.forEach((e, j) => {
-      const [zm, z] = raw ? B.get(e.m, e.v) : B.z.reduce((a, b) => (Math.abs(b[0] - e.m) < Math.abs(a[0] - e.m) ? b : a)), rt = 2 ** ((e.m - zm + (r() - .5) * drift) / 12);
+      const [zm, z] = raw ? B.get(e.m, e.v) : B.z.reduce((a, b) => (far(b, e) < far(a, e) ? b : a)), rt = 2 ** ((e.m - zm + (r() - .5) * drift) / 12);
       const st = e.s, t0 = Math.max(0, ((st + (st % 2 ? (K.sw - .5) * 2 : 0)) * K.sd + hum + j * roll * (.6 + r() * .8)) * SR | 0), dur = Math.max(.05, e.l * K.sd * (e.stac || .96)) * SR, R = (e.rel || rel) * SR, g = (raw ? 1 : B.g * .5) * e.v ** 1.35 * (.94 + r() * .12);
       for (let c = 0; c < 2; c++) { const x = z[c] || z[0]; for (let i = 0; i < dur + R * 5 && t0 + i < big; i++) { const p = i * rt; if (p >= x.length - 1) break; o[c][t0 + i] += at(x, p) * g * (i < dur ? 1 : Math.exp(-(i - dur) / R)); } }
     });
@@ -112,6 +113,19 @@ Object.assign(PARTS, {
 });
 Object.assign(PARTS, { dCallejon: record('Disco del callejón', 'vertical, chelos y contrabajo, prensado y con polvo', ['hOscuro', 'hChelos', 'hContra']), dJazz: record('Disco de jazz', 'Rhodes, sordina y contrabajo, prensado y con polvo', ['hRhodes', 'hSordina', 'hContra']), dComic: record('Disco de dibujos', 'pizzicato, clarinete y tuba, prensado y con polvo', ['hPizz', 'hClarinete', 'hTuba']), dBoda: record('Disco de boda', 'guitarra, cuerdas, voz y contrabajo, prensado y con polvo', ['hGuitarra', 'hPelicula', 'hSoul', 'hFiltrado']), dMetal: record('Disco de charanga', 'golpes de metal, Wurli y contrabajo, prensado y con polvo', ['hSeccion', 'hWurli', 'hFiltrado']) });
 
+// ---------- Instrumentos nuevos: madera, cristal, FM de verdad y orquesta ----------
+const limpio = (w, secs, o = {}) => s => { if (o.hp) eq(s, 'hp', o.hp); return wetp(comp(s, { th: -16, ratio: 2.5, att: .008 }), w, { secs }); }, canta = (inst, o = {}, t = {}) => K => fx(K, perform(K, tune(K, t).map(e => ({ ...e, m: e.m + (o.oct || 0) })), inst, { rel: o.rel || .12, drift: .05, late: K.sd > .15 ? .02 : 0 }), limpio(o.wet || .2, o.secs || 1.8, o));
+const toca = (inst, o = {}) => K => fx(K, perform(K, arp(K).map(e => ({ ...e, m: e.m + (o.oct || 0) })), inst, { rel: o.rel || .25 }), limpio(o.wet || .16, o.secs || 1.6, o)), tumba = (inst, o = {}) => K => fx(K, perform(K, strings(K).map(e => ({ ...e, m: e.m + (o.oct || 0) })), inst, { rel: .35 }), limpio(.2, 2.4, { hp: 110, ...o }));
+Object.assign(PARTS, {
+  nGran: keys('grancola', 'Gran cola', 'Steinway limpio, dedos suaves y fuertes', limpio(.08, 1.6), soft), nIglesia: keys('grancola', 'Gran cola de domingo', 'Steinway, acordes largos y adornos', limpio(.12, 2), church), nTX: keys('tx', 'Piano Cristal del 87', 'TX81Z grabado, balada y garage', limpio(.12, 1.7), K => (K.r() < .5 ? soft(K) : chop(K))),
+  nClavi: ['acordes', 'Rhodes y Wurli', 'Clavi', 'TX81Z, funk de semicorcheas', K => fx(K, perform(K, chordsOf(K, four(K, GTR), { thin: 2, stac: .7 }), 'clavi', { rel: .03, roll: .002 }), s => comp(phaser(s, .4, .4), { th: -16, ratio: 3 }))], nTrompas: ['acordes', 'Vientos', 'Trompas tapadas', 'golpes de sección, grabados', K => fx(K, perform(K, chordsOf(K, four(K, STAB), { thin: 3, oct: -1, stac: .8 }), 'trompatap', { rel: .08 }), limpio(.18, 1.5))],
+  nMbira: ['arpegio', 'Arpegios', 'Mbira', 'chapas de Zimbabue, en círculo', toca('mbira')], nBalafon: ['arpegio', 'Arpegios', 'Balafón', 'madera africana, hipnótico', toca('balafon', { rel: .15 })], nXilo: ['arpegio', 'Arpegios', 'Xilófono', 'hueso, saltarín', toca('xilofono', { oct: 12, rel: .12 })], nArpa: ['arpegio', 'Arpegios', 'Arpa de concierto', 'cuerda larga, grabada', toca('arpagrande', { rel: .5, wet: .2, secs: 2 })],
+  nGlock: ['melodia', 'Arpegios', 'Carrillón', 'metal pequeño, se pega', canta('glock', { oct: 12, rel: .4 })], nChimes: ['melodia', 'Arpegios', 'Campanas de mano', 'redondas, para la madrugada', canta('chimes', { rel: .4, wet: .24, secs: 2.2 })], nViolin: ['melodia', 'Cuerdas', 'Violín solo', 'grabado, frase con respuesta', canta('violin', { hp: 170, wet: .24, secs: 2.1 })],
+  nOboe: ['melodia', 'Vientos', 'Oboe', 'grabado, frase de zoco', canta('oboe', { hp: 180 })], nTrompa: ['melodia', 'Vientos', 'Trompa', 'grabada, película y niebla', canta('trompa', { oct: -12, wet: .26, secs: 2.3 })], nFagot: ['bajo', 'Bajo', 'Fagot', 'grabado, línea con guasa', grave('fagot', 'mascara')],
+  nCopas: ['colchon', 'Cuerdas', 'Copas de cristal', 'dedos mojados, flota', tumba('copas', { hp: 180 })], nViolas: ['colchon', 'Cuerdas', 'Violas', 'sección grabada, media voz', tumba('violas')], nArcos: ['acordes', 'Cuerdas', 'Arcos cortos', 'violines a golpes, disco y rave', K => fx(K, perform(K, chordsOf(K, four(K, K.r() < .5 ? PIANO : STAB), { thin: 3, stac: .8 }), 'staccato', { rel: .08, drift: .05 }), limpio(.18, 1.4, { hp: 180 }))],
+});
+Object.assign(PARTS, { dTrance: record('Disco de iglesia', 'gran cola, violas y contrabajo, prensado y con polvo', ['nIglesia', 'nViolas', 'hContra']), dZoco: record('Disco de zoco', 'mbira, oboe y fagot, prensado y con polvo', ['nMbira', 'nOboe', 'nFagot']), dNieve: record('Disco de nieve', 'eléctrico FM, copas y campanas, prensado y con polvo', ['nTX', 'nCopas', 'nChimes', 'bTraste']) });
+
 // ---------- Familias: [id, nombre, tono, tempo, swing, acordes, partes] ----------
 const FAM = [
   ['rimini', 'Rímini', 5, 122, .54, [8, 10, 0, 0], 'pItalo cAlba bFM mSaxo mArpa dSoul'], ['ancona', 'Ancona', 0, 123, .54, [0, 8, 3, 10], 'pItalo pVinilo cDisco bFM mVibra'], ['pescara', 'Pescara', 9, 121, .55, [5, 10, 3, 8], 'pSala cAlba bTraste mFlauta mArpa'], ['napoles', 'Nápoles', 7, 124, .54, [0, 3, 10, 5], 'pItalo cJuno bFM mSaxo mPluck'], ['bari', 'Bari', 2, 122, .55, [8, 7, 0, 0], 'pItalo oHammond bOrgano mCampana'],
@@ -128,21 +142,40 @@ const FAM = [
   ['parque', 'Parque de asfalto', 4, 102, .54, [0, 0, 10, 10], 'hSeccion hWurli bSE hTrompeta hBaritono dMetal', 1], ['metro', 'Vagón 86', 9, 100, .54, [0, 10, 8, 7], 'hPiano hSeccion bFM hSoul hAlto dMetal', 1],
   ['lisboa', 'Lisboa', 2, 121, .58, [5, 5, 0, 0], 'rHumo mFlauta bTraste mMarimba'], ['cadiz', 'Cádiz', 4, 122, .58, [0, 10, 8, 7], 'pNoche mArpa bTraste mSaxo'], ['oporto', 'Oporto', 6, 122, .57, [3, 5, 0, 10], 'pSala rFase bFM mKalimba dNoche'],
 ];
+// Van detrás para que las de antes conserven su semilla: hay canciones guardadas que las usan
+const FAM2 = [
+  // Barrios de aquí: los que estrenan instrumentos
+  ['lavapies', 'Lavapiés', 7, 124, .57, [0, 8, 3, 10], 'nClavi nMbira bOrgano nOboe nArcos'], ['malasana', 'Malasaña', 0, 125, .56, [5, 7, 0, 0], 'nTX nArcos bSE nGlock nCopas'], ['gracia', 'Gràcia', 5, 123, .55, [8, 10, 0, 5], 'nGran nViolas bTraste nViolin nXilo'], ['raval', 'El Raval', 2, 127, .56, [0, 5, 0, 7], 'nClavi nBalafon bPirata nTrompas'], ['triana', 'Triana', 4, 122, .57, [0, 10, 8, 7], 'nIglesia nArpa bTraste nOboe nViolas'], ['ruzafa', 'Ruzafa', 9, 131, .61, [0, 3, 10, 7], 'nTX nChimes bPirata nArcos nCopas'], ['atocha', 'Atocha', 10, 130, .62, [5, 10, 8, 7], 'nGran nMbira bWarp nViolin'], ['zurriola', 'Zurriola', 3, 121, .54, [8, 7, 0, 0], 'nTX nArpa bSub nTrompa nViolas'],
+  ['vallecas', 'Vallecas', 6, 91, .57, [0, 8, 5, 7], 'nGran nViolas hContra nTrompa nArpa dTrance hSoul', 1], ['carabanchel', 'Carabanchel', 9, 88, .57, [0, 1, 0, 10], 'hOscuro nArcos nFagot nOboe nChimes dZoco', 1], ['orcasitas', 'Orcasitas', 1, 93, .56, [0, 5, 0, 7], 'nClavi nTrompas hTuba nXilo hSoul dZoco', 1], ['otxarkoaga', 'Otxarkoaga', 4, 86, .57, [8, 10, 7, 0], 'nTX nCopas hFiltrado nViolin nGlock dNieve', 1], ['tresmil', 'Las Tres Mil', 11, 95, .58, [0, 10, 8, 7], 'hGuitarra nMbira hContra nOboe dZoco nViolas', 1], ['besos', 'Besòs', 2, 90, .57, [5, 8, 0, 0], 'nIglesia nArpa hContra nTrompa dTrance nChimes', 1],
+];
 // La cosecha ya viene cortada; aquí solo se le da sitio. La percusión lenta se trocea por semicorcheas y se recoloca a 124
 const rex = (s, bpm) => { const A = 15 / bpm * SR, B = 15 / 124 * SR, N = Math.round(B * 32), e = Math.round(.004 * SR), fo = Math.round(.018 * SR), L = Math.round(B) + fo; return s.map(c => { const o = new Float32Array(N); for (let i = 0; i < 32; i++) for (let j = -e; j < L; j++) { const g = (j < 0 ? 1 + j / e : 1) * (j > L - fo * 2 ? (L - j) / (fo * 2) : 1), q = Math.round(i * A) + j, d = (Math.round(i * B) + j + N) % N; o[d] += (c[(q + c.length) % c.length] || 0) * g; } return o; }); };
 const HF = {
   guitarra: s => { eq(s, 'hp', 95); eq(s, 'pk', 220, .8, -2); eq(s, 'hs', 4500, .7, 2.5); return wetp(chorusLite(comp(s, { th: -18, ratio: 3.5, att: .006 })), .12, { secs: 1.4 }); },
   wah: s => { eq(s, 'hp', 150); eq(s, 'hs', 4000, .7, 3); return wetp(phaser(comp(sat(s, 1.5), { th: -20, ratio: 4, att: .004 }), .45, .7), .08, { secs: 1 }); },
-  golpe: s => comp(s, { th: -14, ratio: 3, att: .012 }),
+  golpe: s => comp(s, { th: -14, ratio: 3, att: .012 }), polvo: s => POLVO(s),
 };
 const chorusLite = s => { const m = s[0]; return [0, 1].map(k => m.map((v, i) => v * .8 + .35 * at(m, i - (9 + 2.2 * Math.sin(T.TAU * .37 * i / SR + k * 2.4)) * SR / 1000))); };
 function harvest(h) { let s = read(`${HAR}/${h.id}.wav`); const row = [...h.row]; if (h.fx === 'rex') { s = HF.golpe(rex(s, row[2])); row[2] = 124; } else if (h.fx) s = fx({ N: s[0].length }, s, HF[h.fx]); return { s, row }; }
 // De lo que siempre se queda corto en un pack: órganos, vientos, campanas y discos
 const MAS = 'oHammond dBar mFlauta mArpa|oGarage mSaxo mKalimba|dSoul oLargo mVibra|dNoche mMarimba oHammond|mCampana oGarage dFunk|mSaxo oLargo mArpa|oHammond mFlauta dSoul'.split('|');
-const J = []; [...FAM.filter(x => !x[7]), ...FAM.filter(x => x[7])].forEach(([id, n, key, bpm, sw, chords, base, hop], f) => [base, ...(hop ? '' : MAS[f % MAS.length]).split(' ').filter(p => p && !base.split(' ').includes(p))].join(' ').split(' ').forEach((p, i) => J.push([`${id}-${p}`, () => {
+const J = []; [...FAM.filter(x => !x[7]), ...FAM.filter(x => x[7]), ...FAM2].forEach(([id, n, key, bpm, sw, chords, base, hop], f) => [base, ...(hop || f >= FAM.length ? '' : MAS[f % MAS.length]).split(' ').filter(p => p && !base.split(' ').includes(p))].join(' ').split(' ').forEach((p, i) => J.push([`${id}-${p}`, () => {
   const [role, cat, nm, d, fn] = PARTS[p], seed = f * 101 + i * 13 + 7, r = rng(seed), sd = 15 / bpm, K = { style: 'jersey', key, bpm, sw, sd, chords, rich: !/^(pItalo|pCorte|oGarage|cp80)$/.test(p) || f % 3 === 0, N: Math.round(64 * sd * SR), seed, r, pick: a => a[r() * a.length | 0] }, keep = Math.random; Math.random = r; let s; try { s = fn(K); } finally { Math.random = keep; }
   return { s, row: [`${nm}, ${n}`, d, bpm, cat, { key, ch: chords, r: role, f: id }] };
 }])));
+// ---------- Riffs escritos por otros: los MIDI CC0 de Producer Space (tools/riffs.py), tocados con nuestros instrumentos ----------
+const RIF = require('./riffs.json'), RI = {
+  piano: [['*steinway', 'Piano', 'Riff de piano', 'Steinway de club italiano', PF.italo], ['grancola', 'Piano', 'Riff de gran cola', 'Steinway limpio con sala', limpio(.1, 1.7)], ['*rhodes', 'Rhodes y Wurli', 'Riff de Rhodes', 'Mark I de 1977', PF.humo], ['cp80', 'Rhodes y Wurli', 'Riff de CP-80', 'piano de gira de los 80', s => comp(s, { th: -14, ratio: 3 })], ['jersey', 'Órgano', 'Riff de órgano', 'percutido, Newark', s => wetp(comp(s, { th: -14, ratio: 3 }), .08, { secs: .9 })], ['*knight', 'Piano', 'Riff del bar', 'vertical con cinta', PF.casa], ['tx', 'Rhodes y Wurli', 'Riff FM', 'TX81Z grabado', limpio(.12, 1.6)], ['wurli', 'Rhodes y Wurli', 'Riff de Wurli', 'EP200 áspero', s => comp(s, { th: -14, ratio: 3 })]],
+  bajo: [['se02', 'SE-1, redondo'], ['organo90', 'órgano de Newark'], ['zapatilla', 'FM de Nueva York'], ['contrabajo', 'contrabajo grabado'], ['se16', 'SE-1 con pegada'], ['traste', 'sin trastes']], cuerdas: [['solina', 'máquina de cuerdas'], ['staccato', 'violines grabados, cortos'], ['orquesta', 'violines grabados'], ['violas', 'violas grabadas']], pluck: [['pluck', 'analógico'], ['mbira', 'mbira grabada'], ['chimes', 'campanas de mano']],
+};
+RIF.forEach((q, n) => {
+  const hop = q.bpm < 105, bpm = hop ? Math.max(84, q.bpm) : q.bpm > 130 ? 131 : 123, seed = 900 + n * 7, mk = (inst, part, f, low) => () => { const r = rng(seed), sd = 15 / bpm, K = { key: q.key, bpm, sw: hop ? .56 : bpm > 128 ? .6 : .545, sd, chords: q.ch, N: Math.round(64 * sd * SR), seed, r, pick: a => a[r() * a.length | 0] }; let L = q.p[part].filter(e => e[0] < 63.5); const mid = L.map(e => e[2]).sort((a, b) => a - b)[L.length >> 1], up = low ? 12 * Math.round((38 - mid) / 12) : 0; return fx(K, perform(K, L.map(([s, l, m, v]) => ({ s: Math.round(s * 4) / 4, l: Math.min(l, 64 - s), m: m + up, v: Math.max(.35, Math.min(1, v * (s % 4 ? .9 : 1) + (r() - .5) * .08)) })), inst, { rel: low ? .05 : .12 }), f); };
+  const add = (id, cat, nm, d, r, fn) => J.push([`rf-${n + 1}${id}`, () => ({ s: fn(), row: [`${nm} nº ${n + 1}`, d, bpm, cat, { key: q.key, ch: q.ch, r, f: 'rf' + n }] })]), P = q.p, two = P.bajo ? 2 : 1;
+  for (let i = 0; i < two && P.piano; i++) { const [inst, cat, nm, d, f] = RI.piano[(n * 2 + i * 3 + (n >> 2)) % RI.piano.length]; add('ab'[i], cat, nm, d + (hop ? ', con polvo' : ''), 'acordes', mk(inst, 'piano', hop ? s => POLVO(f(s)) : f)); }
+  if (P.bajo) { const [inst, d] = RI.bajo[n % RI.bajo.length]; add('g', 'Bajo', 'Bajo de riff', d, 'bajo', mk(inst, 'bajo', s => comp(s, { th: -12, ratio: 3 }), 1)); }
+  if (P.cuerdas?.length > 3) { const [inst, d] = RI.cuerdas[n % RI.cuerdas.length]; add('c', 'Cuerdas', 'Cuerdas de riff', d, 'colchon', mk(inst, 'cuerdas', limpio(.18, 2, { hp: 170 }))); }
+  if (P.pluck?.length > 3) { const [inst, d] = RI.pluck[n % RI.pluck.length]; add('p', 'Arpegios', 'Pellizco de riff', d, 'arpegio', mk(inst, 'pluck', limpio(.18, 1.6))); }
+});
 if (HAR && fs.existsSync(HAR + '/cosecha.json')) for (const h of JSON.parse(fs.readFileSync(HAR + '/cosecha.json'))) J.push([h.id, () => harvest(h)]);
 
 // ---------- Scratch: una voz del banco (Producer Space, CC0) movida con la mano, con y sin cerrar el fader ----------
@@ -160,7 +193,7 @@ SCR.forEach(([v, w, a, b], i) => J.push([`sc-${i + 1}`, () => {
 const loud = s => { const x = s.map(c => c.slice()); eq(x, 'hp', 60); eq(x, 'hs', 1800, .7, 4); let e = 0; for (const c of x) for (const v of c) e += v * v; return Math.sqrt(e / x[0].length / x.length); };
 const top = (s, g) => { const K = .6; for (const c of s) for (let i = 0; i < c.length; i++) { const v = c[i] * g, a = Math.abs(v); c[i] = a < K ? v : Math.sign(v) * (K + .32 * Math.tanh((a - K) / .32)); } };
 const sync = s => s.map(c => { const n = c.length, a = Math.round(.08 * SR), o = new Float32Array(a + n + 6000); o[a >> 1] = .95; o.set(c, a); for (let i = 0; i < 6000; i++) o[a + n + i] = c[i % n]; return o; });
-function work(n) { const [id, fn] = J[n], { s, row } = fn(), low = row[4]?.r === 'bajo'; top(s, Math.min(6, (low ? .2 : row[4] ? .12 : .13) / loud(s))); { let e = 0; for (const c of s) for (const v of c) e += v * v; e = Math.sqrt(e / s[0].length / s.length); if (e > .25) scale(s, .25 / e); } fs.writeFileSync(`${OUT}/../tomas/x-${id}.mp3`, mp3(sync(s), row[4]?.r ? 160 : 192)); return { id, row: [id, ...row.slice(0, 4), s[0].length, ...(row[4] ? [row[4]] : [])], pk: peak(s), l: loud(s) }; }
+function work(n) { const [id, fn] = J[n], { s, row } = fn(), low = row[4]?.r === 'bajo'; top(s, Math.min(6, (low ? .2 : row[4] ? .12 : .13) / loud(s))); { let e = 0; for (const c of s) for (const v of c) e += v * v; e = Math.sqrt(e / s[0].length / s.length); if (e > .25) scale(s, .25 / e); } fs.writeFileSync(`${OUT}/../tomas/x-${id}.mp3`, mp3(sync(s), !row[4]?.r ? 192 : row[2] < 105 ? 128 : 160)); return { id, row: [id, ...row.slice(0, 4), s[0].length, ...(row[4] ? [row[4]] : [])], pk: peak(s), l: loud(s) }; }
 if (process.send) process.on('message', n => { try { process.send({ n, ...work(n) }); } catch (e) { process.send({ n, err: e.stack }); } });
 else {
   const f = process.argv[5], idx = OUT + '/frases.json', old = f && fs.existsSync(idx) ? JSON.parse(fs.readFileSync(idx)) : {}, todo = J.map((_, i) => i).filter(i => !f || new RegExp(f).test(J[i][0])); let left = todo.length; console.log(left, 'frases');

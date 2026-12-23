@@ -1,4 +1,4 @@
-"""Pasa los pesos de SCNet (MIT) al orden en que los lee separa.c, en coma flotante de 16 bits.
+"""Pasa los pesos de SCNet (MIT) al orden en que los lee separa.c, en 8 bits por bloques.
    python3 pesos.py scnet_checkpoint_musdb18.ckpt salida.bin [referencia: carpeta con models/scnet, wav]"""
 import sys, torch, numpy as np
 sd = torch.load(sys.argv[1], map_location='cpu', weights_only=True); sd = sd.get('state', sd); out = []; used = set()
@@ -36,4 +36,6 @@ for i in range(3):
         for k in range(w.shape[2]): put(w[:, :, k, 0].T)
         put(g(d + f'1.convtrs.{b}.bias'))
 assert used == set(sd), set(sd) - used
-a = np.concatenate(out); a.astype('<f2').tofile(sys.argv[2]); print(len(a), 'pesos,', a.size * 2 >> 20, 'MB, máximo', abs(a).max())
+a = np.concatenate(out); n = len(a); x = np.pad(a, (0, -n % 32)).reshape(-1, 32); m = np.abs(x).max(1)   # 8 bits, con una escala para cada 32 pesos
+s = np.where((m > 0) & ((m / 127).astype('<f2') == 0), np.float16(6e-8), (m / 127).astype('<f2')).astype('<f2'); q = np.clip(np.round(x / np.maximum(s.astype('f4'), 1e-12)[:, None]), -127, 127).astype('i1')
+open(sys.argv[2], 'wb').write(b'Y8' + np.uint32(n).tobytes() + s.tobytes() + q.tobytes()); print(n, 'pesos,', q.size >> 20, 'MB, máximo', abs(a).max())

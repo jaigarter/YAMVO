@@ -34,16 +34,15 @@ window.Y = window.Y || {};
 
   async function fetchSound(id) {
     const [k, a, n] = id.split(':');
-    if (k === 'b') { const ab = await bytes(a + '.mp3', null, 0, 'bank/'); return Promise.all(find('inst', a)[5].map(async ([m, o, l]) => ({ m, buf: await decode(ab.slice(o, o + l), 2) }))); }
+    if (k === 'b') { const ab = await bytes(a + '.mp3', null, 0, 'bank/'); return Promise.all(find('inst', a)[5].map(async ([m, o, l, v]) => ({ m, v, buf: await decode(ab.slice(o, o + l), 2) }))); }
     if (k === 'k') { const ab = await bytes(`kit-${a}.mp3`, null, 0, 'bank/'), R = find('kit', a)[3], one = async r => decode(ab.slice(R[r][0], R[r][0] + R[r][1]), 2); return n ? one(n) : Object.fromEntries(await Promise.all(Object.keys(R).map(async r => [r, await one(r)]))); }
     if (k === 'S') return true;
     if (k === 's' && a[0] === '~') { if (!await load('l:' + a.slice(1))) throw new Error(a); const b = ready.get('l:' + a.slice(1)), v = voz(a), L = Math.floor(b.length / 8), o = mem().createBuffer(b.numberOfChannels, L, SR), st = +n * L - 260; for (let c = 0; c < b.numberOfChannels; c++) { const x = b.getChannelData(c), y = o.getChannelData(c); for (let i = 0; i < L; i++) y[i] = x[(st + i + b.length) % b.length] * Math.min(1, i / 90, (L - i) / 400); } return { buf: o, key: v[3], bpm: null }; }
     if (k === 's') { const v = find('voz', a), [, off, len] = v[5][+n]; return { buf: await decode(await bytes(`v-${a}.mp3`, off, len, 'bank/')), key: v[3], bpm: v[4] }; }
-    if (k === 'l' && find('loop', a)[4]) { // MP3 con un clic de referencia: se corta en la muestra exacta
+    if (k === 'l') { // MP3 con un clic de referencia: se corta en la muestra exacta
       const N = find('loop', a)[5], [pk, off, len] = B.pack?.[a] || [], b = await mem().decodeAudioData((await (pk ? bytes(`frases-${pk}.mp3`, off, len, 'bank/') : bytes(`x-${a}.mp3`, null, 0, 'bank/'))).slice(0)), x = b.getChannelData(0); let p = 0; while (p < 7000 && Math.abs(x[p]) < 0.3) p++; for (let i = p, e = p + 40; i < e; i++) if (Math.abs(x[i]) > Math.abs(x[p])) p = i; // el primero, no el mayor: un bombo puede ganarle
       const st = p + 1764, o = mem().createBuffer(b.numberOfChannels, N, SR); for (let c = 0; c < o.numberOfChannels; c++) o.getChannelData(c).set(b.getChannelData(c).subarray(st, st + N)); return o;
     }
-    if (k === 'l') return mem().decodeAudioData((await bytes(`loop-${a}.wav`, null, 0, 'bank/')).slice(0));
     if (k === 'u') return own(a);
     if (k === 'g') {
       const row = instRow(id), ab = await bytes(`gm/${a}.mp3`);

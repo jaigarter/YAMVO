@@ -246,6 +246,7 @@ window.Y = window.Y || {};
     return kits[id];
   }
   const DRUMGAIN = { K: 0.46, c: 0.7, s: 0.62, h: 0.32, o: 0.4, k: 0.32, r: 0.3, p: 0.34, q: 0.34, R: 0.24, C: 0.28 };
+  const WOB = [0, -0.8, 0.5, -0.3, 1, -0.6, 0.25];
   const PEAK = { K: 0.98, h: 1.05, o: 1, k: 0.95 };
   const LATE = { c: 0.004, s: 0.002, k: 0.003, h: 0.001 }; // nadie toca clavado
   const DRUMPAN = { R: 0.2, h: 0.12, k: -0.25, r: 0.3, p: -0.35, q: 0.25 };
@@ -263,7 +264,7 @@ window.Y = window.Y || {};
     let mix = G.out;
     if (master) {
       const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -3; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.001; lim.release.value = 0.08; lim.connect(G.out);
-      const clip = ctx.createWaveShaper(); clip.curve = shaper(1.3); clip.oversample = '2x'; clip.connect(lim);
+      const clip = ctx.createWaveShaper(); clip.curve = shaper(1.3); clip.oversample = ctx instanceof OfflineAudioContext ? '4x' : '2x'; clip.connect(lim);
       const glue = ctx.createDynamicsCompressor(); glue.threshold.value = -16; glue.knee.value = 8; glue.ratio.value = 2; glue.attack.value = 0.025; glue.release.value = 0.18; glue.connect(clip);
       // Tono final, ajustado contra 44 másteres profesionales (test/mide.py)
       const air = G.air = bq('highshelf', 8500, 0.7, glue), pres = bq('peaking', 3400, 0.6, air), body = G.body = bq('peaking', 820, 0.45, pres), mud = G.mud = bq('peaking', 190, 0.7, body); pres.gain.value = 3;
@@ -353,8 +354,9 @@ window.Y = window.Y || {};
       const main = Q || P.tr[P.order.find(t => P.tr[t].k === 'rhythm')], K = kit(ctx, main ? main.snd : 'clasico'), s = ctx.createBufferSource(), g = ctx.createGain();
       const id = Q?.smp?.[e.d], own = id && Y.lib.buffer(id), buf = own || K[e.d] || kits.fx[e.d]; if (!buf) return;
       const bank = own || (main?.snd[1] === ':' && K[e.d]); t += LATE[e.d] || 0;
-      s.buffer = buf; g.gain.value = DRUMGAIN[e.d] * Math.pow(e.v, 1.3) * (bank ? PEAK[e.d] || 0.8 : 1);
-      if (bank && e.d !== 'K') { const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 3500 + 16000 * e.v * e.v; s.connect(f); f.connect(g); } else s.connect(g); // flojo = más oscuro
+      const wob = e.d === 'K' || e.d === 'C' ? 0 : WOB[((G.hits ||= {})[e.d] = (G.hits[e.d] || 0) + 1) % 7]; // nadie da dos golpes iguales: cambia un pelo el tono, la fuerza y el brillo
+      s.buffer = buf; s.playbackRate.value = 1 + wob * 0.009; g.gain.value = DRUMGAIN[e.d] * Math.pow(e.v, 1.3) * (1 + wob * 0.06) * (bank ? PEAK[e.d] || 0.8 : 1);
+      if (bank && e.d !== 'K') { const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = (3500 + 16000 * e.v * e.v) * (1 + wob * 0.12); s.connect(f); f.connect(g); } else s.connect(g); // flojo = más oscuro
       if (DRUMPAN[e.d] && ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = DRUMPAN[e.d]; g.connect(p); p.connect(T.in); trash(ctx, p, t + buf.duration + 0.1); } else { g.connect(T.in); trash(ctx, g, t + buf.duration + 0.1); }
       const O = (G.open ||= {});
       if (e.d === 'h' && O[e.t]) { O[e.t].gain.setTargetAtTime(0, t, 0.008); O[e.t] = null; } // el cerrado corta al abierto
@@ -396,12 +398,13 @@ window.Y = window.Y || {};
   }
   // Instrumentos del banco propio (bank/): muestras estéreo por zonas, o un acorde entero en una sola
   const PHRASE = 0.55, LV = { bass: 0.235, chords: 0.22, lead: 0.4, vox: 0.43 };
+  const far = (z, m, v) => Math.abs(z.m - m) + (z.v ? Math.abs(z.v - v) * 40 : 0); // si hay varias fuerzas grabadas, primero la fuerza y luego la tecla
   function bank(G, e, t, id, d, out) {
     const { ctx } = G, Z = Y.lib.inst(id); if (!Z) return;
     const o = Y.lib.meta(id), one = o.one, notes = one ? [e.k === 'chords' ? e.root : e.midi[0]] : e.midi, dur = Math.max(d, o.min || 0.06), rel = o.rel || 0.06;
-    const V = voice(ctx, out, t, dur, rel), a = V.amp(LV[e.k] * o.g * Math.pow(e.v, 1.4) * (one && e.k === 'chords' ? 1.9 : 1), 0.0015, 0, 1), lp = V.filt('lowpass', Math.min(20000, 2500 + 15000 * e.v * e.v), 0.4, a);
+    const V = voice(ctx, out, t, dur, rel), a = V.amp(LV[e.k] * o.g * Math.pow(e.v, 1.4) * (one && e.k === 'chords' ? 1.9 : 1), 0.0015, 0, 1), lp = V.filt('lowpass', Z[0].v ? 20000 : Math.min(20000, 2500 + 15000 * e.v * e.v), 0.4, a);
     notes.forEach((m, i) => {
-      const z = Z.reduce((b, x) => (Math.abs(x.m - m) < Math.abs(b.m - m) ? x : b)), s = ctx.createBufferSource(); s.buffer = z.buf; s.playbackRate.value = Math.pow(2, (m - z.m) / 12); s.connect(lp);
+      const z = Z.reduce((b, x) => (far(x, m, e.v) < far(b, m, e.v) ? x : b)), s = ctx.createBufferSource(); s.buffer = z.buf; s.playbackRate.value = Math.pow(2, (m - z.m) / 12); s.connect(lp);
       s.start(t + (notes.length > 1 ? i * 0.0022 : 0)); s.stop(t + dur + rel * 7); // los dedos no caen a la vez
     });
   }

@@ -11,27 +11,28 @@ const J = []; // [tipo, id, función → { fila, partes }]
 
 // ---------- Teclados grabados ----------
 const keys = (id, n, d, o, zones, fx) => J.push(['inst', id, () => {
-  const z = zones().map(([m, f, cents = 0, sec = 4.5]) => [m, fin(onset(fx(shift(read(f), cents / 100)), .012, 40), sec)]);
+  // zones: una función o varias fuerzas, [[fuerza, función], …]
+  const z = (Array.isArray(zones) ? zones : [[0, zones]]).flatMap(([v, fn]) => fn().map(([m, f, cents = 0, sec = 4.5]) => [m, fin(onset(fx(shift(read(f), cents / 100)), .012, 40), sec), v]));
   return inst([id, n, d, 'Teclas', o], z);
 }]);
 function inst(row, z) {
   const lo = Math.min(...z.map(x => loud(x[1]))); for (const x of z) scale(x[1], (lo / loud(x[1])) ** .8);
   const g = z.reduce((s, x) => s + loud(x[1]), 0) / z.length; row[4] = { ...row[4], g: +(.22 / g).toFixed(3) };
-  return { file: row[0] + '.mp3', parts: z.map(x => mp3(x[1], x[1].length > 1 ? 160 : 112)), row: ix => [...row, z.map((x, i) => [x[0], ...ix[i]])] };
+  return { file: row[0] + '.mp3', parts: z.map(x => mp3(x[1], 176)), row: ix => [...row, z.map((x, i) => [x[0], ...ix[i], ...(x[2] ? [x[2]] : [])])] };
 }
 const RD = Z + '/jlearman.jrhodes3d/jRhodes3d-st/', near = (L, lo, hi, gap) => { let last = -99; return L.sort((a, b) => a[0] - b[0]).filter(x => x[0] >= lo && x[0] <= hi && x[0] - last >= gap && ((last = x[0]), 1)); };
 const rhodes = v => () => { const by = {}; for (const f of ls(RD)) { const m = f.match(/^A_(\d+)__\S+_(\d)-ST/); if (m) (by[+m[1]] ||= {})[m[2]] = RD + f; } return near(Object.entries(by).map(([m, x]) => [+m, x[v] || x[Object.keys(x).at(-1)]]), 40, 90, 3); };
-keys('rhodes', 'Rhodes de humo', 'Mark I de 1977, de verdad, con trémolo', { rel: .16, min: .1 }, rhodes(3), s => { eq(s, 'hp', 60); return wetp(trem(tape(s, { drive: 1.25, wow: .1 }), 4.4, .3), .1, { secs: 1.6 }); });
-keys('rhodesfase', 'Rhodes con fase', 'el mismo Mark I girando despacio', { rel: .16, min: .1 }, rhodes(4), s => { eq(s, 'hp', 70); return wetp(phaser(comp(s, { th: -14, ratio: 3 })), .14, { secs: 1.8 }); });
-keys('rhodesseco', 'Rhodes en seco', 'Mark I de 1977, tocado fuerte, con mordisco', { rel: .14, min: .08 }, rhodes(5), s => { eq(s, 'hp', 60); return comp(s, { th: -14, ratio: 3 }); });
+keys('rhodes', 'Rhodes de humo', 'Mark I de 1977, de verdad, con trémolo', { rel: .16, min: .1 }, [[.4, rhodes(2)], [.66, rhodes(4)], [.95, rhodes(5)]], s => { eq(s, 'hp', 60); return wetp(trem(tape(s, { drive: 1.25, wow: .1 }), 4.4, .3), .1, { secs: 1.6 }); });
+keys('rhodesfase', 'Rhodes con fase', 'el mismo Mark I girando despacio', { rel: .16, min: .1 }, [[.5, rhodes(2)], [.85, rhodes(4)]], s => { eq(s, 'hp', 70); return wetp(phaser(comp(s, { th: -14, ratio: 3 })), .14, { secs: 1.8 }); });
+keys('rhodesseco', 'Rhodes en seco', 'Mark I de 1977, tocado fuerte, con mordisco', { rel: .14, min: .08 }, [[.55, rhodes(4)], [.92, rhodes(5)]], s => { eq(s, 'hp', 60); return comp(s, { th: -14, ratio: 3 }); });
 const sfz = (dir, vel) => () => { // lee afinación y volumen del mapa original
   const base = `${Z}/gregsullivan.e-pianos/${dir}/`, t = fs.readFileSync(base + ls(base).find(f => f.endsWith('.sfz')), 'utf8').replace(/\/\/.*/g, ''), by = {};
   for (const g of t.split('<group>').slice(1)) { const lo = +(g.match(/lovel=(\d+)/)?.[1] ?? 0), hi = +(g.match(/hivel=(\d+)/)?.[1] ?? 127); if (vel < lo || vel > hi) continue; for (const r of g.split('<region>').slice(1)) { const m = r.match(/pitch_keycenter=(\d+)/), f = r.match(/sample=(.+?)\.(\$EXT|flac)/); if (m && f) by[+m[1]] ||= [+m[1], base + 'Samples/' + f[1].trim() + '.flac', +(r.match(/tune=(-?\d+)/)?.[1] || 0)]; } }
   return near(Object.values(by), 38, 90, 3);
 };
-keys('wurli', 'Wurli gastado', 'Wurlitzer EP200 grabado, áspero', { rel: .12, min: .08 }, sfz('Wurlitzer EP200', 100), s => { eq(s, 'hp', 70); return wetp(trem(tape(s, { drive: 1.7, wow: .15, lp: 9500 }), 5.6, .28), .09, { secs: 1.4 }); });
-keys('cp80', 'Piano eléctrico CP-80', 'el piano de gira de los 80, metálico y enorme', { rel: .16, min: .08 }, sfz('CP80', 105), s => { eq(s, 'hp', 55); eq(s, 'hs', 4000, .7, 2.5); return wetp(comp(s, { th: -14, ratio: 3 }), .1, { secs: 1.6 }); });
-keys('pianet', 'Pianet de sótano', 'Hohner grabado, seco y con goma', { rel: .07, min: .06 }, sfz('Pianet T', 105), s => { eq(s, 'hp', 80); return tape(s, { drive: 1.4, wow: .12, lp: 11000 }); });
+keys('wurli', 'Wurli gastado', 'Wurlitzer EP200 grabado, áspero', { rel: .12, min: .08 }, [[.4, sfz('Wurlitzer EP200', 50)], [.65, sfz('Wurlitzer EP200', 80)], [.95, sfz('Wurlitzer EP200', 110)]], s => { eq(s, 'hp', 70); return wetp(trem(tape(s, { drive: 1.7, wow: .15, lp: 9500 }), 5.6, .28), .09, { secs: 1.4 }); });
+keys('cp80', 'Piano eléctrico CP-80', 'el piano de gira de los 80, metálico y enorme', { rel: .16, min: .08 }, [[.45, sfz('CP80', 65)], [.7, sfz('CP80', 95)], [.95, sfz('CP80', 115)]], s => { eq(s, 'hp', 55); eq(s, 'hs', 4000, .7, 2.5); return wetp(comp(s, { th: -14, ratio: 3 }), .1, { secs: 1.6 }); });
+keys('pianet', 'Pianet de sótano', 'Hohner grabado, seco y con goma', { rel: .07, min: .06 }, [[.5, sfz('Pianet T', 60)], [.9, sfz('Pianet T', 105)]], s => { eq(s, 'hp', 80); return tape(s, { drive: 1.4, wow: .12, lp: 11000 }); });
 
 // ---------- Studio Electronics SE-1: analógico de verdad ----------
 const SE = [['02', 'SE-1 de club', 'analógico real, redondo y con peso'], ['10', 'SE-1 abierto', 'analógico real, filtro que muerde'], ['04', 'SE-1 tapado', 'analógico real, oscuro y cerrado'], ['16', 'SE-1 con pegada', 'analógico real, ataque claro'], ['36', 'SE-1 ancho', 'analógico real, abierto a los lados'], ['07', 'SE-1 de goma', 'analógico real, medio y elástico'], ['13', 'SE-1 eléctrico', 'analógico real, el más brillante'], ['06', 'SE-1 doble', 'analógico real, dos osciladores peleados'], ['35', 'SE-1 subterráneo', 'analógico real, una octava más abajo'], ['32', 'SE-1 sucio', 'analógico real, grave con arenilla']];
@@ -81,7 +82,7 @@ const rex = (f, bpm) => { const s = read(f), A = 15 / bpm * SR, B = B16 * SR, N 
 [['001_0004', 100, 'con cuerpo'], ['001_0079', 100, 'mucho metal'], ['001_0002', 100, 'piel y madera'], ['001_0097', 100, 'seca, de medios'], ['001_0091', 100, 'brillante'], ['001_0039', 100, 'muy tupida'], ['001_0057', 100, 'corre sola'], ['001_0063', 101, 'grave y brillo'], ['001_0038', 101, 'tambor grande'], ['001_0009', 100, 'la más grave'], ['001_0052', 100, 'metales y piel'], ['001_0013', 101, 'medios cálidos'], ['001_0016', 100, 'oscura'], ['001_0073', 101, 'ligera']].forEach(([f, b, d], i) => loop('pm-' + i, `Percusión ${i + 1}`, d, 'Percusión del mundo', 124, () => rex(`${S}/world/${b}bpm_wrld_lp_id_${f}.wav`, b)));
 
 // ---------- Cajas ----------
-const kit = (id, n, d, rows) => J.push(['kit', id, () => { const ks = Object.keys(rows), ss = ks.map(k => fin(onset(rows[k](), .01, 20), k === 'C' ? 2.4 : k === 'R' ? 1.2 : .9)); return { file: `kit-${id}.mp3`, parts: ss.map(s => mp3(s, 192)), row: ix => [id, n, d, Object.fromEntries(ks.map((k, i) => [k, ix[i]]))] }; }]);
+const kit = (id, n, d, rows) => J.push(['kit', id, () => { const ks = Object.keys(rows), ss = ks.map(k => fin(onset(rows[k](), .01, 20), k === 'C' ? 2.4 : k === 'R' ? 1.2 : .9)); return { file: `kit-${id}.mp3`, parts: ss.map(s => mp3(s, 320)), row: ix => [id, n, d, Object.fromEntries(ks.map((k, i) => [k, ix[i]]))] }; }]);
 // Busca en un bucle el golpe más limpio: fuerte, precedido de silencio y con sitio para sonar
 function solo(f, secs, want = 'fuerte') {
   const s = read(HSE + `120bpm_hse_drm_id_${f}.wav`), H = 220, n = s[0].length / H | 0, e = new Float32Array(n); for (let i = 0; i < n; i++) { let a = 0; for (let j = 0; j < H; j++) a += s[0][i * H + j] ** 2 + s[1][i * H + j] ** 2; e[i] = Math.sqrt(a / H); }
@@ -98,7 +99,7 @@ kit('bombos2', 'Bombos', '', Object.fromEntries(['001_1717', '001_1799', '002_01
 const PC = { 'Ab minor': 8, 'C minor': 0, 'E Major': 1, 'E minor': 4, 'F minor': 5, 'F# minor': 6, 'Eb minor': 3, 'Eb Major': 0, 'D minor': 2, 'A minor': 9, 'G minor': 7 };
 const voz = (id, n, d, key, bpm, files, fx = s => s) => J.push(['voz', id, () => {
   const L = files().map(([lab, f, s0]) => { let s = s0 || read(f); const m = s[0].map((v, i) => (v + (s[1] || s[0])[i]) / 2); s = fx(eq([m], 'hp', 110) && [m]); s = onset(s, .015, 80); let e = s[0].length - 1; const p = peak(s); while (e > 0 && Math.abs(s[0][e]) < p * .004) e--; s = s.map(c => c.slice(0, e + 400)); const l = loud(s, Math.min(4, s[0].length / SR)); scale(s, Math.min(.16 / l, .93 / peak(s))); return [lab, fin(s, 9, peak(s))]; });
-  return { file: `v-${id}.mp3`, parts: L.map(x => mp3(x[1], 112)), row: ix => [id, n, d, key, bpm, L.map((x, i) => [x[0], ...ix[i], +(x[1][0].length / SR).toFixed(3)])] };
+  return { file: `v-${id}.mp3`, parts: L.map(x => mp3(x[1], 176)), row: ix => [id, n, d, key, bpm, L.map((x, i) => [x[0], ...ix[i], +(x[1][0].length / SR).toFixed(3)])] };
 }]);
 const ps = re => ls(S + '/ps').filter(f => f.endsWith('.wav') && re.test(f)), lab = s => s.replace(/\bCant\b/g, "Can't").replace(/\bDont\b/g, "Don't").replace(/\bWont\b/g, "Won't").replace(/\bIm\b/g, "I'm").replace(/\bIve\b/g, "I've").replace(/\bIts\b/g, "It's").replace(/\bLets\b/g, "Let's").replace(/\bThats\b/g, "That's").replace(/\bYoure\b/g, "You're").replace(/\bYouve\b/g, "You've").replace(/\bWeve\b/g, "We've").replace(/\bThought Id\b/g, "Thought I'd").replace(/\bWere (Goin|on|a)\b/g, "We're $1");
 const pack = re => () => ps(re).map(f => [lab(f.replace(/^.*?__/, '').replace(/^(DVSV2|DVS|PW|CC|SDV|SQ|SHV|ETV)( Phrase| Adlib)? - /, '').replace(/^\d+ - /, '').replace(/ - \d+ BPM/, '').replace(/^(\S+ (minor|Major)) - /, '').replace(/ - \S+ (minor|Major)/, '').replace('.wav', '')), S + '/ps/' + f]).filter(x => !/Monologue|^Percussion/.test(x[0]));
@@ -120,7 +121,7 @@ for (const [id, f, n, d] of GO) J.push(['voz', id, () => {
   const sm = e.map((_, i) => { let a = 0, c = 0; for (let j = -3; j <= 3; j++) if (e[i + j] != null) { a += e[i + j]; c++; } return a / c; }), sorted = [...sm].sort((a, b) => a - b), md = sorted[sorted.length * .55 | 0], P = []; let a = null;
   for (let i = 0; i < sm.length; i++) { const on = sm[i] > md * (a == null ? .75 : .42); if (on && a == null) a = i; if (a != null && (!on || i - a > 190)) { const l = (i - a) * H / SR; if (l > .9) P.push([a, i, sm.slice(a, i).reduce((p, q) => p + q, 0) / (i - a)]); a = on ? i : null; } }
   const pick = P.sort((p, q) => q[2] - p[2]).slice(0, 14).sort((p, q) => p[0] - q[0]), L = pick.map(([p, q], i) => { const s = shift([x.slice(Math.max(0, p * H - 1500), q * H + 2500)], -det)[0]; for (let j = 0; j < 400; j++) s[j] *= j / 400; const c = comp([s], { th: -16, ratio: 3 }); push(c, .17); return ['Frase ' + (i + 1), fin(c, 4.2, peak(c))]; });
-  return { info: `${id} tono ${key} parecido ${conf.toFixed(2)} desafinado ${det.toFixed(1)} frases ${L.length}`, file: `v-${id}.mp3`, parts: L.map(y => mp3(y[1], 96)), row: ix => [id, n, d, conf > .6 ? key : null, null, L.map((y, i) => [y[0], ...ix[i], +(y[1][0].length / SR).toFixed(3)])] };
+  return { info: `${id} tono ${key} parecido ${conf.toFixed(2)} desafinado ${det.toFixed(1)} frases ${L.length}`, file: `v-${id}.mp3`, parts: L.map(y => mp3(y[1], 160)), row: ix => [id, n, d, conf > .6 ? key : null, null, L.map((y, i) => [y[0], ...ix[i], +(y[1][0].length / SR).toFixed(3)])] };
 }]);
 
 function work(n) { const [type, id, fn] = J[n], r = fn(); let o = 0; const ix = r.parts.map(b => { const v = [o, b.length]; o += b.length; return v; }); fs.writeFileSync(path.join(OUT, r.file), Buffer.concat(r.parts)); return { type, id, row: r.row(ix), info: r.info }; }

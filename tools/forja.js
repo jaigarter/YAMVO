@@ -57,6 +57,8 @@ function real(dir, re, notes, secs, fx, ch = 2) {
   const L = [...new Set(notes.map(m => ks.reduce((b, k) => (Math.abs(k + oct - m) < Math.abs(b + oct - m) ? k : b))))];
   return L.map(k => { const { x, y } = get(k), m = fino(y, k + oct); return [+m.toFixed(3), fin(fx(x.map(c => c.slice(0, SR * secs)), m), secs)]; });
 }
+// Varias fuerzas de la misma tecla: la app elige según lo fuerte que se toque
+const capas = (L, dir, notes, secs, fx) => L.flatMap(([v, re]) => real(dir, re, notes, secs, fx).map(z => [...z, v]));
 const Z = 'Chordophones/Zithers/', ID = 'Idiophones/Struck Idiophones/', ME = 'Membranophones/Struck Membranophones/';
 
 // ---------- Instrumentos: [id, nombre, descripción, carpeta, {opciones}, notas, generador | función completa] ----------
@@ -76,8 +78,8 @@ ins('pitido', 'Pitido de Sheffield', 'tono puro, bleep de 1990', 'Bajos', { rel:
 ins('pitido8', 'Pitido', 'tono puro, bleep de 1990', 'Melodías', { rel: .025 }, HIGH, 2, syn(G.pitido, s => wetp(s, .16, { secs: 1.4 })));
 ins('traste', 'Sin trastes', 'canta y vibra, deep de madrugada', 'Bajos', { rel: .08 }, BASS, 2.4, mono(G.traste), 1);
 
-rec('steinway', 'Piano de Rímini', 'Steinway por un sampler: el piano del italo', 'Teclas', { rel: .13, min: .15 }, () => real(Z + 'Grand Piano, Steinway B/NoSus', /vl4/, KEYS, 3, s => { eq(s, 'hp', 110); eq(s, 'pk', 420, .8, -2.5); eq(s, 'pk', 2300, .7, 5); eq(s, 'hs', 6000, .7, 4); s = sat(comp(s, { th: -24, ratio: 4, att: .001, rel: .2 }), 2); return wetp(sampler(s, { rate: 31250, lp: 13000 }), .1, { secs: 1.1 }); }));
-rec('knight', 'Piano del bar', 'vertical Knight, cinta y madera', 'Teclas', { rel: .16, min: .15 }, () => real(Z + 'Upright Piano, Knight/Sustains', /vl2/, KEYS, 3, s => { eq(s, 'hp', 90); return wetp(tape(comp(s, { th: -16, ratio: 3 }), { drive: 1.5, wow: .55, lp: 6800 }), .08, { secs: .8 }); }));
+rec('steinway', 'Piano de Rímini', 'Steinway por un sampler: el piano del italo', 'Teclas', { rel: .13, min: .15 }, () => capas([[.55, /vl3/], [.95, /vl4/]], Z + 'Grand Piano, Steinway B/NoSus', KEYS, 3, s => { eq(s, 'hp', 110); eq(s, 'pk', 420, .8, -2.5); eq(s, 'pk', 2300, .7, 5); eq(s, 'hs', 6000, .7, 4); s = sat(comp(s, { th: -24, ratio: 4, att: .001, rel: .2 }), 2); return wetp(sampler(s, { rate: 31250, lp: 13000 }), .1, { secs: 1.1 }); }));
+rec('knight', 'Piano del bar', 'vertical Knight, cinta y madera', 'Teclas', { rel: .16, min: .15 }, () => capas([[.5, /vl1/], [.9, /vl2/]], Z + 'Upright Piano, Knight/Sustains', KEYS, 3, s => { eq(s, 'hp', 90); return wetp(tape(comp(s, { th: -16, ratio: 3 }), { drive: 1.5, wow: .55, lp: 6800 }), .08, { secs: .8 }); }));
 ins('cristal', 'Cristal FM', 'piano eléctrico digital de balada', 'Teclas', { rel: .14, min: .13 }, KEYS, 3.2, syn(G.cristal, s => wetp(chorus(s, J), .13, { secs: 1.9 })));
 ins('muteada', 'Guitarra callada', 'wah cortita, disco', 'Teclas', { rel: .05 }, KEYS, .9, syn(G.muteada, s => { eq(s, 'hp', 180); return wetp(chorus(sat(s, 1.3), { ...J, wet: .35 }), .1, { secs: .7 }); }));
 
@@ -117,6 +119,27 @@ rec('pizzicato', 'Pizzicato', 'sección grabada, cuerda pellizcada', 'Melodías'
 rec('orquesta', 'Cuerdas de película', 'violines grabados, serie negra', 'Cuerdas y pads', { rel: .3 }, () => real(VS + 'Strings/Violin Section/susVib', /v2/, step(56, 80, 4), 4.6, s => { s = ya(s); eq(s, 'hp', 170); return wetp(tape(s, { drive: 1.35, wow: .3, lp: 8500 }), .2, { secs: 2.2 }); }));
 rec('chelos', 'Chelos', 'sección grabada, oscura', 'Cuerdas y pads', { rel: .3 }, () => real(VS + 'Strings/Cello Section/susvib', /v3|v2/, step(45, 69, 4), 4.6, s => { s = ya(s); eq(s, 'hp', 90); return wetp(tape(s, { drive: 1.4, wow: .3, lp: 7000 }), .18, { secs: 2 }); }));
 rec('vertical', 'Piano de disco viejo', 'vertical grabado, a 12 bits', 'Teclas', { rel: .12, min: .12 }, () => real(VS + 'Keys/Upright Nr1', /_f_RR1/, KEYS, 2.6, s => { eq(s, 'hp', 110); eq(s, 'pk', 900, .8, 2); return disco(comp(s, { th: -18, ratio: 4 }), { lp: 7500, wow: .35, drive: 1.8 }); }));
+
+// ---------- Más madera, metal y cristal: VCSL y VSCO-2-CE, nota a nota ----------
+const PI = ID.replace('Struck', 'Plucked'), DX = 'Electrophones/TX81Z/', MANY = step(48, 88, 4), sala = (w, secs, o = {}) => s => { if (o.hp) eq(s, 'hp', o.hp); if (o.pk) eq(s, 'pk', o.pk[0], .8, o.pk[1]); return wetp(tape(comp(s, { th: -18, ratio: 3 }), { drive: o.drive || 1.25, wow: o.wow ?? .06, lp: o.lp || 15000 }), w, { secs }); };
+rec('grancola', 'Gran cola', 'Steinway B limpio, con sala y tres fuerzas', 'Teclas', { rel: .2, min: .15 }, () => capas([[.4, /vl2/], [.68, /vl3/], [.95, /vl4/]], Z + 'Grand Piano, Steinway B/Sus', MANY, 4.2, s => { eq(s, 'hp', 45); eq(s, 'pk', 300, .8, -1.5); return wetp(comp(s, { th: -14, ratio: 2, att: .015 }), .1, { secs: 1.8 }); }));
+rec('tx', 'Piano FM del 87', 'Yamaha TX81Z de verdad, grabado', 'Teclas', { rel: .14, min: .1 }, () => capas([[.45, /vl1/], [.7, /vl2/], [.95, /vl3/]], DX + 'FM Piano', step(48, 84, 6), 3.4, s => wetp(chorus(comp(s, { th: -16, ratio: 2.5 }), { ...J, wet: .35 }), .12, { secs: 1.6 })));
+rec('clavi', 'Clavi digital', 'TX81Z, cuerda pellizcada y funk', 'Teclas', { rel: .05, min: .06 }, () => capas([[.5, /vl1/], [.9, /vl3/]], DX + 'Clavisynth', step(42, 84, 6), 2, s => { eq(s, 'hp', 90); return wetp(comp(sat(s, 1.5), { th: -18, ratio: 4, att: .003 }), .06, { secs: .8 }); }));
+rec('mbira', 'Mbira de Zimbabue', 'grabada, chapas y zumbido', 'Melodías', { rel: .3, min: .2 }, () => real(PI + 'Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B', /./, step(52, 86, 3), 2.2, sala(.16, 1.5, { hp: 90, pk: [2600, 2] })));
+rec('balafon', 'Balafón', 'grabado, madera africana', 'Melodías', { rel: .2, min: .2 }, () => real(ID + 'Balafon/Traditional Mallet', /vl3/, HIGH, 1.4, sala(.14, 1.1, { hp: 100 })));
+rec('xilofono', 'Xilófono', 'grabado, hueso y dibujos animados', 'Melodías', { rel: .15, min: .15 }, () => real(ID + 'Xylophone/Medium Mallets', /_ff_/, step(60, 92, 4), 1.2, sala(.14, 1.1)));
+rec('glock', 'Carrillón de mano', 'grabado, metal pequeño y brillante', 'Melodías', { rel: .3, min: .2 }, () => real(ID + 'Glockenspiel', /loud/, step(72, 100, 4), 2.4, sala(.2, 1.9)));
+rec('chimes', 'Campanas de mano', 'grabadas, redondas como un seno', 'Melodías', { rel: .35, min: .2 }, () => real(ID + 'Hand Chimes', /sus/, step(55, 85, 4), 3, sala(.2, 2)));
+rec('tubulares', 'Campanas de iglesia', 'tubulares grabadas, para el final', 'Melodías', { rel: .5, min: .4 }, () => real(ID + 'Tubular Bells 1', /_ff?_/, step(56, 72, 4), 4, sala(.2, 2.6, { hp: 100 })));
+rec('copas', 'Copas de cristal', 'dedos mojados en el borde, grabadas', 'Cuerdas y pads', { rel: .5 }, () => real('Idiophones/Friction Idiophones/Wine Glasses/Sustains/Slow', /./, step(60, 84, 3), 4.6, s => { s = ya(s); eq(s, 'hp', 180); return wetp(s, .28, { secs: 2.8 }); }));
+rec('violin', 'Violín solo', 'grabado, con vibrato', 'Melodías', { rel: .14, min: .2 }, () => real(VS + 'Strings/Solo Violin/Arco Vib', /_f/, HIGH, 3, s => { s = ya(s); eq(s, 'hp', 170); return sala(.24, 2, { lp: 11500, drive: 1.4 })(s); }));
+rec('violas', 'Violas', 'sección grabada, media voz', 'Cuerdas y pads', { rel: .3 }, () => real(VS + 'Strings/Viola Section/susvib', /v2/, step(50, 76, 4), 4.6, s => { s = ya(s); eq(s, 'hp', 120); return wetp(tape(s, { drive: 1.3, wow: .15, lp: 11000 }), .2, { secs: 2.2 }); }));
+rec('staccato', 'Arcos cortos', 'violines grabados a golpes, disco y rave', 'Melodías', { rel: .1, min: .12 }, () => real(VS + 'Strings/Solo Violin/spic', /v2_rr1/, step(55, 85, 3), .8, sala(.18, 1.3, { hp: 190, pk: [2800, 2] })));
+rec('oboe', 'Oboe', 'grabado, serpiente y zoco', 'Melodías', { rel: .1, min: .16 }, () => real(VS + 'Woodwinds/Oboe/Vib', /v3|v2/, step(58, 85, 3), 2.8, s => sala(.2, 1.8, { hp: 200, lp: 12000 })(ya(s))));
+rec('fagot', 'Fagot', 'grabado, abuelo con guasa', 'Melodías', { rel: .1, min: .14 }, () => real(VS + 'Woodwinds/Bassoon/vib', /v2/, step(40, 67, 3), 2.4, s => sala(.16, 1.4, { lp: 9000, drive: 1.5 })(ya(s))));
+rec('trompa', 'Trompa', 'grabada, película y niebla', 'Melodías', { rel: .16, min: .2 }, () => real(VS + 'Brass/F Horn/sus', /v2/, step(48, 74, 3), 3, s => sala(.24, 2.2, { lp: 9500 })(ya(s))));
+rec('trompatap', 'Trompa tapada', 'grabada, con la mano dentro, corta', 'Melodías', { rel: .1, min: .12 }, () => real(VS + 'Brass/F Horn/mute', /v2/, step(48, 74, 3), 1.8, s => sala(.18, 1.4, { lp: 11000, drive: 1.6 })(ya(s))));
+rec('arpagrande', 'Arpa de concierto', 'grabada, cuerda larga', 'Melodías', { rel: .4, min: .2 }, () => real(VS + 'Strings/Harp', /_mf/, step(48, 86, 4), 3, sala(.2, 2)));
 
 // ---------- Gente: veinte cantantes (VocalSet) y una sección de vientos (ChoraleBricks), nota a nota. Las saca tools/notas.py ----------
 const NOTAS = process.env.NOTAS || '', toma = (d, secs, fx) => () => fs.readdirSync(`${NOTAS}/${d}`).map(f => parseInt(f)).sort((a, b) => a - b).map(m => { const x = read(`${NOTAS}/${d}/${m}.wav`), y = x[0].map((v, i) => (v + x[1][i]) / 2); return [+fino(y, m).toFixed(3), fin(fx(x.map(c => c.slice(0, SR * secs)), m), secs)]; });
@@ -224,16 +247,16 @@ loop('madera', 'Madera hueca', 'cajas chinas cruzadas', () => { const w = rr(WB,
 loop('polvo', 'Polvo de vinilo', 'crujido y soplido continuo', () => { const N = Math.round(S16 * 32 * SR), r = rng(77); return [0, 1].map(k => { const x = nz(N / SR + .01, 60 + k).slice(0, N); bq(x, 'bp', 1800, .3); for (let i = 0; i < N; i++) x[i] *= .05; for (let j = 0; j < 130; j++) { const p = Math.floor(r() * N), a = r() ** 4 * .9 + .05, w = 8 + r() * 40; for (let i = 0; i < w * 5; i++) x[(p + i) % N] += (r() * 2 - 1) * a * E(-i / w); } return bq(x, 'lp', 7500); }); });
 
 module.exports = { G };
-// Los bucles van en WAV: el MP3 añade silencio y no empalmarían
-function wav16(s) { const n = s[0].length, b = Buffer.alloc(44 + n * 4); b.write('RIFF', 0); b.writeUInt32LE(36 + n * 4, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(2, 22); b.writeUInt32LE(SR, 24); b.writeUInt32LE(SR * 4, 28); b.writeUInt16LE(4, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(n * 4, 40); for (let i = 0; i < n; i++) for (let c = 0; c < 2; c++) b.writeInt16LE(Math.round(Math.max(-1, Math.min(1, s[c][i])) * 32767), 44 + i * 4 + c * 2); return b; }
+// Los bucles llevan un clic de referencia delante: la app corta en la muestra exacta y empalman aunque el MP3 añada silencio
+const sync = s => s.map(c => { const n = c.length, a = Math.round(.08 * SR), o = new Float32Array(a + n + 6000); o[a >> 1] = .95; o.set(c, a); for (let i = 0; i < 6000; i++) o[a + n + i] = c[i % n]; return o; });
 // ---------- Trabajo en paralelo ----------
 const loud = s => { const x = s.map(c => c.slice(0, SR * .4)); eq(x, 'hp', 90); eq(x, 'hs', 1800, .7, 4); let e = 0; for (const c of x) for (const v of c) e += v * v; return Math.sqrt(e / (SR * .4) / s.length); };
 const JOBS = [...I.map(j => ['inst', j]), ...ST.map(j => ['inst', j]), ...K.map(k => ['kit', { id: k[0], n: k[1], d: k[2], rows: k[3] }]), ...LP.map(j => ['loop', j])];
 function work(n) {
   const [type, j] = JOBS[n], put = (file, parts) => { let o = 0; const ix = parts.map(b => { const r = [o, b.length]; o += b.length; return r; }); fs.writeFileSync(path.join(OUT, file), Buffer.concat(parts)); return ix; };
-  if (type === 'inst') { const z = j.run(), lo = Math.min(...z.map(x => loud(x[1]))); for (const x of z) scale(x[1], (lo / loud(x[1])) ** .8); const g = z.reduce((s, x) => s + loud(x[1]), 0) / z.length, ix = put(j.id + '.mp3', z.map(x => mp3(x[1], x[1].length > 1 ? 160 : 112))); return { type, row: [j.id, j.n, j.d, j.c, { ...j.o, g: +(0.22 / g).toFixed(3) }, z.map((x, i) => [x[0], ...ix[i]])] }; }
-  if (type === 'kit') { const ks = Object.keys(j.rows), ss = ks.map(k => fin(onset(j.rows[k](), .01, 20), k === 'C' ? 2.4 : k === 'R' ? 1.2 : .9)), ix = put('kit-' + j.id + '.mp3', ss.map(s => mp3(s, s.length > 1 ? 192 : 128))); return { type, row: [j.id, j.n, j.d, Object.fromEntries(ks.map((k, i) => [k, ix[i]]))] }; }
-  const s = j.run(); put('loop-' + j.id + '.wav', [wav16(s)]); return { type, row: [j.id, j.n, j.d, BPM] };
+  if (type === 'inst') { const z = j.run(), lo = Math.min(...z.map(x => loud(x[1]))); for (const x of z) scale(x[1], (lo / loud(x[1])) ** .8); const g = z.reduce((s, x) => s + loud(x[1]), 0) / z.length, ix = put(j.id + '.mp3', z.map(x => mp3(x[1], 176))); return { type, row: [j.id, j.n, j.d, j.c, { ...j.o, g: +(0.22 / g).toFixed(3) }, z.map((x, i) => [x[0], ...ix[i], ...(x[2] ? [x[2]] : [])])] }; }
+  if (type === 'kit') { const ks = Object.keys(j.rows), ss = ks.map(k => fin(onset(j.rows[k](), .01, 20), k === 'C' ? 2.4 : k === 'R' ? 1.2 : .9)), ix = put('kit-' + j.id + '.mp3', ss.map(s => mp3(s, 320))); return { type, row: [j.id, j.n, j.d, Object.fromEntries(ks.map((k, i) => [k, ix[i]]))] }; }
+  const s = j.run(); put('x-' + j.id + '.mp3', [mp3(sync(s), 192)]); return { type, row: [j.id, j.n, j.d, BPM, null, s[0].length] };
 }
 if (process.send) process.on('message', n => { try { process.send({ n, ...work(n) }); } catch (e) { process.send({ n, err: e.stack }); } });
 else if (require.main === module) {

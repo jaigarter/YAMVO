@@ -3,8 +3,18 @@
 importScripts('separa-wasm.js');
 const LEN = 486400; let e = null;
 const start = async w => {
+  w = abre(w);
   const pick = WebAssembly.validate(un(SEPARA.fma)) ? SEPARA.fma : SEPARA.simd, { instance } = await WebAssembly.instantiate(un(pick), { m: { sin: Math.sin } });
   e = instance.exports; const p = e.pesos(w.byteLength); new Uint8Array(e.memory.buffer, p, w.byteLength).set(new Uint8Array(w)); e.prepara();
+};
+// Los pesos viajan en 8 bits, con una escala para cada 32 (pesan la mitad), y aquí se abren a los 16 en coma flotante que lee la red
+const abre = ab => {
+  const n = new DataView(ab).getUint32(2, true), K = Math.ceil(n / 32), S = new Uint16Array(ab.slice(6, 6 + K * 2)), Q = new Int8Array(ab, 6 + K * 2), o = new Uint16Array(n), f = new Float32Array(1), u = new Uint32Array(f.buffer);
+  for (let k = 0; k < K; k++) {
+    const h = S[k], ex = h >> 10, s = ex ? 2 ** (ex - 15) * (1 + (h & 1023) / 1024) : (h & 1023) * 2 ** -24;
+    for (let i = k * 32, e = Math.min(n, i + 32); i < e; i++) { const v = Q[i] * s, a = Math.abs(v); if (a < 6.1035e-5) { o[i] = (v < 0 ? 32768 : 0) | Math.round(a * 2 ** 24); continue; } f[0] = a; o[i] = (v < 0 ? 32768 : 0) | ((u[0] - 0x38000000 + 0x1000) >> 13); }
+  }
+  return o.buffer;
 };
 const un = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 onmessage = async ({ data }) => {
