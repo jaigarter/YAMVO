@@ -13,14 +13,14 @@
     }
     say(!bad && !seam, `${L.length} bucles: cargan, miden lo justo y empalman; con tono, entre ${Math.min(...vols).toFixed(0)} y ${Math.max(...vols).toFixed(0)} dB`); if (+A) return out;
     // En la canción: ocho compases, otro tono y otro tempo. La segunda vuelta es igual que la primera y no hay agujeros en las costuras
-    for (const id of ['rimini-pItalo', 'belle-cDetroit', 'gt-funk1', 'so-grandpiano1'].map(x => 'l:' + x)) {
+    for (const id of ['rimini-pItalo', 'belle-cDetroit', 'gt-funk1', 'so-grandpiano1'].map(x => LB.real('l:' + x))) {
       const P = D.create('vacio'); P.auto = false; P.bpm = 127; const t = D.add(P, 'loop', id), m = LB.tune(id); P.tr[t].space = 0; P.key = (Math.round(m.key) + 3) % 12; const sr = 44100, bar = 240 / P.bpm * sr, x = (await E.render(P, { from: [{ t: 'loop', bars: 8, on: { [t]: true } }], master: false, tail: 0.1 })).chs[0], f = LB.loop(id, P);
       let c = 0, u = 0, w = 0; for (let i = Math.round(bar * 0.1); i < bar * 3.9; i++) { const y = x[i + Math.round(bar * 4)]; c += x[i] * y; u += x[i] ** 2; w += y ** 2; } const same = c / Math.sqrt(u * w), at = k => rms(x, Math.round(bar * k - 130), Math.round(bar * k + 130)), T = f.length, g = k => rms(f.getChannelData(0), Math.max(0, Math.round(T * k / 4 - 130)), Math.round(T * k / 4 + 130)); const dip = at(2) / g(2) / (rms(x) / rms(f.getChannelData(0)));
       say(same > 0.97 && Math.abs(20 * Math.log10(dip)) < 2.5, `${id}: la vuelta se repite igual (${same.toFixed(3)}), costura ${(20 * Math.log10(dip)).toFixed(1)} dB`);
       const back = f.duration / (64 * E.stepDur(P)); say(Math.abs(12 * Math.log2(back) - 3) < 0.5, `${id}: sube ${(12 * Math.log2(back)).toFixed(2)} semitonos sin cambiar de velocidad`);
     }
     // Troceado: cada trozo cae sobre su acorde
-    { const P = D.create('vacio'), t = D.add(P, 'vox', 'S:~rimini-pItalo'); D.sing(P, P.tr[t]); let ok = await LB.ensure(P), hit = 0; for (let bar = 0; bar < 4; bar++) for (let s = 0; s < 16; s++) for (const e of E.stepEvents(P, null, bar, s)) if (e.t === t) { hit++; if (e.r >> 1 !== bar) ok = false; } const x = (await E.render(P, { from: [{ t: 'loop', bars: 4, on: { [t]: true } }], tail: 0.1 })).chs[0]; say(ok && hit > 8 && rms(x) > 0.01, `troceado: ${hit} golpes, cada uno sobre su acorde`); }
+    { const P = D.create('vacio'), t = D.add(P, 'vox', LB.real('S:~rimini-pItalo')); D.sing(P, P.tr[t]); let ok = await LB.ensure(P), hit = 0; for (let bar = 0; bar < 4; bar++) for (let s = 0; s < 16; s++) for (const e of E.stepEvents(P, null, bar, s)) if (e.t === t) { hit++; if (e.r >> 1 !== bar) ok = false; } const x = (await E.render(P, { from: [{ t: 'loop', bars: 4, on: { [t]: true } }], tail: 0.1 })).chs[0]; say(ok && hit > 8 && rms(x) > 0.01, `troceado: ${hit} golpes, cada uno sobre su acorde`); }
     // Otra versión y cruce entre todos los sitios: ninguna capa se queda sin sonido
     { let mute = 0; const K = Object.keys(D.SCENES); for (let i = 0; i < 76; i++) { const P = D.create(K[i % K.length]); Y.producer.again(P); mute += P.order.filter(t => !P.tr[t].snd).length; for (const z of K) { const Q = JSON.parse(JSON.stringify(P)); Y.producer.cross(Q, z); mute += Q.order.filter(t => !Q.tr[t].snd).length; } } say(!mute, `otra versión y cruce no dejan capas sin sonido (${mute})`); }
     // Limpia: ni ruido ni campanas si no se piden, y las capas se turnan
@@ -32,7 +32,7 @@
       if (s) { Y.producer.again(P); Y.producer.cross(P, 'niebla'); if (P.order.some(t => P.tr[t].k === 'loop' && P.tr[t].snd[0] !== 'l')) say(false, 'cruce con pistas rotas'); }
     }
     say(born > 18 && born < 58 && !few && dis / n < 0.12, `${born} de 80 canciones nacen de un sample; notas que chocan: ${(100 * dis / n).toFixed(1)} %`);
-    const o = Y.producer.understand('garage con una guitarra'), Q = D.create('vacio'); Y.producer.build(Q, { ...o, auto: true }); say(Q.order.some(t => /^l:(gt|fs|.*-gWah)/.test(Q.tr[t].snd)), '«con una guitarra» trae una guitarra de verdad'); const len = Y.producer.prompt(Q, 'x').length; say(len < 17000, `lo que lee Claude: ${len} letras`);
+    const o = Y.producer.understand('garage con una guitarra'), Q = D.create('vacio'); Y.producer.build(Q, { ...o, auto: true }); say(Q.order.some(t => /^l:(gt|fs|.*-gWah)/.test(Q.tr[t].snd)), '«con una guitarra» trae una guitarra de verdad'); const len = Y.producer.prompt(Q, 'x').length; say(len < 18000, `lo que lee Claude: ${len} letras`);
     return out;
   }, [A, Z]);
   for (const [ok, m] of r) console.log(ok ? 'ok  ' : 'FALLA', m); await b.close(); process.exit(r.every(x => x[0]) ? 0 : 1);

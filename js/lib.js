@@ -31,7 +31,14 @@ window.Y = window.Y || {};
     let i = 0; while (i < b.length && xs.every(x => Math.abs(x[i]) < pk * 0.02)) i++;
     i = Math.max(0, i - 24); const o = mem().createBuffer(C, Math.max(1, b.length - i), b.sampleRate); xs.forEach((x, c) => o.getChannelData(c).set(x.subarray(i))); return o;
   }
-  const instRow = id => L.inst.find(x => x[0] === id.slice(2));
+  // Los sonidos retirados pasan a su relevo: las canciones viejas siguen sonando
+  const KICKS = ['z08', 'z01', 'z22', 'z06', 'z37', 'z29', 'z23'].map(x => `k:${x}:K`), AL = B.alias || {}; function real(id) {
+    if (typeof id !== 'string' || id[1] !== ':') return id; const [k, a, n] = id.split(':'); let t;
+    if (/[sS]/.test(k)) { t = a[0] === '~' ? AL['l:' + a.slice(1)] : AL['S:' + a]; if (!t) return id; const to = a[0] === '~' ? '~' + t.slice(2) : t.slice(2); return `${k}:${to}` + (n == null ? '' : ':' + (a[0] === '~' ? n : +n % find('voz', to)[5].length)); }
+    if (k === 'o' && (a === 'loop' || a === 'fx')) return 'l:hq-1'; if (k === 'o' && a === 'kick') return KICKS[+n % KICKS.length]; return AL[id] || id;
+  }
+  const renew = P => { for (const T of Object.values(P.tr || {})) { const was = T.snd; T.snd = real(was); if (T.snd !== was && /^S:/.test(T.snd)) T.smp = setRows(T.snd); else for (const r in T.smp || {}) T.smp[r] = real(T.smp[r]); for (const A of Object.values(T.alt || {})) for (const r in A.smp || {}) A.smp[r] = real(A.smp[r]); if (/^o:(loop|fx)/.test(was) && T.k !== 'loop') T.snd = 'S:grito', T.smp = setRows(T.snd); } return P; };
+  const part = (x, file) => (x.f ? bytes(x.f + '.mp3', x.o, x.n, 'bank/') : bytes(file, null, 0, 'bank/')); // los nuevos van varios por archivo
 
   /* El soplido de los discos y las salas: se busca cuánto hay cuando nadie toca, y ahí se cierran solo los agudos. Los golpes pasan enteros */
   function hush(o) {
@@ -43,8 +50,8 @@ window.Y = window.Y || {};
 
   async function fetchSound(id) {
     const [k, a, n] = id.split(':');
-    if (k === 'b') { const ab = await bytes(a + '.mp3', null, 0, 'bank/'); return Promise.all(find('inst', a)[5].map(async ([m, o, l, v]) => ({ m, v, buf: await decode(ab.slice(o, o + l), 2) }))); }
-    if (k === 'k') { const ab = await bytes(`kit-${a}.mp3`, null, 0, 'bank/'), R = find('kit', a)[3], one = async r => decode(ab.slice(R[r][0], R[r][0] + R[r][1]), 2); return n ? one(n) : Object.fromEntries(await Promise.all(Object.keys(R).map(async r => [r, await one(r)]))); }
+    if (k === 'b') { const x = find('inst', a), ab = await part(x[4], a + '.mp3'); return Promise.all(x[5].map(async ([m, o, l, v]) => ({ m, v, buf: await decode(ab.slice(o, o + l), 2) }))); }
+    if (k === 'k') { const x = find('kit', a), ab = await part(x[4] || {}, `kit-${a}.mp3`), R = x[3], one = async r => decode(ab.slice(R[r][0], R[r][0] + R[r][1]), 2); return n ? one(n) : Object.fromEntries(await Promise.all(Object.keys(R).map(async r => [r, await one(r)]))); }
     if (k === 'v') { // voz que canta la letra: un clic marca dónde empieza el banco
       const M = B.canto[a], b = await new OfflineAudioContext(1, 1, M.sr).decodeAudioData((await bytes(`canto-${a}.mp3`, null, 0, 'bank/')).slice(0)), x = b.getChannelData(0); let p = 0; for (let i = 0; i < 4000; i++) if (Math.abs(x[i]) > Math.abs(x[p])) p = i;
       return { ...Y.canto.bank(M, x.slice(p + 800, p + 800 + M.len)), id: a };
@@ -58,27 +65,19 @@ window.Y = window.Y || {};
     }
     if (k === 'u') return own(a);
     if (k === 't') { const p = await takeOf(a), o = mem().createBuffer(2, p.l.length, SR); [p.l, p.r].forEach((x, c) => { const y = o.getChannelData(c); for (let i = 0; i < x.length; i++) y[i] = x[i] / 32767; }); return o; }
-    if (k === 'g') {
-      const row = instRow(id), ab = await bytes(`gm/${a}.mp3`);
-      return Promise.all(row[3].map(async ([m, off, len]) => {
-        const buf = await decode(ab.slice(off, off + len)), x = buf.getChannelData(0), N = Math.min(x.length, SR * 0.5); let s = 0; for (let i = 0; i < N; i++) s += x[i] * x[i];
-        return { m, buf, g: Math.min(12, 0.32 / Math.sqrt(s / N + 1e-6)) };
-      }));
-    }
     if (k === 'w') { await bytes('waves.wav'); return true; }
     if (k === 'f') { const c = dsp.fab(a, +n).mk(SR), b = mem().createBuffer(c.length, c[0].length, SR); c.forEach((x, i) => b.getChannelData(i).set(x)); return b; }
-    const [, off, len] = L.one[a][+n], buf = await decode(await bytes(`one/${a}.mp3`, off, len));
-    return a === 'loop' || a === 'fx' ? { buf, slices: dsp.slices(buf.getChannelData(0), buf.sampleRate, 7) } : buf;
+    const [, off, len] = L.one[a][+n]; return decode(await bytes(`one/${a}.mp3`, off, len));
   }
   let own = () => Promise.reject(); // lo pone la interfaz: lee el audio guardado
   function load(id) {
-    if (!id || id[1] !== ':' || ready.has(id)) return Promise.resolve(true); if (id[0] === 'p') return Y.pieza.get(id.split(':')[1]).then(() => true, () => false);
+    id = real(id);     if (!id || id[1] !== ':' || ready.has(id)) return Promise.resolve(true); if (id[0] === 'p') return Y.pieza.get(id.split(':')[1]).then(() => true, () => false);
     if (!busy.has(id)) busy.set(id, fetchSound(id).then(v => { ready.set(id, v); if (meta(id)) room(id); return true; }, () => false).finally(() => busy.delete(id)));
     return busy.get(id);
   }
   // Los bucles largos pesan: se guardan los últimos y los que usa la canción
   const recent = [], room = id => { recent.push(id); const P = Y.engine?.live?.P, keep = new Set(P?.tr ? used(P) : []); for (let i = 0; recent.length > 24 && i < recent.length - 1;) { if (keep.has(recent[i])) i++; else { const x = recent.splice(i, 1)[0]; ready.delete(x); fitted.delete(x); } } };
-  const used = P => Object.values(P.tr).flatMap(t => [t.snd, ...Object.values(t.smp || {})]);
+  const used = P => Object.values(P.tr).flatMap(t => [t.snd, ...Object.values(t.smp || {}), ...Object.values(t.alt || {}).flatMap(a => Object.values(a.smp || {}))]).filter(Boolean).concat('k:estudio');
   const ensure = async P => { const ok = (await Promise.all(used(P).map(load))).every(Boolean); for (const id of used(P)) if (id?.startsWith('s:')) { phrase(id, P); await new Promise(r => setTimeout(r)); } for (const id of used(P)) if (meta(id)) await fit(id, P); if (used(P).some(id => id?.startsWith('p:')) && !await Y.pieza.cook(P)) return false; return ok; };
   // Un bucle con tono se lleva al tono y al tempo de la canción por separado: ni ardilla ni monstruo
   const fitted = new Map(), cooking = new Map(); let line = Promise.resolve();
@@ -124,7 +123,6 @@ window.Y = window.Y || {};
     if (k === 'S') return a === 'mix' ? 'Tus samples' : a[0] === '~' ? voz(a)[1] + ', troceado' : SETS.find(x => x[0] === a)?.[1] || a;
     if (k === 's') return voz(a)?.[5][+n]?.[0] || a;
     if (k === 'u') return ownNames[a] || 'Tu audio';
-    if (k === 'g') return instRow(id)?.[1] || a;
     if (k === 'w') return (waveName[a] || ['Onda', a]).join(' ');
     if (k === 'f') return `${dsp.fab(a, +n).n} ${+n + 1}`;
     return L.one[a]?.[+n]?.[0] || id;
@@ -135,12 +133,17 @@ window.Y = window.Y || {};
     ['e', 'Come On and Set Me Free|All Night Long 1|What You Do to Me 1|In Your Eyes|Body|Ohh|Ha'], ['es', "Your Love|Take Me Higher|Don't Walk Away|The Sun Goes Down|Lose My Mind|Oh Baby|Forever"], ['c', "Never Thought I'd Be With You|Come With Me|Mi Amor|Besame|Baila|No No No|Ah"],
     ['grito', 'Bring The Beat In 1|Here We Go 1|Check It Out 1|Come On 1|Move 1|Rhythm 1|Hey 1'], ['grito2', 'Can You Handle It 1|Rewind 1|Vibe Wit Me 1|I Like It 1|Body Language|Yeah Baby|Bring it Back Now 1'], ['susurro', 'Come to Me|Touch Me|Show Me What You Want|Deeper|Fantasy|Breathe|Desire'], ['latina', 'Baila Conmigo|Esta Noche|En Fuego|Que Rico 1|Mi Amor|Vamos|Ay 1'],
     ['discurso', 'We Are All Connected|The Power of Dreams|Close Your Eyes 1|There is No Reality|The Universal Chaos|Technology is Magic|Continuous'], ['rebelde', "We are the Resistance|They Can't Control Us|Open Your Eyes 1|Wake Up 1|Rise Up|This is a Revolution 1|Listen Up 1"],
+    ['moda', "Welcome to the Fashion Show|Express Yourself|You've Got It 1|The World is Your Runway|Fabulous 1|Classy|Do You Feel Beautiful"], ['cine', "Good Evening Ladies and Gentlemen 1|Lights Camera Action 1|It's Showtime 1|Are You Ready to Party|The Show Must Go On 1|Take My Picture 1|VIP"],
+    ['calma', 'You Are Peaceful|We Are All Connected|Let it Go|Close Your Eyes|Go Deeper|Breathe|We Are One'], ['maquina', "Access Granted|Transmission Complete|We're Being Monitored|Pattern Not Recognized|Sequence Complete|System Error|Hello 1"], ['fuerza', 'Elevate|Energy|Harmony|Unity|Spirit|Power|Uplifting'],
   ];
-  const kindOf = id => (/^e[a-df-gm]$|^ee$/.test(id) ? 'Etéreas' : /^(fisk|norf|south|dinw)/.test(id) ? 'Góspel antiguo' : /^(grito|sus|lat|dis|reb)/.test(id) ? 'Voz hablada' : 'Cantantes');
+  const kindOf = id => (/^ck/.test(id) ? 'Canciones cantadas' : /^ad\d/.test(id) ? 'Adornos' : /^(moda|cine|calma|maquina|fuerza|boca)$/.test(id) ? 'Voz hablada' : /^e[a-df-gm]$|^ee$/.test(id) ? 'Etéreas' : /^(fisk|norf|south|dinw)/.test(id) ? 'Góspel antiguo' : /^(grito|sus|lat|dis|reb)/.test(id) ? 'Voz hablada' : 'Cantantes');
   const SETS = B.voz.map(v => { const L = v[5], w = V7.find(x => x[0] === v[0])?.[1].split('|').map(n => { let i = L.findIndex(x => x[0] === n); if (i < 0) i = L.findIndex(x => x[0].startsWith(n.replace(/ \d$/, ''))); return i; }).filter(i => i >= 0); return [v[0], v[1], v[2], kindOf(v[0]), (w || L.map((_, i) => i)).slice(0, 7)]; });
   const setRows = id => id[2] === '~' ? Object.fromEntries([0, 1, 2, 3, 4, 5, 6].map(r => [r, `s:${id.slice(2)}:${r}`])) : Object.fromEntries((SETS.find(x => 'S:' + x[0] === id)?.[4] || []).map((n, r) => [r, `s:${id.slice(2)}:${n}`]));
+  // Las frases de esa garganta que aún no se han usado, para que ninguna canción repita siempre las mismas
+  const more = (id, not = []) => { const v = voz(id.slice(2)); return v ? v[5].map((x, i) => [i, x[3]]).filter(([i]) => !not.includes(`s:${v[0]}:${i}`) && !/^(Percussion|Breath)/.test(v[5][i][0])) : []; };
+  const partes = id => { const v = /^S:ck/.test(id || '') && voz(id.slice(2)); return v ? v[6] : null; }, singsIn = id => voz((id || '').slice(2))?.[3] ?? null;
   const secs = d => d.toFixed(1).replace('.', ',') + ' s', phrases = () => { // las siete elegidas de cada sesión van delante; etéreas y góspel, en una carpeta cada una
-    const by = new Map(); for (const v of B.voz) { const s = SETS.find(x => x[0] === v[0]), g = /Etéreas|Góspel/.test(s[3]) ? s[3] : v[1], it = v[5].map((x, i) => [`s:${v[0]}:${i}`, x[0], `${v[1]}, ${secs(x[3])}`]); if (!by.has(g)) by.set(g, []); by.get(g).push(...s[4].map(i => it[i]), ...it.filter((_, i) => !s[4].includes(i))); }
+    const by = new Map(); for (const v of B.voz) { const s = SETS.find(x => x[0] === v[0]), g = /Etéreas|Adornos/.test(s[3]) ? s[3] : v[1], it = v[5].map((x, i) => [`s:${v[0]}:${i}`, x[0], `${v[1]}, ${secs(x[3])}`]); if (!by.has(g)) by.set(g, []); by.get(g).push(...s[4].map(i => it[i]), ...it.filter((_, i) => !s[4].includes(i))); }
     return [...by].map(([n, items]) => ({ n, items }));
   };
   const TONAL = ['Piano', 'Rhodes y Wurli', 'Órgano', 'Guitarra', 'Bajo', 'Cuerdas', 'Vientos', 'Arpegios', 'Rave', 'Baile', 'Discos'];
@@ -154,7 +157,6 @@ window.Y = window.Y || {};
   };
   const samples = () => all ||= [
     news(true), news(false), ...phrases().map(g => ({ ...g, h: 'Voces' })), ...loops(true).map(g => ({ ...g, h: 'Melodías' })), ...loops().map(g => ({ ...g, h: 'Baterías' })),
-    ...[['loop', 'Trozos grabados', 'Baterías'], ['fx', 'Texturas y efectos', 'Texturas']].map(([g, n, h]) => ({ n, h, items: L.one[g].map((x, i) => [`o:${g}:${i}`, x[0], 'se trocea en siete filas']) })),
     ...[['K', 'Bombos'], ['c', 'Palmas'], ['s', 'Cajas'], ['h', 'Charles'], ['k', 'Shakers'], ['p', 'Percusión aguda'], ['q', 'Percusión grave']].map(([r, n]) => ({ n, h: 'Golpes', row: r, items: catalog(r === 'K' ? 'kick' : 'rhythm', r).slice(1).flatMap(g => g.items).map(x => [x[0], x[1], x[2] || '']) })),
   ];
   // Una frase, en el tono y al tempo de la canción
@@ -165,10 +167,11 @@ window.Y = window.Y || {};
     let buf = v.buf; if (Math.abs(f - 1) > 0.02 && id[2] !== '~') { const y = dsp.stretch(buf.getChannelData(0), f); buf = mem().createBuffer(1, y.length, buf.sampleRate); buf.getChannelData(0).set(y); }
     const r = { buf, rate, dur: buf.duration / rate }; if (cooked.size > 80) cooked.delete(cooked.keys().next().value); cooked.set(k, r); return r;
   }
-  const steps = (id, P) => { const [, a, n] = (id || '::').split(':'), v = a && voz(a); return a[0] === '~' ? 8 : v ? Math.max(1, Math.min(32, Math.ceil(v[5][+n][3] * slow(v[4], P) / (15 / P.bpm) - 0.35))) : 4; };
+  const steps = (id, P) => { const [, a, n] = (id || '::').split(':'), v = a && voz(a); return a[0] === '~' ? 8 : v ? Math.max(1, Math.min(64, Math.ceil(v[5][+n][3] * slow(v[4], P) / (15 / P.bpm) - 0.35))) : 4; };
 
   // [{ n: carpeta, items: [[id, nombre, descripción]] }]
-  const memo = {}, CATS = { bass: ['Bajos'], chords: ['Teclas', 'Órganos', 'Stabs', 'Cuerdas y pads', 'Melodías'], lead: ['Melodías', 'Teclas', 'Órganos', 'Cuerdas y pads'], vox: ['Voces'] };
+  const memo = {}, CATS = { bass: ['Bajos'], chords: ['Pianos', 'Teclas', 'Órganos', 'Stabs', 'Sintes', 'Guitarras', 'Cuerdas y pads', 'Melodías'], lead: ['Sintes', 'Melodías', 'Vientos', 'Guitarras', 'Pianos', 'Teclas', 'Órganos', 'Cuerdas y pads'], vox: ['Voces'] };
+  for (const x of B.inst) { if (/^(steinway|grancola|vertical|knight|fieltro|warp|roto|nueva)$/.test(x[0]) && x[3] === 'Teclas') x[3] = 'Pianos'; else if (/^(alto|baritono|cantante|clarinete|fagot|flauta|fliscorno|oboe|saxo|saxolargo|sordina|staccato|travesera|trombon|trompa|trompatap|trompeta|tuba)$/.test(x[0])) x[3] = 'Vientos'; }
   function catalog(k, row) {
     const key = k + (row || ''); if (memo[key]) return memo[key]; const kits = B.kit.filter(x => !/^bombos/.test(x[0])), out = [];
     if (k === 'kick' || (k === 'rhythm' && row)) {
@@ -179,15 +182,15 @@ window.Y = window.Y || {};
     } else if (k === 'rhythm') out.push({ n: 'Cajas enteras', items: kits.map(x => ['k:' + x[0], x[1], x[2]]) });
     else if (k === 'loop') out.push(...loops(true), ...loops());
     else if (k === 'vox' && row != null) out.push(...phrases());
-    else if (k === 'vox') { out.push({ n: 'Cantan tu letra', items: Object.entries(B.canto).map(([id, x]) => ['v:' + id, x.n, x.d]) }); for (const c of ['Cantantes', 'Etéreas', 'Góspel antiguo', 'Voz hablada']) out.push({ n: c, items: SETS.filter(x => x[3] === c).map(x => ['S:' + x[0], x[1], x[2]]) }); out.push({ n: 'Voces tocadas', items: B.inst.filter(x => x[3] === 'Voces').map(x => ['b:' + x[0], x[1], x[2]]) }); }
+    else if (k === 'vox') { out.push({ n: 'Cantan tu letra', items: Object.entries(B.canto).map(([id, x]) => ['v:' + id, x.n, x.d]) }); for (const c of ['Cantantes', 'Canciones cantadas', 'Etéreas', 'Adornos', 'Voz hablada']) out.push({ n: c, items: SETS.filter(x => x[3] === c).map(x => ['S:' + x[0], x[1], x[2]]) }); out.push({ n: 'Voces tocadas', items: B.inst.filter(x => x[3] === 'Voces').map(x => ['b:' + x[0], x[1], x[2]]) }); }
     else for (const c of CATS[k]) out.push({ n: c, items: B.inst.filter(x => x[3] === c).map(x => ['b:' + x[0], x[1], x[2]]) });
     return (memo[key] = out);
   }
 
   Y.lib = {
-    load, ensure, loop, fit, tune: meta, suits, loops, name, catalog, samples, phrase, steps, setRows, wave, meta: id => find('inst', id.slice(2))[4],
+    real, renew, more, partes, singsIn, load, ensure, loop, fit, tune: meta, suits, loops, name, catalog, samples, phrase, steps, setRows, wave, meta: id => find('inst', id.slice(2))[4],
     setOwn(fn, names) { own = fn; ownNames = names; }, forget: id => { ready.delete(id); fitted.delete(id); }, setTakes(fn, m) { takeOf = fn; takes = m; },
     voiceBank: id => ready.get(id) || (load(id), null), buffer: id => ready.get(id) || (load(id), null), inst: id => ready.get(id) || (load(id), null),
-    sliced: id => (/^(o:(loop|fx)|u):/.test(id) ? ready.get(id) || (load(id), null) : null),
+    sliced: id => (/^u:/.test(id) ? ready.get(id) || (load(id), null) : null),
   };
 })();

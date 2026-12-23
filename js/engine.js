@@ -18,7 +18,9 @@ window.Y = window.Y || {};
     const deg = P.chords[bar % 4], hush = sec && Number.isFinite(sec.bars) && (sec.m ? sec.m === 'corte' || sec.m === 'falso' : auto && sec.next === 'drop') ? sec.bars * 16 - 4 - bar * 16 - step : 1e9, upTo = (l, k) => (k === 'vox' ? l : Math.max(1, Math.min(l, hush))); let first = true; // lo que venía sonando también calla
     for (const t of P.order) {
       const T = P.tr[t], k = T.k; if (!on(t) || (gap && k !== 'vox') || (fake && step && k !== 'vox')) continue;
-      const W = P.tr[T.like]?.notes ? P.tr[T.like] : T, V = W.b && bar % B_EVERY(k) >= B_EVERY(k) - 2 ? W.b : W; // la vuelta: otro patrón para que no se repita
+      const Wt = P.tr[T.like]?.notes ? T.like : t, Wo = P.tr[Wt], rg = sec?.rg?.[t]; let key = sec?.pt?.[t] ?? sec?.pt?.[Wt]; // cada sección puede tocar lo suyo; dentro, la vuelta
+      if (rg) { const b = Number.isFinite(sec.bars) ? bar : bar % sec.len, r = rg.find(r => b >= r[0] && b < r[1]); if (!r) continue; key = r[2] ?? key; } // regiones recortadas o partidas
+      const W = Wo.alt?.[key] || Wo, V = cell(W, k, bar);
       if (T.snd[1] === ':' && T.snd[0] === 'p') { // una pista de una canción de verdad: compás a compás, desde donde diga la sección
         if (T.trozos) { for (const c of T.trozos) if (c.s === (bar % 2) * 16 + step) ev.push({ t, k, p: 1, at: (sec?.at || 0) + c.b, from: c.f, l: Math.min(c.l, upTo(c.l, k)), v: 1 }); continue; } // su voz, troceada y tocada como un instrumento
         const cut = last && sec && k !== 'vox' && !T.snd.endsWith(':v') && (m ? m === 'corte' || m === 'falso' : auto && sec.next === 'drop'); const tart = T.tart && sec?.t === 'drop' && bar % 4 === 3 && !last; if (tart && step >= 8 && (step < 12 ? step % 2 === 0 : true)) ev.push({ t, k, p: 1, at: (sec?.at || 0) + bar, from: 8, l: step < 12 ? 2 : 1, v: 1 }); /* la voz se atasca al final de la frase */ if (step === 0) ev.push({ t, k, p: 1, at: (sec?.at || 0) + (sec?.len ? bar % sec.len : bar), l: fake && !T.snd.endsWith(':v') ? 1 : tart ? 8 : cut ? 12 : 16, v: 1 }); continue;
@@ -28,35 +30,45 @@ window.Y = window.Y || {};
         L.forEach((n, j) => { if (Math.floor(n.s) !== i) return; const p = L[j - 1], q = L[j + 1]; ev.push({ t, k, y: n.y, midi: [key(n)], from: p && n.s - p.s - p.l < 0.6 ? key(p) : 0, nx: q && q.s - n.s - n.l < 0.6 ? q.y : null, deg, r: n.r, l: n.l, off: n.s - i, v: 0.95 }); }); continue;
       }
       if (k === 'kick') {
-        const v = fill && !hop && bar % 16 === 15 && step === 12 ? 0 : V.pat.K?.[i] || 0;
-        if (v) ev.push({ t, k, d: 'K', v, off: T.mt?.K?.[i] });
+        const j = half(sec, bar, step); if (j < 0) continue; const v = fill && !hop && bar % 16 === 15 && step === 12 ? 0 : V.pat.K?.[j] || 0;
+        if (v) ev.push({ t, k, d: 'K', v, off: T.mt?.K?.[j] });
       } else if (k === 'rhythm') {
-        for (const d in V.pat) { const v = V.pat[d][i]; if (v && (!rise || !'cs'.includes(d))) for (let R = T.rl?.[d]?.[i] || 1, j = 0; j < R; j++) ev.push({ t, k, d, v: v * (R > 1 ? 0.62 + 0.38 * (j + 1) / R : 1) * (T.mt ? 0.94 + 0.1 * hash(i, d.charCodeAt(0), bar) : 0.88 + 0.24 * hash(i, d.charCodeAt(0), bar)), off: R > 1 ? j / R : T.mt?.[d]?.[i] }); }
+        const j0 = half(sec, bar, step); if (j0 >= 0) for (const d in V.pat) { const v = V.pat[d][j0]; if (v && (!rise || !'cs'.includes(d))) for (let R = T.rl?.[d]?.[i] || 1, j = 0; j < R; j++) ev.push({ t, k, d, v: v * (R > 1 ? 0.62 + 0.38 * (j + 1) / R : 1) * (T.mt ? 0.94 + 0.1 * hash(i, d.charCodeAt(0), bar) : 0.88 + 0.24 * hash(i, d.charCodeAt(0), bar)), off: R > 1 ? j / R : T.mt?.[d]?.[i] }); }
         if (first && !hop) { // redobles y platos de house: en el hip hop no pintan nada
           if (fill && !rise && step > 12 && hash(bar, step, 3) > 0.25) ev.push({ t, k, d: 's', v: 0.35 + (step - 12) * 0.12 });
           if (auto && sec && sec.t === 'drop' && bar >= sec.bars / 2 && step % 4 === 2 && !T.pat.R) ev.push({ t, k, d: 'R', v: 0.55 });
         }
         first = false;
-      } else for (const n of V.notes) {
-        if (n.s !== i) continue;
+      } else for (const [n, Wn] of here(T, V, W, k, sec, bar, i, t)) {
         if (k === 'loop') { ev.push({ t, k, r: 0, s: n.s, l: fake ? 1 : upTo(n.l, k), v: 1, bar }); continue; }
         let midi = k === 'chords' ? D.voicings(P)[bar % 4] : [k === 'bass' ? D.bassMidi(P, deg, n.r) : D.leadMidi(P, n.r)];
         if (T.arp && k === 'chords') midi = [arp(T.arp, midi, V.notes.filter(x => x.s < n.s).length)];
-        if (T.oct) midi = midi.map(x => x + 12 * T.oct);
-        ev.push({ t, k, midi, root: 52 + (((P.key + deg - 52) % 12) + 12) % 12, r: n.r, ...(n.g ? { g: n.g } : {}), l: fake ? Math.min(2, n.l) : upTo(n.l, k), v: (step % 4 ? 0.8 : 0.92) + 0.12 * hash(i, n.r, bar) });
+        if (T.oct) midi = midi.map(x => x + 12 * T.oct); if (n.x) midi = midi.map(m => m + n.x); if (k === 'chords' && n.o) midi = midi.map(m => m + 12 * n.o);
+        ev.push({ t, k, midi, root: 52 + (((P.key + deg - 52) % 12) + 12) % 12, r: n.r, ...(Wn?.smp ? { q: Wn.smp[n.r] } : {}), ...(n.g ? { g: n.g } : {}), l: fake ? Math.min(2, n.l) : upTo(n.l, k), v: n.v || (step % 4 ? 0.8 : 0.92) + 0.12 * hash(i, n.r, bar) });
       }
     }
     if (last && step === 0 && m === 'reves') ev.push({ t: 'fx', k: 'fx', d: 'reves', v: 1 });
-    if (build >= 0 && !gap && step % [4, 4, 2, 1][build] === 0) ev.push({ t: 'fx', k: 'fx', d: 's', v: 0.22 + (build * 16 + step) / 64 * 0.5 });
+    const fx = sec?.fx || 'rollo'; // cómo se sube: con redoble, con palmas, con aire, barriendo o sin nada
+    if (build >= 0 && !gap && !hop && fx === 'rollo' && step % [4, 4, 2, 1][build] === 0) ev.push({ t: 'fx', k: 'fx', d: 's', v: 0.16 + (build * 16 + step) / 64 * 0.42 });
+    if (build >= 0 && !gap && !hop && fx === 'palmas' && step % [8, 4, 4, 2][build] === (build < 2 ? 4 % [8, 4][build] : 0)) ev.push({ t: 'fx', k: 'fx', d: 'c', v: 0.3 + (build * 16 + step) / 64 * 0.4 });
+    if (auto && sec && Number.isFinite(sec.bars) && bar === Math.max(0, sec.bars - 2) && step === 0 && sec.next === 'drop' && fx !== 'nada' && sec.m !== 'reves') ev.push({ t: 'fx', k: 'fx', d: 'aire', v: 1, bars: Math.min(2, sec.bars) });
     if (auto && sec && sec.t !== 'loop' && bar === 0 && step === 0) {
       if (hop) { if (sec.t === 'drop') ev.push({ t: 'fx', k: 'fx', d: 'C', v: 0.4 }); }
       else if (sec.t === 'drop') ev.push({ t: 'fx', k: 'fx', d: 'C', v: 1 }, { t: 'fx', k: 'fx', d: 'I', v: 1 });
       else if (sec.t !== 'intro') ev.push({ t: 'fx', k: 'fx', d: 'C', v: 0.5 });
-      if (rise) ev.push({ t: 'fx', k: 'fx', d: 'riser', v: 1, bars: sec.bars });
+      if (rise && !hop && /rollo|barrido/.test(fx)) ev.push({ t: 'fx', k: 'fx', d: 'riser', v: 1, bars: sec.bars });
     } else if (auto && (!sec || sec.t === 'loop') && bar % 8 === 0 && step === 0 && bar && !hop) ev.push({ t: 'fx', k: 'fx', d: 'C', v: 0.4 });
     return ev;
   }
   const B_EVERY = k => (k === 'lead' || k === 'vox' || k === 'chords' ? 4 : 8);
+  // Un patrón son hasta ocho compases: A, B, C y D, de dos en dos. Si solo hay A y B, la B es la vuelta
+  const cellIx = (W, k, bar) => (W.c || W.d ? [0, W.b ? 1 : 0, W.c ? 2 : 0, W.d ? 3 : W.b ? 1 : 0][(bar % 8) >> 1] : W.b && bar % B_EVERY(k) >= B_EVERY(k) - 2 ? 1 : 0), cell = (W, k, bar) => W[['', 'b', 'c', 'd'][cellIx(W, k, bar)]] || W;
+  const half = (sec, bar, step) => (!sec?.half ? (bar % 2) * 16 + step : step % 2 ? -1 : ((bar % 4) * 16 + step) >> 1); // a medio tiempo: el mismo ritmo, el doble de lento
+  // Lo que toca en este paso, y las entradas en anacrusa del trozo que viene (notas con paso negativo)
+  function* here(T, V, W, k, sec, bar, i, t) {
+    for (const n of V.notes) if (n.s === i) yield [n, W]; if (k !== 'vox' || i < 24 || bar % 2 === 0) return;
+    const end = sec && bar === sec.bars - 1, S = end ? sec.nx : sec, X = end ? (S?.on[t] ? T.alt?.[S.pt?.[t]] || T : null) : W; if (X?.notes) for (const n of cell(X, k, end ? 0 : bar + 1).notes) if (n.s === i - 32) yield [n, X];
+  }
   // Arpegio: una nota del acorde cada vez, así que siempre sigue la armonía
   function arp(how, v, n) { const L = v.length, up = [...v, ...v.map(x => x + 12)], N = up.length, i = how === 'baja' ? N - 1 - n % N : how === 'salta' ? (n * 3) % N : (n % (2 * N - 2) < N ? n % (2 * N - 2) : 2 * N - 2 - n % (2 * N - 2)); return L ? up[i] : 60; }
   // El swing retrasa las semicorcheas pares
@@ -244,7 +256,7 @@ window.Y = window.Y || {};
   function buffer(ctx, sr, chs) { const b = ctx.createBuffer(chs.length, chs[0].length, sr); chs.forEach((c, i) => b.getChannelData(i).set(c)); return b; }
   function kit(ctx, id) {
     const sr = 44100;
-    if (!kits.fx) kits.fx = { C: buffer(ctx, sr, dsp.cymbal(sr, 0.55, 3200, 101)), R: buffer(ctx, sr, dsp.cymbal(sr, 0.09, 6500, 131)) };
+    if (!kits.fx) kits.fx = { C: buffer(ctx, sr, dsp.cymbal(sr, 0.55, 3200, 101)), R: buffer(ctx, sr, dsp.cymbal(sr, 0.09, 6500, 131)) }; const real = Y.lib.buffer('k:estudio'); if (real?.C && !kits.fx.real) kits.fx = { C: real.C, R: real.R || kits.fx.R, real: true }; // platos de verdad en cuanto estén
     if (id[1] === ':') return Y.lib.buffer(id) || kits.fx;
     if (!dsp.KITS[id]) id = 'clasico';
     if (!kits[id]) { const r = dsp.renderKit(sr, id); for (const k in r) r[k] = buffer(ctx, sr, r[k]); kits[id] = r; }
@@ -286,7 +298,8 @@ window.Y = window.Y || {};
 
     G.drv = gn(1); const sh = ctx.createWaveShaper(); sh.curve = shaper(1.6); sh.oversample = '2x'; G.drvOut = gn(1, G.pre); G.drv.connect(sh); sh.connect(G.drvOut);
     G.sweepLP = bq('lowpass', 20000, 0.8, G.pre); G.sweepHP = bq('highpass', 10, 0.8, G.sweepLP);
-    G.duck = gn(1, G.sweepHP); G.duckB = gn(1, G.pre);
+    G.duck = gn(1, G.sweepHP); G.hueco = gn(1, G.duck); // lo que acompaña se aparta un poco mientras alguien canta
+     G.duckB = gn(1, G.pre);
     { const a = ctx.createWaveShaper(), i = gn(2.6, a), o = bq('highpass', 7500, 0.6, gn(0.16, G.sweepHP)); a.curve = shaper(2.4); a.oversample = '2x'; a.connect(o); G.duck.connect(bq('highpass', 3800, 0.6, i)); } // brillo: armónicos nuevos por arriba para todo lo que canta
 
     const conv = ctx.createConvolver(); conv.normalize = false; conv.buffer = irs[ctx.sampleRate] ||= buffer(ctx, ctx.sampleRate, dsp.reverbIR(ctx.sampleRate, 2.4));
@@ -304,7 +317,7 @@ window.Y = window.Y || {};
     G.track = (t, k) => { // cada pista se crea la primera vez que hace falta
       const m = k === 'loop' ? Y.lib.tune(G.P?.tr[t]?.snd) : null, way = m ? (m.r === 'bajo' ? 'bass' : 'chords') : k; // un piano grabado se mezcla como un piano, no como una batería
       if (G.in[t]) { if (G.in[t].way === way) return G.in[t]; G.in[t].level.disconnect(); delete G.in[t]; } const kind = k; k = way;
-      const level = gn(1, k === 'fx' ? G.pre : k === 'kick' || k === 'rhythm' || k === 'loop' ? G.drv : k === 'bass' ? G.duckB : G.duck);
+      const level = gn(1, k === 'fx' ? G.pre : k === 'kick' || k === 'rhythm' || k === 'loop' ? G.drv : k === 'bass' ? G.duckB : k === 'chords' || k === 'lead' ? G.hueco : G.duck);
       const pan = ctx.createStereoPanner(), tone = bq('lowpass', 20000, 0.4, pan); pan.connect(level);
       const cut = k === 'kick' || k === 'fx' ? null : bq('highpass', m ? 30 : HPF[kind] || 10, 0.6, tone), T = { way, level, tone, pan, cut, in: gn(1, cut || tone) };
       if (k === 'bass') { // dientes: los armónicos del grave, aparte y sin grave, para que el bajo se siga oyendo en un móvil. El de abajo queda limpio
@@ -350,9 +363,9 @@ window.Y = window.Y || {};
     const T = G.track(e.t, e.k), Q = P.tr[e.t];
     if (e.d === 'riser') {
       const len = e.bars * 16 * stepDur(P), n = ctx.createBufferSource(), b = ctx.createBiquadFilter(), g = ctx.createGain();
-      n.buffer = noise(ctx); n.loop = true; b.type = 'bandpass'; b.Q.value = 1.6;
+      n.buffer = noise(ctx); n.loop = true; b.type = 'bandpass'; b.Q.value = 0.7;
       b.frequency.setValueAtTime(300, t); b.frequency.exponentialRampToValueAtTime(8500, t + len);
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.2, t + len * 0.97); g.gain.linearRampToValueAtTime(0, t + len);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.075, t + len * 0.97); g.gain.linearRampToValueAtTime(0, t + len);
       n.connect(b); b.connect(g); g.connect(T.in); trash(ctx, g, t + len + 0.2); n.start(t); n.stop(t + len + 0.05); G.riser = n; return;
     }
     if (e.d === 'reves') { // la primera frase de la sección que viene, del revés y con cola
@@ -361,8 +374,12 @@ window.Y = window.Y || {};
       const dur = Math.min(len, src.duration / rate); g.gain.setValueAtTime(0.0001, t + len - dur); g.gain.exponentialRampToValueAtTime(0.5, t + len - 0.02); g.gain.linearRampToValueAtTime(0, t + len);
       s.connect(g); g.connect(T.in); g.connect(G.rev); trash(ctx, g, t + len + 0.2); s.start(t + len - dur, Math.max(0, src.duration - dur * rate)); s.stop(t + len + 0.02); return;
     }
+    if (e.d === 'aire') { // un plato de verdad, del revés: aspira hacia el drop
+      const C = kit(ctx, 'k:estudio').C || kits.fx.C, len = e.bars * 16 * stepDur(P), s = ctx.createBufferSource(), g = ctx.createGain(), f = ctx.createBiquadFilter(); s.buffer = backwards(ctx, C); f.type = 'highpass'; f.frequency.value = 900; const dur = Math.min(len, C.duration);
+      g.gain.setValueAtTime(0.0001, t + len - dur); g.gain.exponentialRampToValueAtTime(0.2, t + len - 0.03); g.gain.linearRampToValueAtTime(0, t + len); s.connect(f); f.connect(g); g.connect(T.in); trash(ctx, g, t + len + 0.2); s.start(t + len - dur, Math.max(0, C.duration - dur)); s.stop(t + len + 0.02); return;
+    }
     if (e.d === 'I') {
-      const V = voice(ctx, T.in, t, 0.1, 0.28), o = V.osc('sine', 60, 0, V.amp(0.4, 0.004, 0, 1)); o.frequency.setTargetAtTime(34, t, 0.25); return;
+      const V = voice(ctx, T.in, t, 0.1, 0.28), o = V.osc('sine', 60, 0, V.amp(0.26, 0.004, 0, 1)); o.frequency.setTargetAtTime(36, t, 0.25); return;
     }
     if (e.d) {
       const main = Q || P.tr[P.order.find(t => P.tr[t].k === 'rhythm')], K = kit(ctx, main ? main.snd : 'clasico'), s = ctx.createBufferSource(), g = ctx.createGain();
@@ -401,9 +418,9 @@ window.Y = window.Y || {};
       const V = voice(ctx, T.in, t, len - 0.004, 0.004), s = ctx.createBufferSource(); s.buffer = b; s.playbackRate.value = b.duration / (32 * sd); s.connect(V.amp(0.5, off ? 0.003 : 0.0005, 0, 1)); s.start(t, off); s.stop(t + len + 0.03); if (e.join) try { G.loops?.[e.t]?.stop(t); } catch { /* ya había acabado */ } (G.loops ||= {})[e.t] = s; return;
     }
     if (snd[0] === 'S' && snd[1] === ':') { // frases cantadas: una sola garganta, la nueva calla a la anterior
-      const id = Q.smp?.[e.r], p = id && Y.lib.phrase(id, P); if (!p) return; const O = (G.mouth ||= {}), old = O[e.t]; if (old) { old.gain.cancelScheduledValues(t); old.gain.setTargetAtTime(0, t, 0.012); }
-      const nat = e.l >= Y.lib.steps(id, P), len = nat ? p.dur : Math.min(p.dur, e.l * sd), s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = p.buf; s.playbackRate.value = p.rate; g.gain.setValueAtTime(PHRASE * e.v, t); g.gain.setValueAtTime(PHRASE * e.v, t + Math.max(0, len - 0.02)); g.gain.linearRampToValueAtTime(0, t + len);
-      s.connect(g); g.connect(T.in); trash(ctx, g, t + len + 0.2); s.start(t); s.stop(t + len + 0.05); O[e.t] = g; return;
+      const id = e.q || Q.smp?.[e.r], p = id && Y.lib.phrase(id, P); if (!p) return; const O = (G.mouth ||= {}), old = O[e.t]; if (old) { old.gain.cancelScheduledValues(t); old.gain.setTargetAtTime(0, t, 0.012); }
+      const nat = e.l >= Y.lib.steps(id, P), len = nat ? p.dur : Math.min(p.dur, e.l * sd), H = G.hueco.gain, s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = p.buf; s.playbackRate.value = p.rate; g.gain.setValueAtTime(PHRASE * e.v, t); g.gain.setValueAtTime(PHRASE * e.v, t + Math.max(0, len - 0.02)); g.gain.linearRampToValueAtTime(0, t + len);
+      s.connect(g); g.connect(T.in); trash(ctx, g, t + len + 0.2); s.start(t); s.stop(t + len + 0.05); O[e.t] = g; if (D.roleOf(P, e.t) === 'voz' && len > 0.4) { H.cancelScheduledValues(t); H.setTargetAtTime(0.76, t, 0.05); H.setTargetAtTime(1, t + len * 0.9, 0.18); } return;
     }
     const cut = Y.lib.sliced(snd);
     if (cut) {
@@ -435,15 +452,6 @@ window.Y = window.Y || {};
   // Instrumentos de la biblioteca: grabados (g:) y ondas (w:). «Largo» sostiene la nota; si no, es un golpe corto
   function library(G, P, e, t, id, d, out) {
     const { ctx } = G, long = !!P.tr[e.t].long, dur = long ? d : Math.min(d, e.k === 'bass' ? 0.24 : 0.2), lv = { bass: 0.28, chords: 0.23, lead: 0.35, vox: 0.38 }[e.k] * e.v;
-    if (id[0] === 'g') {
-      const I = Y.lib.inst(id); if (!I) return;
-      const V = voice(ctx, out, t, dur, long ? 0.12 : 0.07), a = V.amp(lv * (long ? 1 : 1.2), 0.003, 0, 1);
-      e.midi.forEach((m, i) => {
-        const z = I.reduce((b, x) => (Math.abs(x.m - m) < Math.abs(b.m - m) ? x : b)), s = ctx.createBufferSource(), g = V.gain(z.g, e.midi.length > 1 ? V.pan((i / (e.midi.length - 1) - 0.5) * 0.7, a) : a);
-        s.buffer = z.buf; s.playbackRate.value = Math.pow(2, (m - z.m) / 12); s.connect(g); s.start(t); s.stop(t + dur + 0.9);
-      });
-      return;
-    }
     const w = Y.lib.wave(ctx, id); if (!w) return;
     const V = voice(ctx, out, t, dur, long ? 0.12 : 0.05), bass = e.k === 'bass', pad = long && e.k === 'chords';
     const a = V.amp(lv * w.g, pad ? 0.12 : 0.004, pad ? 0 : long ? 0.4 : 0.14, long ? 0.75 : 0.35), lp = V.filt('lowpass', 3000, bass ? 2.5 : 1.2, a);
@@ -486,7 +494,7 @@ window.Y = window.Y || {};
     if (sec.t === 'outro') ramp(G.sweepLP.frequency, 12000, 500);
   }
 
-  const withNext = song => { const n = { v: 0, h: 0 }; return song.map((s, i) => { const c = s.t === 'groove' ? 'v' : 'h', vb = n[c]; n[c] += Math.ceil(s.bars / 4); return { ...s, vb, next: song[i + 1]?.t, pm: song[i - 1]?.m }; }); }; // vb: por qué verso va la letra
+  const withNext = song => { const n = { v: 0, h: 0 }; return song.map((s, i) => { const c = s.t === 'groove' ? 'v' : 'h', vb = n[c]; n[c] += Math.ceil(s.bars / 4); return { ...s, vb, next: song[i + 1]?.t, nx: song[i + 1], pm: song[i - 1]?.m }; }); }; // vb: por qué verso va la letra
 
   // ---------- Transporte en vivo ----------
   const live = { ctx: null, G: null, P: null, playing: false, mode: 'loop', want: 'loop', sel: 0, sec: 0, bar: 0, step: 0, next: 0, vis: [], onstop: null };
@@ -511,7 +519,7 @@ window.Y = window.Y || {};
         const S = withNext(P.song);
         if (live.sec >= S.length) { const end = live.next; live.playing = false; clearInterval(live.timer); live.sec = 0; live.bar = 0; setTimeout(() => live.onstop?.(), Math.max(0, (end - ctx.currentTime) * 1000)); return; }
         sec = S[live.sec];
-      } else { const S = P.song[live.sel] || P.song[0]; sec = { t: 'loop', bars: Infinity, on: S.on, at: S.at, ch: S.ch, len: S.bars }; }
+      } else { const S = P.song[live.sel] || P.song[0]; sec = { t: 'loop', bars: Infinity, on: S.on, at: S.at, ch: S.ch, len: S.bars, pt: S.pt, rg: S.rg, half: S.half }; }
       if (live.step === 0 && live.bar === 0 && (live.mode === 'song' || live.fresh)) { if (live.fresh) try { G.riser?.stop(live.next); } catch { /* ya parado */ } still(G, live.next); enter(G, P, sec, live.next); live.fresh = false; }
       if (sec?.m && live.step === 0 && live.bar === sec.bars - 1) moment(G, P, sec.m, live.next);
       const at = live.next + swingOff(P, live.step), ev = stepEvents(P, sec, live.bar, live.step), i = (live.bar % 2) * 16 + live.step;
@@ -539,6 +547,9 @@ window.Y = window.Y || {};
   }
   // Escuchar una nota o golpe suelto
   function audition(e) { boot(); live.ctx.resume(); play(live.G, live.P, { v: 0.85, l: 2, ...e }, live.ctx.currentTime + 0.01); }
+
+  // Tecla pulsada: suena hasta que se suelta
+  function hold(e) { boot(); live.ctx.resume(); const { ctx, G, P } = live, T = G.track(e.t, e.k), real = T.in, g = ctx.createGain(); g.connect(real); T.in = g; try { play(G, P, { v: 0.85, l: 32, ...e }, ctx.currentTime + 0.004); } finally { T.in = real; } return () => { const t = ctx.currentTime; g.gain.setTargetAtTime(0, t, 0.045); setTimeout(() => g.disconnect(), 600); }; }
 
   // Escuchar un sample del explorador sin meterlo en la canción; los bucles entran a compás si algo suena
   let pre = null;
@@ -586,5 +597,5 @@ window.Y = window.Y || {};
   }
 
   const wake = () => { boot(); live.ctx.resume(); };
-  Y.engine = { wake, live, start, stop, join, audition, preview, hush, render, stepEvents, stepDur, swingOff, withNext, soundList, decodeOwn, SOUNDS };
+  Y.engine = { hold, cellIx, B_EVERY, wake, live, start, stop, join, audition, preview, hush, render, stepEvents, stepDur, swingOff, withNext, soundList, decodeOwn, SOUNDS };
 })();

@@ -380,10 +380,27 @@ window.Y = window.Y || {};
     const a = pick(CHOPS), b = Math.random() < 0.6 ? a : pick(CHOPS), z = pick(CHOPS); T.notes = at(a, b, 0); T.b = { notes: at(a, z, 4) };
   }
   function sing(P, T) {
-    if (T.snd[2] === '~') return chop(T);
-    const R = Object.keys(T.smp || {}).map(r => [+r, Y.lib.steps(T.smp[r], P)]); if (!R.length) return; const shuf = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
-    const by = [...R].sort((a, b) => a[1] - b[1]), h = Math.ceil(by.length / 2), S = shuf(by.slice(0, h))[0], [A, B] = shuf(by.slice(-h)), rows = { S, L: A, L2: B || A }; T.i = other(PHR, T.i); const F = PHR[T.i];
-    T.notes = F.map(([s, x, cut], i) => ({ s, l: Math.max(1, Math.min(cut || 32, rows[x][1], (F[i + 1]?.[0] ?? 32) - s)), r: rows[x][0] }));
+    if (T.snd[2] === '~') return chop(T); for (const k of ['b', 'c', 'd']) delete T[k]; const X = parte(P, T.snd, 'h'); if (X) return void Object.assign(T, X);
+    const R = Object.keys(T.smp || {}).map(r => [+r, Y.lib.steps(T.smp[r], P)]); if (!R.length) return; T.notes = frase(P, T, R);
+  }
+  const shuf = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
+  function frase(P, T, R, F) {
+    const by = [...R].sort((a, b) => a[1] - b[1]), h = Math.ceil(by.length / 2), S = shuf(by.slice(0, h))[0], [A, B] = shuf(by.slice(-h)), rows = { S, L: A, L2: B || A }; if (!F) { T.i = other(PHR, T.i); F = PHR[T.i]; }
+    return F.map(([s, x, cut], i) => ({ s, l: Math.max(1, Math.min(cut || 32, rows[x][1], (F[i + 1]?.[0] ?? 32) - s)), r: rows[x][0] }));
+  }
+  // Una canción cantada entera ya sabe qué es estrofa y qué es estribillo, y dónde entra cada frase
+  function parte(P, id, key) {
+    const G = Y.lib.partes(id)?.[key]; if (!G) return null; const ids = [...new Set(G.map(x => x[1]))].slice(0, 7), L = G.filter(x => ids.includes(x[1])), C = [[], [], [], []], sid = id.slice(2), smp = Object.fromEntries(ids.map((n, r) => [r, `s:${sid}:${n}`]));
+    L.forEach(([s, n], i) => { const q = s < 0 ? 0 : Math.min(3, s >> 5), r = ids.indexOf(n); C[q].push({ s: s - 32 * q, l: Math.max(1, Math.min(Y.lib.steps(smp[r], P), (L[i + 1]?.[0] ?? 160) - s)), r }); });
+    if (!C[0].length && !C[1].length) C.push(...C.splice(0, 2)); // que entre cantando
+    return { smp, notes: C[0], b: { notes: C[1] }, c: { notes: C[2] }, d: { notes: C[3] } };
+  }
+  // Ocho compases nuevos con frases que esa garganta aún no ha cantado en esta canción
+  const AIRE = { v: [[[0, 'L']], [[2, 'L'], [24, 'S']], [[8, 'L']], [[0, 'L'], [16, 'L2']], [[4, 'S'], [12, 'L']]], p: [[[0, 'L']], [[8, 'L']], [[0, 'L'], [20, 'S']]], f: [[[0, 'L'], [16, 'L2'], [28, 'S']], [[0, 'S', 3], [6, 'S', 3], [12, 'S'], [16, 'L']], [[0, 'L'], [24, 'S', 2], [28, 'S', 2]]] };
+  function nuevas(P, T, how, not) {
+    const X = parte(P, T.snd, how === 'f' ? 'h2' : how); if (X) return X; let L = Y.lib.more(T.snd, not).map(x => [`s:${T.snd.slice(2)}:${x[0]}`, x[1]]); if (L.length < 5) { const k = Y.lib.singsIn(T.snd), ad = k != null && Y.BANK.voz.find(v => /^ad/.test(v[0]) && v[3] === k); if (ad) L = L.concat(Y.lib.more('S:' + ad[0], not).map(x => [`s:${ad[0]}:${x[0]}`, x[1]])); } if (L.length < 3) return null;
+    const long = shuf(L.filter(x => x[1] > (how === 'v' ? 1 : 1.3))), short = shuf(L.filter(x => x[1] <= 1.3)), S = [...long.slice(0, 4), ...short.slice(0, 7 - Math.min(4, long.length))].slice(0, 7), smp = Object.fromEntries(S.map((x, r) => [r, x[0]])), rows = S.map((x, r) => [r, Y.lib.steps(x[0], P)]), F = shuf(AIRE[how] || AIRE.v), one = i => frase(P, {}, i % 2 ? [...rows].reverse().slice(0, 5) : rows, F[i % F.length]); for (const x of S) not.push(x[0]);
+    const A = one(0); return { smp, notes: A, b: { notes: one(1) }, c: { notes: Math.random() < 0.5 ? A : one(2) }, d: { notes: one(3) } };
   }
   const chords = (P, S = scene(P)) => { P.pi = other(S.prog, P.pi); P.chords = [...S.prog[P.pi]]; };
 
@@ -405,8 +422,8 @@ window.Y = window.Y || {};
   }
   // Monta las pistas de una escena sobre un proyecto
   function fill(P, S) {
-    P.bpm = S.bpm; P.swing = S.sw; P.hop = S.hop; P.rich = !S.plain; P.mac = { filter: 0, ...S.mac }; P.auto = true; chords(P, S);
-    for (const [k, snd, src] of S.tracks) { const id = add(P, k, snd, src); P.tr[id].y = 1; if (k !== 'loop') idea(P, id, S); } // y: puesto por el productor
+    P.nivel = true; P.bpm = S.bpm; P.swing = S.sw; P.hop = S.hop; P.rich = !S.plain; P.mac = { filter: 0, ...S.mac }; P.auto = true; chords(P, S); const pal = Y.producer?.PAL[P.style], RO = { kick: 'bombo', rhythm: 'bateria', bass: 'bajo', chords: 'acordes', lead: 'melodia', vox: 'voz' }; P.forma = forma(P);
+    for (const [k, own, src] of S.tracks) { const r = src === 'pad' ? 'colchon' : src ? null : RO[k], snd = (r && Math.random() < 0.8 && pal?.[r]) || (k === 'loop' ? pal?.percu : null) || Y.lib.real(own); if (k === 'vox') { const q = Y.lib.singsIn(snd); if (q != null) P.key = q; } const id = add(P, k, snd, src); P.tr[id].y = 1; if (k !== 'loop') idea(P, id, S); } // y: puesto por el productor
     P.song = song(P, 'corta');
     Y.producer?.build(P, { fresh: true }); // y las capas que faltan
   }
@@ -417,13 +434,14 @@ window.Y = window.Y || {};
   }
   // Canciones de la primera versión: seis pistas fijas
   function migrate(P) {
+    Y.lib.renew(P);
     if (P.order) return P;
     P.v = 2; P.auto = true; P.order = ['kick', 'rhythm', 'bass', 'chords', 'lead', 'vox'].filter(t => P.tr[t]);
     for (const t of P.order) { P.tr[t].k = t; if (P.tr[t].snd === 'mio') P.tr[t].snd = 'u:vox'; }
     return P;
   }
 
-  const SEC_HOP = { groove: 'Estrofa', drop: 'Estribillo', break: 'Puente' }, secName = (P, t) => (P.hop && SEC_HOP[t]) || SEC[t];
+  const SEC_HOP = { groove: 'Estrofa', drop: 'Estribillo', break: 'Puente' }, secName = (P, t, s) => s?.n || (P.hop && SEC_HOP[t]) || SEC[t];
   const SEC = { intro: 'Intro', groove: 'Groove', break: 'Break', subida: 'Subida', drop: 'Drop', outro: 'Outro' };
   // El papel de cada capa. Una canción seria tiene muchas, y cada una hace una sola cosa
   const ROLE = {
@@ -471,15 +489,45 @@ window.Y = window.Y || {};
   const VI = 'bombo bateria break percu bajo sub acordes'; FORM.viral = [['intro', 4, 'voz melodia acordes textura', 2], ['drop', 8, VI + ' voz coros melodia'], ['groove', 8, 'bombo bateria percu bajo sub textura contra acordes', 1], ['break', 8, 'voz colchon acordes textura arpegio'], ['subida', 4, 'voz coros bateria percu colchon arpegio', 2],
     ['drop', 8, VI + ' voz coros melodia arpegio'], ['drop', 8, ON.drop, 1], ['break', 4, 'voz melodia colchon textura'], ['subida', 4, 'voz bateria percu colchon arpegio', 2], ['drop', 8, ON.drop], ['outro', 4, 'bombo bateria bajo acordes textura']];
   FORM.viralcalle = [['intro', 4, 'acordes melodia voz textura', 1], ['drop', 8, BB + ' percu break sub melodia voz coros', 1], ['groove', 8, BB + ' break contra'], ['drop', 4, BB + ' percu break sub melodia voz coros colchon', 2], ['groove', 8, BB + ' break percu arpegio', 1], ['drop', 8, BB + ' percu break sub melodia voz coros colchon'], ['break', 4, 'acordes colchon melodia voz textura', 2], ['drop', 8, ON.drop], ['outro', 4, 'bombo bateria acordes textura contra']];
+  /* Maneras de contar una canción. [tipo, compases, quién suena, momento al acabar, { n nombre, fx cómo se sube, half medio tiempo, ch otros acordes }] */
+  const T4 = 'bombo bateria bajo sub percu', TODO = RIT + ' acordes voz coros melodia arpegio', FORMAS = {
+    clasica: ['Clásica', 'entra, sube, cae, respira y vuelve a caer', 'casa', FORM.corta],
+    cancion: ['Canción', 'estrofa, estribillo, puente: la voz cuenta algo', 'casa', [['intro', 4, 'voz acordes textura', 0, { n: 'Gancho' }], ['groove', 16, T4 + ' voz acordes', 0, { n: 'Estrofa' }], ['subida', 4, 'voz colchon acordes percu coros', 2, { n: 'Antes', fx: 'aire' }], ['drop', 16, RIT + ' acordes voz coros melodia', 1, { n: 'Estribillo' }], ['groove', 16, T4 + ' voz contra acordes', 0, { n: 'Estrofa 2' }], ['subida', 4, 'voz colchon arpegio coros', 2, { n: 'Antes', fx: 'palmas' }], ['drop', 8, RIT + ' acordes voz coros arpegio', 0, { n: 'Estribillo' }], ['break', 8, 'acordes colchon melodia contra', 1, { n: 'Puente' }], ['drop', 16, ON.drop, 0, { n: 'Último estribillo' }], ['outro', 4, 'voz acordes colchon', 0, { n: 'Final' }]]],
+    directa: ['Directa', 'empieza ya arriba y no pide permiso', 'casa', [['drop', 8, RIT + ' acordes voz'], ['groove', 8, T4 + ' voz', 0, { n: 'A lo seco' }], ['drop', 8, RIT + ' acordes voz coros melodia', 1], ['break', 4, 'voz bajo', 2, { n: 'Voz y bajo' }], ['drop', 16, RIT + ' acordes voz coros arpegio', 1], ['groove', 8, 'bombo percu bajo melodia', 0, { n: 'Hueco' }], ['break', 8, 'voz colchon acordes', 2], ['drop', 16, ON.drop], ['outro', 4, 'bombo bateria bajo acordes']]],
+    capas: ['Capa a capa', 'nada cae: todo crece hasta que te das cuenta', 'casa', [['intro', 8, 'bombo percu voz'], ['groove', 8, 'bombo percu bajo coros'], ['groove', 8, T4], ['groove', 8, T4 + ' acordes'], ['groove', 8, T4 + ' break acordes coros'], ['groove', 8, T4 + ' break acordes coros arpegio', 1], ['drop', 16, RIT + ' acordes melodia arpegio coros'], ['break', 8, 'voz acordes', 2, { n: 'Se queda sola' }], ['drop', 16, ON.drop, 0, { n: 'Todo a la vez' }], ['groove', 8, T4 + ' arpegio'], ['outro', 8, 'bombo percu arpegio']]],
+    alreves: ['Del revés', 'primero la emoción, a solas; luego el ritmo', 'casa', [['break', 8, 'voz acordes', 0, { n: 'A solas' }], ['break', 8, 'voz acordes colchon arpegio coros', 2, { n: 'Se llena' }], ['drop', 16, RIT + ' acordes voz coros'], ['groove', 8, T4, 1, { n: 'Solo ritmo' }], ['groove', 8, T4 + ' melodia contra acordes'], ['break', 8, 'melodia colchon', 2, { n: 'Respira' }], ['drop', 16, ON.drop], ['outro', 8, 'voz acordes', 0, { n: 'A solas otra vez' }]]],
+    dosmundos: ['Dos canciones en una', 'a mitad cambian los acordes y es otro sitio', 'casa', [['intro', 8, 'bombo bateria percu voz'], ['groove', 8, T4 + ' acordes'], ['drop', 16, RIT + ' acordes voz coros', 1], ['break', 8, 'acordes colchon melodia', 0, { n: 'La puerta', ch: 1 }], ['subida', 4, 'acordes percu arpegio coros', 2, { ch: 1, fx: 'barrido' }], ['drop', 16, RIT + ' acordes melodia arpegio coros', 0, { n: 'El otro lado', ch: 1 }], ['groove', 8, T4 + ' voz acordes', 1, { ch: 1 }], ['drop', 16, ON.drop, 0, { ch: 1 }], ['outro', 8, 'bombo percu acordes', 0, { ch: 1 }]]],
+    pregunta: ['Pregunta y respuesta', 'uno pregunta, la pista contesta', 'casa', [['intro', 4, 'voz percu'], ['drop', 4, RIT + ' acordes melodia'], ['groove', 4, 'voz bateria percu', 0, { n: 'Pregunta' }], ['drop', 4, RIT + ' acordes melodia coros', 0, { n: 'Respuesta' }], ['groove', 4, 'voz bajo sub', 0, { n: 'Pregunta' }], ['drop', 8, RIT + ' acordes arpegio coros', 1, { n: 'Respuesta' }], ['break', 8, 'voz acordes colchon', 1], ['groove', 4, 'bombo percu voz', 0, { n: 'Pregunta' }], ['drop', 4, RIT + ' acordes melodia', 0, { n: 'Respuesta' }], ['groove', 4, 'bombo bajo contra', 2, { n: 'Pregunta' }], ['drop', 16, ON.drop, 0, { n: 'Todos a la vez' }], ['groove', 8, T4 + ' melodia'], ['drop', 8, TODO], ['outro', 4, 'voz percu']]],
+    engano: ['Falso final', 'parece que se acaba… y no', 'casa', [['intro', 8, 'bombo bateria percu coros'], ['groove', 16, T4 + ' voz acordes', 1], ['drop', 16, RIT + ' acordes voz melodia', 1], ['groove', 8, T4 + ' contra'], ['outro', 4, 'acordes voz colchon', 'eco', { n: 'Se acaba' }], ['break', 4, 'voz', 'corte', { n: 'Silencio' }], ['drop', 16, ON.drop, 0, { n: 'No se acaba' }], ['drop', 8, TODO], ['outro', 8, 'bombo bateria bajo acordes']]],
+    recarga: ['Rebobina', 'cae, la gente grita, se rebobina y cae otra vez', 'garage', [['intro', 8, 'voz bateria percu', 2], ['drop', 8, RIT + ' acordes voz', 'cinta'], ['break', 2, 'voz coros', 'corte', { n: '¡Otra vez!' }], ['drop', 16, RIT + ' acordes voz coros melodia', 1], ['groove', 16, T4 + ' voz acordes', 0, { n: 'Estrofa' }], ['break', 8, 'voz acordes colchon', 0], ['subida', 4, 'voz bateria percu coros', 2, { fx: 'palmas' }], ['drop', 8, RIT + ' acordes voz coros arpegio', 'cinta'], ['break', 2, 'voz coros', 'corte', { n: '¡Otra vez!' }], ['drop', 16, ON.drop], ['outro', 8, 'bombo bateria bajo percu']]],
+    dub: ['Dub', 'las cosas se van al eco y vuelven', 'casa', [['intro', 8, 'bombo percu voz textura'], ['groove', 8, T4], ['groove', 4, 'bajo acordes', 'eco', { n: 'Al eco' }], ['groove', 16, T4 + ' acordes coros'], ['groove', 4, 'bombo voz', 'eco', { n: 'Al eco' }], ['drop', 16, RIT + ' acordes voz melodia', 1], ['break', 8, 'colchon voz bajo'], ['groove', 8, 'bombo bateria bajo sub voz acordes', 2, { n: 'Medio tiempo', half: 1 }], ['drop', 16, ON.drop, 1], ['outro', 8, 'bombo percu acordes']]],
+    medio: ['A medias', 'en mitad del drop el ritmo se parte por dos', 'casa duro', [['intro', 8, 'bombo bateria percu melodia'], ['groove', 8, T4 + ' voz', 0], ['drop', 16, RIT + ' acordes melodia coros', 2], ['drop', 8, 'bombo bateria bajo sub acordes voz', 1, { n: 'A medias', half: 1 }], ['groove', 8, T4 + ' arpegio'], ['break', 8, 'voz acordes colchon'], ['subida', 4, 'voz percu arpegio coros', 2], ['drop', 8, 'bombo bateria bajo sub acordes voz melodia', 2, { n: 'A medias', half: 1 }], ['drop', 16, ON.drop, 0, { n: 'A toda' }], ['outro', 8, 'bombo bateria bajo percu']]],
+    calle: ['De la calle', 'el sample, estrofas de dieciséis y estribillo', 'hop', FORM.calle],
+    versos: ['Tres estrofas', 'la última, sin sample: solo ritmo y voz', 'hop', [['intro', 4, 'acordes textura', 1], ['groove', 16, BB + ' percu', 0], ['drop', 8, BB + ' percu sub melodia voz coros', 1], ['groove', 16, BB + ' break contra'], ['drop', 8, BB + ' percu sub melodia voz coros colchon', 1], ['groove', 8, 'bombo bateria bajo voz', 0, { n: 'Sin sample' }], ['groove', 8, BB + ' arpegio', 2], ['drop', 8, ON.drop], ['outro', 4, 'acordes melodia']]],
+    cambio: ['Cambio de ritmo', 'a mitad se para la cinta y empieza otra', 'hop', [['intro', 4, 'acordes voz', 1], ['groove', 16, BB + ' percu'], ['drop', 8, BB + ' percu sub melodia voz coros', 0], ['groove', 8, BB + ' contra', 'cinta'], ['break', 4, 'acordes melodia', 'corte', { n: 'Otra cinta', ch: 1 }], ['drop', 8, BB + ' percu sub melodia colchon', 0, { n: 'La otra', ch: 1 }], ['groove', 16, BB + ' percu break arpegio', 1, { ch: 1 }], ['drop', 8, ON.drop, 0, { ch: 1 }], ['outro', 8, 'acordes bateria bombo contra', 0, { ch: 1 }]]],
+    primero: ['Estribillo primero', 'el gancho abre, cierra y se queda', 'hop', [['drop', 8, BB + ' percu sub melodia voz coros', 1], ['groove', 16, BB + ' percu'], ['drop', 8, BB + ' percu sub melodia voz coros colchon'], ['groove', 16, BB + ' break contra', 1], ['break', 4, 'acordes voz colchon', 2], ['drop', 16, ON.drop], ['outro', 4, 'voz acordes']]],
+    cinta: ['Cinta de ritmos', 'escenas cortas pegadas una tras otra', 'hop', [['intro', 2, 'voz', 'corte'], ['groove', 8, BB + ' voz', 'tarta'], ['drop', 8, BB + ' percu sub melodia'], ['break', 4, 'acordes contra', 'cinta'], ['groove', 8, 'bombo bateria bajo voz coros', 0, { n: 'Desnuda' }], ['drop', 8, BB + ' percu break sub melodia arpegio coros', 'reves'], ['groove', 8, BB + ' contra', 'corte', { ch: 1 }], ['drop', 8, ON.drop, 0, { ch: 1 }], ['outro', 4, 'acordes', 0, { ch: 1 }]]],
+    mediodrill: ['A medias', 'el ritmo se parte y el grave ocupa toda la calle', 'drill', [['intro', 8, 'acordes melodia voz', 2], ['drop', 8, BB + ' percu melodia voz coros'], ['groove', 16, BB + ' percu voz', 0], ['drop', 8, BB + ' melodia coros', 2, { n: 'A medias', half: 1 }], ['groove', 8, BB + ' percu arpegio contra'], ['break', 4, 'acordes voz colchon', 2], ['drop', 16, ON.drop], ['outro', 4, 'acordes melodia']]],
+    carta: ['Carta', 'la batería no entra hasta que ya duele', 'carta', FORM.carta],
+    crece: ['Crece hasta romper', 'una sola subida, y al final se queda el piano', 'carta', [['intro', 8, 'acordes'], ['groove', 8, 'acordes voz'], ['groove', 8, 'acordes voz arpegio bajo'], ['groove', 8, 'acordes voz arpegio bajo contra bateria', 2], ['drop', 16, 'bombo bateria bajo acordes colchon voz melodia coros percu'], ['drop', 8, ON.drop, 'corte'], ['outro', 8, 'acordes voz', 0, { n: 'Solo el piano' }]]],
+    desnuda: ['Desnuda', 'casi todo a solas; el ritmo, un minuto y nada más', 'carta', [['intro', 4, 'voz', 0], ['break', 8, 'acordes voz', 0, { n: 'Estrofa' }], ['break', 8, 'acordes voz colchon contra', 1, { n: 'Estrofa 2' }], ['drop', 16, 'bombo bateria bajo acordes colchon voz melodia coros'], ['break', 8, 'acordes melodia', 1, { n: 'Respira' }], ['drop', 8, ON.drop], ['outro', 8, 'acordes melodia']]],
+  };
+  // Las cortas, para que se pegue: tres maneras de llegar al estribillo antes de los quince segundos
+  const VIRAL = [FORM.viral, [['drop', 8, VI + ' voz coros', 1], ['groove', 8, 'bombo bateria percu bajo sub voz', 0, { n: 'Estrofa' }], ['subida', 4, 'voz colchon arpegio coros', 2, { fx: 'aire' }], ['drop', 8, VI + ' voz coros melodia'], ['drop', 8, VI + ' voz melodia arpegio', 1], ['break', 8, 'voz acordes colchon', 2], ['drop', 16, ON.drop], ['outro', 4, 'voz acordes']], [['intro', 4, 'voz', 2, { n: 'Voz sola' }], ['drop', 8, VI + ' voz melodia'], ['groove', 4, 'voz bajo sub percu', 0, { n: 'Pregunta' }], ['drop', 4, VI + ' melodia coros', 0, { n: 'Respuesta' }], ['groove', 8, 'bombo bateria percu bajo sub acordes voz', 1, { n: 'Estrofa' }], ['break', 8, 'voz acordes arpegio', 2], ['drop', 8, VI + ' voz coros melodia'], ['drop', 8, ON.drop], ['outro', 4, 'voz acordes colchon']]];
+  const sitio = P => (P.style === 'carta' ? 'carta' : P.style === 'bloque' ? 'drill' : P.hop ? 'hop' : /pirata|domingo|niebla/.test(P.style) ? 'garage' : P.style === 'fundicion' || P.style === 'baile' ? 'duro' : 'casa');
+  const formas = P => { const s = sitio(P), ok = { drill: /drill|hop/, garage: /garage|casa/, duro: /duro|casa/ }[s] || new RegExp(s); return Object.keys(FORMAS).filter(k => ok.test(FORMAS[k][2])); };
+  const usadas = [], forma = P => { const L = formas(P), rest = L.filter(k => !usadas.includes(k)), k = pick(rest.length ? rest : L); usadas.push(k); if (usadas.length > 6) usadas.shift(); return k; }; // la próxima canción no se cuenta igual que las últimas
   // Cómo se pasa de una sección a la siguiente
   const MOM = { corte: ['Silencio', 'todo calla un instante'], cinta: ['Frenazo de cinta', 'la canción se hunde como un plato parado'], tarta: ['Disco rayado', 'se atasca, cada vez más corto'], eco: ['Eco al vacío', 'el último golpe se va lejos'], reves: ['Voz del revés', 'la frase que viene, aspirada hacia atrás'], falso: ['Falsa entrada', 'parece que cae… y solo queda la voz'], agua: ['Bajo el agua', 'se tapa todo y se abre de golpe'] };
   const TO = { 1: ['cinta', 'eco', 'reves', 'agua'], 2: ['corte', 'falso', 'tarta', 'corte'] };
   function song(P, kind) {
+    const my = /^(corta|calle|carta)$/.test(kind) && P.forma && formas(P).includes(P.forma) ? FORMAS[P.forma][3] : kind === 'viral' && !P.hop && P.style !== 'carta' ? pick(VIRAL) : FORMAS[kind]?.[3];
     const own = SCENES[P.style]?.form; if (own && /^(corta|club|viral)$/.test(kind)) kind = own; if (P.hop && (kind === 'corta' || kind === 'club')) kind = 'calle'; if (P.hop && /^(remix|viral)$/.test(kind)) kind += 'calle';
     const last = {}, mom = n => { const L = (P.hop ? ['corte', 'tarta', 'cinta', 'reves', 'corte'] : TO[n]).filter(x => x !== last[n]); return (last[n] = pick(L)); };
     const vs = P.order.find(t => /^v:/.test(P.tr[t].snd) && Y.canto.stanzas(P.tr[t].let).verse.length); // quien canta letra canta también las estrofas, y ahí la melodía se calla
-    let L = FORM[kind]; if (/^viral/.test(kind) && P.bpm > 132) { const i = L.findLastIndex(x => x[0] === 'break'); L = [...L.slice(0, i), L.find(x => x[0] === 'groove'), L.find(x => x[0] === 'drop'), ...L.slice(i)]; } // a esta velocidad se haría corta
-    return L.map(([t, bars, on, m]) => { const s = { ...mk(P, t, bars, on), ...(m && P.auto ? { m: mom(m) } : {}) }; if (vs && t === 'groove') { s.on[vs] = true; for (const x of P.order) if (/melodia|coros/.test(roleOf(P, x)) && x !== vs) s.on[x] = false; } return s; });
+    let L = my || FORM[kind]; if (/^viral/.test(kind) && P.bpm > 132) { const i = L.findLastIndex(x => x[0] === 'break'); L = [...L.slice(0, i), L.find(x => x[0] === 'groove'), L.find(x => x[0] === 'drop'), ...L.slice(i)]; } // a esta velocidad se haría corta
+    const firm = P.order.some(t => Y.lib.tune(P.tr[t].snd) || P.tr[t].snd[0] === 'p'), alt = SCENES[P.style]?.prog || [], two = !firm && L.some(x => x[4]?.ch) ? [...pick(alt.filter(c => c.join() !== P.chords.join()).concat([[P.chords[2], P.chords[3], P.chords[0], P.chords[1]]]))] : null, UP = shuf(P.hop ? ['nada'] : ['aire', 'barrido', 'palmas', 'nada', 'rollo']); let up = 0;
+    return L.map(([t, bars, on, m, x = {}]) => { if (x.half) on = on.replace(/\b(break|percu)\b/g, ''); const s = { ...mk(P, t, bars, on), ...(m && P.auto ? { m: typeof m === 'string' ? m : mom(m) } : {}), ...(x.n ? { n: x.n } : {}), ...(x.half ? { half: 1 } : {}), ...(two && x.ch ? { ch: [...two] } : {}) }; if (t === 'subida') s.fx = x.fx || UP[up++ % UP.length]; if (vs && t === 'groove') { s.on[vs] = true; for (const x of P.order) if (/melodia|coros/.test(roleOf(P, x)) && x !== vs) s.on[x] = false; } return s; });
   }
 
   // Tono de fábrica, en dB por banda (Y.export.CORTES): lo que le falta a cada sitio para sonar como un disco. Lo mide tools/tono.js
@@ -505,5 +553,5 @@ window.Y = window.Y || {};
     baile: [0, 2.3, 0.9, 0, -0.2, -0.5, -0.2, 0, 0.9, 2.3, 2.4, 0.1, 0],
   }; for (const k in TONO) SCENES[k].eq = TONO[k];
 
-  Y.data = { SCENES, NOTES, noteName, DEG, INFO, KINDS, DRUM, SEC, secName, FORM, chordName, voicings, bassMidi, leadMidi, idea, chords, create, add, follow, fill, migrate, song, section: mk, uid, ROLE, roleOf, MOM, PENTA, parseNotes, parseHits, slides, sing, pick, scene, PAD, CHOP, tones: (P, d) => RICH[d][1].map(i => (d + i) % 12) };
+  Y.data = { SCENES, NOTES, noteName, DEG, INFO, KINDS, DRUM, SEC, secName, FORM, FORMAS, formas, forma, nuevas, parte, frase, shuf, chordName, voicings, bassMidi, leadMidi, idea, chords, create, add, follow, fill, migrate, song, section: mk, uid, ROLE, roleOf, MOM, PENTA, parseNotes, parseHits, slides, sing, pick, scene, PAD, CHOP, tones: (P, d) => RICH[d][1].map(i => (d + i) % 12) };
 })();

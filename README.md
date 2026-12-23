@@ -7,6 +7,14 @@ Estudio de música en el navegador para hacer house y UK garage sin pelearse con
 - **Que cante**: escribe una letra (o pídela) y la cantan Lola o Dani, sílaba a sílaba en el tono de tu canción. O canta tú: te afina, te dobla y te pone coro.
 - **A tu gusto**: sube canciones que te molan y aprende tempo, tono, estilo y color de sonido. **Mi Spotify** enseña tus canciones, tus listas y lo que suena ahora: elige una y te compone una original con ese rollo, o mete tu archivo de esa canción para separarla. Por el conector llegan nombres y enlaces, nunca audio. Si el conector no va, se pega la lista a mano.
 
+**Banco.** Unos 290 instrumentos nuevos (61 pianos, 31 teclas, 21 guitarras, 20 bajos tocados, sintes analógicos, vientos y cuerda), 100 baterías completas y ocho canciones cantadas enteras, además de los bucles y frases que pasaron la criba. Muchos instrumentos parten de la misma grabación con un acabado distinto (club, cinta, 12 bits, fieltro…): los pianos salen de unas 17 grabaciones. Lo retirado se cambia solo por algo parecido al abrir canciones antiguas (`bank/alias.js`).
+
+**Volumen automático.** Mientras montas, `Y.producer.auto` escucha cada pista a solas, mide qué ocupa y la coloca según su papel; lo que tapa a algo más importante baja o se aparta. Un volumen puesto a mano no se toca. Se apaga en Máster.
+
+**Formas.** 20 estructuras (`FORMAS` en `js/data.js`) y no se repiten las últimas: estribillo primero, falso drop, dos mundos, pregunta y respuesta, dub… Cada parte tiene hasta cuatro patrones (A, B, C, D) y variantes por sección, y la voz canta frases distintas en cada una.
+
+**Editar.** En la línea de tiempo: arrastrar regiones (Alt copia), recortar por los bordes, partir (T), marcar varias, copiar, pegar, duplicar y borrar (Ctrl/Cmd+C, V, D, Supr), estirar y mover secciones, y zoom (Ctrl/Cmd+rueda, pellizco, + − 0). Las notas se mueven y estiran igual. Con K el teclado del ordenador toca la pista; R graba.
+
 **Remixes a medida.** `Y.pieza.study` mira dónde caen el bombo, la caja, los platos, el bajo y las sílabas de la canción, y `Y.pieza.beat` escribe con eso un ritmo propio; el segundo drop lo canta su propia voz troceada. Si los acordes no están claros, se queda su armonía y su bajo. Lo mismo, en suave y con la media de varias, hace `Y.gusto.feel` con las canciones de Tu gusto: aprende el pulso y compone original.
 
 **Limpio.** Las capas se turnan (`Y.producer.turns`), no hay ruido de vinilo ni campanas si no se piden, y a los bucles grabados se les cierra el soplido al cargar. El corazón de cada canción también le enseña.
@@ -18,10 +26,10 @@ Estudio de música en el navegador para hacer house y UK garage sin pelearse con
 2. **Añadir pista**: bombo, batería, bucle, bajo, acordes, melodía, voz o tu propio audio (también arrastrándolo). Hasta 24, repitiendo las que quieras.
    **Samples** los junta todos: toca para escuchar (en el tono y al tempo de tu canción) y pulsa **+** para meterlo. Los que tienen notas (piano, Rhodes, órgano, guitarra, bajo, cuerdas…) saben su tono y sus acordes: el primero que metes manda, el resto de la canción le sigue, y los que encajan salen los primeros. **Trocear** reparte uno en siete trozos para tocarlo como en un MPC.
 3. Escribe las notas abajo, o pide **Dame una idea**.
-4. En la línea de tiempo, toca un hueco para encender una pista en esa sección y toca la región elegida para apagarla. Toca dos veces el nombre de una sección para cambiarla.
+4. En la línea de tiempo, toca un hueco para encender una pista en esa sección; elige una región para moverla, copiarla o borrarla. Toca dos veces el nombre de una sección para cambiarla.
 5. La barra de **lo siguiente** dice qué le falta a la canción, por qué, y lo arregla con un botón.
 6. **Productor**: pedir cambios con palabras, cruzar la canción con otro sitio, otra versión (lo tuyo y lo fijado no se toca), tararear una melodía o hacer el ritmo con la boca.
-7. Cada pista tiene un patrón **A** y una vuelta **B**. Entre secciones se elige un **momento**: silencio, frenazo de cinta, disco rayado, eco al vacío, voz del revés, falsa entrada o bajo el agua.
+7. Cada pista tiene hasta cuatro patrones (**A**, **B**, **C**, **D**). Entre secciones se elige un **momento**: silencio, frenazo de cinta, disco rayado, eco al vacío, voz del revés, falsa entrada o bajo el agua.
 8. **Exporta** vídeo vertical, MP3, WAV masterizado o pistas sueltas con MIDI para seguir en Logic.
 
 Atajos: espacio = play/parar, C = repetir sección, flechas = cambiar de pista, 1–6 = silenciar, Ctrl/Cmd+Z = deshacer.
@@ -46,6 +54,7 @@ y abre http://localhost:8000. No hay nada que compilar.
 | `js/engine.js` | Secuenciador, sintetizadores, mezcla, directo y render |
 | `bank/frases.js` | Samples con tono y baterías nuevas. `tools/frases.js` toca y graba las familias; `tools/cosecha.py`, `cosecha2.py` y `cosecha3.py` eligen y recortan grabaciones ajenas (`tools/armonia.py` les saca tono y acordes) |
 | `bank/frases-*.mp3` | Los samples de `bank/frases.js`, juntos de doce en doce (`tools/juntar.js`): la página admite 512 archivos |
+| `js/mesa.js` | Las operaciones de la línea de tiempo: mover, copiar, partir, recortar |
 | `js/producer.js` | El productor: papeles de cada capa, escritura de partes, consejos, medida y mezcla, y el plan que devuelve Claude (con alternativa local si no está) |
 | `js/artista.js` | El artista: compone, se juzga y prepara el lanzamiento |
 | `js/pieza.js` | Canciones de verdad: análisis (tempo, tono, acordes, estribillo), estirado y remix |
@@ -61,9 +70,10 @@ y abre http://localhost:8000. No hay nada que compilar.
 | `js/art.js` | Portadas e iconos |
 | `js/app.js` | Interfaz |
 | `bank/` | Banco propio: instrumentos, stabs, cajas y bucles. Lo fabrican `tools/forja.js` y `tools/packs.js`, que elige y prepara los packs descargados (`tools/dsp90.js` son sus filtros, chorus, placa, cinta y sampler) |
+| `bank/taller.js`, `cajas.js`, `voces.js` | Lo que fabrican `tools/taller.js`, `tools/cajas.js` y `tools/voces.js`: instrumentos, baterías y voces, varios por archivo |
 | `lib/` | Golpes grabados y sonidos de canciones antiguas (`tools/build-lib.py`) |
 
-Pruebas (necesitan Playwright): `test/ui.js` recorre la app, `test/voces.js` lo que canta, lo que aprende y los remixes desde la interfaz, `test/gusto.js` lo que oye y el afinador, `test/banco.js` examina la afinación y el brillo del banco, `test/library.js` mide el volumen de cada sonido en la app, `test/mix.js` mide la mezcla por escena, `test/club.js` masteriza una canción completa, `test/prod.js` recorre el productor (con micro y Claude simulados), `test/hum.js` tararea notas conocidas `test/moments.js` comprueba los momentos y la armonía, `test/samples.js` carga todos los samples y mide empalme, tono y tempo, y `test/sampler.js` recorre el explorador.
+Pruebas (necesitan Playwright): `test/ui.js` recorre la app, `test/edita.js` la edición y el teclado, `test/voces.js` lo que canta, lo que aprende y los remixes desde la interfaz, `test/gusto.js` lo que oye y el afinador, `test/banco.js` examina la afinación y el brillo del banco, `test/library.js` mide el volumen de cada sonido en la app, `test/mix.js` mide la mezcla por escena, `test/club.js` masteriza una canción completa, `test/prod.js` recorre el productor (con micro y Claude simulados), `test/hum.js` tararea notas conocidas `test/moments.js` comprueba los momentos y la armonía, `test/samples.js` carga todos los samples y mide empalme, tono y tempo, y `test/sampler.js` recorre el explorador.
 
 ## Sonidos y licencias
 
@@ -88,8 +98,21 @@ Pruebas (necesitan Playwright): `test/ui.js` recorre la app, `test/voces.js` lo 
 | WaivOps, Patchbanks: [Lo-Fi Chords](https://zenodo.org/records/17819350), [EDM-TR8](https://zenodo.org/records/13257814), [WRLD-SMB](https://zenodo.org/records/13921290), [RTRO-DRM](https://zenodo.org/records/8327650), [JAZ-DRM](https://zenodo.org/records/15658848) | Progresiones de soul en piano, eléctrico, Pianet y FM; 808, samba, baterías de vinilo y de jazz | CC BY 4.0 |
 | WaivOps, Patchbanks: [EDM-TECH](https://zenodo.org/records/17584890), [RGTM-PNO](https://zenodo.org/records/13335848) | Bucles de techno y piano ragtime para trocear | CC BY 4.0 |
 | [Producer Space](https://archive.org/details/producer-space-cc0-sample-library), MIDI | Las notas de los riffs de piano (`tools/riffs.json`, sacado con `tools/riffs.py`), tocadas con los instrumentos de Yamvo | CC0 |
+| [Splendid Grand Piano](https://github.com/sfzinstruments/SplendidGrandPiano), Akai | Steinway de `pn01`–`pn12` | Dominio público |
+| [Headroom Piano](https://github.com/sfzinstruments/BengtNilsson.HeadroomPiano), Bengt Nilsson | Yamaha C3 de `pn13`–`pn24` | CC BY 4.0 |
+| [Osiris Piano](https://github.com/sfzinstruments/Osiris_Piano), [Kawai vertical KW](https://github.com/freepats/upright-piano-KW), [old piano FB](https://github.com/freepats/old-piano-FB) | Pianos de estudio, de pared y viejo | CC0 |
+| [Karoryfer Samples](https://github.com/sfzinstruments/) | Bajos (Meatbass, Pastabass, Swagbass, Fashionbass, Growlybass, Black & Blue), guitarras (Emily, Shiny, Black & Green), piano raro y baterías (Big Rusty, Unruly, Swirly, Gogodze Phu I y II, Frankensnare) | CC0 |
+| [D. Smolken Double Bass](https://github.com/sfzinstruments/dsmolken.double-bass), [Ganjo](https://github.com/sfzinstruments/ganjo) | Contrabajo y banjo | CC0 |
+| [MTG Solo Saxophones](https://github.com/sfzinstruments/MTG.SoloSax), Universitat Pompeu Fabra | Saxo tenor | CC BY 4.0 |
+| [Rhodes Mark II](https://freesound.org/people/tim.kahn/packs/3957/), tim.kahn | `el09`–`el13` | CC BY 4.0 |
+| [Meta Nylon Guitar](https://github.com/facebookincubator/Meta-open-sound), [Strat FSBS](https://github.com/freepats/electric-guitar-FSBS-clean) y [española](https://github.com/freepats/spanish-classical-guitar) | Guitarras | CC0 |
+| [OB-Xf multisamples](https://github.com/User1362/cc0-obxf-multisamples) | Pads, bajos, sintes, metales y órganos analógicos (`o…`) | CC0 |
+| [modularsamples](https://freesound.org/people/modularsamples/) | Juno-6, Jupiter-4, JX-3P y JX-8P (`an-…`) | CC0 |
+| [TR-808 de Michael Fischer](https://github.com/tidalcycles/sounds-tr808-fischer) | Las 808 de verdad de las cajas | CC0 |
+| [TR-909 JGB](https://freesound.org/people/altemark/packs/1643/), Janne G:son Berg y altemark | Las 909 de parte de las cajas | CC BY 4.0 |
+| [Oramics sampled](https://oramics.github.io/sampled/) y el paquete de [0x808](https://github.com/averagenative/0x808) | CR-78, TR-505, TR-909 | Dominio público / CC0 |
+| [Stargate sample pack](https://github.com/stargatedaw/stargate-sample-pack), [free-drum-samples](https://github.com/Boochi44/free-drum-samples) | Golpes de las cajas | CC0 |
 | [Freesound Loop Dataset](https://zenodo.org/records/3967852) | Bucles sueltos, autores abajo | CC0 y CC BY 3.0 |
-| Internet Archive | Góspel: Dinwiddie 1902, Fisk 1909 y 1912, Southern Four 1921, Norfolk 1923 | Dominio público (EE. UU.) |
 | [Sonic Pi](https://github.com/sonic-pi-net/sonic-pi/tree/dev/etc/samples) | Golpes sueltos | CC0 |
 | [Sharvard](https://datashare.ed.ac.uk/handle/10283/574), Universidad de Edimburgo | La voz de la que nace Lola, que canta tu letra (sílabas hechas con Piper) | CC BY 3.0 |
 | davefx, con [Piper](https://github.com/rhasspy/piper) | La voz de la que nace Dani | CC0 |
