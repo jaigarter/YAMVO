@@ -479,5 +479,28 @@ window.Y = window.Y || {};
     return L.map(([t, bars, on, m]) => { const s = { ...mk(P, t, bars, on), ...(m && P.auto ? { m: mom(m) } : {}) }; if (vs && t === 'groove') { s.on[vs] = true; for (const x of P.order) if (/melodia|coros/.test(roleOf(P, x)) && x !== vs) s.on[x] = false; } return s; });
   }
 
+  // Tono de fábrica, en dB por banda (Y.export.CORTES): lo que le falta a cada sitio para sonar como un disco. Lo mide tools/tono.js
+  const TONO = {
+    jersey: [0, 0.2, 1, 1.1, 0.2, 0, -1.3, -0.2, 0.2, 0.8, 0.8, 0.5, 0],
+    azotea: [0, 0, 0.2, 0.3, 0, -0.4, -0.6, 0.2, 2.1, 2.7, 2.7, 2.7, 0],
+    chicago: [0, 1.4, 0.5, 0.5, 0.6, 0, -0.5, -0.2, 0, 0.6, 2.1, 2.7, 0],
+    detroit: [0, 0.3, 1.1, 0, -0.9, -0.7, -0.1, 0, 0, 0.2, 0.4, 0, 0],
+    rimini: [0, 1, 1.4, 0.7, -0.5, -0.6, -1.9, -0.5, 0.9, 1.7, 1.5, 0.4, 0],
+    pirata: [0, 2.4, 0, 0, -0.7, -0.9, -1.4, -1.4, 0, 1.4, 2.3, 1.5, 0],
+    sheffield: [0, 0, 0.1, 0.6, 0.6, 0, 0, 0, 1, 1.7, 1.7, 1.1, 0],
+    niebla: [0, -0.4, 0.5, 1.4, 1, 0, 0, 1.5, 2.1, 1.7, 1.4, 2.2, 0],
+    domingo: [0, 0, 0.1, 0, 0, 0, -0.1, -0.3, 0, 0.8, 1.7, 0.2, 0],
+    filtro: [0, 0, 0, 0.2, 0.5, 0, -0.3, -0.6, -0.7, 0, 1.3, 2.2, 0],
+    escalera: [0, 2.7, 2.7, 0, -0.5, -1.7, -2, -1.1, -0.4, -0.1, -0.9, 0, 0],
+    tienda: [0, 0.6, 0, 0, -0.1, -0.5, -0.5, -0.3, -1.1, -1.5, -2.1, -0.5, 0],
+    mascara: [0, 2.7, 2.5, 0, 0, -0.5, -2.5, -2, -0.7, -0.4, -0.4, 0, 0],
+    parque: [0, 0, 2.7, 2.7, 2.7, 1.4, 0.4, 0, 0, 1, 1.6, 0.5, 0],
+    bloque: [0, 2.6, 1.7, 1.5, 0.5, -0.6, -1.4, -0.5, 0, 1.6, 2.7, 0.1, 0],
+    buhardilla: [0, 2.7, 0, 0, -0.2, -1.7, -1.9, -0.5, 0, 0.5, 0, 0.2, 0],
+    carta: [0, 2.7, 1.4, 1.3, -0.5, -1.4, -2.1, -1.4, -1.4, 0, 1.4, 2.7, 0],
+    fundicion: [0, 0.4, 2, 1.4, 0, 0, 0, -0.3, 0, 0.3, 1.4, 1.3, 0],
+    baile: [0, 1.5, 1, 0, 0, 0, -0.3, 0, 0, 1.5, 2.7, 1.1, 0],
+  }; for (const k in TONO) SCENES[k].eq = TONO[k];
+
   Y.data = { SCENES, NOTES, noteName, DEG, INFO, KINDS, DRUM, SEC, secName, FORM, chordName, voicings, bassMidi, leadMidi, idea, chords, create, add, follow, fill, migrate, song, section: mk, uid, ROLE, roleOf, MOM, PENTA, parseNotes, parseHits, slides, sing, pick, scene, PAD, CHOP, tones: (P, d) => RICH[d][1].map(i => (d + i) % 12) };
 })();

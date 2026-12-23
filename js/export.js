@@ -66,16 +66,33 @@ window.Y = window.Y || {};
   }
 
   // Acerca el reparto de graves y agudos al de los másteres de referencia: solo lo que se sale, y nunca más de 3 dB
-  function match(chs, sr, hop) {
-    const A = Y.artista, REF = Y.gusto?.target() || A.REF, C = (a, b) => Math.sqrt(a * b); let G = A.REF.map(() => 0);
-    const { bands } = A.tone(chs, sr), d = REF.map(([, r], i) => r - (hop && i > 9 ? 2.5 : 0) - bands[i]), w = i => { const x = [d[i - 1] ?? d[i], d[i], d[i + 1] ?? d[i]]; return x[0] * 0.2 + x[1] * 0.6 + x[2] * 0.2; };
+  // ---------- Tono y fuerza de cada sitio ----------
+  const CORTES = [33.5, 56, 88, 141, 232, 387, 671, 1200, 2117, 3742, 6519, 10909, 16310]; // el centro de cada banda de Y.artista.REF
+  //            25   45   70   110  180  300  500  900  1k6  2k8   5k  8k5  14k
+  const TILT = {
+    bloque:    [1,   2,   2,   1.5, 0.5, 0,   -0.5, 0,  0.5, 1,   1.5, 1,   0],
+    baile:     [1,   2,   2,   1.5, 0.5, 0,   -1,  -0.5, 0,  0.5,  0.5, 0,  0],
+    fundicion: [1,   2,   1,   0.5, 0,   -0.5, -1, -0.5, 0,  0.5,  0.5, 0.5, 0],
+    escalera:  [0,   1,   1,   1,   0.5],  mascara: [0, 1, 1, 1, 0.5],
+  };
+  const LOUD = { bloque: -8.2, baile: -8.2, fundicion: -8, carta: -10, buhardilla: -9.8 }; // lo triste y el jazz respiran; lo duro aprieta
+  const ref = P => { const T = Y.gusto?.target() || Y.artista.REF, k = TILT[P?.style] || []; return T.map(([f, v], i) => [f, v + (k[i] || 0)]); };
+  function match(chs, sr, P) {
+    const A = Y.artista, REF = ref(P), C = (a, b) => Math.sqrt(a * b); let G = A.REF.map(() => 0);
+    const { bands } = A.tone(chs, sr), d = REF.map(([, r], i) => r - (P?.hop === 1 && i > 9 ? 2.5 : 0) - bands[i]), w = i => { const x = [d[i - 1] ?? d[i], d[i], d[i + 1] ?? d[i]]; return x[0] * 0.2 + x[1] * 0.6 + x[2] * 0.2; };
     G = G.map((_, i) => { const x = i < 1 || i > 11 ? 0 : w(i); return Math.sign(x) * Math.min(3, Math.max(0, Math.abs(x) - 0.7) * 0.75); });
     G.forEach((g, i) => { if (Math.abs(g) < 0.25) return; const f = C(A.REF[i][0], A.REF[i + 1]?.[0] || 19000); for (const c of chs) Y.dsp.biquad(c, sr, 'pk', f, 1.4, g); }); return G;
   }
+  const eqOf = P => P.eq || Y.data.SCENES[P.style]?.eq || [];
+  // Oye cuatro compases de lo más lleno y deja el tono del máster puesto en la canción
+  async function tune(P) {
+    const s = P.song.filter(x => x.t === 'drop').at(-1) || P.song[0]; if (!s || P.order.length < 4) return; const r = await E.render({ ...P, solo: null }, { from: [{ ...s, m: 0, t: 'loop', bars: 4 }], tail: 0.05 }), old = eqOf(P);
+    const G = match(r.chs, r.sr, P); P.eq = G.map((g, i) => +Math.max(-5, Math.min(5, (old[i] || 0) + g)).toFixed(1));
+  }
   /* El acabado, en tres pasos: cada banda se mantiene firme (sube lo que se esconde, sujeta lo que se dispara), el grave se queda en el centro
      y, si falta aire comparado con los discos de referencia, se fabrica con los armónicos de lo que ya hay arriba */
-  function polish(chs, sr, hop) {
-    const n = chs[0].length, bq = Y.dsp.biquad, H = 64, m = Math.ceil(n / H), k = (a, b) => 1 - Math.exp(-H / (sr * a * b)), REF = Y.gusto?.target() || Y.artista.REF;
+  function polish(chs, sr, P) {
+    const hop = P?.hop === 1, n = chs[0].length, bq = Y.dsp.biquad, H = 64, m = Math.ceil(n / H), k = (a, b) => 1 - Math.exp(-H / (sr * a * b)), REF = ref(P);
     if (chs[1]) { const S = Float32Array.from(chs[0], (v, i) => (v - chs[1][i]) / 2), lo = bq(bq(S.slice(), sr, 'lp', 120), sr, 'lp', 120); for (let i = 0; i < n; i++) { chs[0][i] -= lo[i]; chs[1][i] += lo[i]; } }
     const add = chs.map(() => new Float32Array(n));
     for (const [lo, hi, at, re, up, dn, r] of [[0, 130, 0.045, 0.16, 1.5, 3, 0.3], [130, 750, 0.02, 0.14, 2, 3, 0.35], [750, 4500, 0.012, 0.11, 2.2, 3, 0.35], [4500, 0, 0.006, 0.09, 2.2, 3.5, 0.35]]) {
@@ -87,14 +104,22 @@ window.Y = window.Y || {};
     const T = Y.artista.tone(chs, sr).bands, miss = Math.min(9, REF[12][1] - T[12]) - (hop ? 4 : 0); if (miss < -2) for (const c of chs) bq(c, sr, 'pk', 16000, 0.8, Math.max(-6, miss + 1)); /* y si sobra, se quita */ if (miss > 1.5) { const g = Math.min(0.5, 10 ** ((miss - 9) / 20)); for (const c of chs) { const x = bq(c.slice(), sr, 'hp', 5500), y = new Float32Array(n); let e = 1e-3; for (let i = 0; i < n; i++) { e = Math.max(Math.abs(x[i]), e * 0.9994); const v = x[i] / (e + 1e-3); y[i] = (Math.tanh(v * 2.6 + 0.35) - 0.336) * e; } bq(bq(y, sr, 'hp', 10500), sr, 'hp', 9500); for (let i = 0; i < n; i++) c[i] += y[i] * g; } }
     return chs;
   }
+  /* Fuerza sin aplastar: primero se redondean las puntas (caja, bombo), que es lo que obliga al limitador a agacharse, y después limita.
+     La diferencia con la señal original se calcula con su integral, para que recortar no meta suciedad por arriba */
+  function clip(chs, g, k = 0.62) {
+    const w = 1 - k, lc = u => u + Math.log((1 + Math.exp(-2 * u)) / 2), f = x => { const a = Math.abs(x); return a <= k ? 0 : Math.sign(x) * (k + w * Math.tanh((a - k) / w) - a); }, F = x => { const a = Math.abs(x); return a <= k ? 0 : k * (a - k) + w * w * lc((a - k) / w) - (a * a - k * k) / 2; };
+    for (const c of chs) { let x0 = 0, F0 = 0; for (let i = 0; i < c.length; i++) { const x = c[i] * g, F1 = F(x), d = x - x0; c[i] = x + (Math.abs(d) < 1e-4 ? f((x + x0) / 2) : (F1 - F0) / d); x0 = x; F0 = F1; } }
+  }
+  async function finish(chs, sr, P, rest = () => {}) {
+    match(chs, sr, P); await rest(); polish(chs, sr, P); await rest(); match(chs, sr, P); await rest(); const want = LOUD[P.style] ?? -9;
+    const g = 10 ** ((want + 0.3 - Y.dsp.lufs(chs, sr)) / 20); clip(chs, g); await rest(); Y.dsp.limit(chs, sr, 10 ** ((want - Y.dsp.lufs(chs, sr)) / 20)); return chs;
+  }
   // Máster: sonoridad de pista de club y techo de -1 dB
   async function master(P, onp) {
     P = { ...P, solo: null };
     const r = await E.render(P, { onprogress: onp });
     await pause();
-    match(r.chs, r.sr, P.hop); await pause(); polish(r.chs, r.sr, P.hop); await pause(); match(r.chs, r.sr, P.hop); await pause();
-    const g = Math.pow(10, (-9.5 - Y.dsp.lufs(r.chs, r.sr)) / 20);
-    Y.dsp.limit(r.chs, r.sr, g);
+    await finish(r.chs, r.sr, P, pause);
     return r;
   }
   async function stems(P, onp) {
@@ -108,5 +133,5 @@ window.Y = window.Y || {};
     files.push(['MIDI.mid', midi(P)]);
     return zip(files);
   }
-  Y.export = { match, polish, wav, mp3, zip, midi, master, stems };
+  Y.export = { CORTES, LOUD, eqOf, tune, ref, finish, match, polish, wav, mp3, zip, midi, master, stems };
 })();

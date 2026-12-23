@@ -5,7 +5,7 @@ Estudio de música en el navegador para hacer house y UK garage sin pelearse con
 - **Tu artista**: invéntate un personaje (nombre, cara y sitios que toca). Escribe doce ideas, toca las cuatro mejores, mide el gancho y el sonido, y se queda con una. **Lanzamiento completo** te da un ZIP con el máster WAV de 24 bits, MP3, portada de 3000×3000, trozo de 22 segundos, vídeo vertical y una ficha con créditos, declaración de IA y los pasos para subirlo. No sube nada solo: Spotify solo admite música a través de una distribuidora.
 - **Remix de una canción**: sube un MP3 y lo separa en voz, batería, bajo y resto sin que salga de tu dispositivo. Guarda la instrumental, la voz o las cuatro partes, sácala acelerada o lenta con eco, o deja que le monte otro tema debajo siguiendo su tempo, su tono y sus acordes. Un remix de otra persona necesita su permiso para publicarse, así que esos temas no tienen lanzamiento.
 - **Que cante**: escribe una letra (o pídela) y la cantan Lola o Dani, sílaba a sílaba en el tono de tu canción. O canta tú: te afina, te dobla y te pone coro.
-- **A tu gusto**: sube canciones que te molan y aprende tempo, tono, estilo y color de sonido. Con el conector de Spotify lee además los nombres de lo que escuchas (solo nombres, nunca audio). El corazón de cada canción también le enseña.
+- **A tu gusto**: sube canciones que te molan y aprende tempo, tono, estilo y color de sonido. **Mi Spotify** enseña tus canciones, tus listas y lo que suena ahora: elige una y te compone una original con ese rollo, o mete tu archivo de esa canción para separarla. Por el conector llegan nombres y enlaces, nunca audio. El corazón de cada canción también le enseña.
 - **Cinco estilos nuevos**: drill, jazz rap británico, triste de TikTok, hard techno con house y funk brasileño.
 - **Hip hop de los 80 y 90**: cuatro escenas, con ritmos tocados por baterías de verdad, contrabajo, discos troceados y scratch.
 
@@ -51,8 +51,9 @@ y abre http://localhost:8000. No hay nada que compilar.
 | `js/toma.js` | Tu voz: afinado, dobles y coro |
 | `js/gusto.js` | Lo que aprende de las canciones que te gustan (solo guarda números) |
 | `js/canto.js`, `bank/canto*` | Las voces que cantan letras, por sílabas (`tools/voz.py`) |
+| `js/spoti.js` | Lee lo que devuelve el conector de Spotify |
 | `js/clip.js` | Vídeo vertical del mejor momento |
-| `js/export.js` | WAV, MP3, ZIP, MIDI |
+| `js/export.js` | WAV, MP3, ZIP, MIDI y el máster: tono y fuerza de cada sitio (`TILT`, `LOUD`), que también se oye en directo. `tools/tono.js` mide el tono de fábrica |
 | `js/art.js` | Portadas e iconos |
 | `js/app.js` | Interfaz |
 | `bank/` | Banco propio: instrumentos, stabs, cajas y bucles. Lo fabrican `tools/forja.js` y `tools/packs.js`, que elige y prepara los packs descargados (`tools/dsp90.js` son sus filtros, chorus, placa, cinta y sampler) |

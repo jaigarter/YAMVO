@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Yamvo estudio</title>
-<meta name="claude:search" content="Estudio de música en el navegador para hacer house, garage, deep, acid, Detroit, dub y 2-step con sonido de los 90. También hip hop de los 80 y 90, drill, jazz rap británico, canciones tristes de TikTok, hard techno con house y funk brasileño. Voces que cantan tu letra, y tu propia voz afinada con coros. Aprende de las canciones que te gustan, subiéndolas o con Spotify. Remix de canciones reales: separa voz, batería, bajo e instrumental. Un artista propio que compone temas y prepara el lanzamiento para Spotify y TikTok. Se empieza de cero en un proyecto vacío añadiendo instrumentos y samples de piano, Rhodes, órgano, guitarra, bajo, cuerdas y voces, o pidiéndole la canción con palabras. Línea de tiempo gris oscuro al estilo de Logic, piano roll y exportación a MP3, WAV, pistas y MIDI. Groovebox, secuenciador, DAW sencillo.">
+<meta name="claude:search" content="Estudio de música en el navegador para hacer house, garage, deep, acid, Detroit, dub y 2-step con sonido de los 90. También hip hop de los 80 y 90, drill, jazz rap británico, canciones tristes de TikTok, hard techno con house y funk brasileño. Voces que cantan tu letra, y tu propia voz afinada con coros. Aprende de las canciones que te gustan, y enseña tus canciones de Spotify para componer una original con el mismo rollo. Remix de canciones reales: separa voz, batería, bajo e instrumental. Un artista propio que compone temas y prepara el lanzamiento para Spotify y TikTok. Se empieza de cero en un proyecto vacío añadiendo instrumentos y samples de piano, Rhodes, órgano, guitarra, bajo, cuerdas y voces, o pidiéndole la canción con palabras. Línea de tiempo gris oscuro al estilo de Logic, piano roll y exportación a MP3, WAV, pistas y MIDI. Groovebox, secuenciador, DAW sencillo.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -12,7 +12,7 @@
 <div id="home" class="screen" inert>
   <header class="who"><span class="ava" aria-hidden="true">Y</span><div><h1>Yamvo</h1><p id="stats"></p></div></header>
   <form id="ask" class="ask"><label for="ask-q">¿Qué quieres que suene?</label><div><input id="ask-q" maxlength="400" autocomplete="off" placeholder="Garage de sótano, con góspel y un saxo a lo lejos"><button class="txt go">Móntala</button></div></form>
-  <div class="doors"><button id="go-art" class="door"></button><button id="go-rmx" class="door"><span class="art cut" aria-hidden="true"><svg viewBox="0 0 100 100"></svg></span><span><b>Remix de una canción</b><small>Súbela: saco la instrumental o la voz y le monto otro tema debajo</small></span></button><button id="go-gus" class="door"></button></div>
+  <div class="doors"><button id="go-art" class="door"></button><button id="go-rmx" class="door"><span class="art cut" aria-hidden="true"><svg viewBox="0 0 100 100"></svg></span><span><b>Remix de una canción</b><small>Súbela: saco la instrumental o la voz y le monto otro tema debajo</small></span></button><button id="go-gus" class="door"></button><button id="go-spo" class="door"><span class="art" aria-hidden="true"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#12382a"/><g fill="none" stroke="#8ff0b4" stroke-linecap="round"><path d="M20 38c20-8 43-6 61 5" stroke-width="8"/><path d="M24 55c17-6 36-4 51 5" stroke-width="7"/><path d="M28 71c14-4 28-3 41 4" stroke-width="6"/></g></svg></span><span><b>Mi Spotify</b><small>Mira tus canciones y pídeme una con el mismo rollo</small></span></button></div>
   <section><h2>Canción nueva</h2><div id="new" class="tiles row"></div></section>
   <section><h2>Tus canciones</h2><div id="songs" class="tiles"></div></section>
 </div>
@@ -113,7 +113,7 @@
   </div>
   <div class="btns end"><button id="pz-back" class="txt" hidden>Mis canciones subidas</button><button class="close txt">Cerrar</button></div>
 </dialog>
-<input type="file" id="pz-f" accept="audio/*,.wav,.mp3,.m4a,.aif,.aiff,.flac,.ogg" hidden>
+<input type="file" id="pz-f" multiple accept="audio/*,.wav,.mp3,.m4a,.aif,.aiff,.flac,.ogg" hidden>
 
 <dialog id="d-gusto" aria-labelledby="gu-t">
   <h2 id="gu-t" tabindex="-1" autofocus>Tu gusto</h2>
@@ -121,12 +121,29 @@
     <p id="gu-sum" class="lead"></p>
     <button id="gu-go" class="txt go big">Hazme una a mi gusto</button>
     <button id="gu-up" class="opt drop"><b>Sube canciones que te gusten</b><span>Una o varias. Aprendo su tempo, tono, acordes, golpe y sonido</span></button>
-    <button id="gu-sp" class="opt" hidden><b>Mira mi Spotify</b><span id="gu-spt">Leo los nombres de lo que escuchas para saber qué te va</span></button>
+    <button id="gu-sp" class="opt" hidden><b>Mira mi Spotify</b><span id="gu-spt">Mira tus canciones y dime de cuáles aprendo</span></button>
     <div id="gu-list"></div>
     <label class="check"><input type="checkbox" id="gu-on"><span>Tenerlo en cuenta al componer y al masterizar</span></label>
     <p class="fine">Las canciones se escuchan en tu dispositivo y no se guardan: solo me quedo con los números. Y cada vez que marques un tema con el corazón, aprendo también de él.</p>
   </div>
   <div id="gu-work" hidden><p id="gu-m" role="status"></p><progress id="gu-b" max="1"></progress><button id="gu-stop" class="txt">Parar</button></div>
+  <button class="close txt">Cerrar</button>
+</dialog>
+<dialog id="d-spot" aria-labelledby="sp-t">
+  <h2 id="sp-t" tabindex="-1" autofocus>Mi Spotify</h2>
+  <div id="sp-main">
+    <div id="sp-v" class="chips"><button data-sv="gustan">Me gustan</button><button data-sv="top">Más escuchadas</button><button data-sv="nuevas">Recientes</button><button data-sv="listas">Mis listas</button><button data-sv="ahora">Suena ahora</button></div>
+    <form id="sp-q" class="ask"><div><input id="sp-i" maxlength="200" autocomplete="off" aria-label="Buscar en Spotify" placeholder="Busca una canción o un artista"><button class="txt">Buscar</button></div></form>
+    <p id="sp-m" class="lead" role="status"></p>
+    <div id="sp-l"></div>
+    <button id="sp-learn" class="opt" hidden><b>Aprende de estas</b><span>Todo lo que componga tirará un poco hacia aquí</span></button>
+  </div>
+  <div id="sp-get" hidden>
+    <p class="lead">Spotify no deja sacar el audio: va cifrado y solo suena dentro de su aplicación. Si tienes la canción en un archivo, métela y la separo en voz, batería, bajo y resto.</p>
+    <button id="sp-file" class="txt go big">Elegir el archivo</button>
+    <div class="two"><a id="sp-bc" class="opt" target="_blank" rel="noopener"><b>Bandcamp</b><span>Se compra y se descarga</span></a><a id="sp-bp" class="opt" target="_blank" rel="noopener"><b>Beatport</b><span>Electrónica en WAV y MP3</span></a></div>
+    <button id="sp-back" class="txt">Volver a la lista</button>
+  </div>
   <button class="close txt">Cerrar</button>
 </dialog>
 <input type="file" id="gu-f" accept="audio/*,.wav,.mp3,.m4a,.aif,.aiff,.flac,.ogg" multiple hidden>
@@ -159,6 +176,7 @@
 <script src="js/producer.js"></script>
 <script src="js/gusto.js"></script>
 <script src="js/pieza.js"></script>
+<script src="js/spoti.js"></script>
 <script src="js/hum.js"></script>
 <script src="js/toma.js"></script>
 <script src="js/export.js"></script>

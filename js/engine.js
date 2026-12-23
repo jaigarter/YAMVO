@@ -258,6 +258,7 @@ window.Y = window.Y || {};
   // ---------- Mezcla ----------
   function shaper(k) { const n = 2049, c = new Float32Array(n); for (let i = 0; i < n; i++) { const x = i / (n - 1) * 2 - 1; c[i] = Math.tanh(x * k) / Math.tanh(k); } return c; }
 
+  const asym = (() => { const n = 2049, c = new Float32Array(n), z = Math.tanh(0.35); for (let i = 0; i < n; i++) c[i] = Math.tanh((i / (n - 1) * 2 - 1) * 2.6 + 0.35) - z; return c; })();
   // Cuánto se abre cada cosa. El bombo, el bajo y la caja se quedan en el centro, que es donde pegan
   const wideOf = (q, k, tuned) => (q.ancho != null ? q.ancho : k === 'chords' ? (q.src === 'pad' ? 0.95 : 0.7) : k === 'lead' ? 0.45 : k === 'vox' ? (q.role === 'coros' ? 0.7 : 0.22) : k === 'loop' ? (tuned ? (tuned.r === 'bajo' ? 0 : 0.6) : 0.35) : 0);
 
@@ -272,7 +273,9 @@ window.Y = window.Y || {};
       const glue = ctx.createDynamicsCompressor(); glue.threshold.value = -16; glue.knee.value = 8; glue.ratio.value = 2; glue.attack.value = 0.025; glue.release.value = 0.18; glue.connect(clip);
       // Tono final, ajustado contra 44 másteres profesionales (test/mide.py)
       const air = G.air = bq('highshelf', 8500, 0.7, glue), pres = bq('peaking', 3400, 0.6, air), body = G.body = bq('peaking', 820, 0.45, pres), mud = G.mud = bq('peaking', 190, 0.7, body); pres.gain.value = 3;
-      mix = bq('highpass', 27, 0.7, mud);
+      // El tono del máster, ya en directo: lo mide Y.export.tune sobre la canción (P.eq); mientras no la haya medido, el de su sitio
+      let e = mud; if (Y.artista) { const F = Y.export.CORTES; G.eq = F.map((f, i) => (i < 1 || i > 11 ? null : (e = bq('peaking', f, 1.4, e)))); }
+      mix = bq('highpass', 27, 0.7, e);
       G.limiter = lim;
     }
     // Momentos: toda la mezcla pasa por una cinta (retardo variable), una puerta y un filtro
@@ -283,6 +286,7 @@ window.Y = window.Y || {};
     G.drv = gn(1); const sh = ctx.createWaveShaper(); sh.curve = shaper(1.6); sh.oversample = '2x'; G.drvOut = gn(1, G.pre); G.drv.connect(sh); sh.connect(G.drvOut);
     G.sweepLP = bq('lowpass', 20000, 0.8, G.pre); G.sweepHP = bq('highpass', 10, 0.8, G.sweepLP);
     G.duck = gn(1, G.sweepHP); G.duckB = gn(1, G.pre);
+    { const a = ctx.createWaveShaper(), i = gn(2.6, a), o = bq('highpass', 7500, 0.6, gn(0.16, G.sweepHP)); a.curve = shaper(2.4); a.oversample = '2x'; a.connect(o); G.duck.connect(bq('highpass', 3800, 0.6, i)); } // brillo: armónicos nuevos por arriba para todo lo que canta
 
     const conv = ctx.createConvolver(); conv.normalize = false; conv.buffer = irs[ctx.sampleRate] ||= buffer(ctx, ctx.sampleRate, dsp.reverbIR(ctx.sampleRate, 2.4));
     G.rev = gn(1, conv); G.revOut = gn(0.5, G.duck); conv.connect(G.revOut);
@@ -302,6 +306,8 @@ window.Y = window.Y || {};
       const level = gn(1, k === 'fx' ? G.pre : k === 'kick' || k === 'rhythm' || k === 'loop' ? G.drv : k === 'bass' ? G.duckB : G.duck);
       const pan = ctx.createStereoPanner(), tone = bq('lowpass', 20000, 0.4, pan); pan.connect(level);
       const cut = k === 'kick' || k === 'fx' ? null : bq('highpass', m ? 30 : HPF[kind] || 10, 0.6, tone), T = { way, level, tone, pan, cut, in: gn(1, cut || tone) };
+      if (k === 'bass') { // dientes: los armónicos del grave, aparte y sin grave, para que el bajo se siga oyendo en un móvil. El de abajo queda limpio
+        const d = bq('highpass', 190, 0.6, bq('lowpass', 2600, 0.5, T.bite = gn(0, tone))), w = ctx.createWaveShaper(); w.curve = asym; w.oversample = '2x'; w.connect(d); T.in.connect(gn(3.2, w)); }
       T.rev = gn(0, G.rev); level.connect(T.rev); T.dly = gn(0, G.dly); level.connect(T.dly); T.wide = gn(0, G.wide); level.connect(T.wide);
       return (G.in[t] = T);
     };
@@ -317,9 +323,10 @@ window.Y = window.Y || {};
         put(T.level.gain, mute ? 0 : Math.pow(q.vol / 0.8, 2) * ((TRIM[k] || {})[q.snd] ?? 1));
         put(T.tone.frequency, k === 'kick' ? 20000 : Math.min(20000, 250 * Math.pow(2, q.tone * 6.35)));
         put(T.pan.pan, q.pan || 0); if (T.cut) put(T.cut.frequency, q.hp || (tuned ? 30 : HPF[k]) || 10);
-        put(T.wide.gain, wideOf(q, k, tuned));
+        put(T.wide.gain, wideOf(q, k, tuned)); if (T.bite) put(T.bite.gain, /^b:ocho/.test(q.snd) ? 0.1 : /subsuelo|pitido$|se35|filtrado|retumbo|roto|redondo/.test(q.snd) ? 0.3 : 0.17);
         put(T.rev.gain, q.space * P.mac.space * 1.5); put(T.dly.gain, k === 'loop' ? (tuned && tuned.r !== 'bajo' ? q.space * P.mac.space * 0.35 : 0) : q.space * P.mac.space * (k === 'rhythm' || k === 'chords' ? 0.35 : 0.9));
       }
+      if (G.eq) { const q = Y.export.eqOf(P); G.eq.forEach((b, i) => b && set(b.gain, q[i] || 0)); }
       if (G.air) { set(G.air.gain, P.hop ? 3 : 0); set(G.body.gain, P.hop ? 3.5 : 1.8); set(G.mud.gain, P.hop ? -2.5 : 0); }
       const d = P.mac.punch; set(G.drv.gain, 0.5 + d * 0.7); set(G.drvOut.gain, 1.05 - d * 0.35);
       G.duckDepth = P.hop ? 0.92 - d * 0.22 : 0.75 - d * 0.6; // el bombeo es cosa del house
@@ -336,7 +343,7 @@ window.Y = window.Y || {};
     const { ctx } = G;
     if (e.d === 'K') { // el bombo aparta al resto, aunque se exporten pistas sueltas
       const dep = 1 - (1 - G.duckDepth) * Math.min(1, e.v + 0.1);
-      for (const [n, x, r] of [[G.duck, dep, 0.085], [G.duckB, dep * 0.7, 0.05]]) { n.gain.setTargetAtTime(x, t, 0.003); n.gain.setTargetAtTime(1, t + 0.05, r); }
+      for (const [n, x, r] of [[G.duck, dep, 0.085], P.hop === 2 ? [G.duckB, 1 - 0.75 * Math.min(1, e.v + 0.1), 0.03] : [G.duckB, dep * 0.7, 0.05]]) { n.gain.setTargetAtTime(x, t, 0.003); n.gain.setTargetAtTime(1, t + (P.hop === 2 && n === G.duckB ? 0.035 : 0.05), r); } // en el drill el 808 se quita del todo un instante: así el bombo pega y no se anulan
     }
     if (G.solo && G.solo !== e.t) return;
     const T = G.track(e.t, e.k), Q = P.tr[e.t];
@@ -461,7 +468,7 @@ window.Y = window.Y || {};
       let at = 0; for (const [from, len, by] of [[0, 8, 4], [8, 4, 2], [12, 4, 1]]) for (let s = from; s < from + len; s += by) { const x = t + s * sd; if (at || s) { g.setValueAtTime(1, x - 0.004); g.linearRampToValueAtTime(0, x - 0.001); d.setValueAtTime((s - from) * sd, x - 0.0005); g.setValueAtTime(0, x); g.linearRampToValueAtTime(1, x + 0.004); } at++; }
     } else if (m === 'eco') { // el último golpe se va al vacío
       const a = t + 8 * sd; G.toss.gain.setValueAtTime(0, a); G.toss.gain.linearRampToValueAtTime(1, a + 0.01); G.toss.gain.setValueAtTime(1, a + 3 * sd); G.toss.gain.linearRampToValueAtTime(0, a + 3 * sd + 0.02); g.setValueAtTime(1, a + 3 * sd); g.linearRampToValueAtTime(0, a + 3 * sd + 0.02);
-      G.tossOut.gain.cancelScheduledValues(t); G.tossOut.gain.setValueAtTime(0.75, t); G.tossOut.gain.setValueAtTime(0.75, end); G.tossOut.gain.linearRampToValueAtTime(0, end + 6 * sd);
+      G.tossOut.gain.cancelScheduledValues(t); G.tossOut.gain.setValueAtTime(0.6, t); G.tossOut.gain.setValueAtTime(0.6, end); G.tossOut.gain.linearRampToValueAtTime(0, end + 6 * sd);
     } else if (m === 'agua') { G.water.frequency.setValueAtTime(14000, t); G.water.frequency.exponentialRampToValueAtTime(190, end - 2 * sd); }
     if (/cinta|tarta|eco|agua/.test(m)) still(G, end - 0.0005);
   }
