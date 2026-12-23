@@ -149,6 +149,51 @@ window.Y = window.Y || {};
       lead: ['7-5-4-5-7---....9-7-5-7-4---....', '....5.7.9...7.5.....5.7.9.7.5...'],
       prog: [[5, 8, 0, 7], [8, 10, 5, 0], [5, 10, 3, 8], [0, 3, 5, 10]],
     },
+    // ---------- Hip hop: el ritmo lo toca un batería (js/grooves.js) y la canción va por estrofas y estribillos ----------
+    escalera: {
+      n: 'Escalera C, 1994', d: 'Piano oscuro, bombo y caja', bpm: 90, sw: 0.56, hop: 1, mac: { space: 0.32, punch: 0.6 },
+      tracks: [['kick', 'k:callejon'], ['rhythm', 'k:callejon'], ['loop', 'l:polvo'], ['bass', 'b:filtrado'], ['chords', 'b:vertical'], ['vox', 'S:rebelde']],
+      kick: ['X......x..X.....X..x...x..X.....'],
+      grooves: [{ s: '....X.......X...', h: 'x.x.x.x.x.x.x.x.' }, { s: '....X..o....X...', h: 'x.xox.x.x.x.x.xo' }],
+      bass: ['0--..0-...3-....0--..0-.....2-3-', '0-----..0-....4-0-----..3-..2-..', '0--....0..0--...0--....0..3--.2-', '0-..0---....3-..0-..0---......4-'],
+      chords: ['x-----x-........x-----x-..x-....', 'x---..x---......x---..x---..x-x-', 'x--x--x-....x---x--x--x-........', 'x-------x---..x-x-------x-......'],
+      lead: ['5---4-..2-......5---4-..0-......', '..4-5-7-....5-4-..4-5-7-....9---', '7-------5---4---2-------........'],
+      vox: ['............2---............3---', '0---............1---............'],
+      prog: [[0, 0, 8, 7], [0, 8, 0, 10], [0, 1, 0, 7], [0, 5, 8, 7], [0, 0, 5, 8]],
+    },
+    tienda: {
+      n: 'Tienda de discos', d: 'Contrabajo, Rhodes y vientos', bpm: 96, sw: 0.58, hop: 1, mac: { space: 0.36, punch: 0.5 },
+      tracks: [['kick', 'k:mpc'], ['rhythm', 'k:mpc'], ['bass', 'b:contrabajo'], ['chords', 'b:rhodes'], ['lead', 'b:sordina'], ['vox', 'S:grito']],
+      kick: ['X..x...x..X.....X..x...x..X..x..'],
+      grooves: [{ s: '....X..o.o..X...', h: 'x.x.x.x.x.x.x.x.' }, { s: '....X.......X..o', h: 'xoxox.xoxoxox.xo', r: '..........x.....' }],
+      bass: ['0--.0-3-..4-3-2-0--.0-3-..2-1-0-', '0-..3-4-..0-..2-0-..3-4-..3-2-1-', '0---..0-2-..3-4-0---..0-4-3-2-..', '..0-0---..3-2-..0-..0---4-..3-2-'],
+      chords: ['x-----..x-......x-----..x-..x-..', 'x-..x-......x---x-..x-......x-x-', '..x-....x-----....x-....x-------', 'x-----------x---x-----------x-..'],
+      lead: ['....5-7-9---7-5-........4-5-7---', '9---7-..5-7-..........4-5---....', '..7-7-5-4-......7-7-5-4-..2-0---'],
+      vox: ['0---............1---............', '........2---............3---....'],
+      prog: [[0, 5, 0, 5], [5, 10, 3, 8], [0, 3, 5, 10], [8, 7, 0, 0], [5, 7, 0, 0]],
+    },
+    mascara: {
+      n: 'Máscara de hierro', d: 'Soul troceado y villanos de cómic', bpm: 86, sw: 0.57, hop: 1, mac: { space: 0.3, punch: 0.55 },
+      tracks: [['kick', 'k:mpc'], ['rhythm', 'k:callejon'], ['loop', 'l:polvo'], ['bass', 'b:filtrado'], ['chords', 'b:vinilo-m9'], ['lead', 'b:travesera'], ['vox', 'S:discurso']],
+      kick: ['X......x..X..x..X......x..X.....'],
+      grooves: [{ s: '....X.......X...', h: 'x.x.x.x.x.x.x.x.' }, { s: '....X.......X.o.', h: '..x...x...x...x.' }],
+      bass: ['0-----0-..0-....0-----0-..3-2-..', '0---....0---3---0---....0---2---', '0-..0-......3-4-0-..0-......2-1-'],
+      chords: ['x..x....x.....x.x..x....x...x...', 'x.....x.x.......x.....x.x...x.x.', '..x...x.....x.....x...x.....x.x.'],
+      lead: ['7-5-4-5-........7-5-4-2-........', '....9---7---5-------9---7---4---', '4-4-5---....7-5-4-4-5---....2-0-'],
+      vox: ['0-------........1-------........', '........3-------........4-------'],
+      prog: [[8, 10, 0, 0], [0, 3, 8, 7], [5, 8, 0, 7], [3, 10, 8, 7], [8, 7, 5, 7]],
+    },
+    parque: {
+      n: 'Fiesta en el parque, 1986', d: 'Caja de ritmos, metales y scratch', bpm: 102, sw: 0.54, hop: 2, mac: { space: 0.34, punch: 0.65 },
+      tracks: [['kick', 'k:ochenta'], ['rhythm', 'k:ochenta'], ['bass', 'b:goma'], ['chords', 'b:seccion-m9'], ['lead', 'b:trompeta'], ['vox', 'S:grito2']],
+      kick: ['X.....x...X.....X.....x...X..x..', 'X..x..X...x.....X..x..X...x...x.', 'X.........X..x..X..x......X.....'],
+      grooves: [{ s: '....X.......X...', c: '....x.......x...', h: 'x.x.x.x.x.x.x.x.' }, { s: '....X.......X...', h: 'xxxxxxxxxxxxxxxx', p: '..x..x....x..x..' }, { c: '....X.......X..o', h: 'x.xxx.x.x.xxx.x.', o: '......x.......x.', p: 'x...x...x.x.x...' }],
+      bass: ['0.0...3.4...0...0.0...3.4...3.2.', '0--.0...3.0...4.0--.0...3.0...2.', '0...0.0.....3.4.0...0.0.....2.3.'],
+      chords: ['x.......x.x.....x.......x.....x.', '......x.........x.....x.x.......', 'x..x............x..x......x.x...'],
+      lead: ['7.7.5.7.........7.7.5.4.........', '....5.7.9.7.5.......5.7.9.7.4...'],
+      vox: ['0.0.0---........1.1.1---........', '0-------....2-..1-------....3-..'],
+      prog: [[0, 0, 0, 0], [0, 0, 10, 10], [0, 0, 5, 5], [0, 10, 8, 7]],
+    },
   };
   const CHOP = ['x-------------------------------', 'x---------------x-------x---x---', 'x-----x-----x---x-----x-----x---', '........x-------........x---x-x-', 'x---x---x-x-xxxxx---x---x-x-x---'];
   const OLD = { deep: 'azotea', tech: 'chicago', clasico: 'jersey', afro: 'azotea', ukg: 'pirata', speed: 'domingo', bassline: 'sheffield', lofi: 'niebla' }; // canciones de versiones anteriores
@@ -232,9 +277,12 @@ window.Y = window.Y || {};
   // Una idea nueva para una pista
   function idea(P, t, S = scene(P)) {
     const T = P.tr[t], k = T.k;
-    if (k === 'kick') { T.i = other(S.kick, T.i); T.pat = { K: parseHits(S.kick[T.i]) }; }
+    if (S.hop === 1 && DRUM[k] && Y.HUMAN) { // bombo y resto vienen de la misma toma, con sus retrasos
+      if (k === 'kick' || P.hi == null) P.hi = other(Y.HUMAN, P.hi); const [sw, G] = Y.HUMAN[P.hi]; P.swing = sw; T.pat = {}; T.mt = {};
+      for (const r in G) if ((r === 'K') === (k === 'kick')) { const v = T.pat[r] = Array(32).fill(0), m = T.mt[r] = Array(32).fill(0); for (let i = 0; i < G[r].length; i += 3) { v[G[r][i]] = G[r][i + 1] / 20; m[G[r][i]] = G[r][i + 2] / 100; } }
+    } else if (k === 'kick') { delete T.mt; T.i = other(S.kick, T.i); T.pat = { K: parseHits(S.kick[T.i]) }; }
     else if (k === 'rhythm') {
-      T.i = other(S.grooves, T.i);
+      delete T.mt; T.i = other(S.grooves, T.i);
       const g = { ...S.grooves[T.i] };
       if (Math.random() < 0.45) { const g2 = pick(S.grooves), x = pick(['r', 'p', 'q', 'k', 'h']); if (g2[x]) g[x] = g2[x]; }
       T.pat = {}; for (const x in g) T.pat[x] = parseHits(g[x]);
@@ -284,7 +332,7 @@ window.Y = window.Y || {};
   }
   // Monta las pistas de una escena sobre un proyecto
   function fill(P, S) {
-    P.bpm = S.bpm; P.swing = S.sw; P.mac = { filter: 0, ...S.mac }; P.auto = true; chords(P, S);
+    P.bpm = S.bpm; P.swing = S.sw; P.hop = S.hop; P.mac = { filter: 0, ...S.mac }; P.auto = true; chords(P, S);
     for (const [k, snd, src] of S.tracks) { const id = add(P, k, snd, src); P.tr[id].y = 1; if (k !== 'loop') idea(P, id, S); } // y: puesto por el productor
     P.song = song(P, 'corta');
     Y.producer?.build(P, { fresh: true }); // y las capas que faltan
@@ -302,6 +350,7 @@ window.Y = window.Y || {};
     return P;
   }
 
+  const SEC_HOP = { groove: 'Estrofa', drop: 'Estribillo', break: 'Puente' }, secName = (P, t) => (P.hop && SEC_HOP[t]) || SEC[t];
   const SEC = { intro: 'Intro', groove: 'Groove', break: 'Break', subida: 'Subida', drop: 'Drop', outro: 'Outro' };
   // El papel de cada capa. Una canción seria tiene muchas, y cada una hace una sola cosa
   const ROLE = {
@@ -331,13 +380,17 @@ window.Y = window.Y || {};
       ['drop', 16, RIT + ' acordes voz coros'], ['drop', 16, RIT + ' acordes voz coros melodia colchon arpegio', 1], ['groove', 16, 'bombo bateria bajo sub percu textura melodia contra', 1], ['break', 16, 'voz colchon contra textura'], ['subida', 8, 'voz coros bateria break colchon arpegio contra', 2],
       ['drop', 16, RIT + ' acordes voz coros melodia arpegio'], ['drop', 16, ON.drop], ['outro', 8, 'bombo bateria percu break textura bajo sub'], ['outro', 8, 'bombo bateria percu textura']],
   };
+  // Hip hop: el sample solo, y luego estrofas de dieciséis y estribillos de ocho
+  const BB = 'bombo bateria bajo acordes textura'; FORM.calle = [['intro', 4, 'acordes textura coros', 1], ['groove', 8, BB], ['groove', 8, BB + ' percu contra', 1], ['drop', 8, BB + ' percu sub melodia voz coros colchon', 1], ['groove', 8, BB + ' percu'], ['groove', 8, BB + ' percu contra arpegio', 1],
+    ['drop', 8, BB + ' percu sub melodia voz coros colchon'], ['break', 4, 'acordes colchon melodia textura voz', 2], ['drop', 8, ON.drop], ['outro', 8, 'bombo bateria acordes textura contra']];
   // Cómo se pasa de una sección a la siguiente
   const MOM = { corte: ['Silencio', 'todo calla un instante'], cinta: ['Frenazo de cinta', 'la canción se hunde como un plato parado'], tarta: ['Disco rayado', 'se atasca, cada vez más corto'], eco: ['Eco al vacío', 'el último golpe se va lejos'], reves: ['Voz del revés', 'la frase que viene, aspirada hacia atrás'], falso: ['Falsa entrada', 'parece que cae… y solo queda la voz'], agua: ['Bajo el agua', 'se tapa todo y se abre de golpe'] };
   const TO = { 1: ['cinta', 'eco', 'reves', 'agua'], 2: ['corte', 'falso', 'tarta', 'corte'] };
   function song(P, kind) {
-    const last = {}, mom = n => { const L = TO[n].filter(x => x !== last[n]); return (last[n] = pick(L)); };
+    if (P.hop && (kind === 'corta' || kind === 'club')) kind = 'calle';
+    const last = {}, mom = n => { const L = (P.hop ? ['corte', 'tarta', 'cinta', 'reves', 'corte'] : TO[n]).filter(x => x !== last[n]); return (last[n] = pick(L)); };
     return FORM[kind].map(([t, bars, on, m]) => ({ ...mk(P, t, bars, on), ...(m && P.auto ? { m: mom(m) } : {}) }));
   }
 
-  Y.data = { SCENES, NOTES, noteName, DEG, INFO, KINDS, DRUM, SEC, chordName, voicings, bassMidi, leadMidi, idea, chords, create, add, follow, fill, migrate, song, section: mk, uid, ROLE, roleOf, MOM, PENTA, parseNotes, parseHits, sing, pick, scene, PAD, CHOP, tones: (P, d) => RICH[d][1].map(i => (d + i) % 12) };
+  Y.data = { SCENES, NOTES, noteName, DEG, INFO, KINDS, DRUM, SEC, secName, FORM, chordName, voicings, bassMidi, leadMidi, idea, chords, create, add, follow, fill, migrate, song, section: mk, uid, ROLE, roleOf, MOM, PENTA, parseNotes, parseHits, sing, pick, scene, PAD, CHOP, tones: (P, d) => RICH[d][1].map(i => (d + i) % 12) };
 })();

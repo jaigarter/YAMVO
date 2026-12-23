@@ -125,8 +125,8 @@
     const S = P.song, N = total(), at = S.map((_, i) => startOf(i)), px = i => `left:calc(${at[i]} * var(--pb));width:calc(${S[i].bars} * var(--pb) - 1px)`;
     let r = ''; const stepB = pb * 4 > 34 ? 4 : pb * 8 > 34 ? 8 : 16; for (let b = 0; b < N; b += stepB) r += `<span style="left:calc(${b} * var(--pb))">${b + 1}</span>`;
     $('time').innerHTML = `<div class="ruler"><div class="cy" style="${px(sel)}"></div>${r}</div>
-      <div class="secs">${S.map((s, i) => `<button data-sec="${i}" style="${px(i)}" aria-pressed="${i === sel}">${D.SEC[s.t]}${s.m && S[i + 1] ? `<i class="mm" title="${D.MOM[s.m][0]}"></i>` : ''}</button>`).join('')}<button class="add" data-add style="left:calc(${N} * var(--pb) + 4px)" aria-label="Añadir sección">+</button></div>
-      ${P.order.map(t => `<div class="lane${t === cur ? ' sel' : ''}${P.tr[t].on && (!P.solo || P.solo === t) ? '' : ' off'}" data-t="${t}" style='--img:${mini(t)}'>${S.map((s, i) => `<button class="rg${s.on[t] ? ' on' : ''}${i === sel ? ' cur' : ''}" data-i="${i}" data-n="${esc(soundOf(t))}" style="--c:var(--${K(t)});${px(i)}" aria-pressed="${!!s.on[t]}" aria-label="${NM(t)} en ${D.SEC[s.t]}, compás ${at[i] + 1}"></button>`).join('')}</div>`).join('')}<div id="head"></div>`;
+      <div class="secs">${S.map((s, i) => `<button data-sec="${i}" style="${px(i)}" aria-pressed="${i === sel}">${D.secName(P, s.t)}${s.m && S[i + 1] ? `<i class="mm" title="${D.MOM[s.m][0]}"></i>` : ''}</button>`).join('')}<button class="add" data-add style="left:calc(${N} * var(--pb) + 4px)" aria-label="Añadir sección">+</button></div>
+      ${P.order.map(t => `<div class="lane${t === cur ? ' sel' : ''}${P.tr[t].on && (!P.solo || P.solo === t) ? '' : ' off'}" data-t="${t}" style='--img:${mini(t)}'>${S.map((s, i) => `<button class="rg${s.on[t] ? ' on' : ''}${i === sel ? ' cur' : ''}" data-i="${i}" data-n="${esc(soundOf(t))}" style="--c:var(--${K(t)});${px(i)}" aria-pressed="${!!s.on[t]}" aria-label="${NM(t)} en ${D.secName(P, s.t)}, compás ${at[i] + 1}"></button>`).join('')}</div>`).join('')}<div id="head"></div>`;
     $('arr').classList.toggle('many', P.order.length > 8); $('empty').hidden = !!P.order.length; $('heads').innerHTML = P.order.map(t => `<div class="hd${t === cur ? ' sel' : ''}${P.tr[t].on ? '' : ' off'}" data-t="${t}" style="--c:var(--${K(t)})"><button class="ic" aria-label="Elegir ${NM(t)}">${A.icon(K(t))}</button><button class="nm" tabindex="-1"><b>${NM(t)}</b><small>${P.tr[t].like ? 'Sigue al bajo' : esc(soundOf(t))}</small></button><button class="mute" data-mute aria-pressed="${!P.tr[t].on}" aria-label="Silenciar ${NM(t)}" title="Silenciar">M</button></div>`).join('')
       + `<button class="addt" data-addt><i>+</i><span>Añadir pista</span></button><div class="hd master${cur === 'master' ? ' sel' : ''}" data-t="master" style="--c:var(--master)"><button class="ic" aria-label="Elegir Máster">${A.icon('master')}</button><button class="nm" tabindex="-1"><b>Máster</b></button></div>`;
     head(lastPos);
@@ -230,7 +230,7 @@
   function render() {
     const f = document.activeElement?.id;
     if (document.activeElement !== $('name')) $('name').value = P.name; if (document.activeElement !== $('bpm')) $('bpm').value = P.bpm; $('key').value = P.key; $('undo').disabled = !undo.length;
-    $('cycle').setAttribute('aria-pressed', cycle); $('studio').classList.toggle('cycling', cycle); if (!L.playing) $('where').textContent = D.SEC[P.song[sel].t];
+    $('cycle').setAttribute('aria-pressed', cycle); $('studio').classList.toggle('cycling', cycle); if (!L.playing) $('where').textContent = D.secName(P, P.song[sel].t);
     timeline(); panel(); tip(); if (!$('lib').hidden) list(false); if (f && document.activeElement?.id !== f) $(f)?.focus?.({ preventScroll: true });
   }
 
@@ -341,7 +341,7 @@
   $('key').innerHTML = D.NOTES.map((n, i) => `<option value="${i}">${n} menor</option>`).join('');
   $('name').oninput = e => { dirty = true; P.name = e.target.value || 'Sin título'; save(); };
   for (const id of ['name', 'bpm']) $(id).addEventListener('keydown', e => e.key === 'Enter' && e.target.blur());
-  $('bpm').onchange = e => { const v = Math.max(100, Math.min(150, Math.round(+e.target.value) || P.bpm)); e.target.value = v; edit(() => (P.bpm = v)); };
+  $('bpm').onchange = e => { const v = Math.max(70, Math.min(150, Math.round(+e.target.value) || P.bpm)); e.target.value = v; edit(() => (P.bpm = v)); };
   $('key').onchange = e => edit(() => (P.key = +e.target.value));
   $('undo').onclick = () => swap(undo, redo);
   // ---------- Productor ----------
@@ -445,7 +445,7 @@
     while (L.vis.length && L.vis[0].t <= now) { seg = L.vis.shift(); nu = true; } if (!seg) return;
     const i = seg.sec < 0 ? Math.min(sel, P.song.length - 1) : seg.sec, S = P.song[i]; if (!S) return;
     const b = startOf(i) + seg.bar % S.bars + (seg.step + Math.min(1, (now - seg.t) / seg.d)) / 16; head(b);
-    if (!nu) return; $('pos').textContent = `${Math.floor(b) + 1}.${(seg.step >> 2) + 1}`; if (i !== lastSec) { lastSec = i; $('where').textContent = D.SEC[S.t]; }
+    if (!nu) return; $('pos').textContent = `${Math.floor(b) + 1}.${(seg.step >> 2) + 1}`; if (i !== lastSec) { lastSec = i; $('where').textContent = D.secName(P, S.t); }
     const sc = $('scroll'), x = b * pb; if (follow && (x > sc.scrollLeft + sc.clientWidth - 30 || x < sc.scrollLeft)) sc.scrollLeft = Math.max(0, x - 40);
     const s = (seg.bar % 2) * 16 + seg.step; qa('#panel .now').forEach(x => x.classList.remove('now')); const ct = P.tr[cur], bb = ct && (P.tr[ct.like] || ct).b, ev = /lead|vox|chords/.test(ct?.k) ? 4 : 8; if (!bb || (seg.bar % ev >= ev - 2) === !!side) qa(`#panel .c[data-s="${s}"].on`).forEach(x => x.classList.add('now')); q(`#ch-${seg.bar % 4}`)?.classList.add('now');
   }

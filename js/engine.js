@@ -9,7 +9,7 @@ window.Y = window.Y || {};
   // sec: null en modo bucle, o { t, bars, on, next }
   function stepEvents(P, sec, bar, step) {
     const ev = [], i = (bar % 2) * 16 + step, on = t => P.tr[t].on && (!P.solo || P.solo === t) && (!sec || sec.on[t]);
-    const last = sec ? bar === sec.bars - 1 : false, auto = P.auto;
+    const last = sec ? bar === sec.bars - 1 : false, auto = P.auto, hop = P.hop;
     const fill = auto && (bar % 8 === 7 || last) && step >= 12;
     const m = last ? sec.m : 0, gap = sec && last && step >= 12 && (m ? m === 'corte' || m === 'falso' : auto && sec.next === 'drop'); // silencio justo antes del drop
     const fake = sec && sec.pm === 'falso' && bar === 0;                        // drop de mentira: un golpe, y la voz sola
@@ -19,11 +19,11 @@ window.Y = window.Y || {};
       const T = P.tr[t], k = T.k; if (!on(t) || (gap && k !== 'vox') || (fake && step && k !== 'vox')) continue;
       const W = P.tr[T.like]?.notes ? P.tr[T.like] : T, V = W.b && bar % B_EVERY(k) >= B_EVERY(k) - 2 ? W.b : W; // la vuelta: otro patrón para que no se repita
       if (k === 'kick') {
-        const v = fill && bar % 16 === 15 && step === 12 ? 0 : V.pat.K?.[i] || 0;
-        if (v) ev.push({ t, k, d: 'K', v });
+        const v = fill && !hop && bar % 16 === 15 && step === 12 ? 0 : V.pat.K?.[i] || 0;
+        if (v) ev.push({ t, k, d: 'K', v, off: T.mt?.K?.[i] });
       } else if (k === 'rhythm') {
-        for (const d in V.pat) { const v = V.pat[d][i]; if (v && (!rise || !'cs'.includes(d))) ev.push({ t, k, d, v: v * (0.88 + 0.24 * hash(i, d.charCodeAt(0), bar)) }); }
-        if (first) {
+        for (const d in V.pat) { const v = V.pat[d][i]; if (v && (!rise || !'cs'.includes(d))) ev.push({ t, k, d, v: v * (T.mt ? 0.94 + 0.1 * hash(i, d.charCodeAt(0), bar) : 0.88 + 0.24 * hash(i, d.charCodeAt(0), bar)), off: T.mt?.[d]?.[i] }); }
+        if (first && !hop) { // redobles y platos de house: en el hip hop no pintan nada
           if (fill && !rise && step > 12 && hash(bar, step, 3) > 0.25) ev.push({ t, k, d: 's', v: 0.35 + (step - 12) * 0.12 });
           if (auto && sec && sec.t === 'drop' && bar >= sec.bars / 2 && step % 4 === 2 && !T.pat.R) ev.push({ t, k, d: 'R', v: 0.55 });
         }
@@ -40,10 +40,11 @@ window.Y = window.Y || {};
     if (last && step === 0 && m === 'reves') ev.push({ t: 'fx', k: 'fx', d: 'reves', v: 1 });
     if (build >= 0 && !gap && step % [4, 4, 2, 1][build] === 0) ev.push({ t: 'fx', k: 'fx', d: 's', v: 0.22 + (build * 16 + step) / 64 * 0.5 });
     if (auto && sec && sec.t !== 'loop' && bar === 0 && step === 0) {
-      if (sec.t === 'drop') ev.push({ t: 'fx', k: 'fx', d: 'C', v: 1 }, { t: 'fx', k: 'fx', d: 'I', v: 1 });
+      if (hop) { if (sec.t === 'drop') ev.push({ t: 'fx', k: 'fx', d: 'C', v: 0.4 }); }
+      else if (sec.t === 'drop') ev.push({ t: 'fx', k: 'fx', d: 'C', v: 1 }, { t: 'fx', k: 'fx', d: 'I', v: 1 });
       else if (sec.t !== 'intro') ev.push({ t: 'fx', k: 'fx', d: 'C', v: 0.5 });
       if (rise) ev.push({ t: 'fx', k: 'fx', d: 'riser', v: 1, bars: sec.bars });
-    } else if (auto && (!sec || sec.t === 'loop') && bar % 8 === 0 && step === 0 && bar) ev.push({ t: 'fx', k: 'fx', d: 'C', v: 0.4 });
+    } else if (auto && (!sec || sec.t === 'loop') && bar % 8 === 0 && step === 0 && bar && !hop) ev.push({ t: 'fx', k: 'fx', d: 'C', v: 0.4 });
     return ev;
   }
   const B_EVERY = k => (k === 'lead' || k === 'vox' || k === 'chords' ? 4 : 8);
@@ -52,6 +53,9 @@ window.Y = window.Y || {};
   // El swing retrasa las semicorcheas pares
   const stepDur = P => 15 / P.bpm;
   const swingOff = (P, step) => (step % 2 ? (P.swing - 0.5) * 2 * stepDur(P) : 0);
+
+  // Lo que cada cual se aparta de la rejilla: el retraso grabado del batería o, si no lo hay, el de quien toca por detrás del golpe
+  const LAZY = { bass: 0.09, chords: 0.06, lead: 0.1 }, lag = (P, e) => (e.off != null ? e.off : P.hop === 1 ? (e.d === 's' || e.d === 'c' ? 0.08 : LAZY[e.k] || 0) : 0) * stepDur(P);
 
   // ---------- Sonidos ----------
   const cache = new WeakMap();
@@ -245,6 +249,9 @@ window.Y = window.Y || {};
   // ---------- Mezcla ----------
   function shaper(k) { const n = 2049, c = new Float32Array(n); for (let i = 0; i < n; i++) { const x = i / (n - 1) * 2 - 1; c[i] = Math.tanh(x * k) / Math.tanh(k); } return c; }
 
+  // Cuánto se abre cada cosa. El bombo, el bajo y la caja se quedan en el centro, que es donde pegan
+  const wideOf = (q, k, tuned) => (q.ancho != null ? q.ancho : k === 'chords' ? (q.src === 'pad' ? 0.95 : 0.7) : k === 'lead' ? 0.45 : k === 'vox' ? (q.role === 'coros' ? 0.7 : 0.22) : k === 'loop' ? (tuned ? (tuned.r === 'bajo' ? 0 : 0.6) : 0.35) : 0);
+
   function graph(ctx, P, { master = true, solo = null } = {}) {
     const G = { ctx, solo, in: {}, P }, gn = (v, to) => { const g = ctx.createGain(); g.gain.value = v; if (to) g.connect(to); return g; };
     const bq = (type, f, q, to) => { const b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; b.connect(to); return b; };
@@ -254,9 +261,9 @@ window.Y = window.Y || {};
       const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -3; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.001; lim.release.value = 0.08; lim.connect(G.out);
       const clip = ctx.createWaveShaper(); clip.curve = shaper(1.3); clip.oversample = '2x'; clip.connect(lim);
       const glue = ctx.createDynamicsCompressor(); glue.threshold.value = -16; glue.knee.value = 8; glue.ratio.value = 2; glue.attack.value = 0.025; glue.release.value = 0.18; glue.connect(clip);
-      const air = bq('highshelf', 9000, 0.7, glue); air.gain.value = 2;
-      const pres = bq('peaking', 3400, 0.6, air); pres.gain.value = 3.5;
-      mix = bq('highpass', 27, 0.7, pres);
+      // Tono final, ajustado contra 44 másteres profesionales (test/mide.py)
+      const air = G.air = bq('highshelf', 8500, 0.7, glue), pres = bq('peaking', 3400, 0.6, air), body = G.body = bq('peaking', 820, 0.45, pres), mud = G.mud = bq('peaking', 190, 0.7, body); pres.gain.value = 3;
+      mix = bq('highpass', 27, 0.7, mud);
       G.limiter = lim;
     }
     // Momentos: toda la mezcla pasa por una cinta (retardo variable), una puerta y un filtro
@@ -275,6 +282,10 @@ window.Y = window.Y || {};
     const dhp = bq('highpass', 350, 0.6, G.d1); G.dly.connect(dhp); G.d1.connect(G.d2); G.d2.connect(G.fb); const flp = bq('lowpass', 3800, 0.6, dhp); G.fb.connect(flp);
     G.d1.connect(merge, 0, 0); G.d2.connect(merge, 0, 1); G.dlyOut = gn(0.4, G.duck); merge.connect(G.dlyOut); hp.disconnect();
 
+    // Ancho: lo mismo sumado a un lado y restado al otro (Y.dsp.wideIR)
+    G.wide = gn(1); G.wide.channelCount = 1; G.wide.channelCountMode = 'explicit'; const wc = ctx.createConvolver(); wc.normalize = false; wc.buffer = irs['w' + ctx.sampleRate] ||= buffer(ctx, ctx.sampleRate, dsp.wideIR(ctx.sampleRate)); G.wide.connect(wc);
+    const wm = ctx.createChannelMerger(2), wn = gn(-1); wc.connect(wm, 0, 0); wc.connect(wn); wn.connect(wm, 0, 1); G.wideOut = gn(1, G.duck); wm.connect(G.wideOut);
+
     const HPF = { chords: 150, lead: 220, vox: 180, loop: 120 };
     G.track = (t, k) => { // cada pista se crea la primera vez que hace falta
       const m = k === 'loop' ? Y.lib.tune(G.P?.tr[t]?.snd) : null, way = m ? (m.r === 'bajo' ? 'bass' : 'chords') : k; // un piano grabado se mezcla como un piano, no como una batería
@@ -282,7 +293,7 @@ window.Y = window.Y || {};
       const level = gn(1, k === 'fx' ? G.pre : k === 'kick' || k === 'rhythm' || k === 'loop' ? G.drv : k === 'bass' ? G.duckB : G.duck);
       const pan = ctx.createStereoPanner(), tone = bq('lowpass', 20000, 0.4, pan); pan.connect(level);
       const cut = k === 'kick' || k === 'fx' ? null : bq('highpass', m ? 30 : HPF[kind] || 10, 0.6, tone), T = { way, level, tone, pan, cut, in: gn(1, cut || tone) };
-      T.rev = gn(0, G.rev); level.connect(T.rev); T.dly = gn(0, G.dly); level.connect(T.dly);
+      T.rev = gn(0, G.rev); level.connect(T.rev); T.dly = gn(0, G.dly); level.connect(T.dly); T.wide = gn(0, G.wide); level.connect(T.wide);
       return (G.in[t] = T);
     };
     G.track('fx', 'fx').rev.gain.value = 0.35;
@@ -295,10 +306,12 @@ window.Y = window.Y || {};
         put(T.level.gain, mute ? 0 : Math.pow(q.vol / 0.8, 2) * ((TRIM[k] || {})[q.snd] ?? 1));
         put(T.tone.frequency, k === 'kick' ? 20000 : Math.min(20000, 250 * Math.pow(2, q.tone * 6.35)));
         put(T.pan.pan, q.pan || 0); if (T.cut) put(T.cut.frequency, q.hp || (tuned ? 30 : HPF[k]) || 10);
+        put(T.wide.gain, wideOf(q, k, tuned));
         put(T.rev.gain, q.space * P.mac.space * 1.5); put(T.dly.gain, k === 'loop' ? (tuned && tuned.r !== 'bajo' ? q.space * P.mac.space * 0.35 : 0) : q.space * P.mac.space * (k === 'rhythm' || k === 'chords' ? 0.35 : 0.9));
       }
+      if (G.air) { set(G.air.gain, P.hop ? 3 : 0); set(G.body.gain, P.hop ? 3.5 : 1.8); set(G.mud.gain, P.hop ? -2.5 : 0); }
       const d = P.mac.punch; set(G.drv.gain, 0.5 + d * 0.7); set(G.drvOut.gain, 1.05 - d * 0.35);
-      G.duckDepth = 0.75 - d * 0.6;
+      G.duckDepth = P.hop ? 0.92 - d * 0.22 : 0.75 - d * 0.6; // el bombeo es cosa del house
       const f = P.mac.filter;
       set(G.djLP.frequency, f < 0 ? 20000 * Math.pow(2, f * 7) : 20000); set(G.djHP.frequency, f > 0 ? 10 * Math.pow(2, f * 7.3) : 10);
       set(G.d1.delayTime, stepDur(P) * 3); set(G.d2.delayTime, stepDur(P) * 3); set(G.t1.delayTime, stepDur(P) * 3); G.P = P;
@@ -468,7 +481,7 @@ window.Y = window.Y || {};
       const at = live.next + swingOff(P, live.step), ev = stepEvents(P, sec, live.bar, live.step), i = (live.bar % 2) * 16 + live.step;
       const tune = P.key + '|' + P.bpm; if (live.tune !== tune) { if (live.tune) for (const t of P.order) if (Y.lib.tune(P.tr[t].snd)) joins.add(t); live.tune = tune; } // cambió el tono: los bucles se vuelven a preparar y entran por donde vaya
       for (const t of joins) { const on = P.tr[t]?.on && P.tr[t].notes && sec.on[t]; if (on && !Y.lib.loop(P.tr[t].snd, P)) continue; joins.delete(t); const n = on && P.tr[t].notes.find(n => n.s < i && i < n.s + n.l); if (n) ev.push({ t, k: 'loop', r: 0, s: i, l: n.s + n.l - i, v: 1, bar: live.bar, join: true }); }
-      for (const e of ev) play(G, P, e, at);
+      for (const e of ev) play(G, P, e, Math.max(ctx.currentTime, at + lag(P, e)));
       live.vis.push({ t: at, step: live.step, bar: live.bar, sec: live.mode === 'song' ? live.sec : -1, d: stepDur(P), ev: ev.map(e => e.t) });
       live.next += stepDur(P);
       if (++live.step === 16) { live.step = 0; live.bar++; if (sec && live.bar >= sec.bars) { live.bar = 0; live.sec++; } }
@@ -515,7 +528,7 @@ window.Y = window.Y || {};
         const [s, b, k, t] = list[i];
         if (s && b === 0 && k === 0) enter(G, P, s, t);
         if (s?.m && k === 0 && b === s.bars - 1) moment(G, P, s.m, t);
-        for (const e of stepEvents(P, s, b, k)) play(G, P, e, t + swingOff(P, k));
+        for (const e of stepEvents(P, s, b, k)) play(G, P, e, Math.max(0, t + swingOff(P, k) + lag(P, e)));
       }
       onprogress?.(Math.min(1, i / list.length));
     };

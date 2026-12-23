@@ -183,20 +183,28 @@ window.Y = window.Y || {};
     return { n: `${w(p.dec, o ? 0.05 : 0.01, o ? 0.2 : 0.045, ['Fino', 'Medio', 'Largo'])} ${w(p.hp, 5000, 9500, ['oscuro', 'metálico', 'brillante'])}`, mk: sr => hat(sr, p) };
   }
 
+  // Reverb de placa. Cada banda muere al ritmo medido en una placa de verdad (Zenodo 3746119): unos 2,1 s, y menos arriba.
+  // Los agudos corren más por el metal que los graves, así que llegan antes: de ahí ese «sss» suave del principio
+  const PLACA = [[260, 1.87, 1], [520, 2.2, 1], [1040, 2.14, 1], [2080, 2.1, 0.86], [4160, 1.8, 0.62], [7600, 1.1, 0.42], [12500, 0.6, 0.26]];
   function reverbIR(sr, secs) {
     return [71, 79].map(s => {
-      const n = rng(s), pre = 0.014; let lp = 0;
-      const a = make(sr, secs, t => {
-        if (t < pre) return 0;
-        const u = (t - pre) / secs, c = 0.62 * Math.pow(1 - u, 1.6) + 0.04; // los agudos mueren antes
-        lp += c * ((n() * 2 - 1) - lp);
-        return lp * Math.exp(-u * 6.2) * Math.min(1, (t - pre) / 0.004);
+      const n = rng(s), N = Math.ceil(sr * secs), o = new Float32Array(N);
+      PLACA.forEach(([f, rt, g], j) => {
+        const x = new Float32Array(N), pre = 0.012 + 0.011 / (1 + f / 700), k = Math.log(1000) / rt; for (let i = pre * sr | 0; i < N; i++) { const t = i / sr - pre; x[i] = (n() * 2 - 1) * Math.exp(-k * t) * Math.min(1, t / (0.004 + 1.6 / f)); }
+        biquad(x, sr, 'bp', f, 1.1); let e = 0; for (const v of x) e += v * v; const h = g / Math.sqrt(e / Math.min(rt, 2.2)); for (let i = 0; i < N; i++) o[i] += x[i] * h;
       });
-      biquad(a, sr, 'hp', 260);
-      let e = 0; for (const v of a) e += v * v;
-      const g = 1 / Math.sqrt(e); for (let i = 0; i < a.length; i++) a[i] *= g;
-      return a;
+      biquad(o, sr, 'hp', 240); for (let i = 0, q = sr * 0.15 | 0; i < q; i++) o[N - 1 - i] *= i / q;
+      let e = 0; for (const v of o) e += v * v; const g = 1 / Math.sqrt(e); for (let i = 0; i < N; i++) o[i] *= g; return o;
     });
+  }
+  // Ensanchador: 28 ms de ruido que se apaga. Se suma a la izquierda y se resta a la derecha, así que en mono desaparece y no se come nada
+  function wideIR(sr) {
+    const M = 4096, N = Math.ceil(sr * 0.034), r = rng(23), re = new Float32Array(M), im = new Float32Array(M), w = i => { const t = i / sr; return i < N ? Math.exp(-t / 0.0085) * Math.min(1, t / 0.0012) : 0; }; for (let i = 0; i < N; i++) re[i] = (r() * 2 - 1) * w(i);
+    for (let k = 0; k < 14; k++) { // se allana el espectro y se vuelve a recortar, hasta que ninguna nota sobresale
+      if (k) for (let i = 0; i < M; i++) { re[i] = i < N ? re[i] / M : 0; im[i] = 0; } fft(re, im);
+      for (let i = 0; i < M; i++) { const f = Math.min(i, M - i) * sr / M, t = (f / 190) ** 2 / (1 + (f / 190) ** 2) / Math.sqrt(1 + (f / 9000) ** 4), g = t / (Math.hypot(re[i], im[i]) + 1e-6); re[i] *= g; im[i] *= g; } fft(re, im, true);
+    }
+    const o = Float32Array.from({ length: N }, (_, i) => re[i] * Math.min(1, (N - i) / 200)); let e = 0; for (const v of o) e += v * v; const g = 0.8 / Math.sqrt(e); return [o.map(v => v * g)];
   }
 
   // Sonoridad integrada (ITU-R BS.1770, con puertas)
@@ -309,5 +317,5 @@ window.Y = window.Y || {};
     return out.map(x => { const y = x.slice(N, N + M), e = 512; for (let i = 0; i < e; i++) { const q = i / e; y[M - e + i] = y[M - e + i] * Math.cos(q * Math.PI / 2) + x[N - e + i] * Math.sin(q * Math.PI / 2); } return y; });
   }
 
-  Y.dsp = { restretch, fft, stretch, FAB, fab, rng, biquad, KITS, renderKit, cymbal, reverbIR, lufs, limit, slices };
+  Y.dsp = { restretch, fft, stretch, FAB, fab, rng, biquad, KITS, renderKit, cymbal, reverbIR, wideIR, lufs, limit, slices };
 })();
