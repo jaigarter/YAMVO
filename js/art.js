@@ -28,9 +28,20 @@ window.Y = window.Y || {};
     bassline: (r, c) => range(5, y => `<path d="M-5 ${18 + y * 17}C15 ${-12 + y * 17 - r() * 14} 30 ${48 + y * 17} 50 ${18 + y * 17}S85 ${-10 + y * 17} 105 ${18 + y * 17}" fill="none" stroke="${c}" stroke-width="${9 - y * 1.4}"/>`),
     lofi: (r, c) => `<rect x="8" y="24" width="84" height="54" rx="5" fill="${c}"/><rect x="15" y="31" width="70" height="26" fill="#ece5d2"/>` + [34, 66].map(x => `<circle cx="${x}" cy="44" r="8.5" fill="${c}"/>` + range(6, i => `<rect x="${x - 1}" y="37" width="2" height="4" fill="#ece5d2" transform="rotate(${i * 60 + r() * 60} ${x} 44)"/>`)).join('') + `<path d="M24 78l5-13h42l5 13z" fill="#4a4740"/>`,
   };
+  // Caras: personajes enmascarados. Cada semilla sale distinta y siempre igual a sí misma
+  const FACES = [
+    (r, a, b) => `<path d="M24 26Q50 6 76 26L73 66Q50 98 27 66z" fill="${a}"/><path d="M50 14v78" stroke="${b}" stroke-width="1.6"/><path d="M31 ${42 + r() * 4}l15 5v7l-15-5zM69 ${42 + r() * 4}l-15 5v7l15-5z" fill="${b}"/>` + range(6, i => `<rect x="${36 + i * 4.9}" y="68" width="2.6" height="${8 + r() * 6}" fill="${b}"/>`) + range(5, i => `<circle cx="${30 + i * 10}" cy="${31 - Math.abs(2 - i) * -1.6}" r="1.5" fill="${b}"/>`),
+    (r, a, b) => `<path d="M20 38L22 10L42 24H58L78 10L80 38Q82 86 50 90Q18 86 20 38z" fill="${a}"/><ellipse cx="37" cy="48" rx="8" ry="${5 + r() * 5}" fill="${b}"/><ellipse cx="63" cy="48" rx="8" ry="${5 + r() * 5}" fill="${b}"/><path d="M45 62h10l-5 6zM50 68v6M50 74q-8 7-14 1M50 74q8 7 14 1" fill="${b}" stroke="${b}" stroke-width="2"/>` + [-1, 1].map(s => range(3, i => `<path d="M${50 + s * 20} ${64 + i * 4}L${50 + s * 44} ${58 + i * 8}" stroke="${a}" stroke-width="1.6"/>`)).join(''),
+    (r, a, b) => `<path d="M30 12L46 26M70 12L54 26" stroke="${a}" stroke-width="3"/><rect x="16" y="24" width="68" height="60" rx="8" fill="${a}"/><rect x="23" y="31" width="54" height="40" rx="6" fill="${b}"/>` + range(6, i => `<rect x="${27 + i * 8}" y="${50 - (4 + r() * 14)}" width="5.4" height="${8 + r() * 22}" fill="${a}"/>`) + `<circle cx="66" cy="78" r="3" fill="${b}"/><circle cx="76" cy="78" r="3" fill="${b}"/>`,
+    (r, a, b) => `<circle cx="50" cy="50" r="37" fill="${a}"/><circle cx="${60 + r() * 8}" cy="${42 - r() * 6}" r="33" fill="${b}"/><circle cx="${60 + 5}" cy="40" r="4" fill="${a}"/><path d="M32 60q6 6 14 3" stroke="${b}" stroke-width="3" fill="none"/><path d="M26 44h12" stroke="${b}" stroke-width="3.4"/>`,
+    (r, a, b) => `<path d="M26 20h48l6 20q0 46-30 50Q20 86 20 40z" fill="${a}"/><path d="M20 40h60" stroke="${b}" stroke-width="3"/><circle cx="37" cy="52" r="${8 + r() * 3}" fill="${b}"/><circle cx="63" cy="52" r="${8 + r() * 3}" fill="${b}"/><circle cx="37" cy="52" r="3" fill="${a}"/><circle cx="63" cy="52" r="3" fill="${a}"/>` + range(7, i => `<path d="M${33 + i * 5.6} 72v${5 + r() * 5}" stroke="${b}" stroke-width="2.4"/>`) + `<path d="M31 74h38" stroke="${b}" stroke-width="2.4"/>`,
+    (r, a, b) => range(9, i => `<path d="M50 50L${50 + 46 * Math.cos(i / 9 * 6.283 + .2)} ${50 + 46 * Math.sin(i / 9 * 6.283 + .2)}L${50 + 46 * Math.cos(i / 9 * 6.283 + .55)} ${50 + 46 * Math.sin(i / 9 * 6.283 + .55)}z" fill="${a}"/>`) + `<circle cx="50" cy="50" r="28" fill="${a}"/><path d="M34 ${44 + r() * 3}h11M55 ${44 + r() * 3}h11" stroke="${b}" stroke-width="5"/><path d="M38 60q12 ${4 + r() * 12} 24 0" stroke="${b}" stroke-width="3.4" fill="none"/>`,
+  ], FC = [['#1c2f3a', '#e9b44c'], ['#e4572e', '#17181c'], ['#d9d4c5', '#25303b'], ['#23402f', '#f0c9d4'], ['#5b2a4e', '#f2e3bc'], ['#f2c230', '#2a2140'], ['#12151a', '#c8ced2'], ['#7fb7be', '#3a1f1d']];
+  const mask = (seed, s = 1, col) => { const r = Y.dsp.rng(seed * 7919 + 11), [bg, a] = col || FC[seed % FC.length]; return { bg, art: `<g transform="translate(${50 - 50 * s} ${50 - 50 * s}) scale(${s})">${FACES[Math.floor(seed / FC.length) % FACES.length](r, a, bg)}</g>` }; };
+  const face = seed => { const m = mask(seed, 0.86); return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="100" fill="${m.bg}"/>${m.art}</svg>`; };
   function cover(P) {
     const st = P.style === 'vacio' && P.id ? ['filtro', 'sheffield', 'jersey', 'domingo', 'niebla', 'chicago'][[...P.id].reduce((h, c) => h + c.charCodeAt(0), 0) % 6] : C[P.style] ? P.style : 'vacio', [a, b] = C[st], r = Y.dsp.rng([...String(P.id || st)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7));
-    return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="100" fill="${a}"/>${D[st](r, b, Object.values(P.tr || {}).find(t => t.k === 'kick' || t.pat?.K)?.pat?.K || [])}</svg>`;
+    return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="100" fill="${a}"/>${D[st](r, b, Object.values(P.tr || {}).find(t => t.k === 'kick' || t.pat?.K)?.pat?.K || [])}${P.face != null ? `<rect width="100" height="100" fill="${a}" opacity=".62"/>` + mask(P.face, 0.8, [a, b]).art : ''}</svg>`;
   }
   const ICON = {
     samples: '<path d="M4 8.5h16M4 12h10M4 15.5h7M17 12.5v7M13.5 16h7"/><rect x="2.5" y="4" width="19" height="1.2" rx=".6"/>',
@@ -43,5 +54,5 @@ window.Y = window.Y || {};
     vox: '<rect x="8.5" y="3" width="7" height="11" rx="3.5"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V21.5"/>',
     master: '<path d="M6 4v16M12 4v16M18 4v16"/><path class="f" d="M3.5 13h5v3h-5zM9.5 7h5v3h-5zM15.5 11h5v3h-5z"/>',
   };
-  Y.art = { cover, C, icon: k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>` };
+  Y.art = { face, cover, C, icon: k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>` };
 })();

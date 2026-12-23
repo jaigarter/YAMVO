@@ -113,6 +113,17 @@ window.Y = window.Y || {};
     const S = L.map(x => { const id = 'l:' + x[0]; return [(free ? Math.min(1, new Set(x[6].ch).size / 3) : 3 * Y.lib.suits(id, P)) - Math.abs(Math.log2(x[3] / bpm)) * 2.5 + rnd() * 0.7, id]; }).sort((a, b) => b[0] - a[0]);
     return !free && Y.lib.suits(S[0][1], P) < 0.7 ? null : S[0][1];
   }
+  // Otro sonido que haga lo mismo: de la misma familia, y si es un bucle, de un tempo parecido. Solo grabaciones que se puedan publicar
+  const OLD = /^S:(fisk|norfolk|south|dinw)/, fam = (id, k) => Y.lib.catalog(k).find(g => g.items.some(x => x[0] === id))?.items;
+  function vari(P, r, snd) {
+    const k = KIND[r]; if (r === 'break' || r === 'percu') {
+      const re = r === 'percu' ? (P.hop ? /^(Percusión del mundo|Samba|Scratch)/ : /^(Percusión del mundo|Samba|Bucles de 808|House, sin)/) : P.hop === 1 ? /^(Hip hop|Baterías de vinilo|Jazz)/ : P.hop ? /^(Hip hop|Bucles de 808|Batería de banda)/ : /^(House|Bucles de 909|Breaks|Batería de banda)/;
+      const L = Y.BANK.loop.filter(x => !x[6] && re.test(x[4]) && Math.abs(Math.log2(x[3] / P.bpm)) < 0.2 && (r === 'break' || !/grave/.test(x[2]))); return L.length ? 'l:' + pick(L)[0] : snd;
+    }
+    if (/colchon|arpegio|melodia|contra/.test(r) && rnd() < 0.4) { const id = sample(P, r); if (id) return id; }
+    if (snd.startsWith('S:')) { const g = Y.lib.catalog('vox').find(g => g.items.some(x => x[0] === snd)); return pick((OLD.test(snd) ? Y.lib.catalog('vox')[0] : g).items.filter(x => !OLD.test(x[0])))[0]; }
+    if (!snd.startsWith('b:')) return snd; const L = (fam(snd, k) || []).filter(x => x[0] !== snd); if (r === 'acordes' && /-(m9|m7|m11|maj7|sus)$/.test(snd)) return pick(L.filter(x => x[0].endsWith(snd.match(/-\w+$/)[0])).concat([[snd]]))[0]; return L.length ? pick(L)[0] : snd;
+  }
   // '?Piano' = «el que mejor vaya de esa carpeta»
   const CAT = ['Piano', 'Rhodes', 'Órgano', 'Guitarra', 'Discos'], find = (P, r, snd, free) => (snd?.[0] === '?' ? sample(P, r, { free, cat: new RegExp('^' + snd.slice(1)) }) || PAL[sceneOf(P.style)][r] : snd);
   const drop = (P, t) => { P.order.splice(P.order.indexOf(t), 1); delete P.tr[t]; for (const s of P.song) delete s.on[t]; };
@@ -130,7 +141,7 @@ window.Y = window.Y || {};
     for (const t of P.order) { const T = P.tr[t]; T.role = D.roleOf(P, t); }
     const rhythm = /bombo|bateria|break|percu|bajo|sub/, have = new Set(P.order.map(t => P.tr[t].role)), made = [];
     for (const r of ['bombo', 'bateria', 'bajo', 'sub', 'voz', 'melodia', 'acordes', 'colchon', 'arpegio', 'contra', 'coros', 'break', 'percu', 'textura']) {
-      if (have.has(r) || o.sin?.includes(r) || P.order.length >= 24 || (r === 'sub' && P.order.some(t => P.tr[t].k === 'loop' && P.tr[t].role === 'bajo'))) continue; const from = rhythm.test(r) ? a : b, snd = o.snd?.[r] || PAL[from][r]; made.push(addRole(P, r, snd, D.SCENES[from]));
+      if (have.has(r) || o.sin?.includes(r) || P.order.length >= 24 || (r === 'sub' && P.order.some(t => P.tr[t].k === 'loop' && P.tr[t].role === 'bajo'))) continue; const from = rhythm.test(r) ? a : b; let snd = o.snd?.[r] || PAL[from][r]; if (!o.snd?.[r] && r !== 'textura' && r !== 'sub' && rnd() < (o.vary ? (/bombo|bateria/.test(r) ? 0.3 : 0.7) : empty && /break|percu|arpegio|contra|coros/.test(r) ? 0.4 : 0)) snd = vari(P, r, snd); if (o.vary && OLD.test(snd)) snd = vari(P, r, snd); made.push(addRole(P, r, snd, D.SCENES[from]));
     }
     for (const t of P.order) { const T = P.tr[t]; if (!made.includes(t)) { place(P, t, !!T.y); if (T.like) continue; if (T.pat ? !Object.keys(T.pat).length : !T.notes.length) write(P, t, A); else if (!T.lock && !T.b && T.k !== 'loop') { const keep = JSON.stringify(T.notes || T.pat), T2 = JSON.parse(JSON.stringify(P)); write(T2, t, A); if (T.k === 'lead') T.b = { notes: hook(P, { first: T.notes, avoid: occ(partOf(P, 'voz')) }) }; else if (T.k === 'bass') T.b = { notes: tail(JSON.parse(keep), T2.tr[t].b.notes) }; else if (/^S:/.test(T.snd) || T.k === 'rhythm') T.b = T2.tr[t].b; } } }
     sort(P); P.song = D.song(P, o.form || 'corta'); if (o.mom) { let i = 0; for (const s of P.song) if (s.m) s.m = o.mom[i++ % o.mom.length]; }
@@ -259,5 +270,5 @@ ${[['bombo'], ['bateria'], ['break', 'percu', 'textura'], ['bajo'], ['acordes'],
     if (k !== T.k) { T.role = r; T.k = k; delete T.b; delete T.arp; delete T.like; delete T.src; T.notes = k === 'loop' ? [{ s: 0, l: 32, r: 0 }] : []; T.snd = snd; if (k !== 'loop') write(P, t); } T.snd = snd; if (k === 'loop' && D.follow(P, t)) for (const x of P.order) if (P.tr[x].k === 'lead' && P.tr[x].y && !P.tr[x].lock) write(P, x);
     T.smp = /^S:/.test(snd) ? Y.lib.setRows(snd) : {}; if (T.k === 'vox') write(P, t); return was; }
 
-  Y.producer = { sample, build, again, cross, write, vary, hook, advice, listen, mix, understand, prompt, check, change, put, place, PAL, MIX, WANT, ROLES, KIND, top, layers };
+  Y.producer = { vari, NAMES, OLD, sample, build, again, cross, write, vary, hook, advice, listen, mix, understand, prompt, check, change, put, place, PAL, MIX, WANT, ROLES, KIND, top, layers };
 })();
