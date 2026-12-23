@@ -22,11 +22,15 @@ window.Y = window.Y || {};
       if (T.snd[1] === ':' && T.snd[0] === 'p') { // una pista de una canción de verdad: compás a compás, desde donde diga la sección
         const cut = last && sec && k !== 'vox' && !T.snd.endsWith(':v') && (m ? m === 'corte' || m === 'falso' : auto && sec.next === 'drop'); if (step === 0) ev.push({ t, k, p: 1, at: (sec?.at || 0) + (sec?.len ? bar % sec.len : bar), l: fake && !T.snd.endsWith(':v') ? 1 : cut ? 12 : 16, v: 1 }); continue;
       }
+      if (T.snd[0] === 'v' && T.snd[1] === ':') { // canta la letra: cada nota lleva su sílaba y sabe cuál viene detrás
+        if (gap && !fake && m !== 'corte' && m !== 'falso') continue; const L = Y.canto.part(T, sec, bar), key = n => D.leadMidi(P, n.r) + 12 * ((T.oct || 0) - (T.snd === 'v:dani' ? 1 : 0));
+        L.forEach((n, j) => { if (Math.floor(n.s) !== i) return; const p = L[j - 1], q = L[j + 1]; ev.push({ t, k, y: n.y, midi: [key(n)], from: p && n.s - p.s - p.l < 0.6 ? key(p) : 0, nx: q && q.s - n.s - n.l < 0.6 ? q.y : null, deg, r: n.r, l: n.l, off: n.s - i, v: 0.95 }); }); continue;
+      }
       if (k === 'kick') {
         const v = fill && !hop && bar % 16 === 15 && step === 12 ? 0 : V.pat.K?.[i] || 0;
         if (v) ev.push({ t, k, d: 'K', v, off: T.mt?.K?.[i] });
       } else if (k === 'rhythm') {
-        for (const d in V.pat) { const v = V.pat[d][i]; if (v && (!rise || !'cs'.includes(d))) ev.push({ t, k, d, v: v * (T.mt ? 0.94 + 0.1 * hash(i, d.charCodeAt(0), bar) : 0.88 + 0.24 * hash(i, d.charCodeAt(0), bar)), off: T.mt?.[d]?.[i] }); }
+        for (const d in V.pat) { const v = V.pat[d][i]; if (v && (!rise || !'cs'.includes(d))) for (let R = T.rl?.[d]?.[i] || 1, j = 0; j < R; j++) ev.push({ t, k, d, v: v * (R > 1 ? 0.62 + 0.38 * (j + 1) / R : 1) * (T.mt ? 0.94 + 0.1 * hash(i, d.charCodeAt(0), bar) : 0.88 + 0.24 * hash(i, d.charCodeAt(0), bar)), off: R > 1 ? j / R : T.mt?.[d]?.[i] }); }
         if (first && !hop) { // redobles y platos de house: en el hip hop no pintan nada
           if (fill && !rise && step > 12 && hash(bar, step, 3) > 0.25) ev.push({ t, k, d: 's', v: 0.35 + (step - 12) * 0.12 });
           if (auto && sec && sec.t === 'drop' && bar >= sec.bars / 2 && step % 4 === 2 && !T.pat.R) ev.push({ t, k, d: 'R', v: 0.55 });
@@ -38,7 +42,7 @@ window.Y = window.Y || {};
         let midi = k === 'chords' ? D.voicings(P)[bar % 4] : [k === 'bass' ? D.bassMidi(P, deg, n.r) : D.leadMidi(P, n.r)];
         if (T.arp && k === 'chords') midi = [arp(T.arp, midi, V.notes.filter(x => x.s < n.s).length)];
         if (T.oct) midi = midi.map(x => x + 12 * T.oct);
-        ev.push({ t, k, midi, root: 52 + (((P.key + deg - 52) % 12) + 12) % 12, r: n.r, l: fake ? Math.min(2, n.l) : upTo(n.l, k), v: (step % 4 ? 0.8 : 0.92) + 0.12 * hash(i, n.r, bar) });
+        ev.push({ t, k, midi, root: 52 + (((P.key + deg - 52) % 12) + 12) % 12, r: n.r, ...(n.g ? { g: n.g } : {}), l: fake ? Math.min(2, n.l) : upTo(n.l, k), v: (step % 4 ? 0.8 : 0.92) + 0.12 * hash(i, n.r, bar) });
       }
     }
     if (last && step === 0 && m === 'reves') ev.push({ t: 'fx', k: 'fx', d: 'reves', v: 1 });
@@ -301,6 +305,8 @@ window.Y = window.Y || {};
       T.rev = gn(0, G.rev); level.connect(T.rev); T.dly = gn(0, G.dly); level.connect(T.dly); T.wide = gn(0, G.wide); level.connect(T.wide);
       return (G.in[t] = T);
     };
+    // La voz cantada viene a 22 kHz: un poco de saturación por arriba le devuelve el aire
+    G.air4 = T => { if (T.air4) return T.air4; const i = gn(1, T.in), h = ctx.createBiquadFilter(), w = ctx.createWaveShaper(), h2 = ctx.createBiquadFilter(), g = gn(0.5, T.in); h.type = h2.type = 'highpass'; h.frequency.value = 3200; h2.frequency.value = 7500; w.curve = shaper(6); w.oversample = '2x'; const p = gn(3); i.connect(h); h.connect(p); p.connect(w); w.connect(h2); h2.connect(g); return (T.air4 = i); };
     G.track('fx', 'fx').rev.gain.value = 0.35;
     if (ctx.createAnalyser && master && !(ctx instanceof OfflineAudioContext)) { G.an = ctx.createAnalyser(); G.an.fftSize = 1024; G.out.connect(G.an); }
     G.set = (P, now) => {
@@ -368,6 +374,15 @@ window.Y = window.Y || {};
       s.connect(g); g.connect(T.in); trash(ctx, g, t + len + 0.2); s.start(t, b.off); s.stop(t + len + X + 0.01); return;
     }
     const sd = stepDur(P), d = e.l * sd * 0.96, snd = Q.snd, fs = e.midi?.map(hz);
+    if (e.y) { // una sílaba: la voz, sus dobles a los lados y, si se quiere, un coro con las notas del acorde
+      const B = Y.lib.voiceBank(snd); if (!B) return; const hard = Q.hard ?? 0.55, main = Q.role === 'coros' ? 0.55 : 1, one = (f, from, g, pan, late, salt) => {
+        const r = Y.canto.voice(ctx, B, e, { f, from, d: e.l * sd * (e.nx ? 1 : 0.94), hard, salt }); if (!r) return; let at = t - r.pre + late, off = 0; if (at < ctx.currentTime) { off = ctx.currentTime - at; at = ctx.currentTime; if (off > r.buf.duration) return; }
+        const s = ctx.createBufferSource(), v = ctx.createGain(), p = ctx.createStereoPanner(); s.buffer = r.buf; v.gain.value = g; p.pan.value = pan; s.connect(v); v.connect(p); p.connect(G.air4(T)); trash(ctx, p, at + r.buf.duration + 0.2); s.start(at, off);
+      }, c = (f, x) => f * Math.pow(2, x / 12), F = fs[0], Fr = e.from ? hz(e.from) : 0;
+      one(F, Fr, 1.5 * main, 0, 0, 0); if (Q.dob !== false) { one(c(F, 0.09), Fr && c(Fr, 0.09), 0.5 * main, -0.75, 0.014, 1); one(c(F, -0.1), Fr && c(Fr, -0.1), 0.5 * main, 0.75, 0.023, 2); }
+      if (Q.arm) { const C = D.tones(P, e.deg).map(x => (x + P.key) % 12), up = [3, 4, 5, 7, 8].find(x => C.includes((e.midi[0] + x) % 12)) || 7, dn = [3, 4, 5, 7, 8].find(x => C.includes((e.midi[0] - x + 120) % 12)) || 5; one(c(F, up), 0, 0.42 * main, 0.5, 0.018, 3); one(c(F, -dn), 0, 0.42 * main, -0.5, 0.027, 4); }
+      return;
+    }
     if (e.k === 'loop') { // el bucle se acelera o frena con el tempo, como en un sampler viejo
       const b = Y.lib.loop(snd, P); if (!b) return; const len = e.l * sd;
       if (Y.lib.tune(snd)) { // cuatro compases; cada tramo se funde con el siguiente, que es la misma música
@@ -403,8 +418,9 @@ window.Y = window.Y || {};
     const { ctx } = G, Z = Y.lib.inst(id); if (!Z) return;
     const o = Y.lib.meta(id), one = o.one, notes = one ? [e.k === 'chords' ? e.root : e.midi[0]] : e.midi, dur = Math.max(d, o.min || 0.06), rel = o.rel || 0.06;
     const V = voice(ctx, out, t, dur, rel), a = V.amp(LV[e.k] * o.g * Math.pow(e.v, 1.4) * (one && e.k === 'chords' ? 1.9 : 1), 0.0015, 0, 1), lp = V.filt('lowpass', Z[0].v ? 20000 : Math.min(20000, 2500 + 15000 * e.v * e.v), 0.4, a);
+    if (o.mono) { const O = (G.mono ||= {}); O[e.t]?.gain.setTargetAtTime(0, t, 0.006); O[e.t] = a; }
     notes.forEach((m, i) => {
-      const z = Z.reduce((b, x) => (far(x, m, e.v) < far(b, m, e.v) ? x : b)), s = ctx.createBufferSource(); s.buffer = z.buf; s.playbackRate.value = Math.pow(2, (m - z.m) / 12); s.connect(lp);
+      const z = Z.reduce((b, x) => (far(x, m, e.v) < far(b, m, e.v) ? x : b)), s = ctx.createBufferSource(); s.buffer = z.buf; const rt = Math.pow(2, (m - z.m) / 12); s.playbackRate.value = rt; if (e.g) { s.playbackRate.setValueAtTime(rt, t + dur * 0.5); s.playbackRate.exponentialRampToValueAtTime(rt * Math.pow(2, e.g / 12), t + dur * 0.5 + Math.min(0.12, dur * 0.35)); } s.connect(lp);
       s.start(t + (notes.length > 1 ? i * 0.0022 : 0)); s.stop(t + dur + rel * 7); // los dedos no caen a la vez
     });
   }
@@ -462,7 +478,7 @@ window.Y = window.Y || {};
     if (sec.t === 'outro') ramp(G.sweepLP.frequency, 12000, 500);
   }
 
-  const withNext = song => song.map((s, i) => ({ ...s, next: song[i + 1]?.t, pm: song[i - 1]?.m }));
+  const withNext = song => { const n = { v: 0, h: 0 }; return song.map((s, i) => { const c = s.t === 'groove' ? 'v' : 'h', vb = n[c]; n[c] += Math.ceil(s.bars / 4); return { ...s, vb, next: song[i + 1]?.t, pm: song[i - 1]?.m }; }); }; // vb: por qué verso va la letra
 
   // ---------- Transporte en vivo ----------
   const live = { ctx: null, G: null, P: null, playing: false, mode: 'loop', want: 'loop', sel: 0, sec: 0, bar: 0, step: 0, next: 0, vis: [], onstop: null };
@@ -478,7 +494,8 @@ window.Y = window.Y || {};
     const { ctx, G } = live, P = live.P;
     if (live.step === 0) sweep(ctx, ctx.currentTime);
     if (live.next < ctx.currentTime - 0.3) live.next = ctx.currentTime + 0.05; // la pestaña estuvo dormida
-    while (live.next < ctx.currentTime + 0.18) {
+    const ahead = P.order.some(t => P.tr[t].snd[0] === 'v' && P.tr[t].snd[1] === ':') ? 0.4 : 0.18; // las consonantes van por delante del golpe
+    while (live.next < ctx.currentTime + ahead) {
       if (live.step === 0 && live.want !== live.mode) { live.mode = live.want; live.bar = 0; if (live.jump != null) live.sec = live.jump; live.jump = null; live.fresh = true; }
       else if (live.step === 0 && live.jump != null) { live.sec = live.jump; live.bar = 0; live.jump = null; live.fresh = true; }
       let sec = null;
@@ -501,7 +518,7 @@ window.Y = window.Y || {};
   function start(sec, bar = 0) {
     boot(); live.ctx.resume();
     live.G.out.gain.cancelScheduledValues(0); live.G.out.gain.value = 1;
-    Object.assign(live, { playing: true, mode: live.want, step: 0, bar, sec: sec || 0, next: live.ctx.currentTime + 0.06, vis: [], fresh: true, jump: null });
+    Object.assign(live, { playing: true, mode: live.want, step: 0, bar, sec: sec || 0, next: live.ctx.currentTime + (Object.values(live.P.tr).some(T => /^v:/.test(T.snd)) ? 0.26 : 0.06), vis: [], fresh: true, jump: null });
     clearInterval(live.timer); live.timer = setInterval(tick, 30); tick();
   }
   function stop() {

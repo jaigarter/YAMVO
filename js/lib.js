@@ -36,6 +36,10 @@ window.Y = window.Y || {};
     const [k, a, n] = id.split(':');
     if (k === 'b') { const ab = await bytes(a + '.mp3', null, 0, 'bank/'); return Promise.all(find('inst', a)[5].map(async ([m, o, l, v]) => ({ m, v, buf: await decode(ab.slice(o, o + l), 2) }))); }
     if (k === 'k') { const ab = await bytes(`kit-${a}.mp3`, null, 0, 'bank/'), R = find('kit', a)[3], one = async r => decode(ab.slice(R[r][0], R[r][0] + R[r][1]), 2); return n ? one(n) : Object.fromEntries(await Promise.all(Object.keys(R).map(async r => [r, await one(r)]))); }
+    if (k === 'v') { // voz que canta la letra: un clic marca dónde empieza el banco
+      const M = B.canto[a], b = await new OfflineAudioContext(1, 1, M.sr).decodeAudioData((await bytes(`canto-${a}.mp3`, null, 0, 'bank/')).slice(0)), x = b.getChannelData(0); let p = 0; for (let i = 0; i < 4000; i++) if (Math.abs(x[i]) > Math.abs(x[p])) p = i;
+      return { ...Y.canto.bank(M, x.slice(p + 800, p + 800 + M.len)), id: a };
+    }
     if (k === 'S') return true;
     if (k === 's' && a[0] === '~') { if (!await load('l:' + a.slice(1))) throw new Error(a); const b = ready.get('l:' + a.slice(1)), v = voz(a), L = Math.floor(b.length / 8), o = mem().createBuffer(b.numberOfChannels, L, SR), st = +n * L - 260; for (let c = 0; c < b.numberOfChannels; c++) { const x = b.getChannelData(c), y = o.getChannelData(c); for (let i = 0; i < L; i++) y[i] = x[(st + i + b.length) % b.length] * Math.min(1, i / 90, (L - i) / 400); } return { buf: o, key: v[3], bpm: null }; }
     if (k === 's') { const v = find('voz', a), [, off, len] = v[5][+n]; return { buf: await decode(await bytes(`v-${a}.mp3`, off, len, 'bank/')), key: v[3], bpm: v[4] }; }
@@ -106,7 +110,7 @@ window.Y = window.Y || {};
     if (k === 'b') return find('inst', a)?.[1] || a;
     if (k === 'k') { const x = find('kit', a); return !x ? a : /^bombos/.test(a) ? `Bombo ${+n + 1 + (a === 'bombos2' ? 8 : 0)}` : n ? `${ROW[n]}, ${x[1]}` : x[1]; }
     if (k === 'l') return find('loop', a)?.[1] || a;
-    if (k === 'p') return Y.pieza.name(id);
+    if (k === 'p') return Y.pieza.name(id); if (k === 'v') return B.canto[a]?.n || a;
     if (k === 'S') return a === 'mix' ? 'Tus samples' : a[0] === '~' ? voz(a)[1] + ', troceado' : SETS.find(x => x[0] === a)?.[1] || a;
     if (k === 's') return voz(a)?.[5][+n]?.[0] || a;
     if (k === 'u') return ownNames[a] || 'Tu audio';
@@ -129,14 +133,14 @@ window.Y = window.Y || {};
     const by = new Map(); for (const v of B.voz) { const s = SETS.find(x => x[0] === v[0]), g = /Etéreas|Góspel/.test(s[3]) ? s[3] : v[1], it = v[5].map((x, i) => [`s:${v[0]}:${i}`, x[0], `${v[1]}, ${secs(x[3])}`]); if (!by.has(g)) by.set(g, []); by.get(g).push(...s[4].map(i => it[i]), ...it.filter((_, i) => !s[4].includes(i))); }
     return [...by].map(([n, items]) => ({ n, items }));
   };
-  const TONAL = ['Piano', 'Rhodes y Wurli', 'Órgano', 'Guitarra', 'Bajo', 'Cuerdas', 'Vientos', 'Arpegios', 'Discos'];
+  const TONAL = ['Piano', 'Rhodes y Wurli', 'Órgano', 'Guitarra', 'Bajo', 'Cuerdas', 'Vientos', 'Arpegios', 'Rave', 'Baile', 'Discos'];
   const loops = tonal => { const by = new Map(tonal ? TONAL.map(n => [n, []]) : []); for (const x of B.loop) { if (!!x[6] !== !!tonal) continue; const c = x[4] || 'Percusión a mano'; if (!by.has(c)) by.set(c, []); by.get(c).push(['l:' + x[0], x[1], tonal ? `${x[2]}. ${Y.data.NOTES[Math.round(x[6].key) % 12]} menor, ${Math.round(x[3])}` : x[2]]); } return [...by].filter(x => x[1].length).map(([n, items]) => ({ n, items })); };
   // ¿Cuánto comparten las notas del bucle con los acordes de la canción, compás a compás? 1 = calcado
   const suits = (id, P) => { const m = meta(id); if (!m) return 0; let s = 0; for (let i = 0; i < 4; i++) { const a = Y.data.tones(P, m.ch[i]).slice(0, 4), b = Y.data.tones(P, P.chords[i]).slice(0, 4); s += a.filter(x => b.includes(x)).length / 4; } return s / 4; };
   // Todo lo que se puede soltar en una canción, para el explorador de samples
   let all;
-  const FRESH = /^l:(rf|te|rg|sh|f2|lavapies|malasana|gracia|raval|triana|ruzafa|atocha|zurriola|vallecas|carabanchel|orcasitas|otxarkoaga|tresmil|besos)-/, news = tonal => { // lo último, mezclado para que no salgan veinte pianos seguidos
-    const G = loops(tonal).map(g => g.items.filter(x => FRESH.test(x[0]))), items = []; for (let i = 0; G.some(g => i < g.length); i++) for (const g of G) if (g[i]) items.push(g[i]); return { n: 'Novedades', h: tonal ? 'Melodías' : 'Baterías', items, dup: true };
+  const FRESH = { 1: /^l:(anden|azoteas|enero|tottenham|deptford|lewisham|croydon|gante|charleroi|vidigal|rocinha)-/, 0: /^l:(te|sh|f2)-/ }, news = tonal => { // lo último, mezclado para que no salgan veinte pianos seguidos
+    const G = loops(tonal).map(g => g.items.filter(x => FRESH[+tonal].test(x[0]))), items = []; for (let i = 0; G.some(g => i < g.length); i++) for (const g of G) if (g[i]) items.push(g[i]); return { n: 'Novedades', h: tonal ? 'Melodías' : 'Baterías', items, dup: true };
   };
   const samples = () => all ||= [
     news(true), news(false), ...phrases().map(g => ({ ...g, h: 'Voces' })), ...loops(true).map(g => ({ ...g, h: 'Melodías' })), ...loops().map(g => ({ ...g, h: 'Baterías' })),
@@ -165,7 +169,7 @@ window.Y = window.Y || {};
     } else if (k === 'rhythm') out.push({ n: 'Cajas enteras', items: kits.map(x => ['k:' + x[0], x[1], x[2]]) });
     else if (k === 'loop') out.push(...loops(true), ...loops());
     else if (k === 'vox' && row != null) out.push(...phrases());
-    else if (k === 'vox') { for (const c of ['Cantantes', 'Etéreas', 'Góspel antiguo', 'Voz hablada']) out.push({ n: c, items: SETS.filter(x => x[3] === c).map(x => ['S:' + x[0], x[1], x[2]]) }); out.push({ n: 'Voces tocadas', items: B.inst.filter(x => x[3] === 'Voces').map(x => ['b:' + x[0], x[1], x[2]]) }); }
+    else if (k === 'vox') { out.push({ n: 'Cantan tu letra', items: Object.entries(B.canto).map(([id, x]) => ['v:' + id, x.n, x.d]) }); for (const c of ['Cantantes', 'Etéreas', 'Góspel antiguo', 'Voz hablada']) out.push({ n: c, items: SETS.filter(x => x[3] === c).map(x => ['S:' + x[0], x[1], x[2]]) }); out.push({ n: 'Voces tocadas', items: B.inst.filter(x => x[3] === 'Voces').map(x => ['b:' + x[0], x[1], x[2]]) }); }
     else for (const c of CATS[k]) out.push({ n: c, items: B.inst.filter(x => x[3] === c).map(x => ['b:' + x[0], x[1], x[2]]) });
     return (memo[key] = out);
   }
@@ -173,7 +177,7 @@ window.Y = window.Y || {};
   Y.lib = {
     load, ensure, loop, fit, tune: meta, suits, loops, name, catalog, samples, phrase, steps, setRows, wave, meta: id => find('inst', id.slice(2))[4],
     setOwn(fn, names) { own = fn; ownNames = names; }, forget: id => ready.delete(id),
-    buffer: id => ready.get(id) || (load(id), null), inst: id => ready.get(id) || (load(id), null),
+    voiceBank: id => ready.get(id) || (load(id), null), buffer: id => ready.get(id) || (load(id), null), inst: id => ready.get(id) || (load(id), null),
     sliced: id => (/^(o:(loop|fx)|u):/.test(id) ? ready.get(id) || (load(id), null) : null),
   };
 })();
