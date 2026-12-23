@@ -118,6 +118,20 @@ rec('orquesta', 'Cuerdas de película', 'violines grabados, serie negra', 'Cuerd
 rec('chelos', 'Chelos', 'sección grabada, oscura', 'Cuerdas y pads', { rel: .3 }, () => real(VS + 'Strings/Cello Section/susvib', /v3|v2/, step(45, 69, 4), 4.6, s => { s = ya(s); eq(s, 'hp', 90); return wetp(tape(s, { drive: 1.4, wow: .3, lp: 7000 }), .18, { secs: 2 }); }));
 rec('vertical', 'Piano de disco viejo', 'vertical grabado, a 12 bits', 'Teclas', { rel: .12, min: .12 }, () => real(VS + 'Keys/Upright Nr1', /_f_RR1/, KEYS, 2.6, s => { eq(s, 'hp', 110); eq(s, 'pk', 900, .8, 2); return disco(comp(s, { th: -18, ratio: 4 }), { lp: 7500, wow: .35, drive: 1.8 }); }));
 
+// ---------- Gente: veinte cantantes (VocalSet) y una sección de vientos (ChoraleBricks), nota a nota. Las saca tools/notas.py ----------
+const NOTAS = process.env.NOTAS || '', toma = (d, secs, fx) => () => fs.readdirSync(`${NOTAS}/${d}`).map(f => parseInt(f)).sort((a, b) => a - b).map(m => { const x = read(`${NOTAS}/${d}/${m}.wav`), y = x[0].map((v, i) => (v + x[1][i]) / 2); return [+fino(y, m).toFixed(3), fin(fx(x.map(c => c.slice(0, SR * secs)), m), secs)]; });
+const canta = (o = {}) => s => { eq(s, 'hp', o.hp || 130); eq(s, 'pk', 3200, .7, o.pres ?? 3); eq(s, 'hs', 9000, .7, 3); return wetp(tape(ya(s, .3), { drive: 1.25, wow: .05, lp: 14000 }), o.wet ?? .2, { secs: o.secs || 1.8 }); };
+rec('coroah', 'Coro de siete', 'siete cantantes de verdad, en «a»', 'Cuerdas y pads', { rel: .35 }, toma('coroah', 2.6, canta({ wet: .26, secs: 2.4, pres: 1.5 })));
+rec('corouh', 'Coro en penumbra', 'siete cantantes de verdad, en «u»', 'Cuerdas y pads', { rel: .4 }, toma('corouh', 2.6, canta({ wet: .28, secs: 2.4 })));
+rec('solista', 'Ella, sin letra', 'cantante grabada, en «a»', 'Voces', { rel: .09, min: .12 }, toma('ella', 2.4, canta()));
+rec('aliento', 'Ella, con aire', 'cantante grabada, casi un suspiro', 'Voces', { rel: .12, min: .14 }, toma('susurra', 2.2, canta({ wet: .26, pres: 1 })));
+rec('garganta', 'Ella, a pleno pulmón', 'cantante grabada, en «e», con fuerza', 'Voces', { rel: .07, min: .1 }, toma('grita', 2, s => { s = canta({ wet: .14, hp: 180 })(s); return sampler(sat(s, 1.4), { rate: 30000, bits: 12, lp: 12000 }); }));
+rec('cantante', 'Él, sin letra', 'cantante grabado, en «o»', 'Voces', { rel: .09, min: .12 }, toma('el', 2.4, canta({ hp: 85 })));
+rec('fliscorno', 'Fliscorno', 'grabado, redondo y triste', 'Melodías', { rel: .12, min: .16 }, toma('fliscorno', 2.2, s => wetp(tape(comp(s, { th: -18, ratio: 3 }), { drive: 1.4, wow: .12, lp: 11000 }), .22, { secs: 1.9 })));
+rec('alto', 'Saxo alto', 'grabado, limpio, de sección', 'Melodías', { rel: .1, min: .14 }, toma('alto', 2.2, s => { eq(s, 'pk', 2500, .8, 2); return wetp(tape(comp(s, { th: -18, ratio: 3 }), { drive: 1.5, wow: .1, lp: 12000 }), .18, { secs: 1.6 }); }));
+rec('baritono', 'Saxo barítono', 'grabado, gordo, gruñe', 'Melodías', { rel: .08, min: .12 }, toma('baritono', 2, s => { eq(s, 'pk', 1400, .8, 2.5); return disco(comp(sat(s, 1.6), { th: -18, ratio: 4 }), { lp: 9500, wow: .1 }); }));
+rec('tuba', 'Tuba de barrio', 'grabada, el bajo de una charanga', 'Bajos', { rel: .06, min: .1 }, toma('tuba', 1.8, s => { eq(s, 'pk', 700, .8, 3); return comp(sat(s, 1.7), { th: -18, ratio: 4 }); }));
+
 const vfx = s => { eq(s, 'hp', 200); eq(s, 'pk', 3000, .7, 4); return wetp(sampler(comp(s, { th: -18, ratio: 4 }), { rate: 26040, lp: 9500 }), .2, { secs: 1.5 }); }, VN = [57, 63, 69, 75];
 for (const [id, n, d, s] of [['uuh', 'Uuh', 'aérea', [[0, 'u'], [1.1, 'u']]], ['ah', 'Aah', 'abierta', [[0, 'o'], [.09, 'a'], [1, 'a']]], ['yeah', 'Yeah', 'de i a a', [[0, 'y'], [.13, 'e'], [.34, 'a'], [.8, 'a']]], ['ey', 'Ey', 'corta', [[0, 'a'], [.06, 'e'], [.28, 'i'], [.4, 'i']]], ['oye', 'Ou-ei', 'frase de dos sílabas', [[0, 'o'], [.2, 'u'], [.33, 'e'], [.62, 'i'], [.9, 'i']]]]) ins('v' + id, n, d + ', cantada por la máquina', 'Voces', { rel: .06, min: .12 }, VN, s[s.length - 1][0] + .7, syn(voz(...s), vfx));
 

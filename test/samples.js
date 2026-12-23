@@ -23,7 +23,7 @@
     { const P = D.create('vacio'), t = D.add(P, 'vox', 'S:~rimini-pItalo'); D.sing(P, P.tr[t]); let ok = await LB.ensure(P), hit = 0; for (let bar = 0; bar < 4; bar++) for (let s = 0; s < 16; s++) for (const e of E.stepEvents(P, null, bar, s)) if (e.t === t) { hit++; if (e.r >> 1 !== bar) ok = false; } const x = (await E.render(P, { from: [{ t: 'loop', bars: 4, on: { [t]: true } }], tail: 0.1 })).chs[0]; say(ok && hit > 8 && rms(x) > 0.01, `troceado: ${hit} golpes, cada uno sobre su acorde`); }
     // Canciones que nacen de un sample
     let born = 0, dis = 0, n = 0, few = 0; for (let i = 0; i < 80; i++) {
-      const P = D.create(Object.keys(D.SCENES)[i % 10]), s = P.order.find(t => LB.tune(P.tr[t].snd)); if (P.order.length < 14) few++; if (s) { born++; if (LB.tune(P.tr[s].snd).ch.join() !== P.chords.join()) say(false, 'no sigue los acordes del sample'); }
+      const P = D.create(Object.keys(D.SCENES)[i % 14]), s = P.order.find(t => LB.tune(P.tr[t].snd)); if (P.order.length < 14) few++; if (s) { born++; if (LB.tune(P.tr[s].snd).ch.join() !== P.chords.join()) say(false, 'no sigue los acordes del sample'); }
       for (const m of P.order.filter(t => P.tr[t].k === 'lead')) for (const x of P.tr[m].notes) { const c = D.tones(P, P.chords[x.s >> 4]), k = D.PENTA[x.r % 5]; if (x.s % 4 === 0 || x.l > 2) { n++; if (!c.includes(k) && c.some(y => [1, 11].includes((y - k + 12) % 12))) dis++; } }
       if (s) { Y.producer.again(P); Y.producer.cross(P, 'niebla'); if (P.order.some(t => P.tr[t].k === 'loop' && P.tr[t].snd[0] !== 'l')) say(false, 'cruce con pistas rotas'); }
     }
