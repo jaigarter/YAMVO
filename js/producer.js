@@ -31,8 +31,8 @@ window.Y = window.Y || {};
   // Sitio de cada capa en la mezcla: volumen, panorama, por dónde se corta y cuánto eco lleva
   const MIX = {
     bombo: { vol: 0.8, pan: 0 }, bateria: { vol: 0.76, pan: 0 }, break: { vol: 0.52, pan: 0.1, hp: 240 }, percu: { vol: 0.46, pan: -0.3, hp: 260 }, textura: { vol: 0.42, pan: 0.2, hp: 420 },
-    bajo: { vol: 1, pan: 0 }, sub: { vol: 0.8, pan: 0, tone: 0.2 }, acordes: { vol: 0.7, pan: 0.12, hp: 190, space: 0.3 }, colchon: { vol: 0.42, pan: -0.08, hp: 280, space: 0.5, tone: 0.72 }, arpegio: { vol: 0.55, pan: 0.42, hp: 340, space: 0.45, tone: 0.75 },
-    melodia: { vol: 0.68, pan: -0.14, space: 0.45 }, contra: { vol: 0.46, pan: -0.42, hp: 300, space: 0.6 }, original: { vol: 0.6, pan: 0, hp: 160, space: 0.12 }, voz: { vol: 0.86, pan: 0, space: 0.4 }, coros: { vol: 0.66, pan: 0.36, hp: 320, space: 0.6 },
+    bajo: { vol: 1, pan: 0 }, sub: { vol: 0.8, pan: 0, tone: 0.2 }, acordes: { vol: 0.7, pan: 0.12, hp: 190, space: 0.22 }, colchon: { vol: 0.42, pan: -0.08, hp: 280, space: 0.38, tone: 0.72 }, arpegio: { vol: 0.55, pan: 0.42, hp: 340, space: 0.32, tone: 0.75 },
+    melodia: { vol: 0.64, pan: -0.14, space: 0.32 }, contra: { vol: 0.46, pan: -0.42, hp: 300, space: 0.4 }, original: { vol: 0.6, pan: 0, hp: 160, space: 0.12 }, voz: { vol: 0.86, pan: 0, space: 0.3 }, coros: { vol: 0.66, pan: 0.36, hp: 320, space: 0.42 },
   };
 
   // Quién manda en cada sitio, en dB sobre lo normal. En el drill la canción es el 808; en el techno y el baile, el bombo y lo que le cuelga
@@ -155,7 +155,7 @@ window.Y = window.Y || {};
     }
     for (const t of P.order) { const T = P.tr[t]; if (!made.includes(t)) { place(P, t, !!T.y); if (T.like) continue; if (T.pat ? !Object.keys(T.pat).length : !T.notes.length) write(P, t, A); else if (!T.lock && !T.b && T.k !== 'loop') { const keep = JSON.stringify(T.notes || T.pat), T2 = JSON.parse(JSON.stringify(P)); write(T2, t, A); if (T.k === 'lead') T.b = { notes: hook(P, { first: T.notes, avoid: occ(partOf(P, 'voz')) }) }; else if (T.k === 'bass') T.b = { notes: tail(JSON.parse(keep), T2.tr[t].b.notes) }; else if (/^S:/.test(T.snd) || T.k === 'rhythm') T.b = T2.tr[t].b; } } }
     sort(P); P.song = D.song(P, o.form || 'corta'); if (o.mom) { let i = 0; for (const s of P.song) if (s.m) s.m = o.mom[i++ % o.mom.length]; }
-    const F = empty && o.gusto && A.hop !== 1 && Y.gusto.feel(a); if (F) Y.pieza.beat(P, A, F, F);
+    const F = empty && A.hop !== 1 && ((o.gusto && Y.gusto.feel(a)) || (rnd() < 0.6 && Y.gusto.fab(a))); if (F) Y.pieza.beat(P, A, F, F);
     turns(P); if (/^Mi tema/.test(P.name) || o.name) P.name = o.name || pick(NAMES); return { made: made.length, had };
   }
   /* Que no hablen todos a la vez: en cada sección canta uno y contesta otro, la armonía la llevan dos como mucho y al ritmo le acompaña uno.
@@ -219,7 +219,7 @@ window.Y = window.Y || {};
 
   // Lo que debería pesar cada capa, respecto al bombo (dB, medido con la misma vara que usan las plataformas)
   const heavy = P => (/fundicion|baile/.test(P.style) ? 2.2 : 0); // aquí manda el bombo
-  const WANT = { bombo: 0, bateria: -2, break: -8.5, percu: -9.5, textura: -20, bajo: -2.5, sub: -6, acordes: -5.5, colchon: -9.5, arpegio: -11, melodia: -6, contra: -10.5, voz: -3, coros: -9, original: -8 };
+  const WANT = { bombo: 0, bateria: -2, break: -9.5, percu: -10.5, textura: -20, bajo: -1.5, sub: -6, acordes: -7.5, colchon: -12, arpegio: -13, melodia: -7.5, contra: -12.5, voz: -3.5, coros: -10.5, original: -9.5 };
   async function listen(P, onp) { // graba cada pista a solas en el momento más lleno y la mide
     const s = top(P), L = layers(P, s).filter(t => P.tr[t].snd[0] !== 'u' || Y.lib.buffer(P.tr[t].snd)), out = {}; let i = 0, sum = null, sr;
     const one = async t => {

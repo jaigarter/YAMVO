@@ -261,7 +261,7 @@ window.Y = window.Y || {};
 
   const asym = (() => { const n = 2049, c = new Float32Array(n), z = Math.tanh(0.35); for (let i = 0; i < n; i++) c[i] = Math.tanh((i / (n - 1) * 2 - 1) * 2.6 + 0.35) - z; return c; })();
   // Cuánto se abre cada cosa. El bombo, el bajo y la caja se quedan en el centro, que es donde pegan
-  const wideOf = (q, k, tuned) => (q.ancho != null ? q.ancho : k === 'chords' ? (q.src === 'pad' ? 0.95 : 0.7) : k === 'lead' ? 0.45 : k === 'vox' ? (q.role === 'coros' ? 0.7 : 0.22) : k === 'loop' ? (tuned ? (tuned.r === 'bajo' ? 0 : 0.6) : 0.35) : 0);
+  const wideOf = (q, k, tuned) => (q.ancho != null ? q.ancho : k === 'chords' ? (q.src === 'pad' ? 0.5 : 0.35) : k === 'lead' ? 0.22 : k === 'vox' ? (q.role === 'coros' ? 0.45 : 0.14) : k === 'loop' ? (tuned ? (tuned.r === 'bajo' ? 0 : 0.32) : 0.2) : 0);
 
   function graph(ctx, P, { master = true, solo = null } = {}) {
     const G = { ctx, solo, in: {}, P }, gn = (v, to) => { const g = ctx.createGain(); g.gain.value = v; if (to) g.connect(to); return g; };
@@ -275,8 +275,8 @@ window.Y = window.Y || {};
       // Tono final, ajustado contra 44 másteres profesionales (test/mide.py)
       const air = G.air = bq('highshelf', 8500, 0.7, glue), pres = bq('peaking', 3400, 0.6, air), body = G.body = bq('peaking', 820, 0.45, pres), mud = G.mud = bq('peaking', 190, 0.7, body); pres.gain.value = 3;
       // El tono del máster, ya en directo: lo mide Y.export.tune sobre la canción (P.eq); mientras no la haya medido, el de su sitio
-      let e = mud; if (Y.artista) { const F = Y.export.CORTES; G.eq = F.map((f, i) => (i < 1 || i > 11 ? null : (e = bq('peaking', f, 1.4, e)))); }
-      mix = bq('highpass', 27, 0.7, e);
+      let e = mud; if (Y.artista) { const F = Y.export.CORTES; G.eq = F.map((f, i) => (i > 11 ? null : (e = bq('peaking', f, 1.4, e)))); }
+      mix = bq('highpass', 30, 0.7, e);
       G.limiter = lim;
     }
     // Momentos: toda la mezcla pasa por una cinta (retardo variable), una puerta y un filtro

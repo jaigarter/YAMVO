@@ -21,7 +21,7 @@ window.Y = window.Y || {};
     const B = REF.map(([f], i) => { let e = 1e-12; const z = REF[i + 1]?.[0] || 19000; for (let k = Math.ceil(f * N / sr); k < z * N / sr; k++) e += S[k]; return e; }), tot = B.reduce((a, b) => a + b, 0); let pk = 0, e = 0; for (const c of chs) for (const v of c) { pk = Math.max(pk, Math.abs(v)); e += v * v; }
     return { bands: B.map(b => 10 * Math.log10(b / tot)), crest: 20 * Math.log10(pk / Math.sqrt(e / n / 2)) };
   }
-  const balance = (T, hop) => { let d = 0; const REF = Y.gusto.target(); T.bands.slice(1, 12).forEach((b, i) => { const x = Math.abs(b - REF[i + 1][1]); d += Math.max(0, x - (hop && i > 8 ? 5 : 1.5)); }); return Math.max(0, 1 - d / 11 / 6); };
+  const balance = (T, P) => { let d = 0; const hop = P.hop, REF = Y.export.ref(P); T.bands.slice(1, 12).forEach((b, i) => { const x = Math.abs(b - REF[i + 1][1]); d += Math.max(0, x - (hop && i > 8 ? 5 : 1.5)); }); return Math.max(0, 1 - d / 11 / 6); };
 
   // ---------- Componer ----------
   const used = A => A.hist || (A.hist = []);
@@ -36,7 +36,7 @@ window.Y = window.Y || {};
     C.sort((a, b) => b.h - a.h); const F = C.slice(0, 4); for (let i = 0; i < F.length; i++) {
       const c = F[i]; say(`Toco la ${['primera', 'segunda', 'tercera', 'cuarta'][i]} de las cuatro finalistas`, 0.12 + 0.44 * i / 4); if (!await Y.lib.ensure(c.P)) { c.s = -1; continue; } stop();
       c.M = await Y.producer.listen(c.P); stop(); Y.producer.mix(c.P, c.M); const S = c.P.song, d = S.filter(s => s.t === 'drop').reduce((a, b) => (Object.values(b.on).filter(Boolean).length > Object.values(a.on).filter(Boolean).length ? b : a)), r = await Y.engine.render(c.P, { from: [{ ...d, bars: 4, m: 0 }], tail: 0.05 }), T = tone(r.chs, r.sr); stop();
-      const l = dsp.lufs(r.chs, r.sr), bk = S.find(s => s.t === 'break'), rb = await Y.engine.render(c.P, { from: [{ ...bk, bars: 2, m: 0, t: 'loop' }], tail: 0.05 }), jump = l - dsp.lufs(rb.chs, rb.sr); c.nota = { gancho: Math.min(1, c.h), sonido: balance(T, c.P.hop), pegada: Math.max(0, 1 - Math.abs(T.crest - 11) / 9), subidon: Math.max(0, Math.min(1, jump / 5)) }; c.s = c.nota.gancho * 0.45 + c.nota.sonido * 0.3 + c.nota.pegada * 0.1 + c.nota.subidon * 0.15;
+      const l = dsp.lufs(r.chs, r.sr), bk = S.find(s => s.t === 'break'), rb = await Y.engine.render(c.P, { from: [{ ...bk, bars: 2, m: 0, t: 'loop' }], tail: 0.05 }), jump = l - dsp.lufs(rb.chs, rb.sr); c.nota = { gancho: Math.min(1, c.h), sonido: balance(T, c.P), pegada: Math.max(0, 1 - Math.abs(T.crest - 11) / 9), subidon: Math.max(0, Math.min(1, jump / 5)) }; c.s = c.nota.gancho * 0.45 + c.nota.sonido * 0.3 + c.nota.pegada * 0.1 + c.nota.subidon * 0.15;
     }
     const W = F.filter(c => c.s >= 0).sort((a, b) => b.s - a.s)[0]; if (!W) throw new Error('lib'); const P = W.P; say('Me quedo con esta. La mezclo entera', 0.6); const M = await Y.producer.listen(P, p => say('Me quedo con esta. La mezclo entera', 0.6 + 0.35 * p)); stop(); Y.producer.mix(P, M); await Y.export.tune(P);
     const names = new Set(used(A).map(x => x.n)), free = Y.producer.NAMES.filter(n => !names.has(n)); P.name = pick(free.length ? free : Y.producer.NAMES); P.by = A.name; P.face = A.face; P.nota = Object.fromEntries(Object.entries(W.nota).map(([k, v]) => [k, Math.round(v * 100)])); P.nota.total = Math.round(W.s * 100); P.nota.ideas = ideas;

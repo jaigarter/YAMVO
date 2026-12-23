@@ -40,6 +40,7 @@ window.Y = window.Y || {};
     const NW = 8192, M = new Float32Array(NW / 2), hz = b => b / 60 * NW / F, mg = b => { const i = hz(b), j = Math.floor(i), u = i - j; return j + 1 < NW / 2 ? M[j] * (1 - u) + M[j + 1] * u : 0; }; let mean = 0; for (const v of o) mean += v / n;
     for (let a = 0; a === 0 || a + 1024 <= n; a += 400) { const re = new Float32Array(NW), im = new Float32Array(NW); for (let i = 0; i < 1024; i++) re[i] = ((o[a + i] ?? mean) - mean) * (0.5 - 0.5 * Math.cos(2 * Math.PI * i / 1024)); dsp.fft(re, im); for (let i = 0; i < NW / 2; i++) M[i] += Math.hypot(re[i], im[i]); }
     let best = [-1, 120]; for (let b = 66; b < 172; b += 0.25) { const s = (mg(b) + 0.9 * mg(b * 2) + 0.7 * mg(b * 4) + 0.7 * mg(b / 2) + 0.5 * mg(b / 4) - 0.35 * mg(b * 1.5) - 0.35 * mg(b * 4 / 3) - 0.4 * mg(b * 2 / 3)) * Math.exp(-0.5 * (Math.log2(b / 112) / 0.6) ** 2); if (s > best[0]) best = [s, b]; }
+    if (best[1] > 152) best[1] /= 2; // un hip hop a 81 no va a 162
     const T = 60 * F / best[1], score = new Float32Array(n), from = new Int32Array(n).fill(-1);
     for (let i = 0; i < n; i++) { let m = 0, k = -1; for (let j = Math.max(0, Math.round(i - T * 1.6)); j <= i - T * 0.6; j++) { const v = score[j] - 60 * Math.log((i - j) / T) ** 2 * 0.35; if (v > m) { m = v; k = j; } } score[i] = o[i] + m; from[i] = k; }
     let e = n - 1; for (let i = Math.max(0, n - Math.round(T * 1.5)); i < n; i++) if (score[i] > score[e]) e = i; const B = []; for (let i = e; i >= 0; i = from[i]) B.push(i); B.reverse();

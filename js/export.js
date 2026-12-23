@@ -69,18 +69,19 @@ window.Y = window.Y || {};
   // ---------- Tono y fuerza de cada sitio ----------
   const CORTES = [33.5, 56, 88, 141, 232, 387, 671, 1200, 2117, 3742, 6519, 10909, 16310]; // el centro de cada banda de Y.artista.REF
   //            25   45   70   110  180  300  500  900  1k6  2k8   5k  8k5  14k
+  /* Lo que se aprende de los discos que le gustan a Yamvo, en medias por familia: manda el grave, y de 300 Hz a 5 kHz hay mucho menos de lo que parece.
+     Ese hueco es lo que hace que cada cosa se oiga clara. Y el golpe vive entre 60 y 120 Hz: por debajo de 45 no hay casi nada, que solo quita fuerza */
+  const CLUB = [-4, 0, 3, 2, 0, -2.5, -3.5, -3.5, -3.5, -3.5, -2.5, -2, -1], DURO = [-5, 0.5, 3, 2, 0.5, -2, -3, -4, -4, -4, -2, -2.5, -2], CALLE = [-4, -0.5, 3, 2.5, 0.5, -2, -2.5, -3, -3.5, -3, -2.5, -2, 0];
   const TILT = {
-    bloque:    [1,   2,   2,   1.5, 0.5, 0,   -0.5, 0,  0.5, 1,   1.5, 1,   0],
-    baile:     [1,   2,   2,   1.5, 0.5, 0,   -1,  -0.5, 0,  0.5,  0.5, 0,  0],
-    fundicion: [1,   2,   1,   0.5, 0,   -0.5, -1, -0.5, 0,  0.5,  0.5, 0.5, 0],
-    escalera:  [0,   1,   1,   1,   0.5],  mascara: [0, 1, 1, 1, 0.5],
+    bloque: [-1, 1.5, 3, 2, 0.5, -1.5, -2.5, -2.5, -2.5, -2, -0.5, 0, 0], baile: [-1, 1, 3, 2, 0.5, -1.5, -2.5, -2.5, -2.5, -2, -1, -0.5, 0], fundicion: DURO,
+    escalera: CALLE, mascara: CALLE, tienda: CALLE, parque: CALLE, buhardilla: CALLE, carta: CALLE.map(v => v / 2),
   };
-  const LOUD = { bloque: -8.2, baile: -8.2, fundicion: -8, carta: -10, buhardilla: -9.8 }; // lo triste y el jazz respiran; lo duro aprieta
-  const ref = P => { const T = Y.gusto?.target() || Y.artista.REF, k = TILT[P?.style] || []; return T.map(([f, v], i) => [f, v + (k[i] || 0)]); };
+  const LOUD = { bloque: -8.2, baile: -8.2, fundicion: -8, carta: -11, buhardilla: -11.2, escalera: -11, mascara: -11, tienda: -11, parque: -10.5 }; // lo de la calle, lo triste y el jazz respiran; lo duro aprieta
+  const ref = P => { const k = TILT[P?.style] || CLUB, T = Y.artista.REF.map(([f, v], i) => [f, v + (k[i] || 0)]); return Y.gusto?.target(T) || T; };
   function match(chs, sr, P) {
     const A = Y.artista, REF = ref(P), C = (a, b) => Math.sqrt(a * b); let G = A.REF.map(() => 0);
     const { bands } = A.tone(chs, sr), d = REF.map(([, r], i) => r - (P?.hop === 1 && i > 9 ? 2.5 : 0) - bands[i]), w = i => { const x = [d[i - 1] ?? d[i], d[i], d[i + 1] ?? d[i]]; return x[0] * 0.2 + x[1] * 0.6 + x[2] * 0.2; };
-    G = G.map((_, i) => { const x = i < 1 || i > 11 ? 0 : w(i); return Math.sign(x) * Math.min(3, Math.max(0, Math.abs(x) - 0.7) * 0.75); });
+    G = G.map((_, i) => { const x = i > 11 ? 0 : i < 1 ? Math.min(0, d[0]) : w(i); return Math.sign(x) * Math.min(3, Math.max(0, Math.abs(x) - 0.7) * 0.75); });
     G.forEach((g, i) => { if (Math.abs(g) < 0.25) return; const f = C(A.REF[i][0], A.REF[i + 1]?.[0] || 19000); for (const c of chs) Y.dsp.biquad(c, sr, 'pk', f, 1.4, g); }); return G;
   }
   const eqOf = P => P.eq || Y.data.SCENES[P.style]?.eq || [];
