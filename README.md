@@ -2,6 +2,10 @@
 
 Estudio de música en el navegador para hacer house y UK garage sin pelearse con botones.
 
+- **Tu artista**: invéntate un personaje (nombre, cara y sitios que toca). Escribe doce ideas, toca las cuatro mejores, mide el gancho y el sonido, y se queda con una. **Lanzamiento completo** te da un ZIP con el máster WAV de 24 bits, MP3, portada de 3000×3000, trozo de 22 segundos, vídeo vertical y una ficha con créditos, declaración de IA y los pasos para subirlo. No sube nada solo: Spotify solo admite música a través de una distribuidora.
+- **Remix de una canción**: sube un MP3 y lo separa en voz, batería, bajo y resto sin que salga de tu dispositivo. Guarda la instrumental, la voz o las cuatro partes, sácala acelerada o lenta con eco, o deja que le monte otro tema debajo siguiendo su tempo, su tono y sus acordes. Un remix de otra persona necesita su permiso para publicarse, así que esos temas no tienen lanzamiento.
+- **Hip hop de los 80 y 90**: cuatro escenas, con ritmos tocados por baterías de verdad, contrabajo, discos troceados y scratch.
+
 0. **Dilo con palabras**: «garage de sótano con góspel y un saxo». El productor monta una canción de 14 capas, escucha cada una por separado y la mezcla.
 1. Toca el vinilo para entrar. Abre un **Proyecto vacío** y ve añadiendo pistas, o entra en una escena que ya suena (Jersey 1992, Sótano de Chicago, Rímini a las seis…).
 2. **Añadir pista**: bombo, batería, bucle, bajo, acordes, melodía, voz o tu propio audio (también arrastrándolo). Hasta 24, repitiendo las que quieras.
@@ -34,8 +38,12 @@ y abre http://localhost:8000. No hay nada que compilar.
 | `js/lib.js` | Catálogo de sonidos y carga bajo demanda |
 | `js/engine.js` | Secuenciador, sintetizadores, mezcla, directo y render |
 | `bank/frases.js` | Samples con tono y baterías nuevas. `tools/frases.js` toca y graba las familias; `tools/cosecha.py` elige y recorta grabaciones ajenas (`tools/armonia.py` les saca tono y acordes) |
-| `bank/frases-*.mp3` | Los samples de `bank/frases.js`, juntos de cinco en cinco (`tools/juntar.js`): la página admite 512 archivos |
+| `bank/frases-*.mp3` | Los samples de `bank/frases.js`, juntos de doce en doce (`tools/juntar.js`): la página admite 512 archivos |
 | `js/producer.js` | El productor: papeles de cada capa, escritura de partes, consejos, medida y mezcla, y el plan que devuelve Claude (con alternativa local si no está) |
+| `js/artista.js` | El artista: compone, se juzga y prepara el lanzamiento |
+| `js/pieza.js` | Canciones de verdad: análisis (tempo, tono, acordes, estribillo), estirado y remix |
+| `js/separa.js`, `js/separa-wasm.js` | La red que separa, en un hilo aparte. `tools/separa/` la compila |
+| `js/grooves.js` | Ritmos humanos sacados de Groove MIDI |
 | `js/hum.js` | De la voz a notas y de la boca a batería, todo en el aparato |
 | `js/clip.js` | Vídeo vertical del mejor momento |
 | `js/export.js` | WAV, MP3, ZIP, MIDI |
@@ -57,6 +65,14 @@ Pruebas (necesitan Playwright): `test/ui.js` recorre la app, `test/banco.js` exa
 | [jRhodes3](https://github.com/sfzinstruments/jlearman.jrhodes3d), Jeff Learman | Rhodes Mark I de 1977 | CC BY 4.0 |
 | [E-Pianos](https://github.com/sfzinstruments/gregsullivan.e-pianos), Greg Sullivan | Wurlitzer EP200, Yamaha CP-80, Hohner Pianet T | CC BY 3.0 |
 | WaivOps, Patchbanks: [SYN-SE1](https://zenodo.org/records/13993751), [EDM-TR9](https://zenodo.org/records/10278066), [EDM-HSE](https://zenodo.org/records/13769544), [WRLD-LP](https://zenodo.org/records/8388266) | Bajos SE-1, bucles de 909, de house y percusión del mundo | CC BY 4.0 |
+| WaivOps, Patchbanks: [Lo-Fi Drums](https://zenodo.org/records/15493892), [HH-LFBB](https://zenodo.org/records/7523435), [POP-ROK](https://zenodo.org/records/14038284) | Baterías de hip hop, boom bap y banda | CC BY 4.0 |
+| [VocalSet](https://zenodo.org/records/1442513), Wilkins, Seetharaman, Wahl y Pardo | Cantantes sin letra y coros, nota a nota | CC BY 4.0 |
+| [ChoraleBricks](https://zenodo.org/records/20849469), Balke, Berndt y Müller | Fliscorno, saxo alto y barítono, tuba | CC BY 4.0 |
+| [VSCO 2 CE](https://github.com/sgossner/VSCO-2-CE), Versilian Studios | Contrabajo, trompeta, trombón, flauta travesera, clarinete, chelos, violines, piano vertical | CC0 |
+| [BRID](https://zenodo.org/records/14051323), Maia y otros | Percusión brasileña | CC BY 4.0 |
+| [Groove MIDI](https://magenta.withgoogle.com/datasets/groove), Google Magenta | Los 14 ritmos humanos del hip hop (`js/grooves.js`) | CC BY 4.0 |
+| [Placa y muelles](https://zenodo.org/records/3746119) | Solo se midió cuánto tarda en apagarse una placa de verdad, para copiarlo en la reverb | CC BY 4.0 |
+| [SCNet](https://github.com/starrytong/SCNet), con pesos de [ZFTurbo](https://github.com/ZFTurbo/Music-Source-Separation-Training) | La red que separa las canciones (`bank/separa.bin`) | MIT |
 | [GuitarSet](https://zenodo.org/records/3371780), NYU y Queen Mary | Guitarras funk, bossa, jazz y rasgueadas, tocadas por seis guitarristas | CC BY 4.0 |
 | WaivOps, Patchbanks: [Lo-Fi Chords](https://zenodo.org/records/17819350), [EDM-TR8](https://zenodo.org/records/13257814), [WRLD-SMB](https://zenodo.org/records/13921290), [RTRO-DRM](https://zenodo.org/records/8327650), [JAZ-DRM](https://zenodo.org/records/15658848) | Progresiones de soul en piano, eléctrico, Pianet y FM; 808, samba, baterías de vinilo y de jazz | CC BY 4.0 |
 | [Freesound Loop Dataset](https://zenodo.org/records/3967852) | Bucles sueltos, autores abajo | CC0 y CC BY 3.0 |

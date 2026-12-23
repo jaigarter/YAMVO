@@ -15,7 +15,7 @@ window.Y = window.Y || {};
     const fake = sec && sec.pm === 'falso' && bar === 0;                        // drop de mentira: un golpe, y la voz sola
     const rise = auto && sec && sec.t === 'subida', build = rise ? bar - (sec.bars - 4) : -1; // últimos 4 compases
     if (sec?.ch) P = { ...P, chords: sec.ch }; // en un remix cada sección lleva los acordes del trozo de canción que se oye
-    const deg = P.chords[bar % 4]; let first = true;
+    const deg = P.chords[bar % 4], hush = sec && Number.isFinite(sec.bars) && (sec.m ? sec.m === 'corte' || sec.m === 'falso' : auto && sec.next === 'drop') ? sec.bars * 16 - 4 - bar * 16 - step : 1e9, upTo = (l, k) => (k === 'vox' ? l : Math.max(1, Math.min(l, hush))); let first = true; // lo que venía sonando también calla
     for (const t of P.order) {
       const T = P.tr[t], k = T.k; if (!on(t) || (gap && k !== 'vox') || (fake && step && k !== 'vox')) continue;
       const W = P.tr[T.like]?.notes ? P.tr[T.like] : T, V = W.b && bar % B_EVERY(k) >= B_EVERY(k) - 2 ? W.b : W; // la vuelta: otro patrón para que no se repita
@@ -34,11 +34,11 @@ window.Y = window.Y || {};
         first = false;
       } else for (const n of V.notes) {
         if (n.s !== i) continue;
-        if (k === 'loop') { ev.push({ t, k, r: 0, s: n.s, l: fake ? 1 : n.l, v: 1, bar }); continue; }
+        if (k === 'loop') { ev.push({ t, k, r: 0, s: n.s, l: fake ? 1 : upTo(n.l, k), v: 1, bar }); continue; }
         let midi = k === 'chords' ? D.voicings(P)[bar % 4] : [k === 'bass' ? D.bassMidi(P, deg, n.r) : D.leadMidi(P, n.r)];
         if (T.arp && k === 'chords') midi = [arp(T.arp, midi, V.notes.filter(x => x.s < n.s).length)];
         if (T.oct) midi = midi.map(x => x + 12 * T.oct);
-        ev.push({ t, k, midi, root: 52 + (((P.key + deg - 52) % 12) + 12) % 12, r: n.r, l: fake ? Math.min(2, n.l) : n.l, v: (step % 4 ? 0.8 : 0.92) + 0.12 * hash(i, n.r, bar) });
+        ev.push({ t, k, midi, root: 52 + (((P.key + deg - 52) % 12) + 12) % 12, r: n.r, l: fake ? Math.min(2, n.l) : upTo(n.l, k), v: (step % 4 ? 0.8 : 0.92) + 0.12 * hash(i, n.r, bar) });
       }
     }
     if (last && step === 0 && m === 'reves') ev.push({ t: 'fx', k: 'fx', d: 'reves', v: 1 });

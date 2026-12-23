@@ -233,7 +233,7 @@ window.Y = window.Y || {};
     return { bright, space, a, b, snd, sin, bpm, key: key < 0 ? null : key, form: /club|pinchar|larga/.test(s) ? 'club' : 'corta' };
   }
   // Lo que se le cuenta a Claude, y cómo se comprueba lo que contesta
-  const menu = r => (KIND[r] === 'loop' ? Y.lib.loops().map(g => ({ ...g, items: g.items.slice(0, 5) })) : Y.lib.catalog(KIND[r])).flatMap(g => g.items.filter(x => (KIND[r] !== 'chords' || (g.n === 'Cuerdas y pads') === (r === 'colchon')) && (r === 'arpegio' ? g.n === 'Melodías' : KIND[r] !== 'chords' || g.n !== 'Melodías') && (KIND[r] !== 'lead' || g.n === 'Melodías')).map(x => `${x[0]} (${x[1]}${x[2] ? ': ' + x[2] : ''})`)).join('; ');
+  const menu = r => (KIND[r] === 'loop' ? Y.lib.loops().map(g => ({ ...g, items: g.items.slice(0, 4) })) : Y.lib.catalog(KIND[r])).flatMap(g => g.items.filter(x => (KIND[r] !== 'chords' || (g.n === 'Cuerdas y pads') === (r === 'colchon')) && (r === 'arpegio' ? g.n === 'Melodías' : KIND[r] !== 'chords' || g.n !== 'Melodías') && (KIND[r] !== 'lead' || g.n === 'Melodías')).map(x => `${x[0]} (${x[1]}${x[2] ? ': ' + x[2] : ''})`)).join('; ');
   function prompt(P, text) {
     const now = P.order.length ? `La canción ahora: ${P.bpm} BPM, ${D.NOTES[P.key]} menor, acordes [${P.chords}], capas: ${P.order.map(t => `${D.roleOf(P, t)}=${P.tr[t].snd}`).join(', ')}.` : 'La canción está vacía.';
     return `Eres el productor de un estudio de house, garage, deep, acid, Detroit y 2-step con sabor de los 90, y de hip hop de los 80 y los 90 (boom bap, jazz rap, soul troceado, caja de ritmos). Alguien te pide algo y tú eliges los sonidos. Tienes gusto: nada de lo obvio, pero que funcione en la pista.
@@ -250,7 +250,7 @@ Sitios: ${Object.entries(D.SCENES).map(([k, s]) => `${k} (${s.n}: ${s.d}, ${s.bp
 Papeles: ${ROLES.join(', ')}.
 En "acordes" también vale un sample grabado, y es lo que más carácter da: ${CAT.map(x => '"?' + x + '"').join(', ')}. La canción se adapta a sus acordes, así que entonces no pongas "acordes" en grados.
 Sonidos por papel (usa los id tal cual):
-${[['bombo'], ['bateria'], ['break', 'percu', 'textura'], ['bajo'], ['acordes'], ['colchon'], ['arpegio'], ['melodia', 'contra'], ['voz', 'coros']].map(L => `${L.join(', ')}: ${menu(L[0])}`).join('\n')}`;
+${[['bombo'], ['bateria'], ['break', 'percu', 'textura'], ['bajo'], ['acordes'], ['colchon'], ['melodia', 'contra', 'arpegio'], ['voz', 'coros']].map(L => `${L.join(', ')}: ${menu(L[0])}`).join('\n')}`;
   }
   function check(j) {
     const num = (v, a, b) => (Number.isFinite(+v) && v !== null && v !== '' ? Math.max(a, Math.min(b, +v)) : null), snd = {}, str = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
