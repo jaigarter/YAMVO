@@ -565,8 +565,20 @@ window.Y = window.Y || {};
   }
 
   // ---------- Render sin conexión ----------
-  async function render(P, { song = true, bars = 8, from = null, solo = null, master = true, tail = 2.5, onprogress } = {}) {
-    await Y.lib.ensure(P);
+  // Una canción de veinte y pico pistas pesa: se corta por secciones y cada trozo lo hace un núcleo. Cada uno arranca cuatro compases antes de su sitio,
+  // para llegar con las colas y los compresores como estarían, y se funden justo antes del uno
+  function cortes(song, k) { const tot = song.reduce((a, s) => a + s.bars, 0), C = []; let b = 0; const at = song.map(s => { const x = b; b += s.bars; return x; });
+    for (let j = 1; j < k; j++) { let best = -1, bs = 1e9; for (let i = 1; i < song.length; i++) { if (C.includes(i)) continue; const d = Math.abs(at[i] - tot * j / k) + (/break|subida/.test(song[i - 1].t) ? 6 : 0) + (song[i - 1].m ? 6 : 0); if (d < bs) { bs = d; best = i; } } if (best > 0) C.push(best); }
+    return [0, ...C.sort((a, b) => a - b)]; }
+  async function render(P, o = {}) {
+    await Y.lib.ensure(P); const k = o.from || o.song === false || o.uno ? 1 : Math.min(4, Math.max(1, (globalThis.navigator?.hardwareConcurrency || 2) - 1)), L = k > 1 ? withNext(P.song) : [], tot = L.reduce((a, s) => a + s.bars, 0); if (k < 2 || tot < 32 || L.length < 4) return trozo(P, o);
+    const C = cortes(L, k), bar = 16 * stepDur(P), pr = C.map(() => 0), at = i => L.slice(0, i).reduce((a, s) => a + s.bars, 0) * bar;
+    const R = await Promise.all(C.map((c, j) => { const pv = j ? L[c - 1] : null, pre = pv ? Math.min(4, pv.bars) : 0; return trozo(P, { ...o, tail: j === C.length - 1 ? o.tail ?? 2.5 : 0.02, from: [...(pv ? [{ ...pv, skip: pv.bars - pre }] : []), ...L.slice(c, C[j + 1])], onprogress: o.onprogress && (x => { pr[j] = x; o.onprogress(pr.reduce((a, b) => a + b, 0) / pr.length); }) }).then(r => ({ ...r, pre, t: at(c) })); }));
+    const sr = R[0].sr, X = 352, last = R.at(-1), n = Math.round((last.t - last.pre * bar) * sr) + last.chs[0].length, chs = [0, 1].map(c => { const y = new Float32Array(n); R.forEach((r, j) => { const x = r.chs[c], S = Math.round(r.t * sr), off = S - Math.round(r.pre * bar * sr), end = j + 1 < R.length ? Math.round(R[j + 1].t * sr) : n;
+      for (let i = j ? S - X : 0; i < end; i++) { const v = x[i - off] || 0, f = j && i < S ? (i - S + X) / X : 1; y[i] = f < 1 ? y[i] * (1 - f) + v * f : v; } r.chs[c] = null; }); return y; });
+    return { sr, chs };
+  }
+  async function trozo(P, { song = true, bars = 8, from = null, solo = null, master = true, tail = 2.5, onprogress } = {}) {
     const sr = 44100, sd = stepDur(P), list = [];
     const secs = from ? from : song ? withNext(P.song) : [null];
     let n = 0;

@@ -51,7 +51,7 @@ window.Y = window.Y || {};
       R: ['Ride', 'R', 0.88, '6..6..6.6..6..6.'], F: ['Redoble', 's', 0.3, '................|...........4.567', '................|.........4..6.75'], X: ['Plato', 'C', 0.2, '7'],
     },
     boom: { // caja y bombo de disco viejo, un pelo por detrás
-      K: ['Bombo', 'K', 0.1, '9......68.......|9......68......6', '9.....7.8.....6.|9.....7.8.....6.' + '/' + '9.....7.8.....6.|9.....7.8..5..6.', '9......67.7.....|9......6..8.....' + '/' + '9......67.7.....|9.6....6..8...5.', '9..6....7.6.....|9..6......87....' + '/' + '9..6....7.6.....|9..6...6..87..6.', '9.5.....8..7....|9.5....6..8.....', '9.......6.8.....|9....7....8.....'],
+      K: ['Bombo', 'K', 0.1, '9......68.......|9......68......6', '9......7.8.....6|7.....6.8..7....', '9.....7.8.....6.|9.....7.8.....6.' + '/' + '9.....7.8.....6.|9.....7.8..5..6.', '9......67.7.....|9......6..8.....' + '/' + '9......67.7.....|9.6....6..8...5.', '9..6....7.6.....|9..6......87....' + '/' + '9..6....7.6.....|9..6...6..87..6.', '9.5.....8..7....|9.5....6..8.....', '9.......6.8.....|9....7....8.....'],
       s: ['Caja', 's', 0.2, '....9.......9...', '....9..2.2..9...|....9..2.2..9..3', '....9....2..9..2|....9..2.2..9...'], c: ['Palmas', 'c', 0.7, '....6.......6...'],
       h: ['Charles', 'h', 0.25, '7.6.7.6.7.6.7.6.', '7.5.7.5.7.5.7.5.|7.5.7.5.7.537.5.', '6.4.6.436.4.6.4.|6.4.6.436.4.6.44', '7354735473547354', '8.5.6.5.8.5.6.54'], o: ['Charles abierto', 'o', 0.45, '..............6.|................', '......6.........|..............6.', '..........6.....|..............6.'],
       k: ['Shaker', 'k', 0.6, '4.5.4.5.4.5.4.5.', '2435243524352435'], r: ['Aro', 'r', 0.65, '..........4....4|.......4........', '...4.......4....'], p: ['Conga', 'p', 0.6, '......5.5.......|......5.5....5..', '..........5..5..'], q: ['Bongó', 'q', 0.75, '..4..4.....4....|..4..4.....4.4..', '.....4..4.....4.'],
@@ -302,14 +302,17 @@ window.Y = window.Y || {};
     // el riff se asoma antes de su momento: suelto, a media luz, para que al llegar ya lo conozcas
     const Mi = idOf(P, 'M'); if (Mi) { let at = 0; const sg = b => (b * 240) / P.bpm, st = out.map(s => { const a = at; at += s.bars; return a; }), i = out.findIndex(s => s.on[Mi]); if (i > 1 && sg(st[i]) > 45) { const L = out.map((s, j) => j).filter(j => j > 0 && j < i && /groove|break/.test(out[j].t) && sg(st[j]) < 62 && out[j].bars >= 4), j = L.at(-1); if (j != null) { const s = out[j], N = idOf(P, 'N'); s.on[Mi] = true; if (N && s.on[N]) s.on[N] = false; if (P.tr[Mi].alt?.p) (s.pt ||= {})[Mi] = 'p'; (s.au ||= {})[Mi] = [0.32, 0.62]; (s.vo ||= {})[Mi] = [0.45, 0.85]; } } }
     // dos secciones seguidas con lo mismo: a la segunda le entra algo, o a la primera le falta
-    const capas = s => P.order.filter(t => s.on[t]).join(); out.forEach((s, i) => { if (!i || capas(s) !== capas(out[i - 1])) return; const E = ['r', 'p', 'k', 'h2', 'S', 'q', 'A2', 'Z', 'G', 'L', 'c2', 'p2'].map(k => idOf(P, k)).filter(Boolean), x = E.find(t => !s.on[t] && !(s.t === 'break' && /^(h2|c2|r)$/.test(key(t)))); if (x) { s.on[x] = true; (s.vo ||= {})[x] = [0.3, 1]; } else for (const t of E.slice(0, 2)) out[i - 1].on[t] = false; });
+    distintas(P, out);
     { const U = out.at(-1), b = out.reduce((s, x) => s + x.bars, 0); if (form === 'viral' && U.bars === 4 && b * 240 / P.bpm < 112) U.bars = 8; } // lo justo para que una distribuidora no la mire raro
     P.song = out; return out;
+  }
+  function distintas(P, out = P.song) {
+    const capas = s => P.order.filter(t => s.on[t]).join(); out.forEach((s, i) => { if (!i || capas(s) !== capas(out[i - 1])) return; const E = ['r', 'p', 'k', 'h2', 'S', 'q', 'A2', 'Z', 'G', 'L', 'c2', 'p2'].map(k => idOf(P, k)).filter(Boolean), x = E.find(t => !s.on[t] && !(s.t === 'break' && /^(h2|c2|r)$/.test(P.tr[t].of))); if (x) { s.on[x] = true; (s.vo ||= {})[x] = [0.3, 1]; } else for (const t of E.slice(0, 2)) out[i - 1].on[t] = false; });
   }
   // Otra canción en el mismo sitio. Lo fijado y lo tuyo se queda donde estaba
   function otra(P) {
     const keep = P.order.filter(t => P.tr[t].lock || !P.tr[t].y).map(t => P.tr[t]), sale = keep.map(T => T.of).filter(Boolean), old = { key: P.key, bpm: P.bpm, chords: keep.some(T => /bass|chords|lead/.test(T.k)) ? P.chords : null }, was = P.song; make(P, P.style, { ...old, sin: sale });
     for (const T of keep) { const id = D.add(P, T.k, T.snd); P.tr[id] = T; P.song.forEach((s, i) => (s.on[id] = was[Math.min(i, was.length - 1)] ? /drop|groove/.test(s.t) : false)); } P.order.sort((a, b) => (ORDEN.indexOf(P.tr[a].of) + 99) % 99 - (ORDEN.indexOf(P.tr[b].of) + 99) % 99); return P.order.length;
   }
-  Y.oficio = { make, arregla, otra, idOf, at, PAL, FAM, RITMO, VUELTA, RIFF, SITIO, EN, ORDEN, riffOf, bassOf, chordsOf, NOMBRE };
+  Y.oficio = { distintas, make, arregla, otra, idOf, at, PAL, FAM, RITMO, VUELTA, RIFF, SITIO, EN, ORDEN, riffOf, bassOf, chordsOf, NOMBRE };
 })();

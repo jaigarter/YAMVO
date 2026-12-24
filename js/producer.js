@@ -197,7 +197,7 @@ window.Y = window.Y || {};
     if (o.mom) { let i = 0; for (const s of P.song) if (s.m) s.m = o.mom[i++ % o.mom.length]; } if (/^Mi tema/.test(P.name) || o.name) P.name = o.name || pick(NAMES); return { made: P.order.length, had: 0 };
   }
   // Una voz solo si la pides: entra en los estribillos y en el parón, y el riff le deja sitio
-  function canta(P, snd) { const id = addRole(P, 'voz', snd, D.SCENES[P.style]), M = ['M', 'M2', 'N'].map(k => Y.oficio.idOf(P, k)); P.song.forEach(s => { const on = /drop|break|subida/.test(s.t); s.on[id] = on; if (on) for (const t of M) if (t) s.on[t] = false; }); if (!P.tr[id].notes?.length) write(P, id, D.SCENES[P.style]); if (!P.tr[id].d) develop(P, [id]); return id; }
+  function canta(P, snd) { const id = addRole(P, 'voz', snd, D.SCENES[P.style]), M = ['M', 'M2', 'N'].map(k => Y.oficio.idOf(P, k)); P.song.forEach(s => { const on = /drop|break|subida/.test(s.t); s.on[id] = on; if (on) for (const t of M) if (t) s.on[t] = false; }); if (P.of) Y.oficio.distintas(P); if (!P.tr[id].notes?.length) write(P, id, D.SCENES[P.style]); if (!P.tr[id].d) develop(P, [id]); return id; }
   // Cambiar la forma sin tocar los sonidos
   function shape(P, kind = 'corta') { if (P.of) return Y.oficio.arregla(P, kind); P.song = D.song(P, kind); turns(P); assign(P); }
   /* Que no hablen todos a la vez: en cada sección canta uno y contesta otro, la armonía la llevan dos como mucho y al ritmo le acompaña uno.
