@@ -48,11 +48,11 @@ window.Y = window.Y || {};
     const G = e.map(v => Math.min(1, Math.max(0.12, (v / (floor * 3)) ** 1.6))); let g = G[0]; const X = hi.map((_, c) => o.getChannelData(c)); for (let i = 0; i < n; i++) { const k = i / W | 0, t = Math.max(G[k], G[Math.min(m - 1, k + 1)]); g += (t - g) * (t > g ? 0.02 : 0.0009); for (let c = 0; c < C; c++) X[c][i] -= hi[c][i] * (1 - g); }
   }
 
-  const cuerpo = o => { const y = dsp.bombo(Array.from({ length: o.numberOfChannels }, (_, c) => o.getChannelData(c)), o.sampleRate), b = mem().createBuffer(y.length, y[0].length, o.sampleRate); y.forEach((x, c) => b.getChannelData(c).set(x)); return b; };
+  const cuerpo = (o, largo) => { const y = dsp.bombo(Array.from({ length: o.numberOfChannels }, (_, c) => o.getChannelData(c)), o.sampleRate, largo), b = mem().createBuffer(y.length, y[0].length, o.sampleRate); y.forEach((x, c) => b.getChannelData(c).set(x)); return b; };
   async function fetchSound(id) {
     const [k, a, n] = id.split(':');
     if (k === 'b') { const x = find('inst', a), ab = await part(x[4], a + '.mp3'); return Promise.all(x[5].map(async ([m, o, l, v]) => ({ m, v, buf: await decode(ab.slice(o, o + l), 2) }))); }
-    if (k === 'k') { const x = find('kit', a), ab = await part(x[4] || {}, `kit-${a}.mp3`), R = x[3], one = async r => { const o = await decode(ab.slice(R[r][0], R[r][0] + R[r][1]), 2); return r === 'K' || /^bombos/.test(a) ? cuerpo(o) : o; }; return n ? one(n) : Object.fromEntries(await Promise.all(Object.keys(R).map(async r => [r, await one(r)]))); }
+    if (k === 'k') { const x = find('kit', a), ab = await part(x[4] || {}, `kit-${a}.mp3`), R = x[3], one = async r => { const o = await decode(ab.slice(R[r][0], R[r][0] + R[r][1]), 2); return r === 'K' || /^bombos/.test(a) ? cuerpo(o, /808/.test(x[1] + x[2])) : o; }; return n ? one(n) : Object.fromEntries(await Promise.all(Object.keys(R).map(async r => [r, await one(r)]))); }
     if (k === 'v') { // voz que canta la letra: un clic marca dónde empieza el banco
       const M = B.canto[a], b = await new OfflineAudioContext(1, 1, M.sr).decodeAudioData((await bytes(`canto-${a}.mp3`, null, 0, 'bank/')).slice(0)), x = b.getChannelData(0); let p = 0; for (let i = 0; i < 4000; i++) if (Math.abs(x[i]) > Math.abs(x[p])) p = i;
       return { ...Y.canto.bank(M, x.slice(p + 800, p + 800 + M.len)), id: a };

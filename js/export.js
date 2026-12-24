@@ -76,7 +76,7 @@ window.Y = window.Y || {};
     bloque: [-1, 1.5, 3, 2, 0.5, -1.5, -2.5, -2.5, -2.5, -2, -0.5, 0, 0], baile: [-1, 1, 3, 2, 0.5, -1.5, -2.5, -2.5, -2.5, -2, -1, -0.5, 0], fundicion: DURO,
     escalera: CALLE, mascara: CALLE, tienda: CALLE, parque: CALLE, buhardilla: CALLE, carta: CALLE.map(v => v / 2),
   };
-  const LOUD = { bloque: -8.2, baile: -8.2, fundicion: -8, carta: -11, buhardilla: -11.2, escalera: -11, mascara: -11, tienda: -11, parque: -10.5 }; // lo de la calle, lo triste y el jazz respiran; lo duro aprieta
+  const LOUD = { bloque: -8.8, baile: -8.8, fundicion: -8.8, carta: -11, buhardilla: -11.2, escalera: -11, mascara: -11, tienda: -11, parque: -10.5 }; // lo de la calle, lo triste y el jazz respiran; lo duro aprieta
   const ref = P => { const k = TILT[P?.style] || CLUB, T = Y.artista.REF.map(([f, v], i) => [f, v + (k[i] || 0)]); return Y.gusto?.target(T) || T; };
   function match(chs, sr, P) {
     const A = Y.artista, REF = ref(P), C = (a, b) => Math.sqrt(a * b); let G = A.REF.map(() => 0);
@@ -105,7 +105,7 @@ window.Y = window.Y || {};
     // Por debajo de 170 Hz, todo al centro: ahí está la fuerza. Y por arriba los lados se quedan 7 dB por debajo del centro, como en los discos: más abierto ya no es ancho, es borroso
     if (chs[1]) { const M = Float32Array.from(chs[0], (v, i) => (v + chs[1][i]) / 2), S = Float32Array.from(chs[0], (v, i) => (v - chs[1][i]) / 2), hs = bq(S.slice(), sr, 'hp', 1100, 0.6), hm = bq(M.slice(), sr, 'hp', 1100, 0.6); let a = 0, b = 1e-9; for (let i = 0; i < n; i++) { a += hs[i] * hs[i]; b += hm[i] * hm[i]; } const q = Math.sqrt(a / b), w = 1 - Math.min(1, 0.45 / (q + 1e-9)); if (w > 0.02) for (let i = 0; i < n; i++) { chs[0][i] -= hs[i] * w; chs[1][i] += hs[i] * w; } }
     const add = chs.map(() => new Float32Array(n));
-    for (const [lo, hi, at, re, up, dn, r] of [[0, 130, 0.045, 0.16, 1.5, 3, 0.3], [130, 750, 0.02, 0.14, 2, 3, 0.35], [750, 4500, 0, 0, 2, 5.5, 0.5], [4500, 0, 0, 0, 3, 11, 0.9]]) {
+    for (const [lo, hi, at, re, up, dn, r] of [[0, 130, 0.045, 0.16, 1.5, 1.2, 0.3], [130, 750, 0.02, 0.14, 2, 3, 0.35], [750, 4500, 0, 0, 2, 5.5, 0.5], [4500, 0, 0, 0, 3, 11, 0.9]]) {
       const B = chs.map(c => { const x = c.slice(); if (lo) bq(x, sr, 'hp', lo, 0.6); if (hi) bq(x, sr, 'lp', hi, 0.6); return x; }), E = new Float32Array(m); for (let j = 0; j < m; j++) { let e = 0; for (const x of B) for (let i = j * H; i < Math.min(n, j * H + H); i++) e += x[i] * x[i]; E[j] = e / H / chs.length; }
       if (!at) { nitidez(B, add, E, k, up, dn, r); continue; }
       const ka = k(at, 1), kr = k(re, 1); let s = 0; for (let j = 0; j < m; j++) { s += (E[j] - s) * (E[j] > s ? ka : kr); E[j] = Math.sqrt(s); } const Q = [...E].sort((a, b) => a - b), ref = Q[m * 0.7 | 0]; if (ref < 1e-4) continue; let g = 1;
@@ -122,7 +122,7 @@ window.Y = window.Y || {};
     for (const c of chs) { let x0 = 0, F0 = 0; for (let i = 0; i < c.length; i++) { const x = c[i] * g, F1 = F(x), d = x - x0; c[i] = x + (Math.abs(d) < 1e-4 ? f((x + x0) / 2) : (F1 - F0) / d); x0 = x; F0 = F1; } }
   }
   async function finish(chs, sr, P, rest = () => {}) {
-    match(chs, sr, P); await rest(); polish(chs, sr, P); await rest(); match(chs, sr, P); await rest(); const want = LOUD[P.style] ?? -9;
+    match(chs, sr, P); await rest(); polish(chs, sr, P); await rest(); match(chs, sr, P); await rest(); const want = LOUD[P.style] ?? -9.8;
     const g = 10 ** ((want + 0.3 - Y.dsp.lufs(chs, sr)) / 20); clip(chs, g); await rest(); Y.dsp.limit(chs, sr, 10 ** ((want - Y.dsp.lufs(chs, sr)) / 20));
     await rest(); const d = want - Y.dsp.lufs(chs, sr); if (d > 0.4) { const u = 10 ** (Math.min(2.5, d) / 20); clip(chs, u, 0.55); await rest(); Y.dsp.limit(chs, sr, 1.03); } /* con el bombo mandando, una vuelta no basta */ return chs;
   }

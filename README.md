@@ -19,7 +19,7 @@ Estudio de música en el navegador para hacer house y UK garage sin pelearse con
 
 **Tus packs.** En Samples, **Meter mis samples** acepta archivos sueltos o un .zip entero (hasta 400 de una vez, de menos de un minuto cada uno). `js/mochila.js` adivina por el nombre y el sonido qué es cada uno, lo pone en su cajón y a los que tienen nota se la busca para tocarlos por todo el teclado. Se guardan en el dispositivo y no salen de él.
 
-**Bombo.** `Y.dsp.bombo` busca la nota de cada bombo al cargar y le pone el cuerpo que le falte frente al clic; en la mezcla tiene su propio canal y el bajo se aparta a su paso.
+**Bombo.** `Y.dsp.bombo` busca la nota de cada bombo al cargar y le pone el cuerpo que le falte frente al clic. Pega unos 90 ms y se quita (los 808 conservan su cola): una cola larga no es fuerza, es zumbido. En la mezcla tiene su propio canal y el bajo se aparta a su paso.
 
 **Acabado.** Por debajo de 170 Hz todo va al centro; de 750 Hz para arriba cada golpe asoma y el hueco de detrás queda limpio (`nitidez` en `js/export.js`); y los lados se quedan unos 7 dB por debajo del centro en los agudos.
 

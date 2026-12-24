@@ -283,7 +283,7 @@ window.Y = window.Y || {};
     if (master) {
       const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -3; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.001; lim.release.value = 0.08; lim.connect(G.out);
       const clip = ctx.createWaveShaper(); clip.curve = shaper(1.3); clip.oversample = ctx instanceof OfflineAudioContext ? '4x' : '2x'; clip.connect(lim);
-      const glue = ctx.createDynamicsCompressor(); glue.threshold.value = -16; glue.knee.value = 8; glue.ratio.value = 2; glue.attack.value = 0.025; glue.release.value = 0.18; glue.connect(clip);
+      const glue = ctx.createDynamicsCompressor(); glue.threshold.value = -12; glue.knee.value = 8; glue.ratio.value = 1.6; glue.attack.value = 0.03; glue.release.value = 0.18; glue.connect(clip);
       // Tono final, ajustado contra 44 másteres profesionales (test/mide.py)
       const air = G.air = bq('highshelf', 8500, 0.7, glue), pres = bq('peaking', 3400, 0.6, air), body = G.body = bq('peaking', 820, 0.45, pres), mud = G.mud = bq('peaking', 190, 0.7, body); pres.gain.value = 3;
       // El tono del máster, ya en directo: lo mide Y.export.tune sobre la canción (P.eq); mientras no la haya medido, el de su sitio
@@ -294,11 +294,11 @@ window.Y = window.Y || {};
     // Momentos: toda la mezcla pasa por una cinta (retardo variable), una puerta y un filtro
     G.gate = gn(1, mix); G.tape = ctx.createDelay(3); G.tape.delayTime.value = 0; G.tape.connect(G.gate); G.water = bq('lowpass', 20000, 0.9, G.tape);
     G.toss = gn(0); G.t1 = ctx.createDelay(2); const tfb = gn(0.62), tlp = bq('lowpass', 3000, 0.5, tfb); G.tossOut = gn(0.75, mix); G.tape.connect(G.toss); G.toss.connect(G.t1); G.t1.connect(tlp); tfb.connect(G.t1); G.t1.connect(G.tossOut);
-    G.djHP = bq('highpass', 10, 0.9, G.water); G.djLP = bq('lowpass', 20000, 0.9, G.djHP); G.pre = gn(master ? 0.62 : 0.8, G.djLP);
+    G.djHP = bq('highpass', 10, 0.9, G.water); G.djLP = bq('lowpass', 20000, 0.9, G.djHP); G.pre = gn(master ? 0.57 : 0.8, G.djLP);
 
     G.drv = gn(1); const sh = ctx.createWaveShaper(); sh.curve = shaper(1.6); sh.oversample = '2x'; G.drvOut = gn(1, G.pre); G.drv.connect(sh); sh.connect(G.drvOut);
     // El bombo va por su cuenta: con las palmas y los charles en la misma saturación se aplastaban unos a otros. Un poco de pecho, un poco de clic, y directo a la mezcla
-    { G.bombo = gn(1); const s = ctx.createWaveShaper(), clic = bq('peaking', 3200, 0.8, G.bomboOut = gn(1, G.pre)), pecho = bq('peaking', 118, 0.6, clic); s.curve = shaper(1.35); s.oversample = '2x'; pecho.gain.value = 3.5; clic.gain.value = 7; G.bombo.connect(s); s.connect(pecho); }
+    { G.bombo = gn(1); const s = ctx.createWaveShaper(), clic = bq('peaking', 3200, 0.8, G.bomboOut = gn(1, G.pre)), pecho = bq('peaking', 118, 0.6, clic); s.curve = shaper(1.35); s.oversample = '2x'; pecho.gain.value = 3.5; clic.gain.value = 10; G.bombo.connect(s); s.connect(pecho); }
     G.sweepLP = bq('lowpass', 20000, 0.8, G.pre); G.sweepHP = bq('highpass', 10, 0.8, G.sweepLP);
     G.duck = gn(1, G.sweepHP); G.hueco = gn(1, G.duck); // lo que acompaña se aparta un poco mientras alguien canta
      G.duckB = gn(1, G.pre);
@@ -345,7 +345,7 @@ window.Y = window.Y || {};
       if (G.eq) { const q = Y.export.eqOf(P); G.eq.forEach((b, i) => b && set(b.gain, q[i] || 0)); }
       if (G.air) { set(G.air.gain, P.hop ? 3 : 0); set(G.body.gain, P.hop ? 3.5 : 1.8); set(G.mud.gain, P.hop ? -2.5 : 0); }
       const d = P.mac.punch; set(G.drv.gain, 0.5 + d * 0.7); set(G.drvOut.gain, 1.05 - d * 0.35); set(G.bombo.gain, 0.6 + d * 0.6); set(G.bomboOut.gain, 1.05 - d * 0.3);
-      G.duckDepth = P.hop ? 0.92 - d * 0.22 : 0.75 - d * 0.6; // el bombeo es cosa del house
+      G.duckDepth = P.hop ? 0.84 - d * 0.24 : 0.6 - d * 0.5; // el bombeo es cosa del house
       const f = P.mac.filter;
       set(G.djLP.frequency, f < 0 ? 20000 * Math.pow(2, f * 7) : 20000); set(G.djHP.frequency, f > 0 ? 10 * Math.pow(2, f * 7.3) : 10);
       set(G.d1.delayTime, stepDur(P) * 3); set(G.d2.delayTime, stepDur(P) * 3); set(G.t1.delayTime, stepDur(P) * 3); G.P = P;
@@ -360,7 +360,7 @@ window.Y = window.Y || {};
     const { ctx } = G;
     if (e.d === 'K') { // el bombo aparta al resto, aunque se exporten pistas sueltas
       const dep = 1 - (1 - G.duckDepth) * Math.min(1, e.v + 0.1);
-      for (const [n, x, r] of [[G.duck, dep, 0.085], P.hop === 2 ? [G.duckB, 1 - 0.75 * Math.min(1, e.v + 0.1), 0.03] : [G.duckB, dep * 0.5, 0.065]]) { n.gain.setTargetAtTime(x, t, 0.003); n.gain.setTargetAtTime(1, t + (P.hop === 2 && n === G.duckB ? 0.035 : 0.05), r); } // en el drill el 808 se quita del todo un instante: así el bombo pega y no se anulan
+      for (const [n, x, r] of [[G.duck, dep, P.hop ? 0.085 : 0.11], P.hop === 2 ? [G.duckB, 1 - 0.75 * Math.min(1, e.v + 0.1), 0.03] : [G.duckB, dep * (P.hop ? 0.4 : 0.22), P.hop ? 0.065 : 0.1]]) { n.gain.setTargetAtTime(x, t, 0.003); n.gain.setTargetAtTime(1, t + (P.hop === 2 && n === G.duckB ? 0.035 : 0.05), r); } // en el drill el 808 se quita del todo un instante: así el bombo pega y no se anulan
     }
     if (G.solo && G.solo !== e.t) return;
     const T = G.track(e.t, e.k), Q = P.tr[e.t];

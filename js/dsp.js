@@ -328,7 +328,7 @@ window.Y = window.Y || {};
     for (let f = 40; f <= 66; f += 0.5) { let c = 0, s = 0; for (let i = 0; i < n; i += 8) { const w = TAU * f * i / sr, h = 0.5 - 0.5 * Math.cos(TAU * i / n); c += x[a + i] * h * Math.cos(w); s += x[a + i] * h * Math.sin(w); } const e = c * c + s * s; if (e > best[0]) best = [e, f]; } return best[1];
   }
   const cruce = (x, sr, f, t) => biquad(biquad(x, sr, t, f, 0.54), sr, t, f, 1.31), media = c => (c.length < 2 ? c[0].slice() : Float32Array.from(c[0], (v, i) => (v + c[1][i]) / 2)), tope = x => { let m = 1e-6; for (const v of x) m = Math.max(m, Math.abs(v)); return m; };
-  function bombo(chs, sr) {
+  function bombo(chs, sr, largo) { // largo: un 808, que vive de su cola
     const m0 = media(chs), pk = tope(m0), n0 = m0.length; for (let i = 0; i < n0; i++) m0[i] /= pk;
     const cuerpo = Math.max(pico(m0, sr, 30, 60), pico(m0, sr, 60, 110)), db = x => 20 * Math.log10(x), falta = Math.min(1, Math.max(0, (11 - db(cuerpo / pico(m0, sr, 1000, 5000))) / 8 + Math.max(0, -3 - db(cuerpo)) / 6)); // 0: ya es un señor bombo
     const n = Math.max(n0, sr * 0.42 | 0), f0 = notaDe(m0, sr), lo = cruce(m0.slice(), sr, 140, 'lp'); let e = 0, top = 0, dur = 0.12, ini = 0; const k = 1 - 1 / (sr * 0.012);
@@ -336,10 +336,14 @@ window.Y = window.Y || {};
     dur = Math.min(0.3, Math.max(0.15, dur)); const y = new Float32Array(n), tau = dur / 2.2, hold = Math.min(0.055, dur * 0.3); let ph = 0;
     if (falta) for (let i = ini; i < n; i++) { const t = (i - ini) / sr; ph += TAU / sr * (f0 * (1 + 1.9 * Math.exp(-t / 0.031)) + 260 * Math.exp(-t / 0.0042)); const a = Math.min(1, t / 0.0015) * (t < hold ? 1 : Math.exp(-(t - hold) / tau)), d = 1.15 + 1.1 * Math.exp(-t / 0.04); y[i] = Math.tanh(d * Math.sin(ph) * a) / Math.tanh(d); }
     const out = chs.map(c => { const x = new Float32Array(n); for (let i = 0; i < n0; i++) x[i] = c[i] / pk; const l = cruce(x.slice(), sr, 140, 'lp'); for (let i = 0; i < n; i++) x[i] -= l[i] * falta; return x; });
-    const cl = pico(media(out), sr, 900, 6000), g = 1 + falta * (Math.min(cl < 0.6 ? 2.2 : 1, (cl < 0.6 ? 0.6 : 0.9) / cl) - 1); // el clic asoma, sin pasar por encima del golpe
+    const cl = pico(media(out), sr, 900, 6000), g = 1 + falta * (Math.min(cl < 0.9 ? 2.4 : 1, (cl < 0.9 ? 0.9 : 1.2) / cl) - 1); // el clic asoma, sin pasar por encima del golpe
     for (const c of out) for (let i = 0; i < n; i++) c[i] = c[i] * g + y[i] * falta;
     const p = Math.max(...out.map(tope)), F = Math.min(900, n >> 2), D = 1.35; let r = 0; const q = Math.min(n, sr * 0.2 | 0);
     for (const c of out) for (let i = 0; i < n; i++) { c[i] = Math.tanh(c[i] * D / p) / Math.tanh(D) * (i > n - F ? (n - i) / F : 1); if (i < q) r += c[i] * c[i] / q / out.length; }
+    // Pega y se quita: medido en los discos, el golpe aguanta unos 90 ms y a los 200 ya ha caído 9 dB. Una cola que se queda arriba no es fuerza, es un zumbido que tapa el golpe siguiente
+    { const H = 32, m = Math.ceil(n / H), E = new Float32Array(m), S = media(out); let s = 0, mx = 1e-9; const ka = 1 - Math.exp(-H / (sr * 0.004)), kr = 1 - Math.exp(-H / (sr * 0.02)); for (let j = 0; j < m; j++) { let q = 0; for (let i = j * H; i < Math.min(n, j * H + H); i++) q = Math.max(q, Math.abs(S[i])); s += (q - s) * (q > s ? ka : kr); E[j] = s; if (j * H < sr * 0.12) mx = Math.max(mx, s); }
+      let g = 1; for (let i = 0; i < n; i++) { const t = (i - ini) / sr - 0.09, top = t > 0 ? mx * 10 ** (-t * (largo ? 28 : 80) / 20) : mx, w = Math.min(1, top / (E[i / H | 0] + 1e-9)); g += (w - g) * 0.004; for (const c of out) c[i] *= g; } }
+    { r = 0; for (const c of out) for (let i = 0; i < q; i++) r += c[i] * c[i] / q / out.length; }
     const z = Math.min(1, 0.46 / Math.sqrt(r)); for (const c of out) for (let i = 0; i < n; i++) c[i] *= z; return out;
   }
 

@@ -266,8 +266,8 @@ window.Y = window.Y || {};
   const heavy = P => (/fundicion|baile/.test(P.style) ? 2.2 : 0); // aquí manda el bombo
   const WANT = { bombo: 0, bateria: -2, break: -9.5, percu: -10.5, textura: -20, bajo: -1.5, sub: -6, acordes: -7.5, colchon: -12, arpegio: -13, melodia: -7.5, contra: -12.5, voz: -3.5, coros: -10.5, original: -9.5 };
   // En las canciones de oficio cada golpe va en su pista, y lo que pesa cada uno está medido en discos de verdad, separados pieza a pieza: el bombo manda mucho más de lo que parece
-  const PESO = { K: 2, c: -10, s: -12, c2: -17, h: -12.5, h2: -20, o: -11.5, R: -17.5, k: -17.5, r: -18.5, p: -16.5, q: -18, p2: -21, Z: -20, Y: -19, F: -14, X: -15, B: -4, B2: -15, A: -10, A2: -18, S: -18, G: -17.5, L: -19.5, T: -20.5, M: -11.5, M2: -20.5, N: -18, E: -20 };
-  const CAJA = { pasos: { s: -8.5, c: -13 }, boom: { s: -7, c: -15, h: -13.5, B: -4.5, A: -10.5, M: -12.5 }, electro: { s: -9 }, drill: { s: -7, c: -13, h: -13, B: -1, A: -11.5 }, intimo: { K: -3, s: -9, A: -3, M: -5.5, G: -11, L: -13 }, disco: { s: -11, A: -9 } };
+  const PESO = { K: 9, c: -10, s: -12, c2: -17, h: -12.5, h2: -20, o: -11.5, R: -17.5, k: -17.5, r: -18.5, p: -16.5, q: -18, p2: -21, Z: -20, Y: -19, F: -14, X: -15, B: -5.5, B2: -16.5, A: -10, A2: -18, S: -18, G: -17.5, L: -19.5, T: -20.5, M: -11.5, M2: -20.5, N: -18, E: -20 };
+  const CAJA = { pasos: { s: -8.5, c: -13 }, boom: { s: -7, c: -15, h: -13.5, B: -4.5, A: -10.5, M: -12.5 }, electro: { s: -9 }, drill: { s: -7, c: -13, h: -13, B: -1, A: -11.5 }, intimo: { K: 0.5, s: -9, A: -3, M: -5.5, G: -11, L: -13 }, disco: { s: -11, A: -9 } };
   const quiere = (P, t, mates) => { const T = P.tr[t], r = D.roleOf(P, t); if (P.of && PESO[T.of] != null) return (CAJA[Y.oficio.FAM[P.style]?.[0]]?.[T.of] ?? PESO[T.of]) + (r === 'bajo' ? lean(P, r) * 0.5 : 0); return WANT[r] + lean(P, r) - 10 * Math.log10(mates[r].length) - (P.of ? 3 : 0); };
   const oidas = new Map();
   const golpe = (P, t) => P.of && /^(kick|rhythm)$/.test(P.tr[t].k); // un golpe por pista: con dos compases basta para medirlo
