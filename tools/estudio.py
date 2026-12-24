@@ -82,6 +82,9 @@ def metal(s, tau, base=640, dur=.4, aire=.5, lo=5200, hi=19000):
     t = T(dur); q = ruido(s, len(t), .8); m = st(sum(np.sign(np.sin(2 * np.pi * base * r * t + r)) for r in (2, 3.0278, 4.1557, 5.4397, 6.79, 8.21))) * .2
     o = f(f(q + m, 'hp', lo * .8, 2), 'bp', [lo, hi], 1) + aire * f(q, 'hp', 9500, 1); return o * ((1 - np.exp(-t / .0009)) * np.exp(-t / tau))[:, None]
 def soplo(s, sube, tau, lo, hi): t = T(.12); return f(ruido(s, len(t), .7), 'bp', [lo, hi], 1) * (np.minimum(1, t / sube) * cae(t, tau, sube))[:, None]
+def cencerro(a, b, tau, s): t = T(.7); return con_sala(st(f(np.sign(seno(a + 0 * t)) + np.sign(seno(b + 0 * t)), 'bp', [a * .9, 4800], 1) * (.6 * np.exp(-t / .012) + .4 * np.exp(-t / tau))), .3, .12, s)
+def ocho(fin, a1, tau, clic, drv, s, dur=1.1): t = T(dur); fr = fin + a1 * np.exp(-t / .012); z = np.random.default_rng(s).standard_normal(len(t)); k = f(z, 'bp', [1800, 9000], 1) * np.exp(-t / .002); return st(np.tanh(drv * seno(fr) * np.minimum(1, t / .001) * np.exp(-np.maximum(0, t - .04) / tau)) / np.tanh(drv) + clic * k / np.abs(k).max())
+def trueno(s): b = bombo(47, .034, 120, .009, 160, .12, .075, 5.5, .3, s, .7); t = T(.7); r = f(ruido(s, len(t)), 'bp', [38, 120], 2) * (np.minimum(1, t / .09) * np.exp(-t / .16))[:, None]; return np.tanh(1.25 * f(b, 'lp', 9500, 1) + .55 * r / np.abs(r).max())
 def madera(f0, tau, s, chas=.25, caida=.1): t = T(.6); z = f(ruido(s, len(t)), 'bp', [900, 6000], 1) * np.exp(-t / .004)[:, None]; return con_sala(st(seno(f0 * (1 + caida * np.exp(-t / .02))) * np.exp(-t / tau) + .3 * seno(f0 * 1.51) * np.exp(-t / tau * 1.8)) + chas * z, .4, .15, s)
 def plato(s, tau, dur, base): o = metal(s, tau, base, dur, .6, 3000, 18000); t = T(dur); return o + .5 * metal(s + 1, tau * .3, base * 1.13, dur, .8, 6000) * (t < 9)[:, None]
 
@@ -92,6 +95,18 @@ CAJAS = [
     ['carton', 'Cartón y vinilo', 'bombo corto, caja con piel: hip hop del noventa y pico', {
         'K': lambda: bombo(45, .038, 71, .006, 66, .07, .052, 1.5, .22, 21, .4), 'c': lambda: f(palma(22, (0, .009, .017, .027), .35), 'lp', 9000, 1), 's': lambda: caja(23, 174, 349, .046, .046, .12, .3, .95), 'h': lambda: metal(24, .029, 760, aire=.35, lo=4800, hi=15000), 'o': lambda: metal(25, .13, 760, .6, .3, 4500, 14000),
         'k': lambda: soplo(26, .016, .02, 3800, 11000), 'r': lambda: caja(27, 420, 910, .016, .008, .02, .3), 'p': lambda: madera(118, .13, 28, .3), 'q': lambda: madera(236, .09, 29, .3), 'R': lambda: f(plato(30, .4, 1.3, 470), 'lp', 12000, 1), 'C': lambda: f(plato(31, .6, 2.2, 540), 'lp', 12500, 1)}],
+    ['titanio', '909 de titanio', 'la de siempre, hecha para que mande: pecho, clic y charles que cortan', {
+        'K': lambda: bombo(51, .03, 98, .008, 150, .11, .078, 2.4, .3, 41), 'c': lambda: palma(42), 's': lambda: caja(43, 186, 336, .042, .075, .15, .3), 'h': lambda: metal(44, .021, 660, .3, .55, 6000), 'o': lambda: metal(45, .14, 660, .6, .6, 5600), 'k': lambda: soplo(46, .006, .02, 6500, 16000),
+        'r': lambda: madera(1840, .009, 47, .4, .02), 'p': lambda: madera(168, .13, 48, .15, .35), 'q': lambda: madera(112, .17, 49, .15, .35), 'R': lambda: plato(50, .5, 1.4, 580), 'C': lambda: plato(51, .8, 2.2, 640)}],
+    ['ochentera', '808 de lujo', 'bombo largo y limpio, cencerro y palmas anchas', {
+        'K': lambda: ocho(50, 130, .24, .2, 1.5, 61), 'c': lambda: palma(62, (0, .01, .02, .03), .6), 's': lambda: caja(63, 178, 332, .07, .05, .1, .3, 1), 'h': lambda: metal(64, .016, 540, .25, .4, 6500), 'o': lambda: metal(65, .17, 540, .7, .45, 6000), 'k': lambda: soplo(66, .004, .014, 7000, 16000),
+        'r': lambda: madera(2450, .008, 67, .2, .01), 'p': lambda: cencerro(562, 845, .09, 68), 'q': lambda: madera(196, .12, 69, .05, .25), 'R': lambda: plato(70, .45, 1.3, 540), 'C': lambda: plato(71, .9, 2.4, 560)}],
+    ['pasos2000', 'Dos pasos, 2000', 'bombo corto, aro seco y charles finos: garaje de radio pirata', {
+        'K': lambda: bombo(55, .022, 105, .006, 170, .07, .05, 1.9, .34, 81, .4), 'c': lambda: palma(82, (0, .006, .011), .25), 's': lambda: caja(83, 232, 452, .03, .04, .07, .2, .7), 'h': lambda: metal(84, .011, 780, .2, .7, 7500), 'o': lambda: metal(85, .075, 780, .4, .7, 7000), 'k': lambda: soplo(86, .009, .013, 7000, 17000),
+        'r': lambda: madera(1510, .014, 87, .45, .04), 'p': lambda: madera(318, .05, 88, .3), 'q': lambda: madera(214, .07, 89, .3), 'R': lambda: plato(90, .3, 1.1, 720), 'C': lambda: plato(91, .6, 2, 700)}],
+    ['trueno', 'Trueno de nave', 'bombo reventado con su propio retumbo: techno duro', {
+        'K': lambda: trueno(101), 'c': lambda: np.tanh(2.2 * palma(102)), 's': lambda: np.tanh(2 * caja(103, 164, 330, .05, .08, .16, .45)), 'h': lambda: np.tanh(2 * metal(104, .018, 600, .3, .7, 5200)), 'o': lambda: np.tanh(2 * metal(105, .12, 600, .5, .7, 4800)), 'k': lambda: soplo(106, .01, .024, 4500, 15000),
+        'r': lambda: np.tanh(3 * madera(980, .014, 107, .5)), 'p': lambda: np.tanh(2.5 * madera(132, .12, 108, .3)), 'q': lambda: np.tanh(2.5 * madera(88, .15, 109, .3)), 'R': lambda: np.tanh(1.8 * plato(110, .5, 1.4, 500)), 'C': lambda: plato(111, .9, 2.4, 480)}],
 ]
 BAJO, MEDIO = (28, 32, 36, 40, 44, 48, 52), (36, 42, 48, 54, 60, 66, 72, 78, 84)
 INST = [

@@ -48,15 +48,16 @@ window.Y = window.Y || {};
     const G = e.map(v => Math.min(1, Math.max(0.12, (v / (floor * 3)) ** 1.6))); let g = G[0]; const X = hi.map((_, c) => o.getChannelData(c)); for (let i = 0; i < n; i++) { const k = i / W | 0, t = Math.max(G[k], G[Math.min(m - 1, k + 1)]); g += (t - g) * (t > g ? 0.02 : 0.0009); for (let c = 0; c < C; c++) X[c][i] -= hi[c][i] * (1 - g); }
   }
 
+  const cuerpo = o => { const y = dsp.bombo(Array.from({ length: o.numberOfChannels }, (_, c) => o.getChannelData(c)), o.sampleRate), b = mem().createBuffer(y.length, y[0].length, o.sampleRate); y.forEach((x, c) => b.getChannelData(c).set(x)); return b; };
   async function fetchSound(id) {
     const [k, a, n] = id.split(':');
     if (k === 'b') { const x = find('inst', a), ab = await part(x[4], a + '.mp3'); return Promise.all(x[5].map(async ([m, o, l, v]) => ({ m, v, buf: await decode(ab.slice(o, o + l), 2) }))); }
-    if (k === 'k') { const x = find('kit', a), ab = await part(x[4] || {}, `kit-${a}.mp3`), R = x[3], one = async r => decode(ab.slice(R[r][0], R[r][0] + R[r][1]), 2); return n ? one(n) : Object.fromEntries(await Promise.all(Object.keys(R).map(async r => [r, await one(r)]))); }
+    if (k === 'k') { const x = find('kit', a), ab = await part(x[4] || {}, `kit-${a}.mp3`), R = x[3], one = async r => { const o = await decode(ab.slice(R[r][0], R[r][0] + R[r][1]), 2); return r === 'K' || /^bombos/.test(a) ? cuerpo(o) : o; }; return n ? one(n) : Object.fromEntries(await Promise.all(Object.keys(R).map(async r => [r, await one(r)]))); }
     if (k === 'v') { // voz que canta la letra: un clic marca dónde empieza el banco
       const M = B.canto[a], b = await new OfflineAudioContext(1, 1, M.sr).decodeAudioData((await bytes(`canto-${a}.mp3`, null, 0, 'bank/')).slice(0)), x = b.getChannelData(0); let p = 0; for (let i = 0; i < 4000; i++) if (Math.abs(x[i]) > Math.abs(x[p])) p = i;
       return { ...Y.canto.bank(M, x.slice(p + 800, p + 800 + M.len)), id: a };
     }
-    if (k === 'S') return true;
+    if (k === 'S' || k === 'y') return true;
     if (k === 's' && a[0] === '~') { if (!await load('l:' + a.slice(1))) throw new Error(a); const b = ready.get('l:' + a.slice(1)), v = voz(a), L = Math.floor(b.length / 8), o = mem().createBuffer(b.numberOfChannels, L, SR), st = +n * L - 260; for (let c = 0; c < b.numberOfChannels; c++) { const x = b.getChannelData(c), y = o.getChannelData(c); for (let i = 0; i < L; i++) y[i] = x[(st + i + b.length) % b.length] * Math.min(1, i / 90, (L - i) / 400); } return { buf: o, key: v[3], bpm: null }; }
     if (k === 's') { const v = find('voz', a), [, off, len] = v[5][+n]; return { buf: await decode(await bytes(`v-${a}.mp3`, off, len, 'bank/')), key: v[3], bpm: v[4] }; }
     if (k === 'l') { // MP3 con un clic de referencia: se corta en la muestra exacta
@@ -64,9 +65,12 @@ window.Y = window.Y || {};
       const st = p + 1764, o = mem().createBuffer(b.numberOfChannels, N, SR); for (let c = 0; c < o.numberOfChannels; c++) o.getChannelData(c).set(b.getChannelData(c).subarray(st, st + N)); if (a !== 'polvo') hush(o); return o;
     }
     if (k === 'u') return own(a);
+    if (k === 'i') { // un sample tuyo, tocable por todo el teclado: se busca su nota y se iguala su fuerza
+      const { buf } = await own(a), x = buf.getChannelData(0), m = Y.mochila.nota(x, buf.sampleRate), n = Math.min(x.length, buf.sampleRate * 0.4 | 0); let e = 0; for (let i = 0; i < n; i++) e += x[i] * x[i]; const Z = [{ m: m ?? 60, buf }]; Z.o = { rel: 0.12, min: 0.06, g: Math.min(2, 0.16 / (Math.sqrt(e / n) + 1e-6)) }; return Z;
+    }
     if (k === 't') { const p = await takeOf(a), o = mem().createBuffer(2, p.l.length, SR); [p.l, p.r].forEach((x, c) => { const y = o.getChannelData(c); for (let i = 0; i < x.length; i++) y[i] = x[i] / 32767; }); return o; }
     if (k === 'w') { await bytes('waves.wav'); return true; }
-    if (k === 'f') { const c = dsp.fab(a, +n).mk(SR), b = mem().createBuffer(c.length, c[0].length, SR); c.forEach((x, i) => b.getChannelData(i).set(x)); return b; }
+    if (k === 'f') { const c = dsp.fab(a, +n).mk(SR), b = mem().createBuffer(c.length, c[0].length, SR); c.forEach((x, i) => b.getChannelData(i).set(x)); return a === 'K' ? cuerpo(b) : b; }
     const [, off, len] = L.one[a][+n]; return decode(await bytes(`one/${a}.mp3`, off, len));
   }
   let own = () => Promise.reject(); // lo pone la interfaz: lee el audio guardado
@@ -116,13 +120,13 @@ window.Y = window.Y || {};
     if (!id) return '';
     if (id[1] !== ':') return Y.engine.soundList(t).find(x => x[0] === id)?.[1] || id;
     const [k, a, n] = id.split(':');
-    if (k === 'b') return find('inst', a)?.[1] || a;
+    if (k === 'b') return find('inst', a)?.[1] || a; if (k === 'y') return Y.sinte.PRE[a]?.n || a;
     if (k === 'k') { const x = find('kit', a); return !x ? a : /^bombos/.test(a) ? `Bombo ${+n + 1 + (a === 'bombos2' ? 8 : 0)}` : n ? `${ROW[n]}, ${x[1]}` : x[1]; }
     if (k === 'l') return find('loop', a)?.[1] || a;
     if (k === 'p') return Y.pieza.name(id); if (k === 'v') return B.canto[a]?.n || a; if (k === 't') return takes[a]?.n || 'Tu voz';
     if (k === 'S') return a === 'mix' ? 'Tus samples' : a[0] === '~' ? voz(a)[1] + ', troceado' : SETS.find(x => x[0] === a)?.[1] || a;
     if (k === 's') return voz(a)?.[5][+n]?.[0] || a;
-    if (k === 'u') return ownNames[a] || 'Tu audio';
+    if (k === 'u' || k === 'i') return ownNames[a] || 'Tu audio';
     if (k === 'w') return (waveName[a] || ['Onda', a]).join(' ');
     if (k === 'f') return `${dsp.fab(a, +n).n} ${+n + 1}`;
     return L.one[a]?.[+n]?.[0] || id;
@@ -183,12 +187,12 @@ window.Y = window.Y || {};
     else if (k === 'loop') out.push(...loops(true), ...loops());
     else if (k === 'vox' && row != null) out.push(...phrases());
     else if (k === 'vox') { out.push({ n: 'Cantan tu letra', items: Object.entries(B.canto).map(([id, x]) => ['v:' + id, x.n, x.d]) }); for (const c of ['Cantantes', 'Canciones cantadas', 'Etéreas', 'Adornos', 'Voz hablada']) out.push({ n: c, items: SETS.filter(x => x[3] === c).map(x => ['S:' + x[0], x[1], x[2]]) }); out.push({ n: 'Voces tocadas', items: B.inst.filter(x => x[3] === 'Voces').map(x => ['b:' + x[0], x[1], x[2]]) }); }
-    else { const N = new Map((B.nota?.[k] || '').split(' ').map((x, i) => [x, i])), at = x => N.get(x[0]) ?? 999; for (const c of CATS[k]) out.push({ n: c, items: B.inst.filter(x => x[3] === c).sort((a, b) => at(a) - at(b)).map(x => ['b:' + x[0], x[1], x[2]]) }); } // los que mejor suenan, primero
+    else { const N = new Map((B.nota?.[k] || '').split(' ').map((x, i) => [x, i])), at = x => N.get(x[0]) ?? 999; for (const c of CATS[k]) out.push({ n: c, items: B.inst.filter(x => x[3] === c).sort((a, b) => at(a) - at(b)).map(x => ['b:' + x[0], x[1], x[2]]) }); out.splice(1, 0, ...(Y.sinte.CARP[k] || [])); } // los que mejor suenan, primero
     return (memo[key] = out);
   }
 
   Y.lib = {
-    real, renew, more, partes, singsIn, load, ensure, loop, fit, tune: meta, suits, loops, name, catalog, samples, phrase, steps, setRows, wave, meta: id => find('inst', id.slice(2))[4],
+    real, renew, more, partes, singsIn, load, ensure, loop, fit, tune: meta, suits, loops, name, catalog, samples, phrase, steps, setRows, wave, meta: id => (id[0] === 'i' ? ready.get(id)?.o || { g: 1 } : find('inst', id.slice(2))[4]),
     setOwn(fn, names) { own = fn; ownNames = names; }, forget: id => { ready.delete(id); fitted.delete(id); }, setTakes(fn, m) { takeOf = fn; takes = m; },
     voiceBank: id => ready.get(id) || (load(id), null), buffer: id => ready.get(id) || (load(id), null), inst: id => ready.get(id) || (load(id), null),
     sliced: id => (/^u:/.test(id) ? ready.get(id) || (load(id), null) : null),

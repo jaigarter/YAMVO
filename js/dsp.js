@@ -320,5 +320,28 @@ window.Y = window.Y || {};
     return out.map(x => { const y = x.slice(N, N + M), e = 512; for (let i = 0; i < e; i++) { const q = i / e; y[M - e + i] = y[M - e + i] * Math.cos(q * Math.PI / 2) + x[N - e + i] * Math.sin(q * Math.PI / 2); } return y; });
   }
 
-  Y.dsp = { restretch, fft, stretch, FAB, fab, rng, biquad, KITS, renderKit, cymbal, reverbIR, wideIR, lufs, limit, slices };
+  /* El bombo, con cuerpo. En los discos, lo que hay entre 45 y 120 Hz va de 15 a 20 dB por encima del clic; muchas 909 grabadas son casi todo clic.
+     Se busca su nota, se le pone debajo un golpe entero en esa nota y con lo que dura el suyo, y el clic se queda en su sitio: se oye, pero no manda */
+  const pico = (x, sr, a, b) => { const y = biquad(biquad(x.slice(), sr, 'hp', a), sr, 'lp', b); let m = 1e-6; for (const v of y) m = Math.max(m, Math.abs(v)); return m; };
+  function notaDe(x, sr) { // de 40 a 66 Hz, después del latigazo
+    const a = sr * 0.05 | 0, n = Math.min(x.length - a, sr * 0.22 | 0); if (n < sr * 0.06) return 50; let best = [0, 50];
+    for (let f = 40; f <= 66; f += 0.5) { let c = 0, s = 0; for (let i = 0; i < n; i += 8) { const w = TAU * f * i / sr, h = 0.5 - 0.5 * Math.cos(TAU * i / n); c += x[a + i] * h * Math.cos(w); s += x[a + i] * h * Math.sin(w); } const e = c * c + s * s; if (e > best[0]) best = [e, f]; } return best[1];
+  }
+  const cruce = (x, sr, f, t) => biquad(biquad(x, sr, t, f, 0.54), sr, t, f, 1.31), media = c => (c.length < 2 ? c[0].slice() : Float32Array.from(c[0], (v, i) => (v + c[1][i]) / 2)), tope = x => { let m = 1e-6; for (const v of x) m = Math.max(m, Math.abs(v)); return m; };
+  function bombo(chs, sr) {
+    const m0 = media(chs), pk = tope(m0), n0 = m0.length; for (let i = 0; i < n0; i++) m0[i] /= pk;
+    const cuerpo = Math.max(pico(m0, sr, 30, 60), pico(m0, sr, 60, 110)), db = x => 20 * Math.log10(x), falta = Math.min(1, Math.max(0, (11 - db(cuerpo / pico(m0, sr, 1000, 5000))) / 8 + Math.max(0, -3 - db(cuerpo)) / 6)); // 0: ya es un señor bombo
+    const n = Math.max(n0, sr * 0.42 | 0), f0 = notaDe(m0, sr), lo = cruce(m0.slice(), sr, 140, 'lp'); let e = 0, top = 0, dur = 0.12, ini = 0; const k = 1 - 1 / (sr * 0.012);
+    for (let i = 0; i < n0; i++) { e = Math.max(Math.abs(lo[i]), e * k); if (e > top) top = e; else if (e > top * 0.2) dur = i / sr; } while (ini < n0 && Math.abs(m0[ini]) < 0.08) ini++;
+    dur = Math.min(0.3, Math.max(0.15, dur)); const y = new Float32Array(n), tau = dur / 2.2, hold = Math.min(0.055, dur * 0.3); let ph = 0;
+    if (falta) for (let i = ini; i < n; i++) { const t = (i - ini) / sr; ph += TAU / sr * (f0 * (1 + 1.9 * Math.exp(-t / 0.031)) + 260 * Math.exp(-t / 0.0042)); const a = Math.min(1, t / 0.0015) * (t < hold ? 1 : Math.exp(-(t - hold) / tau)), d = 1.15 + 1.1 * Math.exp(-t / 0.04); y[i] = Math.tanh(d * Math.sin(ph) * a) / Math.tanh(d); }
+    const out = chs.map(c => { const x = new Float32Array(n); for (let i = 0; i < n0; i++) x[i] = c[i] / pk; const l = cruce(x.slice(), sr, 140, 'lp'); for (let i = 0; i < n; i++) x[i] -= l[i] * falta; return x; });
+    const g = 1 - falta * (1 - Math.min(1, 0.46 / pico(media(out), sr, 900, 6000))); // el clic, unos 9 dB por debajo del golpe
+    for (const c of out) for (let i = 0; i < n; i++) c[i] = c[i] * g + y[i] * falta;
+    const p = Math.max(...out.map(tope)), F = Math.min(900, n >> 2), D = 1.35; let r = 0; const q = Math.min(n, sr * 0.2 | 0);
+    for (const c of out) for (let i = 0; i < n; i++) { c[i] = Math.tanh(c[i] * D / p) / Math.tanh(D) * (i > n - F ? (n - i) / F : 1); if (i < q) r += c[i] * c[i] / q / out.length; }
+    const z = Math.min(1, 0.46 / Math.sqrt(r)); for (const c of out) for (let i = 0; i < n; i++) c[i] *= z; return out;
+  }
+
+  Y.dsp = { bombo, restretch, fft, stretch, FAB, fab, rng, biquad, KITS, renderKit, cymbal, reverbIR, wideIR, lufs, limit, slices };
 })();

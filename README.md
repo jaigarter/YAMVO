@@ -13,7 +13,13 @@ Estudio de música en el navegador para hacer house y UK garage sin pelearse con
 
 **Audición.** Los 415 instrumentos han tocado su papel (bajo, acordes, riff, colchón) sobre ritmos de seis estilos, y un etiquetador de música ha dicho si aquello sonaba a disco o a videojuego. De ahí salen la banda de cada sitio y el orden del catálogo (`bank/nota.js`). La exportación reparte la canción por secciones entre los núcleos del equipo, y el resultado es el mismo que de una sola vez.
 
-**Hecho desde cero.** `tools/estudio.py` fabrica siete instrumentos y dos baterías a base de senos, ruido y filtros, sin grabaciones: el zumbido metálico del techno, un bajo que resbala, pianos eléctricos, una flauta y una cuerda para el fondo. Casi todos los estilos llevan además una **melodía escondida**, muy por debajo de los acordes, y en el techno el filtro del riff tarda la canción entera en abrirse.
+**Hecho desde cero.** `tools/estudio.py` fabrica siete instrumentos y seis baterías a base de senos, ruido y filtros, sin grabaciones: el zumbido metálico del techno, un bajo que resbala, pianos eléctricos, una flauta y una cuerda para el fondo. Casi todos los estilos llevan además una **melodía escondida**, muy por debajo de los acordes, y en el techno el filtro del riff tarda la canción entera en abrirse.
+
+**Sinte.** Cada instrumento se abre por dentro: en el panel, **Sinte** (o **Sonido** en la batería) enseña onda, filtro, envolvente, movimiento y carácter, con curvas que se arrastran mientras suena. Hay 116 sonidos sintetizados de fábrica (`js/sinte.js`), las grabaciones también admiten filtro, envolvente y movimiento, y **Guardar sonido** lo deja en Mis sonidos.
+
+**Tus packs.** En Samples, **Meter mis samples** acepta archivos sueltos o un .zip entero (hasta 400 de una vez, de menos de un minuto cada uno). `js/mochila.js` adivina por el nombre y el sonido qué es cada uno, lo pone en su cajón y a los que tienen nota se la busca para tocarlos por todo el teclado. Se guardan en el dispositivo y no salen de él.
+
+**Bombo.** `Y.dsp.bombo` busca la nota de cada bombo al cargar y le pone el cuerpo que le falte frente al clic; en la mezcla tiene su propio canal y el bajo se aparta a su paso.
 
 **Acabado.** Por debajo de 170 Hz todo va al centro; de 750 Hz para arriba cada golpe asoma y el hueco de detrás queda limpio (`nitidez` en `js/export.js`); y los lados se quedan unos 7 dB por debajo del centro en los agudos.
 
@@ -81,16 +87,19 @@ y abre http://localhost:8000. No hay nada que compilar.
 | `bank/` | Banco propio: instrumentos, stabs, cajas y bucles. Lo fabrican `tools/forja.js` y `tools/packs.js`, que elige y prepara los packs descargados (`tools/dsp90.js` son sus filtros, chorus, placa, cinta y sampler) |
 | `bank/taller.js`, `cajas.js`, `voces.js` | Lo que fabrican `tools/taller.js`, `tools/cajas.js` y `tools/voces.js`: instrumentos, baterías y voces, varios por archivo |
 | `bank/estudio.js`, `bank/e-1.mp3` | Lo que fabrica `tools/estudio.py`, todo síntesis propia |
+| `bank/viaje.js`, `bank/e-2.mp3`…`e-5.mp3` | 29 instrumentos de medio mundo (`tools/viaje.js`) |
+| `js/sinte.js`, `bank/sinte.js` | El sinte, sus sonidos y el volumen medido de cada uno (`tools/sinte.js`) |
+| `js/mochila.js` | Tus packs: abre el .zip, clasifica y busca la nota |
 | `lib/` | Golpes grabados y sonidos de canciones antiguas (`tools/build-lib.py`) |
 
-Pruebas (necesitan Playwright; en una máquina lenta, `LENTO=4` delante de `test/ui.js` y `test/prod.js`): `test/ui.js` recorre la app, `test/edita.js` la edición y el teclado, `test/oficio.js` más de doscientas canciones nuevas (filas, sonidos, solapes, formas), `test/voces.js` lo que canta, lo que aprende y los remixes desde la interfaz, `test/gusto.js` lo que oye y el afinador, `test/banco.js` examina la afinación y el brillo del banco, `test/library.js` mide el volumen de cada sonido en la app, `test/mix.js` mide la mezcla por escena, `test/club.js` masteriza una canción completa, `test/prod.js` recorre el productor (con micro y Claude simulados), `test/hum.js` tararea notas conocidas `test/moments.js` comprueba los momentos y la armonía, `test/samples.js` carga todos los samples y mide empalme, tono y tempo, y `test/sampler.js` recorre el explorador.
+Pruebas (necesitan Playwright; en una máquina lenta, `LENTO=4` delante de `test/ui.js` y `test/prod.js`): `test/ui.js` recorre la app, `test/edita.js` la edición y el teclado, `test/sinte.js` el sinte y los packs propios, `test/oficio.js` más de doscientas canciones nuevas (filas, sonidos, solapes, formas), `test/voces.js` lo que canta, lo que aprende y los remixes desde la interfaz, `test/gusto.js` lo que oye y el afinador, `test/banco.js` examina la afinación y el brillo del banco, `test/library.js` mide el volumen de cada sonido en la app, `test/mix.js` mide la mezcla por escena, `test/club.js` masteriza una canción completa, `test/prod.js` recorre el productor (con micro y Claude simulados), `test/hum.js` tararea notas conocidas `test/moments.js` comprueba los momentos y la armonía, `test/samples.js` carga todos los samples y mide empalme, tono y tempo, y `test/sampler.js` recorre el explorador.
 
 ## Sonidos y licencias
 
 | Fuente | Qué aporta | Licencia |
 |---|---|---|
 | [AKWF](https://github.com/KristofferKarlAxelEkstrand/AKWF-FREE), Adventure Kid | Ondas (solo canciones antiguas) | CC0 |
-| [VCSL](https://github.com/sgossner/VCSL), Versilian Studios | Steinway, Knight, saxello, flauta, arpa, vibráfono, percusión y platos | CC0 |
+| [VCSL](https://github.com/sgossner/VCSL), Versilian Studios | Steinway, Knight, saxello, flauta, arpa, vibráfono, percusión y platos; y arpa folk, dan tranh, kalimbas, ocarina, flautas dulces, salterio y clave (`w06`–`w25`) | CC0 |
 | [Producer Space](https://archive.org/details/producer-space-cc0-sample-library) | Cantantes, frases, gritos, susurros, español, discursos ([permiso](https://producerspace.com/license)) | CC0 |
 | [Virtuosity Drums](https://github.com/sfzinstruments/virtuosity_drums), Versilian Studios | Batería de estudio y breaks tocados | CC0 |
 | [jRhodes3](https://github.com/sfzinstruments/jlearman.jrhodes3d), Jeff Learman | Rhodes Mark I de 1977 | CC BY 4.0 |
@@ -112,6 +121,9 @@ Pruebas (necesitan Playwright; en una máquina lenta, `LENTO=4` delante de `test
 | [Headroom Piano](https://github.com/sfzinstruments/BengtNilsson.HeadroomPiano), Bengt Nilsson | Yamaha C3 de `pn13`–`pn24` | CC BY 4.0 |
 | [Osiris Piano](https://github.com/sfzinstruments/Osiris_Piano), [Kawai vertical KW](https://github.com/freepats/upright-piano-KW), [old piano FB](https://github.com/freepats/old-piano-FB) | Pianos de estudio, de pared y viejo | CC0 |
 | [Karoryfer Samples](https://github.com/sfzinstruments/) | Bajos (Meatbass, Pastabass, Swagbass, Fashionbass, Growlybass, Black & Blue), guitarras (Emily, Shiny, Black & Green), piano raro y baterías (Big Rusty, Unruly, Swirly, Gogodze Phu I y II, Frankensnare) | CC0 |
+| Karoryfer Samples: [Bear Sax](https://github.com/sfzinstruments/karoryfer.bear-sax), [War Tuba](https://github.com/sfzinstruments/karoryfer.war-tuba) | Saxo oso, bajo de saxo y tubas (`w26`–`w29`) | CC0 |
+| [Hang D minor](https://github.com/freepats/hang-D-minor), Gonzalo y Roberto | Handpan (`w01`, `w02`) | CC0 |
+| [jSteelDrum](https://github.com/sfzinstruments/jlearman.SteelDrum), Jeff Learman | Steel drums (`w03`–`w05`) | Dominio público |
 | [D. Smolken Double Bass](https://github.com/sfzinstruments/dsmolken.double-bass), [Ganjo](https://github.com/sfzinstruments/ganjo) | Contrabajo y banjo | CC0 |
 | [MTG Solo Saxophones](https://github.com/sfzinstruments/MTG.SoloSax), Universitat Pompeu Fabra | Saxo tenor | CC BY 4.0 |
 | [Rhodes Mark II](https://freesound.org/people/tim.kahn/packs/3957/), tim.kahn | `el09`–`el13` | CC BY 4.0 |

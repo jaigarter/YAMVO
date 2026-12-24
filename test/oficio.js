@@ -2,7 +2,7 @@
 (async () => {
   const { b, p } = await require('./page').open();
   const r = await p.evaluate(() => {
-    const D = Y.data, O = Y.oficio, bad = [], Q0 = {}, F = {}, N = [], ok = id => /^(k:|b:|l:|o:)/.test(id) && (id[0] !== 'b' || !!Y.BANK.inst.find(x => 'b:' + x[0] === id)) && (id[0] !== 'l' || !!Y.BANK.loop.find(x => 'l:' + x[0] === id)); let same = 0, tot = 0;
+    const D = Y.data, O = Y.oficio, bad = [], Q0 = {}, F = {}, N = [], ok = id => /^(k:|b:|l:|o:|y:)/.test(id) && (id[0] !== 'y' || !!Y.sinte.PRE[id.slice(2)]) && (id[0] !== 'b' || !!Y.BANK.inst.find(x => 'b:' + x[0] === id)) && (id[0] !== 'l' || !!Y.BANK.loop.find(x => 'l:' + x[0] === id)); let same = 0, tot = 0;
     for (const st of Object.keys(O.FAM)) { const seen = new Set(); for (let i = 0; i < 12; i++) {
       const P = D.create('vacio'); Y.producer.build(P, { a: st, auto: true }); const no = x => bad.push(`${st} ${i}: ${x}`), n = P.order.length; N.push(n); tot++;
       if (n < 20 || n > 30) no(`${n} filas`); if (new Set(P.order.map(t => P.tr[t].n)).size !== n) no('dos filas con el mismo nombre');

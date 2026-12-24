@@ -259,7 +259,7 @@ window.Y = window.Y || {};
     if (!kits.fx) kits.fx = { C: buffer(ctx, sr, dsp.cymbal(sr, 0.55, 3200, 101)), R: buffer(ctx, sr, dsp.cymbal(sr, 0.09, 6500, 131)) }; const real = Y.lib.buffer('k:estudio'); if (real?.C && !kits.fx.real) kits.fx = { C: real.C, R: real.R || kits.fx.R, real: true }; // platos de verdad en cuanto estén
     if (id[1] === ':') return Y.lib.buffer(id) || kits.fx;
     if (!dsp.KITS[id]) id = 'clasico';
-    if (!kits[id]) { const r = dsp.renderKit(sr, id); for (const k in r) r[k] = buffer(ctx, sr, r[k]); kits[id] = r; }
+    if (!kits[id]) { const r = dsp.renderKit(sr, id); r.K = dsp.bombo(r.K, sr); for (const k in r) r[k] = buffer(ctx, sr, r[k]); kits[id] = r; }
     return kits[id];
   }
   const DRUMGAIN = { K: 0.46, c: 0.7, s: 0.62, h: 0.32, o: 0.4, k: 0.32, r: 0.3, p: 0.34, q: 0.34, R: 0.24, C: 0.28 };
@@ -297,6 +297,8 @@ window.Y = window.Y || {};
     G.djHP = bq('highpass', 10, 0.9, G.water); G.djLP = bq('lowpass', 20000, 0.9, G.djHP); G.pre = gn(master ? 0.62 : 0.8, G.djLP);
 
     G.drv = gn(1); const sh = ctx.createWaveShaper(); sh.curve = shaper(1.6); sh.oversample = '2x'; G.drvOut = gn(1, G.pre); G.drv.connect(sh); sh.connect(G.drvOut);
+    // El bombo va por su cuenta: con las palmas y los charles en la misma saturación se aplastaban unos a otros. Un poco de pecho, un poco de clic, y directo a la mezcla
+    { G.bombo = gn(1); const s = ctx.createWaveShaper(), clic = bq('peaking', 3200, 0.8, G.bomboOut = gn(1, G.pre)), pecho = bq('peaking', 118, 0.6, clic); s.curve = shaper(1.35); s.oversample = '2x'; pecho.gain.value = 3.5; clic.gain.value = 3.5; G.bombo.connect(s); s.connect(pecho); }
     G.sweepLP = bq('lowpass', 20000, 0.8, G.pre); G.sweepHP = bq('highpass', 10, 0.8, G.sweepLP);
     G.duck = gn(1, G.sweepHP); G.hueco = gn(1, G.duck); // lo que acompaña se aparta un poco mientras alguien canta
      G.duckB = gn(1, G.pre);
@@ -317,7 +319,7 @@ window.Y = window.Y || {};
     G.track = (t, k) => { // cada pista se crea la primera vez que hace falta
       const m = k === 'loop' ? Y.lib.tune(G.P?.tr[t]?.snd) : null, way = m ? (m.r === 'bajo' ? 'bass' : 'chords') : k; // un piano grabado se mezcla como un piano, no como una batería
       if (G.in[t]) { if (G.in[t].way === way) return G.in[t]; G.in[t].level.disconnect(); delete G.in[t]; } const kind = k; k = way;
-      const level = gn(1, k === 'fx' ? G.pre : k === 'kick' || k === 'rhythm' || k === 'loop' ? G.drv : k === 'bass' ? G.duckB : k === 'chords' || k === 'lead' ? G.hueco : G.duck);
+      const level = gn(1, k === 'fx' ? G.pre : k === 'kick' ? G.bombo : k === 'rhythm' || k === 'loop' ? G.drv : k === 'bass' ? G.duckB : k === 'chords' || k === 'lead' ? G.hueco : G.duck);
       const pan = ctx.createStereoPanner(), tone = bq('lowpass', 20000, 0.4, pan); pan.connect(level);
       const cut = k === 'kick' || k === 'fx' ? null : bq('highpass', m ? 30 : HPF[kind] || 10, 0.6, tone), T = { way, level, tone, pan, cut, in: gn(1, cut || tone) };
       if (k === 'bass') { // dientes: los armónicos del grave, aparte y sin grave, para que el bajo se siga oyendo en un móvil. El de abajo queda limpio
@@ -342,7 +344,7 @@ window.Y = window.Y || {};
       }
       if (G.eq) { const q = Y.export.eqOf(P); G.eq.forEach((b, i) => b && set(b.gain, q[i] || 0)); }
       if (G.air) { set(G.air.gain, P.hop ? 3 : 0); set(G.body.gain, P.hop ? 3.5 : 1.8); set(G.mud.gain, P.hop ? -2.5 : 0); }
-      const d = P.mac.punch; set(G.drv.gain, 0.5 + d * 0.7); set(G.drvOut.gain, 1.05 - d * 0.35);
+      const d = P.mac.punch; set(G.drv.gain, 0.5 + d * 0.7); set(G.drvOut.gain, 1.05 - d * 0.35); set(G.bombo.gain, 0.6 + d * 0.6); set(G.bomboOut.gain, 1.05 - d * 0.3);
       G.duckDepth = P.hop ? 0.92 - d * 0.22 : 0.75 - d * 0.6; // el bombeo es cosa del house
       const f = P.mac.filter;
       set(G.djLP.frequency, f < 0 ? 20000 * Math.pow(2, f * 7) : 20000); set(G.djHP.frequency, f > 0 ? 10 * Math.pow(2, f * 7.3) : 10);
@@ -352,12 +354,13 @@ window.Y = window.Y || {};
     return G;
   }
 
+  const H = { voice, noise: ctx => noise(ctx) };
   // ---------- De evento a sonido ----------
   function play(G, P, e, t) {
     const { ctx } = G;
     if (e.d === 'K') { // el bombo aparta al resto, aunque se exporten pistas sueltas
       const dep = 1 - (1 - G.duckDepth) * Math.min(1, e.v + 0.1);
-      for (const [n, x, r] of [[G.duck, dep, 0.085], P.hop === 2 ? [G.duckB, 1 - 0.75 * Math.min(1, e.v + 0.1), 0.03] : [G.duckB, dep * 0.7, 0.05]]) { n.gain.setTargetAtTime(x, t, 0.003); n.gain.setTargetAtTime(1, t + (P.hop === 2 && n === G.duckB ? 0.035 : 0.05), r); } // en el drill el 808 se quita del todo un instante: así el bombo pega y no se anulan
+      for (const [n, x, r] of [[G.duck, dep, 0.085], P.hop === 2 ? [G.duckB, 1 - 0.75 * Math.min(1, e.v + 0.1), 0.03] : [G.duckB, dep * 0.5, 0.065]]) { n.gain.setTargetAtTime(x, t, 0.003); n.gain.setTargetAtTime(1, t + (P.hop === 2 && n === G.duckB ? 0.035 : 0.05), r); } // en el drill el 808 se quita del todo un instante: así el bombo pega y no se anulan
     }
     if (G.solo && G.solo !== e.t) return;
     const T = G.track(e.t, e.k), Q = P.tr[e.t];
@@ -383,7 +386,7 @@ window.Y = window.Y || {};
     }
     if (e.d) {
       const main = Q || P.tr[P.order.find(t => P.tr[t].k === 'rhythm')], K = kit(ctx, main ? main.snd : 'clasico'), s = ctx.createBufferSource(), g = ctx.createGain();
-      const id = Q?.smp?.[e.d], own = id && Y.lib.buffer(id), buf = own || K[e.d] || kits.fx[e.d]; if (!buf) return;
+      const id = Q?.smp?.[e.d], own0 = id && Y.lib.buffer(id), own = own0?.buf || own0, buf0 = own || K[e.d] || kits.fx[e.d]; if (!buf0) return; const buf = Q?.syn ? Y.sinte.golpe(ctx, buf0, Q.syn) : buf0;
       const bank = own || (main?.snd[1] === ':' && K[e.d]); t += LATE[e.d] || 0;
       const wob = e.d === 'K' || e.d === 'C' ? 0 : WOB[((G.hits ||= {})[e.d] = (G.hits[e.d] || 0) + 1) % 7]; // nadie da dos golpes iguales: cambia un pelo el tono, la fuerza y el brillo
       s.buffer = buf; s.playbackRate.value = 1 + wob * 0.009; g.gain.value = DRUMGAIN[e.d] * Math.pow(e.v, 1.3) * (1 + wob * 0.06) * (bank ? PEAK[e.d] || 0.8 : 1);
@@ -430,23 +433,26 @@ window.Y = window.Y || {};
       g.gain.setValueAtTime(0.75 * e.v, t + len); g.gain.linearRampToValueAtTime(0, t + len + 0.03);
       s.connect(g); g.connect(T.in); trash(ctx, g, t + len + 0.2); s.start(t, st, len + 0.05); return;
     }
-    if (snd[0] === 'b' && snd[1] === ':') return bank(G, e, t, snd, d, T.in);
+    if (snd[0] === 'y' && snd[1] === ':') return Y.sinte.toca(H, G, P, e, t, d, T.in);
+    const mold = Y.sinte.tocado(Q) ? Y.sinte.molde(H, G, P, e, t, d, T.in) : null, dest = mold ? mold.to : T.in; // el sinte, encima de cualquier instrumento
+    if (/^[bi]:/.test(snd)) return bank(G, e, t, snd, d, dest, mold);
     if (snd[0] === 'u') return; // audio propio que no está en este dispositivo
-    if (snd[1] === ':') return library(G, P, e, t, snd, d, T.in);
+    if (snd[1] === ':') return library(G, P, e, t, snd, d, dest);
     const S = SOUNDS[e.k], fn = (S[snd] && S[snd][1]) || Object.values(S)[0][1];
-    fn(ctx, T.in, t, e.k === 'chords' ? fs : fs[0], d, e.v);
+    fn(ctx, dest, t, e.k === 'chords' ? fs : fs[0], d, e.v);
   }
   // Instrumentos del banco propio (bank/): muestras estéreo por zonas, o un acorde entero en una sola
   const PHRASE = 0.55, LV = { bass: 0.235, chords: 0.22, lead: 0.4, vox: 0.43 };
   const far = (z, m, v) => Math.abs(z.m - m) + (z.v ? Math.abs(z.v - v) * 40 : 0); // si hay varias fuerzas grabadas, primero la fuerza y luego la tecla
-  function bank(G, e, t, id, d, out) {
+  function bank(G, e, t, id, d, out, mold) {
     const { ctx } = G, Z = Y.lib.inst(id); if (!Z) return;
-    const o = Y.lib.meta(id), one = o.one, notes = one ? [e.k === 'chords' ? e.root : e.midi[0]] : e.midi, dur = Math.max(d, o.min || 0.06), rel = o.rel || 0.06;
+    const o = Y.lib.meta(id), one = o.one, notes = one ? [e.k === 'chords' ? e.root : e.midi[0]] : e.midi, dur = Math.max(d, o.min || 0.06), rel = mold ? Math.max(o.rel || 0.06, mold.S.r) : o.rel || 0.06, ancho = mold && mold.S.gro > 0.02 ? mold.S.gro : 0;
     const V = voice(ctx, out, t, dur, rel), a = V.amp(LV[e.k] * o.g * Math.pow(e.v, 1.4) * (one && e.k === 'chords' ? 1.9 : 1), 0.0015, 0, 1), lp = V.filt('lowpass', Z[0].v ? 20000 : Math.min(20000, 2500 + 15000 * e.v * e.v), 0.4, a);
     if (o.mono) { const O = (G.mono ||= {}); O[e.t]?.gain.setTargetAtTime(0, t, 0.006); O[e.t] = a; }
     notes.forEach((m, i) => {
       const z = Z.reduce((b, x) => (far(x, m, e.v) < far(b, m, e.v) ? x : b)), s = ctx.createBufferSource(); s.buffer = z.buf; const rt = Math.pow(2, (m - z.m) / 12); s.playbackRate.value = rt; if (e.g) { s.playbackRate.setValueAtTime(rt, t + dur * 0.5); s.playbackRate.exponentialRampToValueAtTime(rt * Math.pow(2, e.g / 12), t + dur * 0.5 + Math.min(0.12, dur * 0.35)); } s.connect(lp);
-      s.start(t + (notes.length > 1 ? i * 0.0022 : 0)); s.stop(t + dur + rel * 7); // los dedos no caen a la vez
+      const at = t + (notes.length > 1 ? i * 0.0022 : 0); s.start(at); s.stop(t + dur + rel * 7); // los dedos no caen a la vez
+      mold?.vib?.connect(s.detune); if (ancho) { const s2 = ctx.createBufferSource(); s2.buffer = z.buf; s2.playbackRate.value = rt; s2.detune.value = 5 + ancho * 17; s.detune.value = -5 - ancho * 17; s.disconnect(); s.connect(V.pan(-ancho * 0.8, lp)); s2.connect(V.pan(ancho * 0.8, lp)); mold.vib?.connect(s2.detune); s2.start(at + 0.004 + ancho * 0.008); s2.stop(t + dur + rel * 7); }
     });
   }
   // Instrumentos de la biblioteca: grabados (g:) y ondas (w:). «Largo» sostiene la nota; si no, es un golpe corto
@@ -560,7 +566,7 @@ window.Y = window.Y || {};
   function preview(id, d, raw) { // raw: tal como se grabó, sin llevarlo al tono de la canción
     boot(); live.ctx.resume(); hush(); const { ctx, G, P } = live, s = ctx.createBufferSource(), g = ctx.createGain(); let t = ctx.currentTime + 0.01, off = 0, v = 0.5;
     if (id[0] === 's') { const p = Y.lib.phrase(id, P); if (!p) return; s.buffer = p.buf; s.playbackRate.value = p.rate; v = PHRASE; }
-    else { let b = id[0] === 'l' && !raw ? Y.lib.loop(id, P) : Y.lib.buffer(id); if (!b) return; if (b.buf) b = b.buf; s.buffer = b; if (id[0] === 'l' && !raw) { const n = Y.lib.tune(id) ? 4 : 2; s.playbackRate.value = b.duration / (n * 16 * stepDur(P)); if (live.playing) { t = live.next; off = ((live.bar % n) * 16 + live.step) / (n * 16) * b.duration; } } else v = 0.8 * (DRUMGAIN[d] || 0.8); }
+    else { let b = id[0] === 'l' && !raw ? Y.lib.loop(id, P) : Y.lib.buffer(id); if (!b) return; if (Array.isArray(b)) b = b[0].buf; if (b.buf) b = b.buf; s.buffer = b; if (id[0] === 'l' && !raw) { const n = Y.lib.tune(id) ? 4 : 2; s.playbackRate.value = b.duration / (n * 16 * stepDur(P)); if (live.playing) { t = live.next; off = ((live.bar % n) * 16 + live.step) / (n * 16) * b.duration; } } else v = 0.8 * (DRUMGAIN[d] || 0.8); }
     g.gain.value = v; s.connect(g); g.connect(G.pre); trash(ctx, g, t + s.buffer.duration * 1.5 + 0.2); s.start(t, off); pre = { s, g };
   }
 
