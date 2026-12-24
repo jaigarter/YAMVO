@@ -92,12 +92,22 @@ window.Y = window.Y || {};
   }
   /* El acabado, en tres pasos: cada banda se mantiene firme (sube lo que se esconde, sujeta lo que se dispara), el grave se queda en el centro
      y, si falta aire comparado con los discos de referencia, se fabrica con los armónicos de lo que ya hay arriba */
+  /* Nitidez: de 750 Hz para arriba no se sube lo que está flojo, al revés. Cada golpe asoma y, en cuanto pasa, su sitio se queda limpio.
+     Medido en los discos: entre golpe y golpe los agudos caen 20 dB o más; rellenar ese hueco es lo que hace que una mezcla suene a niebla */
+  function nitidez(B, add, E, k, up, dn, r) {
+    const m = E.length, a1 = k(0.001, 1), r1 = k(0.03, 1), a2 = k(0.09, 1), r2 = k(0.35, 1); let f = E[0] || 0, s = f; const top = [...E].sort((a, b) => a - b)[m * 0.7 | 0]; if (top < 1e-9) return;
+    const G = E.map(e => { f += (e - f) * (e > f ? a1 : r1); s += (e - s) * (e > s ? a2 : r2); return 10 ** (Math.max(-dn, Math.min(up, 10 * Math.log10((f + top * 1e-4) / (s + top * 1e-4)) * r)) / 20); });
+    for (let c = 0; c < B.length; c++) { const x = B[c], y = add[c], n = x.length; let g = G[0]; for (let i = 0; i < n; i++) { const w = G[Math.min(m - 1, i / 64 + 0.5 | 0)]; g += (w - g) * (w > g ? 0.03 : 0.006); y[i] += x[i] * (g - 1); } }
+  }
   function polish(chs, sr, P) {
     const hop = P?.hop === 1, n = chs[0].length, bq = Y.dsp.biquad, H = 64, m = Math.ceil(n / H), k = (a, b) => 1 - Math.exp(-H / (sr * a * b)), REF = ref(P);
-    if (chs[1]) { const S = Float32Array.from(chs[0], (v, i) => (v - chs[1][i]) / 2), lo = bq(bq(S.slice(), sr, 'lp', 120), sr, 'lp', 120); for (let i = 0; i < n; i++) { chs[0][i] -= lo[i]; chs[1][i] += lo[i]; } }
+    if (chs[1]) { const S = Float32Array.from(chs[0], (v, i) => (v - chs[1][i]) / 2), hi = bq(bq(S.slice(), sr, 'hp', 170, 0.54), sr, 'hp', 170, 1.31); for (let i = 0; i < n; i++) { const c = (chs[0][i] + chs[1][i]) / 2; chs[0][i] = c + hi[i]; chs[1][i] = c - hi[i]; } }
+    // Por debajo de 170 Hz, todo al centro: ahí está la fuerza. Y por arriba los lados se quedan 7 dB por debajo del centro, como en los discos: más abierto ya no es ancho, es borroso
+    if (chs[1]) { const M = Float32Array.from(chs[0], (v, i) => (v + chs[1][i]) / 2), S = Float32Array.from(chs[0], (v, i) => (v - chs[1][i]) / 2), hs = bq(S.slice(), sr, 'hp', 1100, 0.6), hm = bq(M.slice(), sr, 'hp', 1100, 0.6); let a = 0, b = 1e-9; for (let i = 0; i < n; i++) { a += hs[i] * hs[i]; b += hm[i] * hm[i]; } const q = Math.sqrt(a / b), w = 1 - Math.min(1, 0.45 / (q + 1e-9)); if (w > 0.02) for (let i = 0; i < n; i++) { chs[0][i] -= hs[i] * w; chs[1][i] += hs[i] * w; } }
     const add = chs.map(() => new Float32Array(n));
-    for (const [lo, hi, at, re, up, dn, r] of [[0, 130, 0.045, 0.16, 1.5, 3, 0.3], [130, 750, 0.02, 0.14, 2, 3, 0.35], [750, 4500, 0.012, 0.11, 2.2, 3, 0.35], [4500, 0, 0.006, 0.09, 2.2, 3.5, 0.35]]) {
+    for (const [lo, hi, at, re, up, dn, r] of [[0, 130, 0.045, 0.16, 1.5, 3, 0.3], [130, 750, 0.02, 0.14, 2, 3, 0.35], [750, 4500, 0, 0, 2, 5.5, 0.5], [4500, 0, 0, 0, 3, 11, 0.9]]) {
       const B = chs.map(c => { const x = c.slice(); if (lo) bq(x, sr, 'hp', lo, 0.6); if (hi) bq(x, sr, 'lp', hi, 0.6); return x; }), E = new Float32Array(m); for (let j = 0; j < m; j++) { let e = 0; for (const x of B) for (let i = j * H; i < Math.min(n, j * H + H); i++) e += x[i] * x[i]; E[j] = e / H / chs.length; }
+      if (!at) { nitidez(B, add, E, k, up, dn, r); continue; }
       const ka = k(at, 1), kr = k(re, 1); let s = 0; for (let j = 0; j < m; j++) { s += (E[j] - s) * (E[j] > s ? ka : kr); E[j] = Math.sqrt(s); } const Q = [...E].sort((a, b) => a - b), ref = Q[m * 0.7 | 0]; if (ref < 1e-4) continue; let g = 1;
       const G = E.map(e => { if (e < ref * 0.06) return 1; const d = 20 * Math.log10(ref / e) * r; return 10 ** (Math.max(-dn, Math.min(up, d)) / 20); }); for (let c = 0; c < chs.length; c++) { const x = B[c], y = add[c]; g = G[0]; for (let i = 0; i < n; i++) { g += (G[i / H | 0] - g) * 0.01; y[i] += x[i] * (g - 1); } }
     }

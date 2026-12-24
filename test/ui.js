@@ -1,11 +1,12 @@
 // Recorre la app como un usuario y comprueba la exportación.
+const X = +process.env.LENTO || 1; let cola = Promise.resolve(); // LENTO=4: máquina floja, un recorrido detrás de otro y con más paciencia
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const OUT = process.env.OUT || fs.mkdtempSync(path.join(require('os').tmpdir(), 'yamvo-'));
 (async () => {
   const srv = require('./page').serve();
   const url = 'http://localhost:' + srv.address().port, b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
   let bad = 0; const ok = (c, m) => { console.log(c ? 'ok  ' : 'FALLA', m); if (!c) bad++; };
-  const pg = async (w, h) => { const c = await b.newContext({ viewport: { width: w, height: h }, acceptDownloads: true }), p = await c.newPage(); p.setDefaultTimeout(8000); p.on('pageerror', e => ok(false, 'error JS: ' + e.message)); await p.goto(url); return p; };
+  const pg = async (w, h) => { const c = await b.newContext({ viewport: { width: w, height: h }, acceptDownloads: true }), p = await c.newPage(); p.setDefaultTimeout(8000 * X); p.on('pageerror', e => ok(false, 'error JS: ' + e.message)); await p.goto(url); return p; };
   const wide = p => p.evaluate(() => [...document.querySelectorAll('#bar *, #panel *, #home *, #empty *')].every(e => { const r = e.getBoundingClientRect(); return !r.width || (r.right <= innerWidth + 1 && r.left >= -1) || e.closest('svg'); })), cur = p => p.evaluate(() => JSON.parse(JSON.stringify(Y.engine.live.P))), shot = (p, n) => p.screenshot({ path: `${OUT}/${n}.png` });
   const level = p => p.evaluate(async () => { const a = Y.engine.live.G.an, d = new Float32Array(1024); let m = 0; for (let i = 0; i < 12; i++) { a.getFloatTimeDomainData(d); for (const v of d) m = Math.max(m, Math.abs(v)); await new Promise(r => setTimeout(r, 40)); } return m; });
   const tone = () => { const sr = 22050, n = sr * 2, w = Buffer.alloc(44 + n * 2); w.write('RIFF', 0); w.writeUInt32LE(36 + n * 2, 4); w.write('WAVEfmt ', 8); w.writeUInt32LE(16, 16); w.writeUInt16LE(1, 20); w.writeUInt16LE(1, 22); w.writeUInt32LE(sr, 24); w.writeUInt32LE(sr * 2, 28); w.writeUInt16LE(2, 32); w.writeUInt16LE(16, 34); w.write('data', 36); w.writeUInt32LE(n * 2, 40); for (let i = 0; i < n; i++) w.writeInt16LE((i % 5512 < 3000 ? Math.sin(i * .1) * 12000 : 0) | 0, 44 + i * 2); return w; };
@@ -49,11 +50,11 @@ const OUT = process.env.OUT || fs.mkdtempSync(path.join(require('os').tmpdir(), 
   }, async () => {
     const p = await pg(1280, 800); await p.click('#lock'); await p.waitForTimeout(1400); await p.click('[data-new=azotea]'); await p.waitForTimeout(800); await p.click('#play');
     await p.evaluate(() => { const P = Y.engine.live.P; P.song = [Y.data.section(P, 'subida', 4), Y.data.section(P, 'drop', 4)]; P.name = 'Prueba'; });
-    await p.click('#export'); for (const k of ['mp3', 'wav', 'stems']) { const [d] = await Promise.all([p.waitForEvent('download', { timeout: 50000 }), p.click(`[data-ex=${k}]`)]); const f = OUT + '/ex-' + k; await d.saveAs(f); ok(fs.statSync(f).size > 1e5, d.suggestedFilename() + ' ' + (fs.statSync(f).size / 1e6).toFixed(1) + ' MB'); await p.waitForFunction(() => !document.querySelector('.opt').disabled); }
+    await p.click('#export'); for (const k of ['mp3', 'wav', 'stems']) { const [d] = await Promise.all([p.waitForEvent('download', { timeout: 50000 * X }), p.click(`[data-ex=${k}]`)]); const f = OUT + '/ex-' + k; await d.saveAs(f); ok(fs.statSync(f).size > 1e5, d.suggestedFilename() + ' ' + (fs.statSync(f).size / 1e6).toFixed(1) + ' MB'); await p.waitForFunction(() => !document.querySelector('.opt').disabled); }
   }, async () => {
     const p = await pg(390, 800); await p.click('#lock'); await p.waitForTimeout(1400); await shot(p, 'm-home'); ok(await wide(p), 'inicio móvil'); await p.click('[data-new=vacio]'); await p.waitForTimeout(900); await shot(p, 'm-vacio'); ok(await wide(p), 'vacío móvil'); await p.click('#back'); await p.waitForTimeout(900); await p.click('[data-new=rimini]'); await p.waitForTimeout(1300); ok(await wide(p), 'estudio móvil'); await shot(p, 'm-studio'); await p.click('.hd[data-t^=chords] .ic'); ok(await wide(p), 'acordes móvil'); await p.click('#panel [data-a=lib]'); await p.waitForTimeout(300); await shot(p, 'm-lib');
     const t = await pg(720, 900); await t.click('#lock'); await t.waitForTimeout(1400); await t.click('[data-new=niebla]'); await t.waitForTimeout(1300); ok(await wide(t), 'sin desborde 720'); await shot(t, 'tab');
   }];
-  await Promise.all(jobs.map(j => j().catch(e => ok(false, e.message.split('\n').slice(0, 3).join(' ')))));
+  await Promise.all(jobs.map(j => (cola = (X > 1 ? cola : Promise.resolve()).then(j).catch(e => ok(false, e.message.split('\n').slice(0, 3).join(' '))))));
   await b.close(); srv.close(); process.exit(bad ? 1 : 0);
 })();
