@@ -11,6 +11,8 @@ Estudio de música en el navegador para hacer house y UK garage sin pelearse con
 
 **Oficio.** Una canción nueva son de 22 a 28 pistas que salen de una sola idea (`js/oficio.js`): acordes, bajo y ritmo de cada vuelta están escritos juntos, cada golpe de la batería va en su pista, y lo demás dobla, contesta o sostiene. Se crece por capas y filtros, de dos en dos y cada cuatro compases. No hay voces si no se piden. Los retrasos de cada golpe y los niveles salen de desmontar canciones de verdad pieza a pieza; las notas son propias. Los instrumentos de cada sitio se eligieron con una audición: cada uno tocó su papel sobre un ritmo bueno y un etiquetador de música dijo si aquello sonaba a disco o a videojuego.
 
+**Audición.** Los 415 instrumentos han tocado su papel (bajo, acordes, riff, colchón) sobre ritmos de seis estilos, y un etiquetador de música ha dicho si aquello sonaba a disco o a videojuego. De ahí salen la banda de cada sitio y el orden del catálogo (`bank/nota.js`). La exportación reparte la canción por secciones entre los núcleos del equipo, y el resultado es el mismo que de una sola vez.
+
 **Volumen automático.** Mientras montas, `Y.producer.auto` escucha cada pista a solas, mide qué ocupa y la coloca según su papel; lo que tapa a algo más importante baja o se aparta. Un volumen puesto a mano no se toca. Se apaga en Máster.
 
 **Formas.** 20 estructuras (`FORMAS` en `js/data.js`) y no se repiten las últimas: estribillo primero, falso drop, dos mundos, pregunta y respuesta, dub… Cada parte tiene hasta cuatro patrones (A, B, C, D) y variantes por sección, y la voz canta frases distintas en cada una.

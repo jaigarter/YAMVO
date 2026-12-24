@@ -387,7 +387,7 @@ window.Y = window.Y || {};
       const bank = own || (main?.snd[1] === ':' && K[e.d]); t += LATE[e.d] || 0;
       const wob = e.d === 'K' || e.d === 'C' ? 0 : WOB[((G.hits ||= {})[e.d] = (G.hits[e.d] || 0) + 1) % 7]; // nadie da dos golpes iguales: cambia un pelo el tono, la fuerza y el brillo
       s.buffer = buf; s.playbackRate.value = 1 + wob * 0.009; g.gain.value = DRUMGAIN[e.d] * Math.pow(e.v, 1.3) * (1 + wob * 0.06) * (bank ? PEAK[e.d] || 0.8 : 1);
-      if (bank && e.d !== 'K') { const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = (3500 + 16000 * e.v * e.v) * (1 + wob * 0.12); s.connect(f); f.connect(g); } else s.connect(g); // flojo = más oscuro
+      const luz = (3500 + 16000 * e.v * e.v) * (1 + wob * 0.12); if (bank && e.d !== 'K' && luz < 17000) { const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = luz; s.connect(f); f.connect(g); } else s.connect(g); // flojo = más oscuro
       if (DRUMPAN[e.d] && Q?.pan == null && ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = DRUMPAN[e.d]; g.connect(p); p.connect(T.in); trash(ctx, p, t + buf.duration + 0.1); } else { g.connect(T.in); trash(ctx, g, t + buf.duration + 0.1); }
       const O = (G.open ||= {}), who = P.of ? 'of' : e.t;
       if (e.d === 'h' && O[who]) { O[who].gain.setTargetAtTime(0, t, 0.008); O[who] = null; } // el cerrado corta al abierto, aunque vayan en pistas distintas
