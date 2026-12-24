@@ -298,7 +298,7 @@ window.Y = window.Y || {};
 
     G.drv = gn(1); const sh = ctx.createWaveShaper(); sh.curve = shaper(1.6); sh.oversample = '2x'; G.drvOut = gn(1, G.pre); G.drv.connect(sh); sh.connect(G.drvOut);
     // El bombo va por su cuenta: con las palmas y los charles en la misma saturación se aplastaban unos a otros. Un poco de pecho, un poco de clic, y directo a la mezcla
-    { G.bombo = gn(1); const s = ctx.createWaveShaper(), clic = bq('peaking', 3200, 0.8, G.bomboOut = gn(1, G.pre)), pecho = bq('peaking', 118, 0.6, clic); s.curve = shaper(1.35); s.oversample = '2x'; pecho.gain.value = 3.5; clic.gain.value = 3.5; G.bombo.connect(s); s.connect(pecho); }
+    { G.bombo = gn(1); const s = ctx.createWaveShaper(), clic = bq('peaking', 3200, 0.8, G.bomboOut = gn(1, G.pre)), pecho = bq('peaking', 118, 0.6, clic); s.curve = shaper(1.35); s.oversample = '2x'; pecho.gain.value = 3.5; clic.gain.value = 7; G.bombo.connect(s); s.connect(pecho); }
     G.sweepLP = bq('lowpass', 20000, 0.8, G.pre); G.sweepHP = bq('highpass', 10, 0.8, G.sweepLP);
     G.duck = gn(1, G.sweepHP); G.hueco = gn(1, G.duck); // lo que acompaña se aparta un poco mientras alguien canta
      G.duckB = gn(1, G.pre);

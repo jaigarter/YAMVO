@@ -336,7 +336,7 @@ window.Y = window.Y || {};
     dur = Math.min(0.3, Math.max(0.15, dur)); const y = new Float32Array(n), tau = dur / 2.2, hold = Math.min(0.055, dur * 0.3); let ph = 0;
     if (falta) for (let i = ini; i < n; i++) { const t = (i - ini) / sr; ph += TAU / sr * (f0 * (1 + 1.9 * Math.exp(-t / 0.031)) + 260 * Math.exp(-t / 0.0042)); const a = Math.min(1, t / 0.0015) * (t < hold ? 1 : Math.exp(-(t - hold) / tau)), d = 1.15 + 1.1 * Math.exp(-t / 0.04); y[i] = Math.tanh(d * Math.sin(ph) * a) / Math.tanh(d); }
     const out = chs.map(c => { const x = new Float32Array(n); for (let i = 0; i < n0; i++) x[i] = c[i] / pk; const l = cruce(x.slice(), sr, 140, 'lp'); for (let i = 0; i < n; i++) x[i] -= l[i] * falta; return x; });
-    const g = 1 - falta * (1 - Math.min(1, 0.46 / pico(media(out), sr, 900, 6000))); // el clic, unos 9 dB por debajo del golpe
+    const cl = pico(media(out), sr, 900, 6000), g = 1 + falta * (Math.min(cl < 0.6 ? 2.2 : 1, (cl < 0.6 ? 0.6 : 0.9) / cl) - 1); // el clic asoma, sin pasar por encima del golpe
     for (const c of out) for (let i = 0; i < n; i++) c[i] = c[i] * g + y[i] * falta;
     const p = Math.max(...out.map(tope)), F = Math.min(900, n >> 2), D = 1.35; let r = 0; const q = Math.min(n, sr * 0.2 | 0);
     for (const c of out) for (let i = 0; i < n; i++) { c[i] = Math.tanh(c[i] * D / p) / Math.tanh(D) * (i > n - F ? (n - i) / F : 1); if (i < q) r += c[i] * c[i] / q / out.length; }
