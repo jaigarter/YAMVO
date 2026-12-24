@@ -154,7 +154,7 @@ window.Y = window.Y || {};
     }
     if (/colchon|arpegio|melodia|contra/.test(r) && rnd() < 0.4) { const id = sample(P, r); if (id) return id; }
     if (/^[vt]:/.test(snd)) return snd; if (snd.startsWith('S:')) { const g = Y.lib.catalog('vox').find(g => g.items.some(x => x[0] === snd)); return Y.gusto.choose((OLD.test(snd) ? Y.lib.catalog('vox').find(x => x.n === 'Cantantes') : g).items.filter(x => !OLD.test(x[0])))[0]; }
-    if (!snd.startsWith('b:')) return snd; const L = (fam(snd, k) || []).filter(x => x[0] !== snd && !BELL.test(x[0])); if (r === 'acordes' && /-(m9|m7|m11|maj7|sus)$/.test(snd)) return pick(L.filter(x => x[0].endsWith(snd.match(/-\w+$/)[0])).concat([[snd]]))[0]; return L.length ? Y.gusto.choose(L)[0] : snd;
+    if (!snd.startsWith('b:')) return snd; const L = (fam(snd, k) || []).filter(x => x[0] !== snd && !BELL.test(x[0])); if (r === 'acordes' && /-(m9|m7|m11|maj7|sus)$/.test(snd)) return pick(L.filter(x => x[0].endsWith(snd.match(/-\w+$/)[0])).concat([[snd]]))[0]; return L.length ? Y.gusto.choose(/^(bass|chords|lead)$/.test(k) ? L.slice(0, Math.ceil(L.length * 0.5)) : L)[0] : snd; // de la mitad buena
   }
   // '?Piano' = «el que mejor vaya de esa carpeta»
   const CAT = ['Piano', 'Rhodes', 'Órgano', 'Guitarra', 'Discos'], find = (P, r, snd, free) => (snd?.[0] === '?' ? sample(P, r, { free, cat: new RegExp('^' + snd.slice(1)) }) || PAL[sceneOf(P.style)][r] : snd);
@@ -223,7 +223,8 @@ window.Y = window.Y || {};
 
   // Cruce: el ritmo se queda; armonía, melodía y voces pasan a sonar a otro sitio
   function cross(P, b) {
-    if (P.of && !P.order.some(t => P.tr[t].lock || !P.tr[t].y)) { const key = P.key, bpm = P.bpm; Y.oficio.make(P, Y.oficio.FAM[P.style] ? P.style : b, { b, key, bpm }); return; }
+    if (P.of && !P.order.some(t => P.tr[t].lock || !P.tr[t].y)) { const key = P.key, bpm = P.bpm, was = {}, voz = P.order.some(t => D.roleOf(P, t) === 'voz'), falta = P.order.map(t => P.tr[t].of); for (const t of P.order) if (/^(kick|rhythm)$/.test(P.tr[t].k)) was[P.tr[t].of] = P.tr[t];
+      Y.oficio.make(P, Y.oficio.FAM[P.style] ? P.style : b, { b, key, bpm, sin: 'K c s c2 h h2 o R k r p q p2 Z Y F X'.split(' ').filter(k => !falta.includes(k)) }); for (const t of P.order) { const W = was[P.tr[t].of]; if (W) P.tr[t] = W; } if (voz) canta(P, vari(P, 'voz', PAL[b].voz)); return; } // la batería se queda; lo demás viene de allí
     const S = D.SCENES[b], pal = PAL[b]; for (const t of P.order) P.tr[t].role = D.roleOf(P, t); const go = P.order.filter(t => /acordes|colchon|arpegio|melodia|contra|voz|coros/.test(P.tr[t].role) && !P.tr[t].lock && P.tr[t].snd[0] !== 'u');
     if (!P.order.some(t => P.tr[t].lock && ['bass', 'chords', 'lead'].includes(P.tr[t].k))) D.chords(P, S); P.mac.space = (P.mac.space + S.mac.space) / 2;
     for (const t of go) { const T = P.tr[t]; if (T.k === 'loop') { T.k = KIND[T.role]; T.notes = []; delete T.b; } T.snd = pal[T.role] || pick(Object.values(PAL).map(x => x[T.role]).filter(Boolean)); /* no todos los sitios tienen todos los papeles */ T.smp = /^S:/.test(T.snd) ? Y.lib.setRows(T.snd) : {}; delete T.arp; delete T.src; if (T.role === 'colchon') T.src = 'pad'; }
@@ -269,17 +270,18 @@ window.Y = window.Y || {};
   const CAJA = { pasos: { s: -8.5, c: -13 }, boom: { s: -7, c: -15, h: -13.5, B: -4.5, A: -10.5, M: -12.5 }, electro: { s: -9 }, drill: { s: -7, c: -13, h: -13, B: -1, A: -11.5 }, intimo: { K: -4, s: -9, A: -3, M: -5.5, G: -11, L: -13 }, disco: { s: -11, A: -9 } };
   const quiere = (P, t, mates) => { const T = P.tr[t], r = D.roleOf(P, t); if (P.of && PESO[T.of] != null) return (CAJA[Y.oficio.FAM[P.style]?.[0]]?.[T.of] ?? PESO[T.of]) + (r === 'bajo' ? lean(P, r) * 0.5 : 0); return WANT[r] + lean(P, r) - 10 * Math.log10(mates[r].length) - (P.of ? 3 : 0); };
   const oidas = new Map();
+  const golpe = (P, t) => P.of && /^(kick|rhythm)$/.test(P.tr[t].k); // un golpe por pista: con dos compases basta para medirlo
   async function listen(P, onp, only) { // graba cada pista a solas en el momento más lleno y la mide
-    const s = top(P), L = (only || layers(P, s)).filter(t => P.tr[t].snd[0] !== 'u' || Y.lib.buffer(P.tr[t].snd)), out = {}, home = t => (s.on[t] ? s : P.song.find(x => x.on[t]) || s); let i = 0, sum = null, sr;
+    const s = top(P), L = (only || layers(P, s)).filter(t => P.tr[t].snd[0] !== 'u' || Y.lib.buffer(P.tr[t].snd)), out = {}, home = t => (s.on[t] ? s : P.song.find(x => x.on[t]) || s); let i = 0, sr;
     const one = async t => {
-      const hk = huella(P, t), v0 = 40 * Math.log10(Math.max(0.03, P.tr[t].vol)), r = await Y.engine.render({ ...P, solo: null }, { from: [{ t: 'loop', bars: 4, on: { ...home(t).on, [t]: true }, at: s.at, ch: s.ch, pt: home(t).pt, rg: undefined }], solo: t, master: false, tail: 0.05 }); sr = r.sr;
+      const hk = huella(P, t), v0 = 40 * Math.log10(Math.max(0.03, P.tr[t].vol)), r = await Y.engine.render({ ...P, solo: null }, { from: [{ t: 'loop', bars: golpe(P, t) ? 2 : 4, on: { ...home(t).on, [t]: true }, at: s.at, ch: s.ch, pt: home(t).pt, rg: undefined }], solo: t, master: false, tail: 0.05 }); sr = r.sr;
       const l = Y.dsp.lufs(r.chs, r.sr), m = r.chs[0].map((v, i) => (v + r.chs[1][i]) / 2), rms = x => { let e = 0; for (const v of x) e += v * v; return 10 * Math.log10(e / x.length + 1e-12); }, B = (x, t, f) => Y.dsp.biquad(Y.dsp.biquad(x.slice(), r.sr, t, f), r.sr, t, f);
-      out[t] = { l, lm: rms(B(B(m, 'hp', 200), 'lp', 800)), low: rms(B(m, 'lp', 120)), mid: rms(B(B(m, 'hp', 1000), 'lp', 4000)), air: rms(B(m, 'hp', 6500)) }; oidas.set(hk, Object.fromEntries(Object.entries(out[t]).map(([k, x]) => [k, x - v0]))); if (oidas.size > 400) oidas.delete(oidas.keys().next().value); if (only) return; if (!sum) sum = r.chs.map(c => c.slice()); else r.chs.forEach((c, k) => { for (let j = 0; j < c.length; j++) sum[k][j] += c[j]; }); onp?.(++i / L.length);
+      out[t] = { l, lm: rms(B(B(m, 'hp', 200), 'lp', 800)), low: rms(B(m, 'lp', 120)), mid: rms(B(B(m, 'hp', 1000), 'lp', 4000)), air: rms(B(m, 'hp', 6500)) }; oidas.set(hk, Object.fromEntries(Object.entries(out[t]).map(([k, x]) => [k, x - v0]))); if (oidas.size > 400) oidas.delete(oidas.keys().next().value); if (only) return; onp?.(++i / L.length);
     };
-    const q = [...L]; await Promise.all([0, 1, 2].map(async () => { while (q.length) await one(q.shift()); })); return { out, L, sum, sr };
+    const q = [...L]; await Promise.all([0, 1, 2].map(async () => { while (q.length) await one(q.shift()); })); return { out, L, sr };
   }
   // Oído de fondo: solo vuelve a medir lo que ha cambiado, y pone cada pista en su sitio sin que nadie se lo pida
-  const huella = (P, t) => { const T = P.tr[t], W = P.tr[T.like] || T; return JSON.stringify([T.k, T.snd, T.smp, W.notes, W.pat, W.b, T.hp, T.tone, T.space, T.oct, T.arp, T.pan, P.bpm, P.key, P.chords, P.mac]); };
+  const huella = (P, t) => { const T = P.tr[t], W = P.tr[T.like] || T; return JSON.stringify([T.k, T.snd, T.smp, W.notes, W.pat, W.b, T.hp, T.tone, T.space, T.oct, T.arp, T.pan, P.bpm, ...(golpe(P, t) ? [2] : [P.key, P.chords]), P.mac]); };
   async function auto(P, ids, alive = () => true) {
     const L = P.order.filter(t => P.tr[t].on && P.tr[t].snd[0] !== 'p' && !P.tr[t].trozos), key = Object.fromEntries(L.map(t => [t, huella(P, t)])), todo = L.filter(t => !oidas.has(key[t])); if (L.length < 2 || !await Y.lib.ensure(P)) return false;
     if (todo.length) await listen(P, null, todo); if (!alive()) return false; const ok = L.filter(t => P.tr[t] && oidas.has(key[t])), mine = ok.filter(t => (!ids || ids.includes(t)) && !P.tr[t].mano && !P.tr[t].lock), was = mine.map(t => P.tr[t].vol); if (!mine.length) return false;

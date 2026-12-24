@@ -30,11 +30,11 @@ window.Y = window.Y || {};
     let key; do key = rnd() * 12 | 0; while (last.some(x => x.key === key)); const voice = A.voice && rnd() < 0.75 ? { voz: A.voice } : {};
     Y.producer.build(P, { a, b, key, auto: true, vary: 1, form: 'viral', snd: voice, gusto: 1, letra: A.letra }); return P;
   }
-  /* Doce ideas sobre el papel; las cuatro mejores se tocan y se miden; la ganadora se mezcla entera. say(texto, 0-1) */
+  /* Doce ideas sobre el papel; las tres mejores se tocan y se miden; la ganadora se mezcla entera. say(texto, 0-1) */
   async function compose(A, { say = () => {}, signal, ideas = 12 } = {}) {
     const stop = () => { if (signal?.aborted) throw new DOMException('', 'AbortError'); }, C = []; for (let i = 0; i < ideas; i++) { say(`Escribo ideas, ${i + 1} de ${ideas}`, 0.12 * i / ideas); const P = draft(A, i); C.push({ P, h: hookScore(P) + rnd() * 0.03 }); if (i % 3 === 2) await rest(); stop(); }
-    C.sort((a, b) => b.h - a.h); const F = C.slice(0, 4); for (let i = 0; i < F.length; i++) {
-      const c = F[i]; say(`Toco la ${['primera', 'segunda', 'tercera', 'cuarta'][i]} de las cuatro finalistas`, 0.12 + 0.44 * i / 4); if (!await Y.lib.ensure(c.P)) { c.s = -1; continue; } stop();
+    C.sort((a, b) => b.h - a.h); const F = C.slice(0, 3); for (let i = 0; i < F.length; i++) {
+      const c = F[i]; say(`Toco la ${['primera', 'segunda', 'tercera'][i]} de las tres finalistas`, 0.12 + 0.44 * i / 3); if (!await Y.lib.ensure(c.P)) { c.s = -1; continue; } stop();
       c.M = await Y.producer.listen(c.P); stop(); Y.producer.mix(c.P, c.M); const S = c.P.song, d = S.filter(s => s.t === 'drop').reduce((a, b) => (Object.values(b.on).filter(Boolean).length > Object.values(a.on).filter(Boolean).length ? b : a)), r = await Y.engine.render(c.P, { from: [{ ...d, bars: 4, m: 0 }], tail: 0.05 }), T = tone(r.chs, r.sr); stop();
       const l = dsp.lufs(r.chs, r.sr), bk = S.find(s => s.t === 'break'), rb = await Y.engine.render(c.P, { from: [{ ...bk, bars: 2, m: 0, t: 'loop' }], tail: 0.05 }), jump = l - dsp.lufs(rb.chs, rb.sr); c.nota = { gancho: Math.min(1, c.h), sonido: balance(T, c.P), pegada: Math.max(0, 1 - Math.abs(T.crest - 11) / 9), subidon: Math.max(0, Math.min(1, jump / 5)) }; c.s = c.nota.gancho * 0.45 + c.nota.sonido * 0.3 + c.nota.pegada * 0.1 + c.nota.subidon * 0.15;
     }

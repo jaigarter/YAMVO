@@ -2,12 +2,14 @@
 
 Estudio de música en el navegador para hacer house y UK garage sin pelearse con botones.
 
-- **Tu artista**: invéntate un personaje (nombre, cara y sitios que toca). Escribe doce ideas, toca las cuatro mejores, mide el gancho y el sonido, y se queda con una. **Lanzamiento completo** te da un ZIP con el máster WAV de 24 bits, MP3, portada de 3000×3000, trozo de 22 segundos, vídeo vertical y una ficha con créditos, declaración de IA y los pasos para subirlo. No sube nada solo: Spotify solo admite música a través de una distribuidora.
+- **Tu artista**: invéntate un personaje (nombre, cara y sitios que toca). Escribe doce ideas, toca las tres mejores, mide el gancho y el sonido, y se queda con una. **Lanzamiento completo** te da un ZIP con el máster WAV de 24 bits, MP3, portada de 3000×3000, trozo de 22 segundos, vídeo vertical y una ficha con créditos, declaración de IA y los pasos para subirlo. No sube nada solo: Spotify solo admite música a través de una distribuidora.
 - **Remix de una canción**: sube un MP3 y lo separa en voz, batería, bajo y resto sin que salga de tu dispositivo. Guarda la instrumental, la voz o las cuatro partes, sácala acelerada o lenta con eco, o deja que le monte otro tema debajo siguiendo su tempo, su tono y sus acordes. Un remix de otra persona necesita su permiso para publicarse, así que esos temas no tienen lanzamiento.
 - **Que cante**: escribe una letra (o pídela) y la cantan Lola o Dani, sílaba a sílaba en el tono de tu canción. O canta tú: te afina, te dobla y te pone coro.
 - **A tu gusto**: sube canciones que te molan y aprende tempo, tono, estilo y color de sonido. **Mi Spotify** enseña tus canciones, tus listas y lo que suena ahora: elige una y te compone una original con ese rollo, o mete tu archivo de esa canción para separarla. Por el conector llegan nombres y enlaces, nunca audio. Si el conector no va, se pega la lista a mano.
 
 **Banco.** Unos 290 instrumentos nuevos (61 pianos, 31 teclas, 21 guitarras, 20 bajos tocados, sintes analógicos, vientos y cuerda), 100 baterías completas y ocho canciones cantadas enteras, además de los bucles y frases que pasaron la criba. Muchos instrumentos parten de la misma grabación con un acabado distinto (club, cinta, 12 bits, fieltro…): los pianos salen de unas 17 grabaciones. Lo retirado se cambia solo por algo parecido al abrir canciones antiguas (`bank/alias.js`).
+
+**Oficio.** Una canción nueva son de 22 a 28 pistas que salen de una sola idea (`js/oficio.js`): acordes, bajo y ritmo de cada vuelta están escritos juntos, cada golpe de la batería va en su pista, y lo demás dobla, contesta o sostiene. Se crece por capas y filtros, de dos en dos y cada cuatro compases. No hay voces si no se piden. Los retrasos de cada golpe y los niveles salen de desmontar canciones de verdad pieza a pieza; las notas son propias. Los instrumentos de cada sitio se eligieron con una audición: cada uno tocó su papel sobre un ritmo bueno y un etiquetador de música dijo si aquello sonaba a disco o a videojuego.
 
 **Volumen automático.** Mientras montas, `Y.producer.auto` escucha cada pista a solas, mide qué ocupa y la coloca según su papel; lo que tapa a algo más importante baja o se aparta. Un volumen puesto a mano no se toca. Se apaga en Máster.
 
@@ -21,9 +23,9 @@ Estudio de música en el navegador para hacer house y UK garage sin pelearse con
 - **Cinco estilos nuevos**: drill, jazz rap británico, triste de TikTok, hard techno con house y funk brasileño.
 - **Hip hop de los 80 y 90**: cuatro escenas, con ritmos tocados por baterías de verdad, contrabajo, discos troceados y scratch.
 
-0. **Dilo con palabras**: «garage de sótano con góspel y un saxo». El productor monta una canción de 14 capas, escucha cada una por separado y la mezcla.
+0. **Dilo con palabras**: «garage de sótano con góspel y un saxo». El productor monta una canción de más de veinte pistas, escucha cada una por separado y la mezcla.
 1. Toca el vinilo para entrar. Abre un **Proyecto vacío** y ve añadiendo pistas, o entra en una escena que ya suena (Jersey 1992, Sótano de Chicago, Rímini a las seis…).
-2. **Añadir pista**: bombo, batería, bucle, bajo, acordes, melodía, voz o tu propio audio (también arrastrándolo). Hasta 24, repitiendo las que quieras.
+2. **Añadir pista**: bombo, batería, bucle, bajo, acordes, melodía, voz o tu propio audio (también arrastrándolo). Hasta 34, repitiendo las que quieras.
    **Samples** los junta todos: toca para escuchar (en el tono y al tempo de tu canción) y pulsa **+** para meterlo. Los que tienen notas (piano, Rhodes, órgano, guitarra, bajo, cuerdas…) saben su tono y sus acordes: el primero que metes manda, el resto de la canción le sigue, y los que encajan salen los primeros. **Trocear** reparte uno en siete trozos para tocarlo como en un MPC.
 3. Escribe las notas abajo, o pide **Dame una idea**.
 4. En la línea de tiempo, toca un hueco para encender una pista en esa sección; elige una región para moverla, copiarla o borrarla. Toca dos veces el nombre de una sección para cambiarla.
@@ -55,6 +57,7 @@ y abre http://localhost:8000. No hay nada que compilar.
 | `bank/frases.js` | Samples con tono y baterías nuevas. `tools/frases.js` toca y graba las familias; `tools/cosecha.py`, `cosecha2.py` y `cosecha3.py` eligen y recortan grabaciones ajenas (`tools/armonia.py` les saca tono y acordes) |
 | `bank/frases-*.mp3` | Los samples de `bank/frases.js`, juntos de doce en doce (`tools/juntar.js`): la página admite 512 archivos |
 | `js/mesa.js` | Las operaciones de la línea de tiempo: mover, copiar, partir, recortar |
+| `js/oficio.js` | El compositor: ritmos, vueltas de acordes con su bajo, riffs, bandas de cada sitio y arreglo |
 | `js/producer.js` | El productor: papeles de cada capa, escritura de partes, consejos, medida y mezcla, y el plan que devuelve Claude (con alternativa local si no está) |
 | `js/artista.js` | El artista: compone, se juzga y prepara el lanzamiento |
 | `js/pieza.js` | Canciones de verdad: análisis (tempo, tono, acordes, estribillo), estirado y remix |
@@ -73,7 +76,7 @@ y abre http://localhost:8000. No hay nada que compilar.
 | `bank/taller.js`, `cajas.js`, `voces.js` | Lo que fabrican `tools/taller.js`, `tools/cajas.js` y `tools/voces.js`: instrumentos, baterías y voces, varios por archivo |
 | `lib/` | Golpes grabados y sonidos de canciones antiguas (`tools/build-lib.py`) |
 
-Pruebas (necesitan Playwright): `test/ui.js` recorre la app, `test/edita.js` la edición y el teclado, `test/voces.js` lo que canta, lo que aprende y los remixes desde la interfaz, `test/gusto.js` lo que oye y el afinador, `test/banco.js` examina la afinación y el brillo del banco, `test/library.js` mide el volumen de cada sonido en la app, `test/mix.js` mide la mezcla por escena, `test/club.js` masteriza una canción completa, `test/prod.js` recorre el productor (con micro y Claude simulados), `test/hum.js` tararea notas conocidas `test/moments.js` comprueba los momentos y la armonía, `test/samples.js` carga todos los samples y mide empalme, tono y tempo, y `test/sampler.js` recorre el explorador.
+Pruebas (necesitan Playwright): `test/ui.js` recorre la app, `test/edita.js` la edición y el teclado, `test/oficio.js` más de doscientas canciones nuevas (filas, sonidos, solapes, formas), `test/voces.js` lo que canta, lo que aprende y los remixes desde la interfaz, `test/gusto.js` lo que oye y el afinador, `test/banco.js` examina la afinación y el brillo del banco, `test/library.js` mide el volumen de cada sonido en la app, `test/mix.js` mide la mezcla por escena, `test/club.js` masteriza una canción completa, `test/prod.js` recorre el productor (con micro y Claude simulados), `test/hum.js` tararea notas conocidas `test/moments.js` comprueba los momentos y la armonía, `test/samples.js` carga todos los samples y mide empalme, tono y tempo, y `test/sampler.js` recorre el explorador.
 
 ## Sonidos y licencias
 

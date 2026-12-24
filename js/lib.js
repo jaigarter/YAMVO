@@ -183,7 +183,7 @@ window.Y = window.Y || {};
     else if (k === 'loop') out.push(...loops(true), ...loops());
     else if (k === 'vox' && row != null) out.push(...phrases());
     else if (k === 'vox') { out.push({ n: 'Cantan tu letra', items: Object.entries(B.canto).map(([id, x]) => ['v:' + id, x.n, x.d]) }); for (const c of ['Cantantes', 'Canciones cantadas', 'Etéreas', 'Adornos', 'Voz hablada']) out.push({ n: c, items: SETS.filter(x => x[3] === c).map(x => ['S:' + x[0], x[1], x[2]]) }); out.push({ n: 'Voces tocadas', items: B.inst.filter(x => x[3] === 'Voces').map(x => ['b:' + x[0], x[1], x[2]]) }); }
-    else for (const c of CATS[k]) out.push({ n: c, items: B.inst.filter(x => x[3] === c).map(x => ['b:' + x[0], x[1], x[2]]) });
+    else { const N = new Map((B.nota?.[k] || '').split(' ').map((x, i) => [x, i])), at = x => N.get(x[0]) ?? 999; for (const c of CATS[k]) out.push({ n: c, items: B.inst.filter(x => x[3] === c).sort((a, b) => at(a) - at(b)).map(x => ['b:' + x[0], x[1], x[2]]) }); } // los que mejor suenan, primero
     return (memo[key] = out);
   }
 
