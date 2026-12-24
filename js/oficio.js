@@ -51,7 +51,7 @@ window.Y = window.Y || {};
       R: ['Ride', 'R', 0.88, '6..6..6.6..6..6.'], F: ['Redoble', 's', 0.3, '................|...........4.567', '................|.........4..6.75'], X: ['Plato', 'C', 0.2, '7'],
     },
     boom: { // caja y bombo de disco viejo, un pelo por detrás
-      K: ['Bombo', 'K', 0.1, '9.....7.8.....6.|9.....7.8.....6.' + '/' + '9.....7.8.....6.|9.....7.8..5..6.', '9......67.7.....|9......6..8.....' + '/' + '9......67.7.....|9.6....6..8...5.', '9..6....7.6.....|9..6......87....' + '/' + '9..6....7.6.....|9..6...6..87..6.', '9.5.....8..7....|9.5....6..8.....', '9.......6.8.....|9....7....8.....'],
+      K: ['Bombo', 'K', 0.1, '9......68.......|9......68......6', '9.....7.8.....6.|9.....7.8.....6.' + '/' + '9.....7.8.....6.|9.....7.8..5..6.', '9......67.7.....|9......6..8.....' + '/' + '9......67.7.....|9.6....6..8...5.', '9..6....7.6.....|9..6......87....' + '/' + '9..6....7.6.....|9..6...6..87..6.', '9.5.....8..7....|9.5....6..8.....', '9.......6.8.....|9....7....8.....'],
       s: ['Caja', 's', 0.2, '....9.......9...', '....9..2.2..9...|....9..2.2..9..3', '....9....2..9..2|....9..2.2..9...'], c: ['Palmas', 'c', 0.7, '....6.......6...'],
       h: ['Charles', 'h', 0.25, '7.6.7.6.7.6.7.6.', '7.5.7.5.7.5.7.5.|7.5.7.5.7.537.5.', '6.4.6.436.4.6.4.|6.4.6.436.4.6.44', '7354735473547354', '8.5.6.5.8.5.6.54'], o: ['Charles abierto', 'o', 0.45, '..............6.|................', '......6.........|..............6.', '..........6.....|..............6.'],
       k: ['Shaker', 'k', 0.6, '4.5.4.5.4.5.4.5.', '2435243524352435'], r: ['Aro', 'r', 0.65, '..........4....4|.......4........', '...4.......4....'], p: ['Conga', 'p', 0.6, '......5.5.......|......5.5....5..', '..........5..5..'], q: ['Bongó', 'q', 0.75, '..4..4.....4....|..4..4.....4.4..', '.....4..4.....4.'],
@@ -92,6 +92,10 @@ window.Y = window.Y || {};
       { ch: [0, 0, 5, 5], a: '...8......7.....|...8......7..6..', B: '0.....0.0.....3.|0.....0.0...4.3.', Bb: '0.....0.0.....3.|0..0....2...3.4.' },
       { ch: [0, 8, 0, 7], a: '8-----7---......|8-----7---..6-..', B: '..0-..0...0-..0.|..0-..0...0-..3.', Bb: '..0-..0...0-..0.|..0-..0...4-3-2-' },
       { ch: [0, 1, 0, 1], a: '......8..7......|......8..7...6..', B: '0--..0....0-.0..|0--..0....0-....', Bb: '0--..0....0-.0..|0--..0....4-..^.' },
+      { ch: [0, 0, 0, 0], a: '..........8..7..|................', b: '..........8..7..|......7...7-....', B: '0-....0-.0......|0-....0-.0..4-..', Bb: '0-....0-.0......|0-....3-.2..s-0-', solo: 1 },
+      { ch: [0, 0, 10, 10], a: '8--..7--......7-|8--..7--........', B: '..0..0....0..0..|..0..0....0..3..', Bb: '..0..0....0..0..|..0..0....4-3-2-' },
+      { ch: [0, 5, 0, 10], a: '....8-....7-....|....8-....7..7..', B: '0-.0....0-.0....|0-.0....3-.2....', Bb: '0-.0....0-.0....|0-.0..4-3-.2..^.', plain: 1 },
+      { ch: [8, 8, 0, 0], a: '......8-----....|......8-----..7-', B: '0---......0-0---|0---......0-3---', Bb: '0---......0-0---|0---..4-..3-2---' },
     ],
     garaje: [
       { ch: [0, 0, 0, 0], a: '..8...8...8.....|..8...8...8..7..', B: '0-.s0-....3-2-..|0-.s0-..s-0-....', Bb: '0-.s0-....3-2-..|0-.s0-..4-3-2-s-', solo: 1 },
@@ -157,23 +161,23 @@ window.Y = window.Y || {};
   // ---------- Las bandas: sonidos que se llevan bien. Nada de vientos solos ni silbidos: tocados por una máquina dan risa ----------
   // bajo · capa del bajo · teclas · capa · golpe · colchón · línea de cuerdas · punteo · riff · capa del riff · respuesta
   const BANDA = {
-    jersey: 'B se07 organo90 se10 ob24|B2 se10 oo03|A barras barrasluz pn60 pn27 pn30 el31 oo05|A2 os01 cu06 oo06|S fm-m9 niebla-m11 fm-m11|G ol15 os01 cu06 ol11|L cu01 cu05 os02|T oc05 gt08 cu07|M barras el12 ol15 oc05|M2 oc01 cu02|N el13 oc07 gt18',
-    azotea: 'B se07 se32 ob16 se04|B2 se10 ob16|A el05 el12 el25 el02 pn32 gt08|A2 ok14 cu06|S niebla-m11 fm-m9|G ol11 oo08 coro os01|L cu05 cu02 os02|T gt08 marimba gt18|M rhodes el10 el25 flauta|M2 ok04 cu01|N el13 marimba gt17',
-    chicago: 'B se32 se04 ob07 acido|B2 se10 ob16|A pn60 pn27 om03 om02 ok05|A2 oo07 ol07|S fm-m9 niebla-m11|G ol15 ol03 oc07|L ol11 os01|T oc05 oc07|M ol11 ok05 oc05 pn32|M2 oc05 ok17|N ok04 el08',
+    jersey: 'B se07 subsuelo organo90 se10 ob24|B2 se10 oo03|A barras barrasluz pn60 pn27 pn30 el31 oo05|A2 os01 cu06 oo06|S fm-m9 niebla-m11 fm-m11|G ol15 os01 cu06 ol11|L cu01 cu05 os02|T oc05 gt08 cu07|M barras el12 ol15 oc05|M2 oc01 cu02|N el13 oc07 gt18',
+    azotea: 'B se07 subsuelo se32 ob16 se04|B2 se10 ob16|A el05 el12 el25 el02 pn32 gt08|A2 ok14 cu06|S niebla-m11 fm-m9|G ol11 oo08 coro os01|L cu05 cu02 os02|T gt08 marimba gt18|M rhodes el10 el25 flauta|M2 ok04 cu01|N el13 marimba gt17',
+    chicago: 'B se32 subsuelo se04 ob07 acido|B2 se10 ob16|A pn60 pn27 om03 om02 ok05|A2 oo07 ol07|S fm-m9 niebla-m11|G ol15 ol03 oc07|L ol11 os01|T oc05 oc07|M ol11 ok05 oc05 pn32|M2 oc05 ok17|N ok04 el08',
     detroit: 'B se36 ob03 ob25 se10|B2 se10 ob16|A motor-m11 op15 el22 el07 oc05 pn37|A2 os02 cu06 an-jxstr|S motor-m9 fm-m9 metal-m9|G ol11 ol03 ol15 os02|L cu06 cu02 ol17|T oc05 oc01|M ok04 ol15 oc01 ol11 el11|M2 oc05 cu06|N oc07 oc01',
-    rimini: 'B se13 organo90 zapatilla se10|B2 se10 ob16|A pn30 pn39 pn18 pn31 pn05 pn04 pianet|A2 os01 cu06 coro|S fm-m9 larry-maj7|G cu06 coro ol15 os01|L cu05 cu02 cu01|T gt08 cu07 pizzicato|M pn39 pn31 pn02 clarinete|M2 oc01 cu02|N el05 pianet',
+    rimini: 'B se13 subsuelo organo90 zapatilla se10|B2 se10 ob16|A pn30 pn39 pn18 pn31 pn05 pn04 pianet|A2 os01 cu06 coro|S fm-m9 larry-maj7|G cu06 coro ol15 os01|L cu05 cu02 cu01|T gt08 cu07 pizzicato|M pn39 pn31 pn02 clarinete|M2 oc01 cu02|N el05 pianet',
     pirata: 'B ob05 se04 warp organo90|B2 se10 oo03|A el05 rhodes el22 el16 cp80 pn42 pn40 clavi|A2 gt18 oc07 cu06|S motor-m9 niebla-m11|G op19 coro ol03 op10|L cu05 cu02 os02|T marimba ok14 gt18|M el08 el11 ol15 pn38|M2 oc05 vibra|N el13 marimba oc07',
     sheffield: 'B subsuelo ob03 se13 pitido|B2 se10 pitido|A ok12 oc05 ol15 op15 el13|A2 oc01 ol07|S fm-m9 motor-m11|G ol11 ol15 ol03 ol17|L cu06 os01|T oc05 pitido8|M ol15 ok04 pitido8 ol11|M2 oc05 oc01|N oc07 oc01',
     niebla: 'B subsuelo ob24 se04 ob05|B2 se10 ob10|A el16 el22 cp80 oo08 rhodes|A2 op17 an-jxstr coro|S niebla-m11 motor-m11|G op10 op19 orquesta ol15|L cu06 cu02|T gt08 marimba|M el06 trompa ol15|M2 op10 vibra|N el13 gt17',
-    domingo: 'B warp ob25 ob05 se10|B2 se10 ob16|A oo05 barras oo07 pn60 pn27 pn32|A2 os01 oo06|S fm-m9 niebla-m7|G ol15 coro os01 ol03|L cu06 cu05|T oc05 marimba|M barras ol15 el05|M2 oc01 cu06|N el13 oc07',
-    filtro: 'B se07 se36 ba03 ob11|B2 se02 se10|A gt08 gt16 gt17 gt07 pn35 pianet el12|A2 cu05 cu06|S fm-m9 fm-m11|G cu05 os01 ol11|L cu06 cu02 cu01|T gt18 oc07|M gt17 pn35 ol03 cu02|M2 cu06 oc01|N el10 gt08',
-    escalera: 'B ba03 filtrado se04 subsuelo|B2 se02|A pn38 pn19 pn42 pn39 el13 el25|A2 op09 coro|S jack-m9 niebla-m11|G op09 op10 op05|L cu02 cu06 os02|T gt20 marimba|M pn60 pn33 flauta el02 trompa|M2 op09 os02|N el16 gt17',
-    tienda: 'B filtrado ba03 ob16 se04|B2 se02|A el05 el08 rhodesfase el01 el04 oo05|A2 gt18 gt09 pn38|S niebla-m7 niebla-m11|G op09 ol15 op20|L cu06 os02|T gt20 el13|M el03 flauta el16 pn18 vibra|M2 op10 el25|N el11 gt21',
-    mascara: 'B ba03 filtrado ob24 se04|B2 se02|A el25 el13 pn37 pn42 gt17 gt09|A2 ok02 op10|S jack-m7 niebla-m11|G op05 op22 op09|L cu02 os08|T gt17 el13|M clarinete el06 pn34 flauta|M2 el25 os08|N marimba gt21',
+    domingo: 'B warp subsuelo ob25 ob05 se10|B2 se10 ob16|A oo05 barras oo07 pn60 pn27 pn32|A2 os01 oo06|S fm-m9 niebla-m7|G ol15 coro os01 ol03|L cu06 cu05|T oc05 marimba|M barras ol15 el05|M2 oc01 cu06|N el13 oc07',
+    filtro: 'B se07 subsuelo se36 ba03 ob11|B2 se02 se10|A gt08 gt16 gt17 gt07 pn35 pianet el12|A2 cu05 cu06|S fm-m9 fm-m11|G cu05 os01 ol11|L cu06 cu02 cu01|T gt18 oc07|M gt17 pn35 ol03 cu02|M2 cu06 oc01|N el10 gt08',
+    escalera: 'B ba03 subsuelo filtrado se04|B2 se02|A pn38 pn19 pn42 pn39 el13 el25|A2 op09 coro|S jack-m9 niebla-m11|G op09 op10 op05|L cu02 cu06 os02|T gt20 marimba|M pn60 pn33 flauta el02 trompa|M2 op09 os02|N el16 gt17',
+    tienda: 'B filtrado subsuelo ba03 ob16 se04|B2 se02|A el05 el08 rhodesfase el01 el04 oo05|A2 gt18 gt09 pn38|S niebla-m7 niebla-m11|G op09 ol15 op20|L cu06 os02|T gt20 el13|M el03 flauta el16 pn18 vibra|M2 op10 el25|N el11 gt21',
+    mascara: 'B ba03 subsuelo filtrado ob24 se04|B2 se02|A el25 el13 pn37 pn42 gt17 gt09|A2 ok02 op10|S jack-m7 niebla-m11|G op05 op22 op09|L cu02 os08|T gt17 el13|M clarinete el06 pn34 flauta|M2 el25 os08|N marimba gt21',
     parque: 'B se04 ob24 se35 ob05|B2 se10 ob16|A ol15 ok02 ol10 oc05 el13|A2 ol06 ok18|S jack-sus motor-sus|G ol15 ol10 ok18|L ol02 os02|T oc05 oc01|M ol10 ol15 ok05 ok02|M2 oc05 ol02|N oc01 tubos',
     bloque: 'B ochogordo ocho|B2 ochosucio|A pn42 pn34 pn59 pn33 pn12 el13|A2 coro os07 op23 chelos|S motor-m9 niebla-m7 jack-m7|G op23 coro os07 op14|L os04 os02 cu02|T pizzicato oc05|M flauta gt20 pn33|M2 os08 op14|N fliscorno pn45',
     buhardilla: 'B ba03 filtrado subsuelo|B2 se02|A el13 el01 el05 el07 pn38 pn37 oo07|A2 op18 pn39 gt18|S niebla-m7 niebla-m11|G op10 op09 op20|L cu06 os02|T gt20 el13|M flauta saxo trompa el07 vibra|M2 el02 os02|N el11 gt21',
-    carta: 'B se04 ob07 ob08 ob05|B2 se02|A pn59 pn42 pn57 pn23 pn40 gt09 gt18|A2 coro os02 alba op14|S pn12 el22|G os02 op10 op20 os08|L cu01 cu06 chelos|T gt20 gt21 marimba|M pn60 gt20 pn33|M2 os08 op10|N pn18 el06',
+    carta: 'B se04 subsuelo ob07 ob08 ob05|B2 se02|A pn59 pn42 pn57 pn23 pn40 gt09 gt18|A2 coro os02 alba op14|S pn12 el22|G os02 op10 op20 os08|L cu01 cu06 chelos|T gt20 gt21 marimba|M pn60 gt20 pn33|M2 os08 op10|N pn18 el06',
     fundicion: 'B retumbo ob08 ob21|B2 ob09|A om02 ol07 ok05 ok18 fm-m9|A2 ol11 rave-sus|S fm-m11 niebla-m11|G ol11 ol15 ol03|L cu06 ol17|T oc05 oc07|M ol11 hoover ol03 ol15|M2 oc05 ok17|N ok04 oc01',
     baile: 'B roto ob21 ochosucio|B2 se10 ob16|A gt09 clavi gt10 oo08|A2 muteada gt15|S jack-m7 motor-m9|G ol15 ol06|L cu02 cu05|T muteada pizzicato|M hoover ol11 gt09 flauta|M2 oc01 ol03|N gt09 oc01',
   };
@@ -242,7 +246,10 @@ window.Y = window.Y || {};
     if (fr !== 'intimo') fila(P, 'p2', 'rhythm', 'k:' + pick(manos), { e: EN.p2, pat: { [pick(['p', 'q', 'r'])]: hits(some(['................|......4.....4...', '.............4..|................', '....3..3........|................', '................|..4....4........'])) } });
     const bu = (BUCLE[fr] || BUCLE.casa).split(' '), br = (BREAK[fr] || BREAK.casa).split(' '); for (const [key, L] of [['Z', bu], ['Y', br]]) { if (o.sin?.includes(key)) continue; const id = Y.lib.real('l:' + pick(L)); fila(P, key, 'loop', id, { e: EN[key], notes: [{ s: 0, l: 32, r: 0 }] }); }
     // bajo y acordes: la misma idea
-    const ch0 = P.chords, two = [[ch0[0], ch0[1], ch0[2]], [ch0[2], ch0[3], ch0[0]]], B = fila(P, 'B', 'bass', fino('B'), { e: EN.B, notes: bassOf(P, V.B, two[0]) }); { const x = bassOf(P, V.B, two[1]), y = bassOf(P, V.Bb || V.B, two[1]); B.b = { notes: x }; B.d = { notes: y }; B.alt = { v: { notes: B.notes.filter(n => n.s % 16 < 10), b: { notes: x.filter(n => n.s % 16 < 10) } } }; } // la vuelta larga: distinta solo al final de los ocho compases
+    let vB = V.B, vBb = V.Bb || V.B; { // cada canción le pone su firma al bajo: una nota de paso justo antes de otra, siempre en el mismo sitio
+      const s = clean(V.B), at = [...s].map((c, i) => i).filter(i => i % 16 > 1 && i % 4 && s[i] === '.' && /\d/.test(s[i + 1] || '')); if (!X && fr !== 'intimo' && fr !== 'drill' && at.length && rnd() < 0.6) { const i = pick(at), pon = q => { const y = clean(q); return y[i] === '.' ? y.slice(0, i) + '0' + y.slice(i + 1) : q; }; vB = pon(vB); vBb = pon(vBb); }
+    }
+    const ch0 = P.chords, two = [[ch0[0], ch0[1], ch0[2]], [ch0[2], ch0[3], ch0[0]]], B = fila(P, 'B', 'bass', fino('B'), { e: EN.B, notes: bassOf(P, vB, two[0]) }); { const x = bassOf(P, vB, two[1]), y = bassOf(P, vBb, two[1]); B.b = { notes: x }; B.d = { notes: y }; B.alt = { v: { notes: B.notes.filter(n => n.s % 16 < 10), b: { notes: x.filter(n => n.s % 16 < 10) } } }; } // la vuelta larga: distinta solo al final de los ocho compases
     if (S.slide) for (const x of [B.notes, B.b.notes, B.d.notes]) D.slides(x);
     if (!/ocho/.test(B.snd)) fila(P, 'B2', 'bass', fino('B2'), { e: EN.B2, like: idOf(P, 'B'), notes: [] });
     const A = fila(P, 'A', 'chords', fino('A'), { e: EN.A, notes: chordsOf(V.a), d: { notes: chordsOf(V.b || V.a) } }); A.alt = { p: { notes: chordsOf('6---------------|6-----------5---') } };

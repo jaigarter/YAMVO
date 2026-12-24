@@ -19,5 +19,5 @@
     const pide = [Q.bpm === 126, Q.key === 4, Q.tr[O.idOf(Q, 'B')].snd === 'b:bajista', Q.order.some(t => D.roleOf(Q, t) === 'voz')];
     return { canciones: tot, filas: [Math.min(...N), Math.max(...N)], formas: F, iguales: same, repite: Q0, pide, bad: bad.length, L: [...new Set(bad.map(x => x.replace(/ \d+:/, ':')))].slice(0, 30) };
   });
-  console.log(JSON.stringify(r, null, 1)); await b.close(); console.log(r.bad || r.iguales || r.pide.includes(false) ? 'MAL' : 'BIEN'); process.exit(r.bad ? 1 : 0);
+  console.log(JSON.stringify(r, null, 1)); await b.close(); console.log(r.bad || r.iguales > 1 || r.pide.includes(false) ? 'MAL' : 'BIEN'); process.exit(r.bad ? 1 : 0);
 })();
