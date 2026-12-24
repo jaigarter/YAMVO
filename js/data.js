@@ -308,13 +308,20 @@ window.Y = window.Y || {};
     return vVal;
   }
 
+  // El mismo reparto para un acorde que no está en los cuatro compases: el que menos se mueve desde el primero
+  let zKey = '', zVal = {}; function voz(P, d) {
+    const k = P.key + '|' + P.rich + '|' + P.chords; if (k !== zKey) { zKey = k; zVal = {}; } const i = P.chords.indexOf(d); if (i >= 0) return voicings(P)[i]; if (zVal[d]) return zVal[d];
+    const a = voicings(P)[0], pcs = [...new Set((table(P)[d] || [0, [0, 3, 7, 10]])[1].map(x => (P.key + d + x) % 12))], L = []; for (let i = 0; i < pcs.length; i++) for (let o = 48; o < 72; o += 12) { const v = pcs.map((_, j) => pcs[(i + j) % pcs.length]).reduce((s, p) => { const from = s.length ? s.at(-1) + 1 : o; let m = from + (((p - from) % 12) + 12) % 12; s.push(m); return s; }, []); L.push(v); }
+    return (zVal[d] = L.sort((x, y) => cost(x) - cost(y))[0]); function cost(v) { return v.reduce((s, n) => s + Math.min(...a.map(p => Math.abs(p - n))), 0) + Math.abs(v.reduce((x, y) => x + y, 0) / v.length - 64) * 0.4 + (v.at(-1) - v[0] > 19 ? 6 : 0); }
+  }
+
   const bassMidi = (P, deg, row) => {
     const third = [0, 7, 5].includes(deg) ? 3 : 4, sev = table(P)[deg][1].includes(11) ? 11 : 10;
     return 28 + ((P.key + deg - 28) % 12 + 12) % 12 + [0, third, 7, sev, 12][row];
   };
   const leadMidi = (P, row) => 57 + (P.key + 3) % 12 + PENTA[row % 5] + 12 * Math.floor(row / 5);
 
-  const VEL = { X: 1, x: 0.8, o: 0.42 };
+  const VEL = { X: 1, x: 0.8, o: 0.42, 1: 0.14, 2: 0.24, 3: 0.34, 4: 0.44, 5: 0.55, 6: 0.66, 7: 0.78, 8: 0.89, 9: 1 };
   const full = s => (s.length < 32 ? s + s : s);
   const parseHits = s => [...full(s)].map(c => VEL[c] || 0);
   function parseNotes(s) {
@@ -422,6 +429,7 @@ window.Y = window.Y || {};
   }
   // Monta las pistas de una escena sobre un proyecto
   function fill(P, S) {
+    if (Y.oficio) return void Y.oficio.make(P, P.style, { key: P.key });
     P.nivel = true; P.bpm = S.bpm; P.swing = S.sw; P.hop = S.hop; P.rich = !S.plain; P.mac = { filter: 0, ...S.mac }; P.auto = true; chords(P, S); const pal = Y.producer?.PAL[P.style], RO = { kick: 'bombo', rhythm: 'bateria', bass: 'bajo', chords: 'acordes', lead: 'melodia', vox: 'voz' }; P.forma = forma(P);
     for (const [k, own, src] of S.tracks) { const r = src === 'pad' ? 'colchon' : src ? null : RO[k], snd = (r && Math.random() < 0.8 && pal?.[r]) || (k === 'loop' ? pal?.percu : null) || Y.lib.real(own); if (k === 'vox') { const q = Y.lib.singsIn(snd); if (q != null) P.key = q; } const id = add(P, k, snd, src); P.tr[id].y = 1; if (k !== 'loop') idea(P, id, S); } // y: puesto por el productor
     P.song = song(P, 'corta');
@@ -553,5 +561,5 @@ window.Y = window.Y || {};
     baile: [0, 2.3, 0.9, 0, -0.2, -0.5, -0.2, 0, 0.9, 2.3, 2.4, 0.1, 0],
   }; for (const k in TONO) SCENES[k].eq = TONO[k];
 
-  Y.data = { SCENES, NOTES, noteName, DEG, INFO, KINDS, DRUM, SEC, secName, FORM, FORMAS, formas, forma, nuevas, parte, frase, shuf, chordName, voicings, bassMidi, leadMidi, idea, chords, create, add, follow, fill, migrate, song, section: mk, uid, ROLE, roleOf, MOM, PENTA, parseNotes, parseHits, slides, sing, pick, scene, PAD, CHOP, tones: (P, d) => RICH[d][1].map(i => (d + i) % 12) };
+  Y.data = { SCENES, NOTES, noteName, DEG, INFO, KINDS, DRUM, SEC, secName, FORM, FORMAS, formas, forma, nuevas, parte, frase, shuf, chordName, voicings, voz, MAX: 34, bassMidi, leadMidi, idea, chords, create, add, follow, fill, migrate, song, section: mk, uid, ROLE, roleOf, MOM, PENTA, parseNotes, parseHits, slides, sing, pick, scene, PAD, CHOP, tones: (P, d) => RICH[d][1].map(i => (d + i) % 12) };
 })();

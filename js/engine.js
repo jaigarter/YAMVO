@@ -9,7 +9,7 @@ window.Y = window.Y || {};
   // sec: null en modo bucle, o { t, bars, on, next }
   function stepEvents(P, sec, bar, step) {
     const ev = [], i = (bar % 2) * 16 + step, on = t => P.tr[t].on && (!P.solo || P.solo === t) && (!sec || sec.on[t]);
-    const last = sec ? bar === sec.bars - 1 : false, auto = P.auto, hop = P.hop;
+    const last = sec ? bar === sec.bars - 1 : false, auto = P.auto && !P.of, hop = P.hop; // en las canciones de oficio (js/oficio.js) cada relleno y cada plato está escrito en su pista
     const fill = auto && (bar % 8 === 7 || last) && step >= 12;
     const m = last ? sec.m : 0, gap = sec && last && step >= 12 && (m ? m === 'corte' || m === 'falso' : auto && sec.next === 'drop'); // silencio justo antes del drop
     const fake = sec && sec.pm === 'falso' && bar === 0;                        // drop de mentira: un golpe, y la voz sola
@@ -33,18 +33,18 @@ window.Y = window.Y || {};
         const j = half(sec, bar, step); if (j < 0) continue; const v = fill && !hop && bar % 16 === 15 && step === 12 ? 0 : V.pat.K?.[j] || 0;
         if (v) ev.push({ t, k, d: 'K', v, off: T.mt?.K?.[j] });
       } else if (k === 'rhythm') {
-        const j0 = half(sec, bar, step); if (j0 >= 0) for (const d in V.pat) { const v = V.pat[d][j0]; if (v && (!rise || !'cs'.includes(d))) for (let R = T.rl?.[d]?.[i] || 1, j = 0; j < R; j++) ev.push({ t, k, d, v: v * (R > 1 ? 0.62 + 0.38 * (j + 1) / R : 1) * (T.mt ? 0.94 + 0.1 * hash(i, d.charCodeAt(0), bar) : 0.88 + 0.24 * hash(i, d.charCodeAt(0), bar)), off: R > 1 ? j / R : T.mt?.[d]?.[i] }); }
-        if (first && !hop) { // redobles y platos de house: en el hip hop no pintan nada
+        const j0 = half(sec, bar, step); if (j0 >= 0) for (const d in V.pat) { const v = V.pat[d]?.[j0]; if (v && (!rise || !'cs'.includes(d))) for (let R = T.rl?.[d]?.[i] || 1, j = 0; j < R; j++) ev.push({ t, k, d, v: v * (R > 1 ? 0.62 + 0.38 * (j + 1) / R : 1) * (P.of ? 0.95 + 0.1 * hash(i, d.charCodeAt(0), bar) : T.mt ? 0.94 + 0.1 * hash(i, d.charCodeAt(0), bar) : 0.88 + 0.24 * hash(i, d.charCodeAt(0), bar)), off: R > 1 ? j / R : T.mt?.[d]?.[i] }); }
+        if (first && !hop && !P.of) { // redobles y platos de house: en el hip hop no pintan nada
           if (fill && !rise && step > 12 && hash(bar, step, 3) > 0.25) ev.push({ t, k, d: 's', v: 0.35 + (step - 12) * 0.12 });
           if (auto && sec && sec.t === 'drop' && bar >= sec.bars / 2 && step % 4 === 2 && !T.pat.R) ev.push({ t, k, d: 'R', v: 0.55 });
         }
         first = false;
       } else for (const [n, Wn] of here(T, V, W, k, sec, bar, i, t)) {
         if (k === 'loop') { ev.push({ t, k, r: 0, s: n.s, l: fake ? 1 : upTo(n.l, k), v: 1, bar }); continue; }
-        let midi = k === 'chords' ? D.voicings(P)[bar % 4] : [k === 'bass' ? D.bassMidi(P, deg, n.r) : D.leadMidi(P, n.r)];
+        const g = n.c ?? deg; let midi = k === 'chords' ? (n.c != null ? D.voz(P, n.c) : D.voicings(P)[bar % 4]) : [k === 'bass' ? D.bassMidi(P, g, n.r) : D.leadMidi(P, n.r)]; // n.c: otro acorde sin esperar al compás siguiente
         if (T.arp && k === 'chords') midi = [arp(T.arp, midi, V.notes.filter(x => x.s < n.s).length)];
         if (T.oct) midi = midi.map(x => x + 12 * T.oct); if (n.x) midi = midi.map(m => m + n.x); if (k === 'chords' && n.o) midi = midi.map(m => m + 12 * n.o);
-        ev.push({ t, k, midi, root: 52 + (((P.key + deg - 52) % 12) + 12) % 12, r: n.r, ...(Wn?.smp ? { q: Wn.smp[n.r] } : {}), ...(n.g ? { g: n.g } : {}), l: fake ? Math.min(2, n.l) : upTo(n.l, k), v: n.v || (step % 4 ? 0.8 : 0.92) + 0.12 * hash(i, n.r, bar) });
+        ev.push({ t, k, midi, root: 52 + (((P.key + g - 52) % 12) + 12) % 12, r: n.r, ...(n.t ? { off: n.t } : {}), ...(Wn?.smp ? { q: Wn.smp[n.r] } : {}), ...(n.g ? { g: n.g } : {}), l: fake ? Math.min(2, n.l) : upTo(n.l, k), v: n.v || (step % 4 ? 0.8 : 0.92) + 0.12 * hash(i, n.r, bar) });
       }
     }
     if (last && step === 0 && m === 'reves') ev.push({ t: 'fx', k: 'fx', d: 'reves', v: 1 });
@@ -76,7 +76,7 @@ window.Y = window.Y || {};
   const swingOff = (P, step) => (step % 2 ? (P.swing - 0.5) * 2 * stepDur(P) : 0);
 
   // Lo que cada cual se aparta de la rejilla: el retraso grabado del batería o, si no lo hay, el de quien toca por detrás del golpe
-  const LAZY = { bass: 0.09, chords: 0.06, lead: 0.1 }, lag = (P, e) => (e.off != null ? e.off : P.hop === 1 ? (e.d === 's' || e.d === 'c' ? 0.08 : LAZY[e.k] || 0) : 0) * stepDur(P);
+  const LAZY = { bass: 0.09, chords: 0.06, lead: 0.1 }, lag = (P, e) => (P.tr[e.t]?.lag || 0) * stepDur(P) + (e.off != null ? e.off : P.of ? 0 : P.hop === 1 ? (e.d === 's' || e.d === 'c' ? 0.08 : LAZY[e.k] || 0) : 0) * stepDur(P);
 
   // ---------- Sonidos ----------
   const cache = new WeakMap();
@@ -388,10 +388,10 @@ window.Y = window.Y || {};
       const wob = e.d === 'K' || e.d === 'C' ? 0 : WOB[((G.hits ||= {})[e.d] = (G.hits[e.d] || 0) + 1) % 7]; // nadie da dos golpes iguales: cambia un pelo el tono, la fuerza y el brillo
       s.buffer = buf; s.playbackRate.value = 1 + wob * 0.009; g.gain.value = DRUMGAIN[e.d] * Math.pow(e.v, 1.3) * (1 + wob * 0.06) * (bank ? PEAK[e.d] || 0.8 : 1);
       if (bank && e.d !== 'K') { const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = (3500 + 16000 * e.v * e.v) * (1 + wob * 0.12); s.connect(f); f.connect(g); } else s.connect(g); // flojo = más oscuro
-      if (DRUMPAN[e.d] && ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = DRUMPAN[e.d]; g.connect(p); p.connect(T.in); trash(ctx, p, t + buf.duration + 0.1); } else { g.connect(T.in); trash(ctx, g, t + buf.duration + 0.1); }
-      const O = (G.open ||= {});
-      if (e.d === 'h' && O[e.t]) { O[e.t].gain.setTargetAtTime(0, t, 0.008); O[e.t] = null; } // el cerrado corta al abierto
-      if (e.d === 'o') O[e.t] = g;
+      if (DRUMPAN[e.d] && Q?.pan == null && ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = DRUMPAN[e.d]; g.connect(p); p.connect(T.in); trash(ctx, p, t + buf.duration + 0.1); } else { g.connect(T.in); trash(ctx, g, t + buf.duration + 0.1); }
+      const O = (G.open ||= {}), who = P.of ? 'of' : e.t;
+      if (e.d === 'h' && O[who]) { O[who].gain.setTargetAtTime(0, t, 0.008); O[who] = null; } // el cerrado corta al abierto, aunque vayan en pistas distintas
+      if (e.d === 'o') O[who] = g;
       s.start(t); return;
     }
     if (e.p) {
@@ -486,7 +486,10 @@ window.Y = window.Y || {};
   function enter(G, P, sec, t) {
     const len = sec && sec.t !== 'loop' ? sec.bars * 16 * stepDur(P) : 0;
     for (const [p, v] of [[G.sweepHP.frequency, 10], [G.sweepLP.frequency, 20000]]) { p.cancelScheduledValues(t); p.setTargetAtTime(v, t, 0.004); }
-    if (!sec || !P.auto) return;
+    for (const id in G.in) { const T = G.in[id], q = P.tr[id]; if (!q || (!T.mov && !sec?.au?.[id] && !sec?.vo?.[id])) continue; // cada pista abre o cierra su filtro, entra o se va poco a poco
+      const f = x => (q.k === 'kick' ? 20000 : Math.min(20000, 250 * Math.pow(2, x * 6.35))), A = len && sec.au?.[id], B = len && sec.vo?.[id], go = (p, a, b, exp) => { p.cancelScheduledValues(t); p.setValueAtTime(a, t); if (b !== a) p[exp ? 'exponentialRampToValueAtTime' : 'linearRampToValueAtTime'](b, t + len - 0.01); };
+      go(T.tone.frequency, f(A ? A[0] : q.tone), f(A ? A[1] : q.tone), 1); go(T.in.gain, B ? B[0] : 1, B ? B[1] : 1); T.mov = !!(A || B); }
+    if (!sec || !P.auto) return; if (P.of) { if (sec.dj) { const [a, b] = sec.dj; G.sweepHP.frequency.setValueAtTime(a, t + 0.03); G.sweepHP.frequency.exponentialRampToValueAtTime(b, t + len - 0.04); } return; }
     const ramp = (p, a, b, l = len) => { p.setValueAtTime(a, t + 0.03); p.exponentialRampToValueAtTime(b, t + l - 0.04); };
     if (sec.t === 'subida') ramp(G.sweepHP.frequency, 40, 700);
     if (sec.t === 'break') ramp(G.sweepLP.frequency, 1400, 16000, len * 0.8);

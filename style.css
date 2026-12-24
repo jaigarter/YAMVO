@@ -112,6 +112,8 @@ h1 { font-size: 34px; letter-spacing: -.03em; line-height: 1.1; margin: 0; } .wh
 
 /* Productor */
 #arr.many { --rh: calc(clamp(40px, (100vh - 520px) / 9, 50px) * var(--zy, 1)); }
+/* veinte pistas o más: filas bajas, el nombre y el sonido en una línea */
+@media (min-width: 861px) and (pointer: fine) { #arr.full { --rh: calc(clamp(27px, (100vh - 470px) / 13, 40px) * var(--zy, 1)); } #arr.full .hd:not(.master) { gap: 9px; } #arr.full .hd:not(.master) .ic { width: 24px; height: 24px; justify-self: center; border-radius: 8px; } #arr.full .hd:not(.master) .ic svg { width: 14px; height: 14px; } #arr.full .hd:not(.master) .nm { display: flex; gap: 7px; align-items: baseline; min-width: 0; } #arr.full .hd:not(.master) .nm b { flex: none; font-size: 13px; } #arr.full .hd:not(.master) .nm small { min-width: 0; font-size: 11.5px; } #arr.full .hd:not(.master) .mute { width: 26px; height: 24px; font-size: 11px; } }
 #tip { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 8px 12px; background: #1f2023; border-top: 1px solid #000; grid-row: 4; } #panel { grid-row: 5; } #mesa { grid-row: 3; } #tec { grid-row: 4; } .tecla #tip { display: none !important; } .ear { color: var(--cyc); }
 #tip p { margin: 0; line-height: 1.3; } #tip b { display: block; font-size: 15px; } #tip p span { color: var(--soft); font-size: 13px; } #tip .txt { height: 32px; }
 .mm { position: absolute; right: 3px; top: 50%; width: 8px; height: 8px; translate: 0 -50%; rotate: 45deg; background: var(--cyc); }

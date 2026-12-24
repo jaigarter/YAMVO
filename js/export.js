@@ -113,7 +113,8 @@ window.Y = window.Y || {};
   }
   async function finish(chs, sr, P, rest = () => {}) {
     match(chs, sr, P); await rest(); polish(chs, sr, P); await rest(); match(chs, sr, P); await rest(); const want = LOUD[P.style] ?? -9;
-    const g = 10 ** ((want + 0.3 - Y.dsp.lufs(chs, sr)) / 20); clip(chs, g); await rest(); Y.dsp.limit(chs, sr, 10 ** ((want - Y.dsp.lufs(chs, sr)) / 20)); return chs;
+    const g = 10 ** ((want + 0.3 - Y.dsp.lufs(chs, sr)) / 20); clip(chs, g); await rest(); Y.dsp.limit(chs, sr, 10 ** ((want - Y.dsp.lufs(chs, sr)) / 20));
+    await rest(); const d = want - Y.dsp.lufs(chs, sr); if (d > 0.4) { const u = 10 ** (Math.min(2.5, d) / 20); clip(chs, u, 0.55); await rest(); Y.dsp.limit(chs, sr, 1.03); } /* con el bombo mandando, una vuelta no basta */ return chs;
   }
   // Máster: sonoridad de pista de club y techo de -1 dB
   async function master(P, onp) {
