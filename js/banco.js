@@ -3,7 +3,7 @@
 window.Y = window.Y || {};
 (() => {
 'use strict';
-const B = Y.BANCO, SR = 44100, M = new Map(), byId = {}, B0 = Y.banco = { ROL: { bateria: 'Baterías', tops: 'Sin bombo', bombo: 'Bombos', caja: 'Cajas y palmas', perc: 'Percusión', relleno: 'Rellenos', bajo: 'Bajos', piano: 'Pianos', rhodes: 'Rhodes', organo: 'Órganos', guitarra: 'Guitarras', cuerdas: 'Cuerdas', metal: 'Vientos', arpa: 'Arpas', pad: 'Colchones', sinte: 'Sintes', acorde: 'Acordes', voz: 'Voces', beatbox: 'Beatbox', textura: 'Texturas', efecto: 'Efectos' }, RITMO: new Set(['bateria', 'tops', 'bombo', 'caja', 'perc', 'relleno', 'beatbox']) };
+const B = Y.BANCO, SR = 44100, M = new Map(), byId = {}, B0 = Y.banco = { V: B.V || {}, ROL: { bateria: 'Baterías', tops: 'Sin bombo', bombo: 'Bombos', caja: 'Cajas y palmas', perc: 'Percusión', relleno: 'Rellenos', bajo: 'Bajos', piano: 'Pianos', rhodes: 'Rhodes', organo: 'Órganos', guitarra: 'Guitarras', cuerdas: 'Cuerdas', metal: 'Vientos', arpa: 'Arpas', pad: 'Colchones', sinte: 'Sintes', acorde: 'Acordes', voz: 'Voces', beatbox: 'Beatbox', textura: 'Texturas', efecto: 'Efectos' }, RITMO: new Set(['bateria', 'tops', 'bombo', 'caja', 'perc', 'relleno', 'beatbox']) };
 B0.packs = B.packs.map(([id, n, g]) => ({ id, n, g })); const PK = Object.fromEntries(B0.packs.map((p) => [p.id, p]));
 B0.lista = B.L.map(([id, n, r, bpm, b, root, cr, lu, f, at, d0, k, w, h], _, L, d = b ? Math.round(b * 60 / bpm * SR) / SR : d0) => (byId[id] = { id, n: /[A-Za-z]{3}/.test(n) ? n : PK[id.split('.')[0]].n + ' ' + n, r, bpm, b, root, cr, lu, f, at, d, k, w, h, p: PK[id.split('.')[0]] }));
 B0.inst = B.I.map(([id, n, g, lu, z]) => ({ id, n, g, lu, z })); B0.kits = B.D.map(([id, n, p]) => ({ id, n, p: p.map(([n, t, f, at, d]) => ({ n, t, f, at, d })) }));

@@ -46,7 +46,7 @@ N.suenan = (P, c, a, b) => {
       o.push({ p: q.p + (c.semi || 0), at, l: Math.min(q.l * k, end - at), v: clamp(q.v * Math.pow(10, (c.g || 0) / 40), .02, 1), q });
     }
   }
-  return o;
+  return o.sort((a, b) => a.at - b.at);
 };
 /** Los trozos de audio de una región: cuándo empieza cada uno, por qué segundo del original y cuánto dura. */
 N.trozos = (P, c) => {
