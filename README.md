@@ -62,7 +62,8 @@ No hay nada que compilar. Todo cuelga de `window.Y`.
 | `js/estira.js`, `js/estira-wasm.js` | Cambiar duración y tono, en hilos aparte. Los golpes de batería conservan su ataque original |
 | `js/banco.js` | La biblioteca: carga, búsqueda, qué casa con qué, tus audios |
 | `js/montador.js` | Las canciones: estilos, estructuras, elección de sonidos, mezcla, remix |
-| `js/oficio.js` | Cómo se hacen el hip hop y el house: un solo disco troceado, un acorde movido entero de tono, bajo tocado, y partes que salen de quitar y poner |
+| `js/oficio.js` | Cómo se hacen el hip hop y el house. El hip hop sale de un disco troceado, de unas teclas tocadas a mano o de un kit grabado por los mismos músicos; el house, de acordes tocados; el bajo se toca y las partes salen de quitar y poner |
+| `js/familias.js` | Qué bucles se grabaron juntos (`tools/familias.py`): se afinan y se proponen a la vez |
 | `js/criba.js`, `js/ideas.js` | La criba, los votos y el gusto; las treinta ideas de salida |
 | `js/voz.js` | Oír una voz: frases, sílabas, tempo y tono, y el tema hecho a su medida |
 | `js/disco.js` | Buscar en un disco los trozos que dan juego y cortarlos por los golpes |

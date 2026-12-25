@@ -42,9 +42,14 @@ B0.pad = (i, k) => { const p = KI[i].p[k]; return una('k:' + i + k, () => corta(
 // ---- buscar y elegir
 const plano = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 B0.NOTA = ['Do', 'Do♯', 'Re', 'Mi♭', 'Mi', 'Fa', 'Fa♯', 'Sol', 'La♭', 'La', 'Si♭', 'Si'];
+// bucles que se grabaron juntos: se miran como uno solo, para que nunca se muevan cada uno a un tono
+const FAM = {}; for (const f of Y.FAMILIAS || []) { const T = f.split(' ').filter((id) => byId[id]), to = T.filter((id) => byId[id].cr && !B0.RITMO.has(byId[id].r)), c = Array(12).fill(0); for (const id of to) [...byId[id].cr].forEach((v, i) => { c[i] += +v / to.length; }); for (const id of T) (FAM[id] = FAM[id] || []).push({ T, to, c }); }
+/** Con qué se grabó este sonido: los demás bucles de su kit. */
+B0.familia = (id) => FAM[id] ? [...new Set(FAM[id].flatMap((f) => f.T))].filter((x) => x !== id) : [];
+B0.familias = () => (Y.FAMILIAS || []).map((f) => f.split(' ').map((id) => byId[id]).filter(Boolean));
 /** Cuánto casa un sonido con la tonalidad, de 0 a 1, y con cuántos semitonos. Mide las notas que suenan de verdad. */
 B0.casa = (x, key, men, max = 3) => {
-  if (!x.cr) return { s: 0, v: .5 }; const E = Y.nucleo.ESC[men ? 1 : 0], c = [...x.cr].map(Number), tot = c.reduce((a, v) => a + v * v, 0) || 1; let best = null;
+  if (!x.cr) return { s: 0, v: .5 }; const E = Y.nucleo.ESC[men ? 1 : 0], c = FAM[x.id] && FAM[x.id][0].to.length > 1 && !B0.RITMO.has(x.r) ? FAM[x.id][0].c : [...x.cr].map(Number), tot = c.reduce((a, v) => a + v * v, 0) || 1; let best = null;
   for (let s = -max; s <= max; s++) { let ins = 0; for (let i = 0; i < 12; i++) if (E.includes((((i + s - key) % 12) + 12) % 12)) ins += c[i] * c[i]; const tri = [0, men ? 3 : 4, 7].reduce((a, q) => a + c[(((key + q - s) % 12) + 12) % 12] ** 2, 0); const v = ins / tot * .75 + tri / tot * .25 - Math.abs(s) * .035; if (!best || v > best.v) best = { s, v }; } return best;
 };
 B0.busca = ({ q = '', r = null, g = null, pack = null, bpm = 0, key = null, men = 0, mio: soloMio = false } = {}) => {
