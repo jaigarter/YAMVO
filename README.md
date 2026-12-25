@@ -92,7 +92,7 @@ Las dos últimas usan Playwright. `test/pagina.js` maneja el estudio con ratón 
 
 ## Las canciones
 
-`tools/canciones/` guarda seis temas escritos a mano, golpe a golpe, con el ayudante `taller.js`: tres de hip hop (`azotea`, `dulce`, `turno`) y tres de house (`parque`, `marea`, `escalera`). `discos.json` guarda los tiempos de los discos troceados.
+`tools/canciones/` guarda seis temas escritos a mano, golpe a golpe, con la misma clase `Obra` que usa la app; `node tools/canciones/toca.js CARPETA azotea` los monta y los saca en MP3: tres de hip hop (`azotea`, `dulce`, `turno`) y tres de house (`parque`, `marea`, `escalera`). `discos.json` guarda los tiempos de los discos troceados.
 
 ## Sonidos y licencias
 
