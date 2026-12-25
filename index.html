@@ -3,202 +3,94 @@
 <head>
 <meta charset="utf-8">
 <title>Yamvo estudio</title>
-<meta name="claude:search" content="Estudio de música en el navegador, tipo Logic pero fácil, para hacer house, garage, hip hop, drill, techno y funk brasileño. Se empieza de cero o el productor monta una canción de más de veinte pistas. Cada instrumento tiene su sintetizador, y entran tus propios packs de samples en .zip. También separa y remezcla canciones reales, afina tu voz, canta tu letra, aprende de lo que te gusta en Spotify y prepara el lanzamiento de un artista. Oscuro, con paneles de cristal y línea de tiempo.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="claude:search" content="Estudio de música en el navegador, tipo Logic pero fácil, para house, garage, hip hop, soul, jazz y techno. Pistas y regiones libres: mover, recortar, estirar sin cambiar el tono, partir, copiar, pegar y repetir en bucle. Trae más de dos mil loops tocados por músicos, instrumentos muestreados nota a nota y baterías clásicas. Monta canciones enteras de más de veinte pistas, separa canciones reales para remezclarlas, graba voz y exporta. Oscuro, con cristal y línea de tiempo.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><radialGradient id="kg" cx=".35" cy=".25" r=".9"><stop stop-color="#fff" stop-opacity=".5"/><stop offset=".55" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></radialGradient></defs></svg>
 <div id="home" class="screen" inert>
   <header class="who"><span class="ava" aria-hidden="true">Y</span><div><h1>Yamvo</h1><p id="stats"></p></div></header>
-  <form id="ask" class="ask"><label for="ask-q">¿Qué quieres que suene?</label><div><input id="ask-q" maxlength="400" autocomplete="off" placeholder="Garage de sótano, con góspel y un saxo a lo lejos"><button class="txt go">Móntala</button></div></form>
-  <div class="doors"><button id="go-art" class="door"></button><button id="go-rmx" class="door"><span class="art cut" aria-hidden="true"><svg viewBox="0 0 100 100"></svg></span><span><b>Remix de una canción</b><small>Súbela: saco la instrumental o la voz y le monto otro tema debajo</small></span></button><button id="go-gus" class="door"></button><button id="go-spo" class="door"><span class="art" aria-hidden="true"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#12382a"/><g fill="none" stroke="#8ff0b4" stroke-linecap="round"><path d="M20 38c20-8 43-6 61 5" stroke-width="8"/><path d="M24 55c17-6 36-4 51 5" stroke-width="7"/><path d="M28 71c14-4 28-3 41 4" stroke-width="6"/></g></svg></span><span><b>Mi Spotify</b><small>Mira tus canciones y pídeme una con el mismo rollo</small></span></button></div>
+  <form id="ask" class="ask"><label for="ask-q">¿Qué quieres que suene?</label><div><input id="ask-q" maxlength="300" autocomplete="off" placeholder="House con piano y órgano, a 124, tarde de azotea"><button class="txt go">Móntala</button></div></form>
   <section><h2>Canción nueva</h2><div id="new" class="tiles row"></div></section>
-  <section><h2>Tus canciones</h2><div id="songs" class="tiles"></div></section>
+  <section id="mine"><h2>Tus canciones</h2><div id="songs" class="tiles"></div></section>
+  <div class="doors">
+    <button id="go-rmx" class="door"><span class="art" aria-hidden="true"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#101319"/><g stroke-width="4" stroke-linecap="round"><path stroke="#ff7aa2" d="M14 22v8M24 18v16M34 22v8M44 16v20M54 20v12M64 23v6M74 17v18M84 22v8"/><path stroke="#ff8650" d="M14 42v14M24 45v8M34 42v14M44 45v8M54 42v14M64 45v8M74 42v14M84 45v8"/><path stroke="#57a6ff" d="M14 66v6M24 63v12M34 63v12M44 66v6M54 63v12M64 63v12M74 66v6M84 63v12"/><path stroke="#5fd08a" d="M14 84v6M24 83v8M34 82v10M44 83v8M54 84v6M64 82v10M74 83v8M84 84v6"/></g></svg></span><span><b>Remix de una canción</b><small>Súbela y la separo en voz, batería, bajo y resto</small></span></button>
+    <button id="go-mis" class="door"><span class="art" aria-hidden="true"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#e9dcc3"/><g fill="none" stroke="#1d1a16" stroke-width="5" stroke-linejoin="round"><path d="M18 40h64v40H18z"/><path d="M18 40l10-16h44l10 16"/></g><circle cx="50" cy="60" r="12" fill="#d8452f"/><circle cx="50" cy="60" r="3" fill="#e9dcc3"/></svg></span><span><b>Meter mis samples</b><small>Audios sueltos o packs en .zip: van a tu biblioteca</small></span></button>
+    <button id="go-spo" class="door"><span class="art" aria-hidden="true"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#12382a"/><g fill="none" stroke="#8ff0b4" stroke-linecap="round"><path d="M20 38c20-8 43-6 61 5" stroke-width="8"/><path d="M24 55c17-6 36-4 51 5" stroke-width="7"/><path d="M28 71c14-4 28-3 41 4" stroke-width="6"/></g></svg></span><span><b>Mi Spotify</b><small>Mira tus canciones y pídeme una con ese rollo</small></span></button>
+  </div>
 </div>
 
 <div id="studio" class="screen" hidden>
-  <i id="pulse" aria-hidden="true"></i>
   <header id="bar">
     <button id="back" aria-label="Volver a tus canciones" title="Tus canciones"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
     <input id="name" aria-label="Nombre de la canción" maxlength="60" autocomplete="off" spellcheck="false">
     <div class="trans">
-      <button id="rew" aria-label="Ir al principio" title="Al principio"><svg viewBox="0 0 24 24"><path class="f" d="M7 6h2.5v12H7zM19 6v12l-8.5-6z"/></svg></button>
-      <button id="play" aria-label="Reproducir" title="Reproducir (espacio)"><svg viewBox="0 0 24 24"><path class="f i-play" d="M7 4.5v15L19.5 12z"/><path class="f i-stop" d="M6.5 6.5h11v11h-11z"/></svg></button>
-      <button id="cycle" aria-label="Repetir la sección elegida" title="Repetir sección (C)"><svg viewBox="0 0 24 24"><path d="M17 3l3.5 3.5L17 10M20 6.5H8a5 5 0 0 0-5 5M7 21l-3.5-3.5L7 14M4 17.5h12a5 5 0 0 0 5-5"/></svg></button>
+      <button id="rew" aria-label="Ir al principio" title="Al principio (Intro)"><svg viewBox="0 0 24 24"><path class="f" d="M7 6h2.500v12H7zM19 6v12l-8.500-6z"/></svg></button>
+      <button id="play" aria-label="Reproducir" title="Reproducir (espacio)"><svg viewBox="0 0 24 24"><path class="f i-play" d="M7 4.500v15L19.500 12z"/><path class="f i-stop" d="M6.500 6.500h11v11h-11z"/></svg></button>
+      <button id="rec" aria-label="Grabar" title="Grabar (R)" aria-pressed="false"><svg viewBox="0 0 24 24"><circle class="f" cx="12" cy="12" r="6"/></svg></button>
+      <button id="cycle" aria-label="Repetir un tramo" title="Repetir el tramo amarillo (C)" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M17 3l3.500 3.500L17 10M20 6.500H8a5 5 0 0 0-5 5M7 21l-3.500-3.500L7 14M4 17.500h12a5 5 0 0 0 5-5"/></svg></button>
+      <button id="metro" aria-label="Metrónomo" title="Metrónomo (K)" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 4h6l4 16H5zM12 16l5-9M7 15h10"/></svg></button>
     </div>
     <div class="lcd">
-      <div class="pos"><output id="pos">1.1</output><small id="where">Drop</small></div>
-      <label><input id="bpm" type="number" min="70" max="150" step="1" inputmode="numeric"><small>Tempo</small></label>
+      <div class="pos"><output id="pos">1.1.1</output><small id="where">Compás</small></div>
+      <label><input id="bpm" type="number" min="50" max="200" step="0.5" inputmode="decimal"><small>Tempo</small></label>
       <label><select id="key"></select><small>Tonalidad</small></label>
+      <canvas id="vu" width="60" height="68" aria-hidden="true"></canvas>
     </div>
     <div class="acts">
-      <button id="undo" aria-label="Deshacer" title="Deshacer"><svg viewBox="0 0 24 24"><path d="M8 5 3.5 9.5 8 14M4 9.5h10a5.5 5.5 0 0 1 0 11h-3"/></svg></button>
-      <button id="heart" aria-pressed="false" aria-label="Me gusta: que aprenda de esta" title="Me gusta: que aprenda de esta"><svg viewBox="0 0 24 24"><path d="M12 20C5 15.500 3.500 12 3.500 9A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8.500 2c0 3-1.500 6.500-8.500 11z"/></svg></button>
-      <button id="prod-b" class="txt go">Productor</button>
-      <button id="export" class="txt" aria-label="Exportar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.500 8.500 12 4l4.500 4.500M5 13v6h14v-6"/></svg><span>Exportar</span></button>
+      <button id="undo" aria-label="Deshacer" title="Deshacer (Ctrl Z)"><svg viewBox="0 0 24 24"><path d="M8 5 3.500 9.500 8 14M4 9.500h10a5.500 5.500 0 0 1 0 11h-3"/></svg></button>
+      <button id="redo" aria-label="Rehacer" title="Rehacer (Ctrl Mayús Z)"><svg viewBox="0 0 24 24"><path d="M16 5l4.500 4.500L16 14M20 9.500H10a5.500 5.500 0 0 0 0 11h3"/></svg></button>
+      <button id="b-lib" class="txt" aria-pressed="false" title="Sonidos (O)">Sonidos</button>
+      <button id="b-exp" class="txt go">Exportar</button>
     </div>
   </header>
 
-  <main id="arr">
-    <div id="heads"></div>
-    <div id="scroll"><div id="time"></div></div>
-    <div id="empty" hidden></div>
-  </main>
+  <div id="mid">
+    <main id="arr">
+      <div id="tools" role="toolbar" aria-label="Editar">
+        <div class="seg" role="group" aria-label="Herramienta"><button data-tool="p" aria-pressed="true" title="Puntero (V)"><svg viewBox="0 0 24 24"><path d="M6 3.500 18.500 12l-6 1.200L9 19z"/></svg><span>Mover</span></button><button data-tool="t" aria-pressed="false" title="Tijera (T): toca una región para partirla"><svg viewBox="0 0 24 24"><circle cx="6.500" cy="6.500" r="2.700"/><circle cx="6.500" cy="17.500" r="2.700"/><path d="M8.800 8 20 17M8.800 16 20 7"/></svg><span>Cortar</span></button></div>
+        <label class="pick" title="A qué se pega lo que mueves">Rejilla <select id="grid"></select></label>
+        <button id="b-auto" class="txt sm" aria-pressed="false" title="Dibujar volumen, filtro y espacio (A)">Automatizar</button>
+        <span id="hint" aria-live="polite"></span>
+        <div class="zz" role="group" aria-label="Zoom"><button data-z="v-" aria-label="Pistas más bajas" title="Pistas más bajas"><svg viewBox="0 0 24 24"><path d="M5 9h14M5 15h14"/></svg></button><button data-z="v+" aria-label="Pistas más altas" title="Pistas más altas"><svg viewBox="0 0 24 24"><path d="M5 5h14M5 19h14M12 9v6"/></svg></button><button data-z="-" aria-label="Alejar" title="Alejar (−)"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button data-z="0" aria-label="Ver toda la canción" title="Ver toda la canción (Z)"><svg viewBox="0 0 24 24"><path d="M4 8V5h16v3M4 16v3h16v-3"/></svg></button><button data-z="+" aria-label="Acercar" title="Acercar (+)"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+      </div>
+      <div id="hd0"><button id="b-add" class="txt sm" title="Añadir pista">+ Pista</button></div>
+      <canvas id="rul" aria-label="Regla: toca para ir a un punto, arrastra arriba para repetir un tramo"></canvas>
+      <div id="heads" role="list" aria-label="Pistas"></div>
+      <div id="scr" tabindex="0" aria-label="Línea de tiempo"><div id="spc"></div><canvas id="cv"></canvas><i id="ph" aria-hidden="true"></i></div>
+      <div id="vacia" hidden></div>
+    </main>
+    <aside id="lib" hidden aria-label="Sonidos"></aside>
+  </div>
 
-  <section id="mesa" role="toolbar" aria-label="Editar"><div id="ms"></div><button id="tec-b" class="txt" aria-pressed="false" title="Toca con el teclado del ordenador (K)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM9.300 5v8.500M14.700 5v8.500M9.300 13.500V19M14.700 13.500V19"/></svg><span>Teclado</span></button><div class="zz" role="group" aria-label="Zoom"><button data-z="-" aria-label="Alejar" title="Alejar (−)"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button data-z="0" aria-label="Ver toda la canción" title="Ver toda la canción (0)"><svg viewBox="0 0 24 24"><path d="M4 8V5h16v3M4 16v3h16v-3M8 12h8M10 9.500 7.500 12l2.500 2.500M14 9.500l2.500 2.500-2.500 2.500"/></svg></button><button data-z="+" aria-label="Acercar" title="Acercar (+)"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></section>
-  <section id="tec" aria-label="Teclado" hidden></section>
-  <section id="tip" aria-live="polite" hidden><span class="ear" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 9.5a5.5 5.5 0 0 1 11 0c0 4-3.5 4.5-3.5 8a3 3 0 0 1-5.5 1.5M10 10a2.5 2.5 0 0 1 5 0c0 1.800-2 2-2 3.800"/></svg></span><p><b id="tip-t"></b><span id="tip-w"></span></p><button id="tip-go" class="txt go"></button><button id="tip-no" class="txt">Otra cosa</button></section>
-  <section id="panel" aria-label="Pista elegida"></section>
-  <aside id="lib" aria-label="Biblioteca" hidden>
-    <header><b id="lib-t"></b><button id="lib-x" aria-label="Cerrar biblioteca"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
-    <div id="lib-r" class="seg"></div>
-    <input id="lib-q" type="search" placeholder="Buscar sonido" aria-label="Buscar sonido" autocomplete="off">
-    <div class="cols"><nav id="lib-c"></nav><div id="lib-l" tabindex="0" role="listbox" aria-label="Sonidos"></div></div>
-  </aside>
-  <div id="pop" role="dialog" aria-label="Sección" hidden></div>
+  <section id="dock">
+    <nav id="tabs" role="tablist"></nav>
+    <div id="pan"></div>
+  </section>
 </div>
 
-<button id="lock" aria-label="Entrar en el estudio"><span class="disc"><span class="spin"></span><span class="shine"></span><span class="label"><b>Yamvo</b><i></i></span></span><span class="tip"><span>Toca para entrar</span></span></button>
+<div id="pop" class="menu" role="menu" hidden></div>
+<div id="fant" hidden></div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" hidden></div>
+<input id="file" type="file" hidden multiple>
+<button id="lock" aria-label="Entrar en Yamvo"><span class="disc"><span class="spin"></span><span class="shine"></span></span><span class="label" aria-hidden="true"><b>Yamvo</b><i></i></span><span class="tip"><span>Toca para entrar</span></span></button>
 
-<dialog id="d-prod" aria-labelledby="pr-t">
-  <h2 id="pr-t" tabindex="-1" autofocus>Productor</h2>
-  <div id="pr-main">
-    <form id="pr-ask" class="ask"><label for="pr-q">Pídeselo con tus palabras</label><div><input id="pr-q" maxlength="400" autocomplete="off"><button class="txt go">Hazlo</button></div></form>
-    <p class="lab" id="pr-l"></p><div id="pr-p" class="chips"></div>
-    <button id="pr-go" class="txt go big"></button>
-    <div class="two"><button class="opt wide" data-hum="voz"><b>Canta tú</b><span>Te afino la voz, te pongo dobles y, si quieres, un coro</span></button><button class="opt" data-hum="mel"><b>Tararea</b><span>Canta algo y lo toca un instrumento</span></button><button class="opt" data-hum="rit"><b>Hazlo con la boca</b><span>Pum, ka, ts: tu ritmo en la batería</span></button></div>
-  </div>
-  <div id="pr-hum" hidden><div class="mic" id="hum-v"><b id="hum-n"></b><i id="hum-l"></i></div><p id="hum-m" role="status"></p><label id="hum-bed" class="check" hidden><input type="checkbox" id="hum-b"><span>Llevo cascos: ponme la canción mientras canto</span></label><div class="btns"><button id="hum-go" class="txt go"></button><button id="hum-up" class="txt">Subir una nota de voz</button><button id="hum-x" class="txt">Volver</button></div></div>
-  <div id="pr-work" hidden><p id="pr-m" role="status"></p><progress id="pr-b" max="1"></progress><button id="pr-stop" class="txt">Parar</button></div>
-  <button class="close txt">Cerrar</button>
-</dialog>
-<input type="file" id="hum-f" accept="audio/*,.wav,.mp3,.m4a,.ogg,.webm" hidden>
-
-<dialog id="d-art" aria-labelledby="ar-t">
-  <h2 id="ar-t" tabindex="-1" autofocus>Tu artista</h2>
-  <form id="ar-form" hidden>
-    <div class="me"><button type="button" id="ar-face" class="art" aria-label="Cambiar de cara" title="Otra cara"></button><div><label for="ar-n">Nombre</label><input id="ar-n" maxlength="30" autocomplete="off" spellcheck="false"><button type="button" id="ar-other" class="txt">Otra cara</button></div></div>
-    <p class="lab">¿Qué hace? Elige de uno a cuatro sitios</p><div id="ar-s" class="chips"></div>
-    <label class="mom"><span>Su voz</span><select id="ar-v"></select></label>
-    <button class="txt go big" id="ar-ok"></button>
-  </form>
-  <div id="ar-main" hidden>
-    <div class="me"><span id="ar-pic" class="art"></span><div><b id="ar-name"></b><small id="ar-info"></small><button id="ar-edit" class="txt">Cambiar</button></div></div>
-    <button id="ar-one" class="txt go big">Que haga un tema</button><button id="ar-ep" class="txt">Que haga cuatro seguidos</button>
-    <div id="ar-list"></div>
-    <details><summary>Antes de publicar en Spotify y TikTok</summary><p>Yamvo te deja el lanzamiento hecho, pero lo subes tú: Spotify solo acepta música a través de una distribuidora (DistroKid, TuneCore, Amuse…). Di que la música está hecha con IA cuando te lo pregunten. Un personaje dibujado o un nombre artístico está bien; no uses la foto de una persona que no existe, porque Spotify la marca como artista IA y deja de recomendarla. Y que algo se haga viral no lo puede prometer nadie: ayuda tener un gancho claro, publicar a menudo y no subir veinte de golpe.</p></details>
-  </div>
-  <div id="ar-work" hidden><p id="ar-m" role="status"></p><progress id="ar-b" max="1"></progress><button id="ar-stop" class="txt">Parar</button></div>
-  <button class="close txt">Cerrar</button>
-</dialog>
-
-<dialog id="d-pieza" aria-labelledby="pz-t">
-  <h2 id="pz-t" tabindex="-1" autofocus>Remix de una canción</h2>
-  <div id="pz-main">
-    <button id="pz-up" class="opt drop"><b>Sube una canción</b><span>MP3, WAV o M4A, hasta cinco minutos y medio. También puedes arrastrarla</span></button>
-    <div id="pz-list"></div>
-    <p class="fine">Todo pasa en tu dispositivo: la canción no se envía a ningún sitio. Para publicar un remix de otra persona necesitas su permiso.</p>
-  </div>
-  <div id="pz-work" hidden><p id="pz-m" role="status"></p><progress id="pz-b" max="1"></progress><p class="fine" id="pz-left"></p><button id="pz-stop" class="txt">Parar</button></div>
-  <div id="pz-one" hidden>
-    <p id="pz-info" class="lab"></p>
-    <div class="deck"><button id="pz-play" class="txt go" aria-label="Escuchar">Escuchar</button><input id="pz-pos" type="range" min="0" max="1000" value="0" aria-label="Posición"></div>
-    <div id="pz-st" class="stems" role="group" aria-label="Partes de la canción"></div>
-    <div class="btns"><button class="txt" data-pz="inst">Guardar instrumental</button><button class="txt" data-pz="voz">Guardar voz</button><button class="txt" data-pz="todo">Las cuatro partes</button></div>
-    <p class="lab">Móntale otro tema debajo. ¿Cuál?</p><div id="pz-s" class="sites"></div>
-    <div class="picks"><div class="seg" id="pz-len" role="group" aria-label="Duración"><button data-n="1" aria-pressed="true">Para un vídeo</button><button data-n="0" aria-pressed="false">Canción entera</button></div><div class="seg" id="pz-ton" role="group" aria-label="Tono de la voz"><button data-n="-3" aria-pressed="false">Más grave</button><button data-n="0" aria-pressed="true">Su tono</button><button data-n="3" aria-pressed="false">Más aguda</button></div></div>
-    <button id="pz-go" class="txt go big">Haz el remix</button><button id="pz-tres" class="txt">Hazme tres distintos y elijo</button>
-    <p class="lab">O tal como circulan por TikTok</p><label class="check"><input type="checkbox" id="pz-c" checked><span>Solo el estribillo, para un edit</span></label>
-    <div class="two"><button class="opt" data-pz="rapida"><b>Acelerada</b><span>Más rápida y más aguda</span></button><button class="opt" data-pz="lenta"><b>Lenta con eco</b><span>Más grave, con sala grande</span></button><button class="opt" data-pz="graves"><b>Reventada</b><span>El bajo por delante y saturado</span></button><button class="opt" data-pz="cuarto"><b>Desde otra habitación</b><span>Como oírla detrás de una puerta</span></button></div>
-    <p id="pz-say" role="status"></p>
-  </div>
-  <div class="btns end"><button id="pz-back" class="txt" hidden>Mis canciones subidas</button><button class="close txt">Cerrar</button></div>
-</dialog>
-<input type="file" id="pz-f" multiple accept="audio/*,.wav,.mp3,.m4a,.aif,.aiff,.flac,.ogg" hidden>
-
-<dialog id="d-gusto" aria-labelledby="gu-t">
-  <h2 id="gu-t" tabindex="-1" autofocus>Tu gusto</h2>
-  <div id="gu-main">
-    <p id="gu-sum" class="lead"></p>
-    <button id="gu-go" class="txt go big">Hazme una a mi gusto</button>
-    <button id="gu-up" class="opt drop"><b>Sube canciones que te gusten</b><span>Una o varias. Aprendo su tempo, tono, acordes, golpe y sonido</span></button>
-    <button id="gu-sp" class="opt" hidden><b>Mira mi Spotify</b><span id="gu-spt">Mira tus canciones y dime de cuáles aprendo</span></button>
-    <div id="gu-list"></div>
-    <label class="check"><input type="checkbox" id="gu-on"><span>Tenerlo en cuenta al componer y al masterizar</span></label>
-    <p class="fine">Las canciones se escuchan en tu dispositivo y no se guardan: solo me quedo con los números. Y cada vez que marques un tema con el corazón, aprendo también de él.</p>
-  </div>
-  <div id="gu-work" hidden><p id="gu-m" role="status"></p><progress id="gu-b" max="1"></progress><button id="gu-stop" class="txt">Parar</button></div>
-  <button class="close txt">Cerrar</button>
-</dialog>
-<dialog id="d-spot" aria-labelledby="sp-t">
-  <h2 id="sp-t" tabindex="-1" autofocus>Mi Spotify</h2>
-  <div id="sp-main">
-    <div id="sp-v" class="chips"><button data-sv="gustan">Me gustan</button><button data-sv="top">Más escuchadas</button><button data-sv="nuevas">Recientes</button><button data-sv="listas">Mis listas</button><button data-sv="ahora">Suena ahora</button></div>
-    <form id="sp-q" class="ask"><div><input id="sp-i" maxlength="200" autocomplete="off" aria-label="Buscar en Spotify" placeholder="Busca una canción o un artista"><button class="txt">Buscar</button></div></form>
-    <p id="sp-m" class="lead" role="status"></p>
-    <div id="sp-l"></div>
-    <details id="sp-pg"><summary>¿No salen? Pega tu lista</summary><p class="lead">Abre tu lista en Spotify, selecciona las canciones, copia y pega aquí. También vale escribirlas, una por línea: título - artista.</p><textarea id="sp-ta" rows="4" maxlength="400000" aria-label="Tu lista de canciones" placeholder="Título - Artista"></textarea><button id="sp-pb" class="txt go">Ver mi lista</button></details>
-    <button id="sp-learn" class="opt" hidden><b>Aprende de estas</b><span>Todo lo que componga tirará un poco hacia aquí</span></button>
-  </div>
-  <div id="sp-get" hidden>
-    <p class="lead">Spotify no deja sacar el audio: va cifrado y solo suena dentro de su aplicación. Si tienes la canción en un archivo, métela y la separo en voz, batería, bajo y resto.</p>
-    <button id="sp-file" class="txt go big">Elegir el archivo</button>
-    <div class="two"><a id="sp-bc" class="opt" target="_blank" rel="noopener"><b>Bandcamp</b><span>Se compra y se descarga</span></a><a id="sp-bp" class="opt" target="_blank" rel="noopener"><b>Beatport</b><span>Electrónica en WAV y MP3</span></a></div>
-    <button id="sp-back" class="txt">Volver a la lista</button>
-  </div>
-  <button class="close txt">Cerrar</button>
-</dialog>
-<input type="file" id="gu-f" accept="audio/*,.wav,.mp3,.m4a,.aif,.aiff,.flac,.ogg" multiple hidden>
-
-<dialog id="d-export" aria-labelledby="ex-t">
-  <h2 id="ex-t">Exportar</h2>
-  <button class="opt" data-ex="mp3"><b>MP3</b><span>Para mandarlo y escucharlo en cualquier sitio</span></button>
-  <button class="opt" data-ex="clip"><b>Vídeo vertical</b><span>Medio minuto con el drop, para TikTok, Reels y Shorts</span></button>
-  <button class="opt" data-ex="pack"><b>Lanzamiento completo</b><span>Para Spotify y TikTok: máster, portada, vídeo, trozo de 22 segundos, créditos y los pasos</span></button>
-  <button class="opt" data-ex="wav"><b>WAV</b><span>Máxima calidad, 24 bits, listo para pinchar o distribuir</span></button>
-  <button class="opt" data-ex="stems"><b>Pistas y MIDI</b><span>Cada pista por separado, sin masterizar, para seguir en Logic</span></button>
-  <canvas id="ex-c" hidden aria-label="Vista del vídeo"></canvas><div id="ex-p" hidden><p id="ex-m" role="status"></p><progress id="ex-b" max="1" value="0"></progress><button id="ex-s" class="txt" hidden>Guardar archivo</button></div>
-  <details><summary>Créditos de los sonidos</summary><p>Handpan: <a href="https://github.com/freepats/hang-D-minor">Hang D minor</a>, de Gonzalo y Roberto (CC0). Steel drum: <a href="https://github.com/sfzinstruments/jlearman.SteelDrum">jSteelDrum</a>, de Jeff Learman (dominio público). Saxo oso y tubas: <a href="https://github.com/sfzinstruments/">Karoryfer Samples</a> (CC0). Lola y Dani, las voces que cantan tu letra: Lola nace de <a href="https://datashare.ed.ac.uk/handle/10283/574">Sharvard</a>, de la Universidad de Edimburgo (CC BY 3.0); Dani, de las grabaciones de davefx (CC0); las dos, con Piper. Guitarras: <a href="https://zenodo.org/records/3371780">GuitarSet</a> (CC BY 4.0). Soul a piano y eléctrico, 808, samba, baterías de vinilo y de jazz: <a href="https://zenodo.org/records/17819350">WaivOps, Patchbanks</a> (CC BY 4.0). Bucles de Freesound: Derek Lotek, digitalvalues, djduppy, Dodgy C, Goup_1, irrlicht, jim68000, Louderest, LS, M-RED, NenadSimic, nikolat, ontology, raaghav81, ramjac, SSS_Samples, suonho, usinggarageband, visual, waveplay_old, Xinematix (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>); a7643PG, arseniiv, Bronxio, Ceox, chaosdreamer13, chiptraxxx, daatg, deleted_user_984625, drandarko, Greek555, Hoerspielwerkstatt_HEF, Insidebeat, jesuswaffle, josefpres, k2tr, mooncubedesign, MustardPlug, OttoRecV8, Snapper4298, Strever953, Teacoma, UncleSigmund, wehrwolf78 (CC0). Todo recortado y procesado. Techno: <a href="https://zenodo.org/records/17584890">WaivOps EDM-TECH</a> (CC BY 4.0). Ragtime: <a href="https://zenodo.org/records/13335848">RGTM-PNO</a>, de Patchbanks (CC BY 4.0). Voces y riffs escritos: Producer Space (CC0). Batería de estudio: Virtuosity Drums de Versilian Studios (CC0). Rhodes Mark I: <a href="https://github.com/sfzinstruments/jlearman.jrhodes3d">jRhodes3</a> de Jeff Learman (CC BY 4.0). Wurlitzer, CP-80 y Pianet: <a href="https://github.com/sfzinstruments/gregsullivan.e-pianos">E-Pianos</a> de Greg Sullivan (CC BY 3.0). Bajos SE-1, bucles de 909, de house y percusión del mundo: <a href="https://github.com/patchbanks">WaivOps</a> de Patchbanks (CC BY 4.0). Baterías de hip hop y de banda: WaivOps <a href="https://zenodo.org/records/15493892">Lo-Fi Drums</a>, <a href="https://zenodo.org/records/7523435">HH-LFBB</a> y <a href="https://zenodo.org/records/14038284">POP-ROK</a> (CC BY 4.0). Voces cantadas sin letra: <a href="https://zenodo.org/records/1442513">VocalSet</a> (CC BY 4.0). Fliscorno, saxos y tuba: <a href="https://zenodo.org/records/20849469">ChoraleBricks</a> (CC BY 4.0). Percusión brasileña: <a href="https://zenodo.org/records/14051323">BRID</a> (CC BY 4.0). Ritmos tocados por baterías de verdad: <a href="https://magenta.withgoogle.com/datasets/groove">Groove MIDI Dataset</a>, de Google Magenta (CC BY 4.0). Cuerdas y vientos de orquesta: VSCO 2, de Versilian Studios (CC0). Pianos: Splendid Grand Piano de Akai (dominio público), <a href="https://github.com/sfzinstruments/BengtNilsson.HeadroomPiano">Headroom Piano</a> de Bengt Nilsson (CC BY 4.0), Osiris Piano, Kawai KW y FB de FreePats (CC0). Rhodes Mark II: <a href="https://freesound.org/people/tim.kahn/packs/3957/">tim.kahn</a> (CC BY 4.0). Saxo tenor: <a href="https://github.com/sfzinstruments/MTG.SoloSax">MTG Solo Saxophones</a>, Universitat Pompeu Fabra (CC BY 4.0). TR-909: <a href="https://freesound.org/people/altemark/packs/1643/">Janne G:son Berg y altemark</a> (CC BY 4.0). Bajos, guitarras y baterías: Karoryfer Samples, D. Smolken, Meta Nylon Guitar, FreePats (CC0). Sintes: OB-Xf y modularsamples (CC0). Más cajas: TR-808 de Michael Fischer, Oramics, Stargate, free-drum-samples (CC0 y dominio público). Todo recortado, afinado y procesado para Yamvo.</p><p>Separar canciones: red SCNet de <a href="https://github.com/starrytong/SCNet">starrytong</a>, con pesos de <a href="https://github.com/ZFTurbo/Music-Source-Separation-Training">ZFTurbo</a> (MIT). Se ejecuta entera en tu dispositivo.</p><p>Banco propio de Yamvo, con grabaciones de VCSL de Versilian Studios (CC0): Steinway B, piano Knight, saxello, flauta, arpa, vibráfono, congas y platos. Golpes sueltos: VCSL y Sonic Pi (CC0). Guitarra de «Cuarto»: FluidR3 GM de Frank Wen, por <a href="https://github.com/gleitz/midi-js-soundfonts">midi-js-soundfonts</a> (CC BY 3.0), y ondas AKWF de Adventure Kid (CC0). MP3: LAME.</p></details>
-  <button class="close txt">Cerrar</button>
-</dialog>
-<input type="file" id="pk-f" accept="audio/*,.wav,.mp3,.m4a,.aif,.aiff,.flac,.ogg,.zip" multiple hidden>
-<input type="file" id="file" accept="audio/*,.wav,.mp3,.m4a,.aif,.aiff,.flac,.ogg" hidden>
-<p id="toast" role="status" hidden></p>
-
-<script src="js/dsp.js"></script>
-<script src="bank/sinte.js"></script>
-<script src="js/sinte.js"></script>
-<script src="lib/index.js"></script>
-<script src="bank/index.js"></script>
-<script src="bank/packs.js"></script>
-<script src="bank/frases.js"></script>
-<script src="bank/canto.js"></script>
-<script src="bank/voces.js"></script>
-<script src="bank/taller.js"></script>
-<script src="bank/cajas.js"></script>
-<script src="bank/estudio.js"></script>
-<script src="bank/viaje.js"></script>
-<script src="bank/alias.js"></script>
-<script src="bank/nota.js"></script>
-<script src="js/mochila.js"></script>
-<script src="js/lib.js"></script>
-<script src="js/grooves.js"></script>
-<script src="js/data.js"></script>
-<script src="js/canto.js"></script>
-<script src="js/engine.js"></script>
-<script src="js/mesa.js"></script>
-<script src="js/oficio.js"></script>
-<script src="js/producer.js"></script>
-<script src="js/gusto.js"></script>
-<script src="js/pieza.js"></script>
-<script src="js/spoti.js"></script>
-<script src="js/hum.js"></script>
-<script src="js/toma.js"></script>
-<script src="js/export.js"></script>
+<script src="js/nucleo.js"></script>
+<script src="bank/banco.js"></script>
+<script src="js/banco.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/montador.js"></script>
 <script src="js/art.js"></script>
-<script src="js/clip.js"></script>
-<script src="js/artista.js"></script>
+<script src="js/dsp.js"></script>
+<script src="js/oido.js"></script>
+<script src="js/toma.js"></script>
+<script src="js/mochila.js"></script>
+<script src="js/spoti.js"></script>
+<script src="vendor/lame.min.js"></script>
+<script src="js/export.js"></script>
+<script src="js/vista.js"></script>
+<script src="js/editor.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

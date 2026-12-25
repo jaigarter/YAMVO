@@ -5,8 +5,10 @@ window.Y = window.Y || {};
 'use strict';
 const B = Y.BANCO, SR = 44100, M = new Map(), byId = {}, B0 = Y.banco = { ROL: { bateria: 'Baterías', tops: 'Sin bombo', bombo: 'Bombos', caja: 'Cajas y palmas', perc: 'Percusión', relleno: 'Rellenos', bajo: 'Bajos', piano: 'Pianos', rhodes: 'Rhodes', organo: 'Órganos', guitarra: 'Guitarras', cuerdas: 'Cuerdas', metal: 'Vientos', arpa: 'Arpas', pad: 'Colchones', sinte: 'Sintes', acorde: 'Acordes', voz: 'Voces', beatbox: 'Beatbox', textura: 'Texturas', efecto: 'Efectos' }, RITMO: new Set(['bateria', 'tops', 'bombo', 'caja', 'perc', 'relleno', 'beatbox']) };
 B0.packs = B.packs.map(([id, n, g]) => ({ id, n, g })); const PK = Object.fromEntries(B0.packs.map((p) => [p.id, p]));
-B0.lista = B.L.map(([id, n, r, bpm, b, root, cr, lu, f, at, d0, k], _, L, d = b ? Math.round(b * 60 / bpm * SR) / SR : d0) => (byId[id] = { id, n, r, bpm, b, root, cr, lu, f, at, d, k, p: PK[id.split('.')[0]] }));
+B0.lista = B.L.map(([id, n, r, bpm, b, root, cr, lu, f, at, d0, k, w, h], _, L, d = b ? Math.round(b * 60 / bpm * SR) / SR : d0) => (byId[id] = { id, n: /[A-Za-z]{3}/.test(n) ? n : PK[id.split('.')[0]].n + ' ' + n, r, bpm, b, root, cr, lu, f, at, d, k, w, h, p: PK[id.split('.')[0]] }));
 B0.inst = B.I.map(([id, n, g, lu, z]) => ({ id, n, g, lu, z })); B0.kits = B.D.map(([id, n, p]) => ({ id, n, p: p.map(([n, t, f, at, d]) => ({ n, t, f, at, d })) }));
+// El primer bombo de cada kit es el que más pega: fundamental entre 48 y 70 Hz y cuerpo suficiente. Medido uno a uno.
+const PEGA = { 909: 1, tr8: 2, jmx: 1, jak: 2, rho: 1, nga: 2, dha: 2, dhb: 2, main: 1, tec: 1, wha: 2, h90: 2, ess: 2, odx: 2, dmx: 2, dus: 2, bit: 2, ver: 2, box: 2, moo: 1, rav: 2, dnb: 2, jaz: 1, cha: 2 }; for (const k of B0.kits) { const i = PEGA[k.id]; if (i) { const a = k.p[0], b = k.p[i]; k.p[0] = b; k.p[i] = a; [a.n, b.n] = [b.n, a.n]; } }
 const IN = Object.fromEntries(B0.inst.map((x) => [x.id, x])), KI = Object.fromEntries(B0.kits.map((x) => [x.id, x])); B0.elInst = (id) => IN[id]; B0.elKit = (id) => KI[id];
 
 // ---- audio tuyo (y el que nace aquí: grabaciones, pistas separadas, uniones)

@@ -6,8 +6,9 @@ Aquí no se fabrica ningún sonido. Lo único que se hace con cada grabación es
   - bajarla si roza el tope, y guardarla en MP3 de máxima calidad (los golpes, en WAV);
   - medir su nivel y su tono para saber con qué casa.
 
-Uso:  python3 tools/banco.py CARPETA_PACKS SALIDA [baja|cata|monta]
-  baja   descarga los packs de su web oficial      cata   mide todos los archivos      monta   crea bank/
+Uso:  1. python3 tools/baja.py CARPETA     baja los packs de su web oficial
+      2. python3 tools/cata.py             mide todos los archivos (desde CARPETA; deja cat/PACK.json)
+      3. python3 tools/banco.py CARPETA SALIDA   elige, corta y crea el banco; se copia a bank/
 La licencia de SampleRadar deja usar los sonidos en tu música, pero no repartirlos: bank/ no va al repositorio."""
 import json, os, re, subprocess, sys, urllib.request
 from collections import OrderedDict, defaultdict
@@ -145,6 +146,32 @@ def octava(m, n):  # en qué octava suena de verdad una nota de la que ya se sab
     def pico(f): lo, hi = int(f * .972 / fr), int(f * 1.029 / fr) + 1; j = lo + int(np.argmax(S[lo:hi])); return S[j], 12 * np.log2(j * fr / f)
     V = [(o, *pico(440 * 2 ** ((n + o - 69) / 12))) for o in (-12, 0, 12, 24)]; mx = max(v[1] for v in V)
     return next((v[0], v[2]) for v in V if v[1] > mx * .16)
+def armonia(y, beats):  # cada dos tiempos: cuánto suena cada nota (12 cifras) y cuál manda en el grave (A = do)
+    m = y.mean(1); n = max(1, int(round(beats / 2))); L = len(m) // n; o = ''
+    for i in range(n):
+        s = m[i * L:(i + 1) * L]; N = 32768; w = np.zeros(N); s = s[:N]; w[:len(s)] = s * np.hanning(len(s)); A = np.abs(np.fft.rfft(w)); f = np.arange(len(A)) * 44100 / N; k = (f > 60) & (f < 2200); c = np.zeros(12); b = np.zeros(12)
+        pk = np.where((A[1:-1] > A[:-2]) & (A[1:-1] >= A[2:]))[0] + 1; pk = pk[k[pk]]; pk = pk[A[pk] > A[k].max() * .02]
+        for j in pk:
+            p = 69 + 12 * np.log2(f[j] / 440); q = int(round(p)); e = A[j] * max(0, 1 - 2 * abs(p - q)); c[q % 12] += e ** .6
+            if f[j] < 330: b[q % 12] += e * (1.6 if f[j] < 170 else 1)
+        o += ''.join(str(int(round(9 * v))) for v in c / (c.max() + 1e-9)) + (chr(65 + int(b.argmax())) if b.max() > 0 else '-')
+    return o
+def ritmo(y, beats):  # dónde golpea dentro del compás: 16 cifras el grave, 16 el resto, y cuánto se retrasan las semicorcheas a contrapié (centésimas)
+    from scipy.signal import butter, sosfilt
+    m = y.mean(1); sp = len(m) / beats / 4; H = 220; o = []
+    for fr, ty in ((110, 'lowpass'), (400, 'highpass')):
+        z = sosfilt(butter(3, fr, ty, fs=44100, output='sos'), m); e = np.sqrt(np.convolve(z ** 2, np.ones(H * 3) / H / 3, 'same')[::H]); d = np.maximum(0, np.log(e[1:] + e.max() * .03) - np.log(e[:-1] + e.max() * .03)); o.append(np.convolve(d, np.ones(3), 'same'))
+    r = []; sw = []
+    for q, d in enumerate(o):
+        a = np.zeros(16); n = np.zeros(16)
+        for i in range(int(round(beats * 4))):
+            c = i * sp / H; w = d[max(0, int(c - 3)):int(c + sp / H * .62)]; v = w.max() if len(w) else 0; a[i % 16] += v; n[i % 16] += 1
+            if q and i % 2 and v > .5 * d.max(): sw.append((int(w.argmax()) + max(0, int(c - 3)) + 1 - c) * H / sp)
+        a /= np.maximum(1, n); r.append(''.join(str(int(round(9 * v))) for v in a / (a.max() + 1e-9)))
+    return ''.join(r) + ('%d' % round(100 * float(np.median(sw))) if len(sw) > 3 else '')
+ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'
+def onda(y, n=72):  # la forma en miniatura, para verla antes de cargarla
+    m = np.abs(y).max(1); e = np.linspace(0, len(m), n + 1).astype(int); v = np.array([m[a:max(b, a + 1)].max() for a, b in zip(e, e[1:])]); return ''.join(ABC[int(round(63 * min(1, q) ** .7))] for q in v / (v.max() + 1e-9))
 def nombre(f):
     n = re.sub(r'\.(wav|WAV|aif+)$', '', os.path.basename(f)); n = re.sub(r'\.WAV$', '', n); n = re.sub(r'\(?\d{2,3} ?BPM\)?', '', n, flags=re.I); n = re.sub(r'^[A-Z][A-Za-z]{1,2}_|^[A-Z]{2,3}[ _]', '', n); n = re.sub(r'\[(Neut|Comp|Tape|Room)\]', '', n)
     n = re.sub(r'(?<!\d)(6[5-9]|[7-9]\d|1[0-7]\d)(?=[A-G_ -]|$)', ' ', n); n = re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', n); return re.sub(r'\s+', ' ', re.sub(r'[_\-.]+', ' ', n)).strip()[:40] or os.path.basename(f)[:30]
@@ -154,7 +181,7 @@ TEMPO = {'deep-house': 124, 'vintage-house-techno': 125, 'french-house-chillout'
 CUPO = defaultdict(lambda: .6, {'90s-hip-hop': 1, 'hiphop': 1, 'loved-up': .9, 'house': .85, 'nu-garage': .75, 'retro-house': .8, 'swung-and-skippy': .9, 'vocal-adlib': .8, 'female-vocal': .55, 'house-percussion': .4, 'stab': .9, 'uk-garage': .9, 'vince-watson': 1})
 def papel_de(n, r):  # el nombre del archivo manda sobre la carpeta
     if r not in ('sinte', 'guitarra', 'bajo', 'piano', 'acorde') : return r
-    for rx, p in ((r'\bbass|baz+ bass|fretless|\bsub\b', 'bajo'), (r'\bstab|chord hit', r), (r'guitar|strat|tele\b', 'guitarra'), (r'e ?piano|el piano|elec pi|\bepi|rhod|wurl', 'rhodes'), (r'piano', 'piano'), (r'organ|\borg\b', 'organo'), (r'\bpad|choir', 'pad'), (r'string', 'cuerdas')):
+    for rx, p in ((r'\bbass|baz+ bass|fretless|\bsub\b', 'bajo'), (r'\bstab|chord hit', r), (r'guitar|strat|tele\b', 'guitarra'), (r'(?<![a-z])e ?piano|el piano|elec pi|\bepi|rhod|wurl', 'rhodes'), (r'piano', 'piano'), (r'organ|\borg\b', 'organo'), (r'\bpad|choir', 'pad'), (r'string', 'cuerdas')):
         if re.search(rx, n, re.I): return p if r != 'acorde' else r
     return r
 
@@ -200,9 +227,9 @@ def hecho(a):  # un sonido listo para empaquetar
     q = re.search(r'(?<=[\d_\-\] ])([A-G](?:#|b)?)(m|min)?(?:\d*)(?=[-_ .(]|$)', os.path.basename(x['f'])[:-4] + ' '); q = q or re.search(r'Chord[-_ ]([A-G](?:#|b)?)|[_ \]]([A-G](?:#|b)?)(?=maj|min|dom|sus|[79m])', os.path.basename(x['f'])[:-4]); r = pc(q[1] or q[2] if len(q.groups()) == 2 and not q.re.pattern.startswith('(?<=') else q[1]) if q and cr else -1
     q = re.search(r'Kit ?([A-Z])\b|Beat_?0(\d)\(|K0?(\d)(?=\D)|LK 0(\d)|(?:Beat|Bass|Pad|Arp|Lead|Clav|EPiano|Organ|Guitar|Mono|Piano|Perc)([A-H])[\d_]', x['f'].split('/', 2)[2]); lote = next((g for g in q.groups() if g), '') if q else ''
     m = (y[:, 0] - y[:, 1]); mono = db(rms(m / 2)) < db(rms(y)) - 34; on = y[np.abs(y).max(1) > .02]
-    return dict(n=nombre(x['f']), r=papel, bpm=b or 0, b=be, root=r, cr=cr, lu=round(db(rms(on if len(on) > 2000 else y)), 1), k=lote, y=y.mean(1, keepdims=True).astype('float32') if mono else y, src=x['f'])
+    return dict(n=nombre(x['f']), w=onda(y), h='' if not b else armonia(y, be) if cr else ritmo(y, be), r=papel, bpm=b or 0, b=be, root=r, cr=cr, lu=round(db(rms(on if len(on) > 2000 else y)), 1), k=lote, y=y.mean(1, keepdims=True).astype('float32') if mono else y, src=x['f'])
 
-def empaqueta(cosas, sal, pre, tope=2.5e6, wav=False):  # varios sonidos por archivo, con un clic de referencia delante para cuadrar la muestra exacta
+def empaqueta(cosas, sal, pre, tope=1.6e6, wav=False):  # varios sonidos por archivo, con un clic de referencia delante para cuadrar la muestra exacta
     F = []; 
     for ch in (1, 2):
         G = [c for c in cosas if c['y'].shape[1] == ch]; i = 0; bps = SR * 2 * ch if wav else 11500 * ch
@@ -220,9 +247,13 @@ def haz_pack(a):
     k, cat, sal = a; us = set(); 
     if k.endswith('#'): pass
     L = [h for h in map(hecho, [(x, k) for x in elige(k, cat, us)]) if h]
+    for c in L:  # un bajo sin graves no es un bajo, y una batería sin bombo son platos
+        if c['b'] and c['r'] in ('bajo', 'bateria'):
+            y = c['y'].mean(1); S = np.abs(np.fft.rfft(y)) ** 2; q = np.fft.rfftfreq(len(y), 1 / SR); g = S[q < (180 if c['r'] == 'bajo' else 130)].sum() / (S.sum() + 1e-12)
+            if g < (.3 if c['r'] == 'bajo' else .07): print('cambia de sitio', c['r'], round(float(g), 3), k, c['n']); c['r'] = 'sinte' if c['r'] == 'bajo' else 'tops'
     L.sort(key=lambda c: (c['k'], c['bpm'], c['r'])); F = empaqueta(L, sal, P[k][0] + '-'); ids = defaultdict(int); out = []
     for c in sorted(L, key=lambda c: (c['r'], c['k'], c['bpm'], c['n'])):
-        ids[c['r']] += 1; out.append([f"{P[k][0]}.{c['r'][:4]}{ids[c['r']]}", c['n'], c['r'], c['bpm'], c['b'], c['root'], c['cr'], c['lu'], F[c['f']], round(c['at'], 5), round(c['d'], 5), c['k'], c['src'].split('/', 1)[1]])
+        ids[c['r']] += 1; out.append([f"{P[k][0]}.{c['r'][:4]}{ids[c['r']]}", c['n'], c['r'], c['bpm'], c['b'], c['root'], c['cr'], c['lu'], F[c['f']], round(c['at'], 5), round(c['d'], 5), c['k'], c['w'], c['h'], c['src'].split('/', 1)[1]])
     return k, out
 
 PAD = [('Bombo', r'(?<![a-z])kick|kik|(?<![a-z])bd\b|_bd|bdrum', 3), ('Caja', r'snare|snr|(?<![a-z])sd\b|_sd-', 3), ('Palmas', r'clap|clp|_cp|snap', 2), ('Aro', r'rim|side|stick|_rs|block', 1), ('Charles', r'cl(osed)? ?_?hat|closed|_ch-|(?<!open)(?<!op)hat|pdl', 3), ('Abierto', r'open|ophat|ohat|_oh-', 1), ('Plato', r'cym|crash|ride|_cy-|splash', 2), ('Tom', r'tom|_[lmh]t-', 2), ('Mano', r'conga|bongo|_[lmh]c-|djemb|timbal|agogo|tabla', 2), ('Metal', r'cowb|_cb|clave|_cl-|triang|bell|tamb', 2), ('Sacudir', r'shak|marac|_ma-|cabas', 1), ('Perc', r'perc|fx|misc|zap|blip', 3)]
@@ -265,7 +296,7 @@ def monta(cat, sal, solo=None):
         ins = p.map(haz_instrumento, [(i, cat, sal) for i in I], 1) if not solo or 'inst' in solo else []; bat = p.map(haz_bateria, [(d, cat, sal) for d in D], 1) if not solo or 'bat' in solo else []
     for i, o in ins:
         print('afinación', i[0], *o)
-    B = {'packs': [[P[k][0], P[k][2], P[k][1]] for k in P if k in L], 'L': [x[:12] for k in P if k in L for x in L[k]], 'I': [i for i, _ in ins], 'D': bat}
+    B = {'packs': [[P[k][0], P[k][2], P[k][1]] for k in P if k in L], 'L': [x[:14] for k in P if k in L for x in L[k]], 'I': [i for i, _ in ins], 'D': bat}
     open(f'{sal}/banco.js', 'w').write('/* Generado por tools/banco.py. Sonidos: SampleRadar, de MusicRadar */\nwindow.Y = window.Y || {};\nY.BANCO = ' + json.dumps(B, ensure_ascii=False, separators=(',', ':')) + ';\n')
     json.dump({k: v for k, v in L.items()}, open(f'{sal}/../origen.json', 'w'))
     T = sum(os.path.getsize(f'{sal}/{f}') for f in os.listdir(sal)); print(len(B['L']), 'sonidos', len(ins), 'instrumentos', len(bat), 'baterías', len(os.listdir(sal)), 'archivos', round(T / 2 ** 20, 1), 'MiB')

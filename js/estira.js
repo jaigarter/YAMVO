@@ -2,7 +2,7 @@
    Entra { id, chs, sr, vel, semi, modo, bucle, bat } y sale { id, chs }. vel 2 = el doble de rápido.
    modo 'cinta': como un vinilo, el tono baja con la velocidad (remuestreo con ventana, limpio). */
 if (typeof importScripts === 'function') importScripts('estira-wasm.js');
-let mod = null, cfg = '';
+let mod = null, carga = null, cfg = ''; // una sola carga compartida: si llegan dos encargos a la vez no se pisan
 /** Remuestreo de calidad: seno cardinal con ventana de Kaiser, 32 puntos. */
 function cinta(x, r, bucle) {
   const n = x.length, m = Math.max(1, Math.round(n / r)), y = new Float32Array(m), H = 16, F = 512, fc = Math.min(1, 1 / r) * .97, L = Math.ceil(H / fc), T = new Float32Array((L * 2 + 1) * (F + 1));
@@ -24,7 +24,7 @@ function golpes(chs, sr) {
 async function estira({ chs, sr, vel, semi, modo, bucle, bat }) {
   const C = chs.length, n = chs[0].length, m = Math.max(1, Math.round(n / vel));
   if (modo === 'cinta') { const r = vel * Math.pow(2, (semi || 0) / 12); return chs.map((x) => cinta(x, r, bucle)); }
-  if (!mod) mod = await SignalsmithStretch(); const M = mod, k = C + '/' + sr + '/' + (bat ? 1 : 0); if (cfg !== k) { if (bat) M._configure(C, Math.round(sr * .06), Math.round(sr * .015), false); else M._presetDefault(C, sr); cfg = k; }
+  if (!mod) mod = await (carga = carga || SignalsmithStretch()); const M = mod, k = C + '/' + sr + '/' + (bat ? 1 : 0); if (cfg !== k) { if (bat) M._configure(C, Math.round(sr * .06), Math.round(sr * .015), false); else M._presetDefault(C, sr); cfg = k; }
   M._reset(); M._setTransposeSemitones(semi || 0, 8000 / sr); M._setFormantSemitones(0, false); M._setFormantBase(0);
   const iL = M._inputLatency(), oL = M._outputLatency(), B = 1024, ib = Math.ceil(B * vel) + 8, cap = Math.max(ib, B) + 16, ptr = M._setBuffers(C, cap), pre = Math.round(sr * .35), X = bucle ? Math.min(m >> 2, Math.round(sr * .045)) : 0, out = chs.map(() => new Float32Array(m + X));
   const heap = () => (M.exports ? M.exports.memory.buffer : M.HEAP8.buffer), at = (x, i) => bucle ? x[((i % n) + n) % n] : i < 0 || i >= n ? 0 : x[i];
