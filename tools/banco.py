@@ -239,8 +239,8 @@ def empaqueta(cosas, sal, pre, tope=1.6e6, wav=False):  # varios sonidos por arc
                 c = G[i]; y = c['y']; p = 1323
                 a, z = (y[-p:], y[:p]) if c.get('b') else (np.zeros((p, ch), 'float32'),) * 2
                 c['at'] = (pos + p - int(.05 * SR)) / SR; c['d'] = len(y) / SR; c['f'] = len(F); part += [a, y, z]; pos += len(y) + 2 * p; i += 1
-            f = f'{pre}{len(F) + 1}{"m" if ch == 1 else ""}.{"wav" if wav else "mp3"}'; F.append(f); raw = (np.clip(np.concatenate(part), -1, 1) * 32767).round().astype('<i2').tobytes()
-            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', str(SR), '-ac', str(ch), '-i', '-', *(['-c:a', 'pcm_s16le'] if wav else ['-c:a', 'libmp3lame', '-q:a', '1' if ch == 1 else '2', '-compression_level', '1']), f'{sal}/{f}'], input=raw, check=True)
+            f = f'{pre}{len(F) + 1}{"m" if ch == 1 else ""}.{"flac" if wav else "mp3"}'; F.append(f); raw = (np.clip(np.concatenate(part), -1, 1) * 32767).round().astype('<i2').tobytes()
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', str(SR), '-ac', str(ch), '-i', '-', *(['-c:a', 'flac', '-compression_level', '12'] if wav else ['-c:a', 'libmp3lame', '-q:a', '1' if ch == 1 else '2', '-compression_level', '1']), f'{sal}/{f}'], input=raw, check=True)
     return F
 
 def haz_pack(a):

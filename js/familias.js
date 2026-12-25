@@ -48,7 +48,7 @@ window.Y = window.Y || {}; Y.FAMILIAS = [
   "hk.bajo9 hk.guit5 hk.rhod5",
   "hk.guit10 hk.rhod6",
   "ho.bajo1 ho.bajo2 ho.bajo3 ho.bajo4 ho.pad1 ho.pad2 ho.pian1 ho.pian2 ho.pian3 ho.sint1 ho.sint2 ho.bate1 ho.bate2 ho.bate3 ho.rell1 ho.rell2",
-  "ho.bajo12 ho.bajo13 ho.bajo14 ho.pad7 ho.rhod1 ho.rhod2 ho.sint8 ho.bate9 ho.bate10 ho.tops1",
+  "ho.bajo12 ho.bajo13 ho.bajo14 ho.pad7 ho.rhod1 ho.rhod2 ho.sint8 ho.bate9 ho.bate10 ho.tops1 ho.rhod3 ho.rhod4 ho.rhod5",
   "ho.bajo15 ho.bajo16 ho.bajo17 ho.sint9 ho.sint10 ho.sint11 ho.bate11 ho.bate12",
   "ho.bajo5 ho.bajo6 ho.bajo7 ho.pad3 ho.pad4 ho.sint3 ho.sint4 ho.sint5 ho.bate4 ho.bate5 ho.bate6",
   "ho.bajo8 ho.bajo9 ho.bajo10 ho.bajo11 ho.pad5 ho.pad6 ho.pian4 ho.pian5 ho.pian6 ho.sint6 ho.sint7 ho.bate7 ho.bate8",
@@ -69,7 +69,7 @@ window.Y = window.Y || {}; Y.FAMILIAS = [
   "lu.bajo1 lu.bajo2 lu.bajo3 lu.cuer1 lu.cuer2 lu.cuer3 lu.cuer4 lu.cuer5 lu.cuer6 lu.guit1 lu.guit2 lu.rhod1 lu.rhod2 lu.rhod3 lu.bate1 lu.bate2 lu.bate3",
   "lu.bajo10 lu.bajo11 lu.bajo12 lu.guit9 lu.guit10 lu.guit11 lu.guit12 lu.orga3 lu.orga4 lu.bate10 lu.bate11 lu.bate12",
   "lu.bajo13 lu.bajo14 lu.bajo15 lu.guit13 lu.guit14 lu.guit15 lu.sint3 lu.sint4 lu.bate13 lu.bate14 lu.bate15",
-  "lu.bajo16 lu.bajo17 lu.rhod7 lu.rhod8 lu.rhod9 lu.bate16 lu.bate17",
+  "lu.bajo16 lu.bajo17 lu.rhod7 lu.rhod8 lu.rhod9 lu.bate16 lu.bate17 lu.rhod15 lu.rhod16 lu.rhod17 lu.rhod18 lu.rhod19",
   "lu.bajo4 lu.bajo5 lu.bajo6 lu.guit3 lu.guit4 lu.guit5 lu.guit6 lu.sint1 lu.sint2 lu.bate4 lu.bate5 lu.bate6",
-  "lu.bajo7 lu.bajo8 lu.bajo9 lu.guit7 lu.guit8 lu.orga1 lu.orga2 lu.rhod4 lu.rhod5 lu.rhod6 lu.bate7 lu.bate8 lu.bate9"
+  "lu.bajo7 lu.bajo8 lu.bajo9 lu.guit7 lu.guit8 lu.orga1 lu.orga2 lu.rhod4 lu.rhod5 lu.rhod6 lu.bate7 lu.bate8 lu.bate9 lu.rhod10 lu.rhod11 lu.rhod12 lu.rhod13 lu.rhod14"
 ];

@@ -3,9 +3,12 @@
 Estudio de música en el navegador, al estilo de Logic pero sin pelearse con botones. Hecho sobre todo para house y hip hop; también garage, disco, soul, jazz, funk y afrobeat.
 
 - **Edición libre.** Las pistas son regiones que se ponen donde se quiera: mover, recortar, estirar sin cambiar el tono, repetir en bucle, partir, unir, copiar, pegar, duplicar, dar la vuelta, fundir. Las pistas se reordenan arrastrándolas. Hay automatización de volumen, filtro y espacio, partes de la canción que se mueven enteras, y deshacer para todo.
-- **Sonidos de verdad.** 2.121 loops y golpes, 70 instrumentos muestreados y 36 baterías. Son de los packs de [SampleRadar](https://www.musicradar.com/news/tech/free-music-samples-royalty-free-loops-hits-and-multis-to-download), de instrumentos libres grabados nota a nota y de discos de bandas de jazz militares de Estados Unidos. Yamvo no fabrica ninguno. La biblioteca enseña primero los que casan con el tempo y la tonalidad de tu canción.
+- **Sonidos de verdad.** 2.691 loops, voces y golpes, 73 instrumentos muestreados y 36 baterías. Son de los packs de [SampleRadar](https://www.musicradar.com/news/tech/free-music-samples-royalty-free-loops-hits-and-multis-to-download), de instrumentos libres grabados nota a nota y de discos de bandas de jazz militares de Estados Unidos. Yamvo no fabrica ninguno. La biblioteca enseña primero los que casan con el tempo y la tonalidad de tu canción.
 - **Canciones montadas.** Eliges un estilo o lo dices con palabras, y monta una canción entera de 13 a 22 pistas.
 - **La criba.** Ideas de unos veinte segundos que se pasan con el dedo: sí, no, o «casi» y dices qué parte sobra. Con un sí, la canción entra entera en Tus canciones. De lo que votas sale tu gusto (qué disco, qué batería, qué bajo…), que pesa en todo lo que se monta después. Trae treinta ideas y, cuando se acaban, hace más. Cuatro de cada diez ideas nuevas salen de cruzar dos que te han gustado, y la tarjeta dice cuáles.
+- **Un pianista detrás.** En cada canción hay alguien que toca por debajo del tema, y nunca igual: gotas sueltas arriba, arpegios, acordes rodados, piano de salsa, de iglesia, de bar, a contratiempo, en octavas, contestando o improvisando. Encima va una melodía de ocho compases que dice algo, lo repite cambiado, lo contesta y lo cierra, a veces con una segunda voz.
+- **Voces con coros.** 134 frases cantadas, cada una con sus dos coros, agrupadas en letras que cuentan algo, más improvisaciones para los huecos.
+- **Moldes.** Seis maneras de hacer house (el acorde, el piano, el disco filtrado, de noche, la voz y el riff) y cinco de hip hop (el disco, el piano, la voz, la melodía y la niebla), cada una con sus formas.
 - **Tu voz.** Rapeas o cantas encima de un ritmo, o subes una grabación, y monta el tema alrededor: saca el tempo de las sílabas, pone las estrofas donde hablas, deja sitio y contesta en los huecos.
 - **Tus discos y tus loops.** Echas un puñado de loops o un .zip (de Looperman o de donde los tengas): los que llevan notas se cortan solos y salen en la criba con ideas hechas con ellos. También un vinilo grabado o cualquier audio: le quita la batería y la voz si quieres, propone los mejores trozos y hace un tema con el que elijas.
 - **Teclados que responden.** El piano de cola, el Rhodes del 77 y el Wurlitzer están grabados a varias fuerzas: tocar más fuerte cambia el timbre, no solo el volumen. Todos los instrumentos están igualados y afinados nota a nota, para que ninguna salte por encima de su vecina.
@@ -45,7 +48,7 @@ cd CARPETA && python3 RUTA_DE_YAMVO/tools/cata.py
 python3 tools/banco.py CARPETA SALIDA
 ```
 
-Con `tools/discos.py` se preparan los instrumentos, la batería de jazz y los discos troceados, con `tools/capas.py` los teclados a varias fuerzas, con `tools/iowa.py` los vientos y el contrabajo de Iowa, y `tools/junta.py` lo une todo en `bank/`. `tools/anade.py` mete un instrumento suelto y descarta las notas que el pack traiga cortadas; después, `tools/iguala.py`. Los packs ocupan unos 19 GB. Hacen falta `curl`, `unzip`, `ffmpeg`, y en Python `numpy`, `scipy` y `soundfile`. Después, cualquier servidor web sirve:
+Con `tools/discos.py` se preparan los instrumentos, la batería de jazz y los discos troceados, con `tools/capas.py` los teclados a varias fuerzas, con `tools/iowa.py` los vientos y el contrabajo de Iowa, y `tools/junta.py` lo une todo en `bank/`. Después, `tools/coros.py` añade las frases cantadas con sus coros y `tools/mas.py`, más loops de piano y Rhodes. `tools/anade.py` mete un instrumento suelto y descarta las notas que el pack traiga cortadas; después, `tools/iguala.py`. Los packs ocupan unos 19 GB. Hacen falta `curl`, `unzip`, `ffmpeg`, y en Python `numpy`, `scipy` y `soundfile`. Después, cualquier servidor web sirve:
 
 ```bash
 python3 -m http.server 8000
@@ -62,6 +65,7 @@ No hay nada que compilar. Todo cuelga de `window.Y`.
 | `js/estira.js`, `js/estira-wasm.js` | Cambiar duración y tono, en hilos aparte. Los golpes de batería conservan su ataque original |
 | `js/banco.js` | La biblioteca: carga, búsqueda, qué casa con qué, tus audios |
 | `js/montador.js` | Las canciones: estilos, estructuras, elección de sonidos, mezcla, remix |
+| `js/musico.js` | Qué toca el pianista por debajo y qué melodía va por encima. Solo notas |
 | `js/oficio.js` | Cómo se hacen el hip hop y el house. El hip hop sale de un disco troceado, de unas teclas tocadas a mano o de un kit grabado por los mismos músicos; el house, de acordes tocados; el bajo se toca y las partes salen de quitar y poner |
 | `js/familias.js` | Qué bucles se grabaron juntos (`tools/familias.py`): se afinan y se proponen a la vez |
 | `js/igual.js` | Cuánto sobra o falta en cada nota de cada instrumento (`tools/iguala.py`). Solo lo usan las pistas nuevas: las canciones guardadas suenan como estaban |
