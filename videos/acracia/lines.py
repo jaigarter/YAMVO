@@ -1,0 +1,11 @@
+L=[("a","En España quedan veintiocho mujeres con este nombre."),
+("b","Su edad media: ochenta y siete años."),
+("c","Es el nombre más envejecido de todo el país."),
+("d","Se llaman Acracia."),
+("e","En griego: sin gobierno."),
+("f","Nacieron, de media, hacia mil novecientos treinta y siete. En plena Guerra Civil."),
+("g","En mayo del treinta y ocho, el bando de Franco prohibió los nombres abstractos. Como Libertad, o Democracia."),
+("h","Y en el treinta y nueve, dio sesenta días para cambiar los ya inscritos."),
+("i","Pero estas veintiocho mujeres todavía se llaman así."),
+("j","¿Y el segundo nombre más envejecido de España? Fraternidad."),
+("l","Pregunta en casa: ¿qué nombre está a punto de desaparecer en tu familia?")]
