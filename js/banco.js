@@ -27,7 +27,7 @@ B0.guarda = async (chs, o) => {
 // ---- carga: los archivos se abren una vez y de cada uno se saca solo lo que hace falta
 const F = new Map(); let dec = null, bytes = 0; const MAX = (/iP(hone|ad)|Android/.test(navigator.userAgent) ? 220 : 900) * 1048576;
 const mete = (k, b) => { M.delete(k); M.set(k, b); bytes += b.length * b.numberOfChannels * 4; if (bytes > MAX) for (const [q, v] of M) { if (bytes < MAX * .75) break; if (q === k) continue; M.delete(q); bytes -= v.length * v.numberOfChannels * 4; } return b; };
-B0.mem = { get: (k) => { const b = M.get(k); if (b) { M.delete(k); M.set(k, b); } return b; }, set: mete, has: (k) => M.has(k) };
+B0.mem = { get: (k) => { const b = M.get(k); if (b) { M.delete(k); M.set(k, b); } return b; }, set: mete, has: (k) => M.has(k), get bytes() { return bytes; } };
 B0.decodifica = (ab) => { dec = dec || new OfflineAudioContext(2, 1, SR); return dec.decodeAudioData(ab); };
 const pide = async (f, n = 0) => { try { const r = await fetch('bank/' + f); if (!r.ok) throw new Error(r.status); return await r.arrayBuffer(); } catch (x) { if (n > 2) throw new Error('No llega el sonido. Mira tu conexión.'); await new Promise((r) => setTimeout(r, 400 * (n + 1))); return pide(f, n + 1); } };
 let cola = Promise.resolve(), vivos = 0; const espera = []; const turno = async (f) => { if (vivos >= 4) await new Promise((r) => espera.push(r)); vivos++; try { return await f(); } finally { vivos--; espera.shift()?.(); } };

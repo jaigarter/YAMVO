@@ -130,6 +130,6 @@ window.Y = window.Y || {};
     const hop = Math.round(sr / 200), n = Math.floor(x.length / hop), E = new Float32Array(n); for (let i = 0; i < n; i++) { let s = 0; for (let j = 0; j < hop; j++) s += x[i * hop + j] ** 2; E[i] = Math.sqrt(s / hop); }
     const top = Math.max(...E), out = []; let last = -99; for (let i = 2; i < n - 1; i++) { const was = Math.min(E[i - 1], E[i - 2], E[Math.max(0, i - 3)]); if (E[i] > top * 0.08 && E[i] > was * 2.2 && i - last > 14) { last = i; const a = i * hop, w = x.slice(a, a + Math.round(sr * 0.06)), all = mean([...w].map(v => v * v)) + 1e-12, p = (t, f) => mean([...Y.dsp.biquad(w.slice(), sr, t, f)].map(v => v * v)) / all, lo = p('lp', 260), hi = p('hp', 4200); out.push({ t: i / 200, d: 0.05, v: Math.min(1, 0.4 + 0.6 * Math.max(...E.slice(i, i + 8)) / top), d3: lo > 0.45 ? 'K' : hi > 0.5 ? 'h' : 's' }); } } return out;
   }
-  Y.oido = { split, analyse, escucha, pitch, notes, beats, SC };
+  Y.oido = { split, analyse, escucha, pitch, notes, beats, onsets, chroma, tuning, SC };
   Y.hum = Y.oido;
 })();
