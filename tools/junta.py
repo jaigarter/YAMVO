@@ -3,12 +3,13 @@
 
 Uso: python3 tools/junta.py BANCO.js MAS.json CARPETA_DE_ARCHIVOS bank   (BANCO.js es el índice que dejó banco.py)"""
 import json, os, re, shutil, sys
-FUERA = set('mg ac t5 t0 wt s1 ra tr gm'.split()); KFUERA = set('wha tec rav dnb trp mod jen'.split())
+FUERA = set('mg ac t5 t0 wt s1 ra tr gm'.split()); IFUERA = {'clo', 'swe', 'fm3'}; KFUERA = set('wha tec rav dnb trp mod jen'.split())
 f, mas, src, dst = sys.argv[1:5]
 B = json.loads(re.search(r'Y\.BANCO = (.*);\s*$', open(f).read(), re.S)[1]); M = json.load(open(mas))
-B['packs'] = M.get('packs', []) + [p for p in B['packs'] if p[0] not in FUERA]
-B['L'] = M.get('L', []) + [x for x in B['L'] if x[0].split('.')[0] not in FUERA]
-nu = {i[0] for i in M['I']}; I = [i for i in B['I'] if i[0] not in nu] + M['I']; G = ['Pianos y Rhodes', 'Órganos', 'Bajos', 'Vientos y cuerdas', 'Guitarras y mazas', 'Sintes']
+np = {p[0] for p in M.get('packs', [])}  # volver a juntar no repite
+B['packs'] = M.get('packs', []) + [p for p in B['packs'] if p[0] not in FUERA | np]
+B['L'] = M.get('L', []) + [x for x in B['L'] if x[0].split('.')[0] not in FUERA | np]
+nu = {i[0] for i in M['I']}; I = [i for i in B['I'] if i[0] not in nu | IFUERA] + M['I']; G = ['Pianos y Rhodes', 'Órganos', 'Bajos', 'Vientos y cuerdas', 'Guitarras y mazas', 'Sintes']
 B['I'] = sorted(I, key=lambda i: (G.index(i[2]), i[0] not in nu))
 kd = {k[0] for k in M['D']}; B['D'] = M['D'] + [k for k in B['D'] if k[0] not in KFUERA | kd]
 B['V'] = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'voces.json')))  # por cada frase cantada: dónde cae el pulso y dónde empieza cada sílaba, en segundos

@@ -3,11 +3,12 @@
 Estudio de música en el navegador, al estilo de Logic pero sin pelearse con botones. Hecho sobre todo para house y hip hop; también garage, disco, soul, jazz, funk y afrobeat.
 
 - **Edición libre.** Las pistas son regiones que se ponen donde se quiera: mover, recortar, estirar sin cambiar el tono, repetir en bucle, partir, unir, copiar, pegar, duplicar, dar la vuelta, fundir. Las pistas se reordenan arrastrándolas. Hay automatización de volumen, filtro y espacio, partes de la canción que se mueven enteras, y deshacer para todo.
-- **Sonidos de verdad.** 2.137 loops y golpes, 67 instrumentos muestreados y 36 baterías. Son de los packs de [SampleRadar](https://www.musicradar.com/news/tech/free-music-samples-royalty-free-loops-hits-and-multis-to-download), de instrumentos libres grabados nota a nota y de discos de bandas de jazz militares de Estados Unidos. Yamvo no fabrica ninguno. La biblioteca enseña primero los que casan con el tempo y la tonalidad de tu canción.
+- **Sonidos de verdad.** 2.121 loops y golpes, 67 instrumentos muestreados y 36 baterías. Son de los packs de [SampleRadar](https://www.musicradar.com/news/tech/free-music-samples-royalty-free-loops-hits-and-multis-to-download), de instrumentos libres grabados nota a nota y de discos de bandas de jazz militares de Estados Unidos. Yamvo no fabrica ninguno. La biblioteca enseña primero los que casan con el tempo y la tonalidad de tu canción.
 - **Canciones montadas.** Eliges un estilo o lo dices con palabras, y monta una canción entera de 13 a 22 pistas.
 - **La criba.** Ideas de unos veinte segundos que se pasan con el dedo: sí, no, o «casi» y dices qué parte sobra. Con un sí, la canción entra entera en Tus canciones. De lo que votas sale tu gusto (qué disco, qué batería, qué bajo…), que pesa en todo lo que se monta después. Trae treinta ideas y, cuando se acaban, hace más.
 - **Tu voz.** Rapeas o cantas encima de un ritmo, o subes una grabación, y monta el tema alrededor: saca el tempo de las sílabas, pone las estrofas donde hablas, deja sitio y contesta en los huecos.
-- **Tus discos.** Metes un vinilo grabado o cualquier audio, le quita la batería y la voz si quieres, propone los mejores trozos y hace un tema con el que elijas.
+- **Tus discos y tus loops.** Echas un puñado de loops o un .zip (de Looperman o de donde los tengas): los que llevan notas se cortan solos y salen en la criba con ideas hechas con ellos. También un vinilo grabado o cualquier audio: le quita la batería y la voz si quieres, propone los mejores trozos y hace un tema con el que elijas.
+- **Teclados que responden.** El piano de cola, el Rhodes del 77 y el Wurlitzer están grabados a varias fuerzas: tocar más fuerte cambia el timbre, no solo el volumen.
 - **Muestreador.** Un disco se trocea en dieciséis, los trozos se tocan como en una MPC y se cortan entre ellos. Cada pista tiene un mando SP-1200: 26 kHz y 12 bits.
 - **Remix.** Metes una canción y la separa en voz, batería, bajo y resto dentro de tu equipo. Puedes quedarte las pistas o pedirle una base nueva que siga sus acordes. Para publicar un remix de otra persona hace falta su permiso.
 - **Grabar.** Con el teclado del ordenador, un teclado MIDI o el micro.
@@ -44,7 +45,7 @@ cd CARPETA && python3 RUTA_DE_YAMVO/tools/cata.py
 python3 tools/banco.py CARPETA SALIDA
 ```
 
-Con `tools/discos.py` se preparan los instrumentos, la batería de jazz y los discos troceados, y `tools/junta.py` lo une todo en `bank/`. Los packs ocupan unos 19 GB. Hacen falta `curl`, `unzip`, `ffmpeg`, y en Python `numpy`, `scipy` y `soundfile`. Después, cualquier servidor web sirve:
+Con `tools/discos.py` se preparan los instrumentos, la batería de jazz y los discos troceados, con `tools/capas.py` los teclados a varias fuerzas, y `tools/junta.py` lo une todo en `bank/`. Los packs ocupan unos 19 GB. Hacen falta `curl`, `unzip`, `ffmpeg`, y en Python `numpy`, `scipy` y `soundfile`. Después, cualquier servidor web sirve:
 
 ```bash
 python3 -m http.server 8000
@@ -111,6 +112,8 @@ Las tres últimas usan Playwright. `test/pagina.js` maneja el estudio con ratón
 |---|---|---|
 | [SampleRadar](https://www.musicradar.com/news/tech/free-music-samples-royalty-free-loops-hits-and-multis-to-download), MusicRadar | Casi todos los loops, golpes y baterías (lista en `tools/packs.json`) | Libres de derechos para tu música, también comercial. No se pueden redistribuir |
 | [Salamander Grand Piano](https://github.com/sfzinstruments/SalamanderGrandPiano), Alexander Holm | Piano de cola | CC BY 3.0 |
+| [jRhodes3d](https://github.com/sfzinstruments/jlearman.jRhodes3d), Jeff Learman | Rhodes del 77, tres fuerzas | Grabaciones CC BY |
+| [E-Pianos](https://github.com/sfzinstruments/GregSullivan.E-Pianos), Greg Sullivan | Wurlitzer EP200, cuatro fuerzas | CC BY 3.0 |
 | [Karoryfer](https://github.com/sfzinstruments), [Versilian Studios](https://github.com/sgossner/VSCO-2-CE) | Contrabajo, piano de pared, vientos, cuerdas, vibráfono, batería de jazz | CC0 |
 | Bandas de jazz de la Fuerza Aérea y NORAD de Estados Unidos | Discos troceados, pack «Discos olvidados» | Grabaciones federales, de dominio público en Estados Unidos. Las composiciones pueden tener dueño: hay que comprobarlo antes de publicar |
 | [OpenAIR](https://www.openair.hosted.york.ac.uk/), Universidad de York | Salas `ir/cuarto.wav` e `ir/capilla.wav` | CC BY-SA |

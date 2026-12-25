@@ -37,13 +37,14 @@ N.iman = (x, paso) => paso > 0 ? Math.round(x / paso) * paso : x;
 N.imanAbajo = (x, paso) => paso > 0 ? Math.floor(x / paso + EPS) * paso : x;
 
 // ---- notas que suenan de una región MIDI, ya en negras de la canción
+N.pulsa = (q, c) => clamp(q.v * Math.pow(10, (c.g || 0) / 40), .02, 1);
 N.suenan = (P, c, a, b) => {
   const o = []; if (!c.notes || c.m) return o; const k = c.k, V = vuelta(P, c), end = c.at + c.len; a = a === undefined ? c.at : a; b = b === undefined ? end : b;
   for (let n = c.loop ? Math.max(0, Math.floor((a - c.at + c.off * k) / V) - 1) : 0, max = c.loop ? 1e5 : 1; n < max; n++) {
     const base = c.at - c.off * k + n * V; if (base >= Math.min(b, end) - EPS) break;
     for (const q of c.notes) {
       if (q.s >= c.dur - EPS || q.m) continue; const at = base + q.s * k; if (at < c.at - EPS || at >= end - EPS || at < a - EPS || at >= b - EPS) continue;
-      o.push({ p: q.p + (c.semi || 0), at, l: Math.min(q.l * k, end - at), v: clamp(q.v * Math.pow(10, (c.g || 0) / 40), .02, 1), q });
+      o.push({ p: q.p + (c.semi || 0), at, l: Math.min(q.l * k, end - at), v: N.pulsa(q, c), q });
     }
   }
   return o.sort((a, b) => a.at - b.at);
