@@ -4,3 +4,7 @@ tomas/
 /*.wav
 /*.raw
 /*.mp3
+
+# Los sonidos de SampleRadar se pueden usar en tu música pero no repartir: se montan con tools/banco.py
+/bank/*
+!/bank/separa.bin
