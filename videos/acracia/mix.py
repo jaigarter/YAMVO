@@ -1,11 +1,11 @@
-import numpy as np,soundfile as sf,json
+import sys,numpy as np,soundfile as sf,json
 from scipy.signal import resample_poly,butter,sosfilt,fftconvolve
 from lines import L
-SR=48000; rng=np.random.default_rng(7)
+SR=48000; VZ=sys.argv[1]; rng=np.random.default_rng(7)
 gap=dict(a=.25,b=.3,c=.75,d=.45,e=.6,f=.5,g=.35,h=.55,i=.6,j=.75,l=1.9)
 t=.35; TL={}; V=[]
 for k,_ in L:
-    y,sr=sf.read(f"w_k28/{k}.wav"); y=resample_poly(y,2,1) if sr==24000 else resample_poly(y,SR,sr)
+    y,sr=sf.read(f"w_{VZ}/{k}.wav"); y=resample_poly(y,2,1) if sr==24000 else resample_poly(y,SR,sr)
     TL[k]=[round(t,3),round(t+len(y)/SR,3)]; V.append((t,y)); t+=len(y)/SR+gap[k]
 D=round(t,2); N=int(D*SR); voz=np.zeros(N); mus=np.zeros((N,2)); fx=np.zeros((N,2))
 for s,y in V: i=int(s*SR); y=y[:N-i]; voz[i:i+len(y)]+=y
@@ -49,5 +49,5 @@ ir=rng.normal(0,1,(int(1.8*SR),2))*np.exp(-np.arange(int(1.8*SR))/SR*3.4)[:,None
 wet=np.stack([fftconvolve(mus[:,c],ir[:,c])[:N] for c in(0,1)],1); mus=mus*.8+wet*.35
 env=np.convolve(np.abs(voz),np.ones(9600)/9600,"same"); env=np.clip(env/.08,0,1); duck=(1-.55*env)[:,None]
 o=voz[:,None]*.78+mus/np.abs(mus).max()*.42*duck+fx*.6*(1-.25*env)[:,None]
-o*=np.clip((D-x)/.5,0,1)[:,None]; o=np.tanh(o*1.05); sf.write("mix.wav",o/np.abs(o).max()*.93,SR)
-json.dump(dict(D=D,TL=TL,X=X,TK=TK),open("tl.json","w")); print(D,TL)
+o*=np.clip((D-x)/.5,0,1)[:,None]; o=np.tanh(o*1.05); sf.write(f"mix_{VZ}.wav",o/np.abs(o).max()*.93,SR)
+json.dump(dict(D=D,TL=TL,X=X,TK=TK),open(f"w_{VZ}/tl.json","w")); print(D,TL)
