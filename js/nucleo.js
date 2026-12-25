@@ -144,7 +144,7 @@ N.parteEn = (P, x) => { const M = P.mk.slice().sort((a, b) => a.at - b.at); let 
 N.mueveParte = (P, a, b, x) => { if (x >= a && x <= b) return; N.copiaTramo(P, a, b, x); if (x <= a) N.quitaTramo(P, a + (b - a), b + (b - a)); else N.quitaTramo(P, a, b); };
 
 // ---- pistas
-N.metePista = (P, o, tras) => { const t = N.pista(o); if (o && o.c === undefined || !o) t.c = P.tr.length % N.COL.length; const i = P.tr.findIndex((x) => x.id === tras); P.tr.splice(i < 0 ? P.tr.length : i + 1, 0, t); return t; };
+N.metePista = (P, o, tras) => { const t = N.pista(o); if (o && o.snd && o.snd.t === 'i' && o.snd.ig === undefined && !(o.cl && o.cl.length)) t.snd = Object.assign({ ig: 1 }, o.snd); /* pista nueva: notas igualadas (js/igual.js). Las que ya traen música se quedan como estaban */ if (o && o.c === undefined || !o) t.c = P.tr.length % N.COL.length; const i = P.tr.findIndex((x) => x.id === tras); P.tr.splice(i < 0 ? P.tr.length : i + 1, 0, t); return t; };
 N.duplicaPista = (P, id, conRegiones) => { const t = N.tr(P, id), d = cp(t); d.id = uid('t'); d.n = t.n + ' 2'; d.cl = conRegiones === false ? [] : d.cl.map((c) => Object.assign(c, { id: uid('c') })); P.tr.splice(P.tr.indexOf(t) + 1, 0, d); return d; };
 N.quitaPista = (P, ids) => { P.tr = P.tr.filter((t) => !ids.has(t.id)); };
 /** Reordena: las pistas elegidas quedan juntas antes de la posición i. */

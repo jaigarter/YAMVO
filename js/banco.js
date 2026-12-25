@@ -9,7 +9,7 @@ B0.lista = B.L.map(([id, n, r, bpm, b, root, cr, lu, f, at, d0, k, w, h], _, L, 
 B0.inst = B.I.map(([id, n, g, lu, z]) => ({ id, n, g, lu, z })); B0.kits = B.D.map(([id, n, p]) => ({ id, n, p: p.map(([n, t, f, at, d]) => ({ n, t, f, at, d })) }));
 // El primer bombo de cada kit es el que más pega: fundamental entre 48 y 70 Hz y cuerpo suficiente. Medido uno a uno.
 const PEGA = { 909: 1, tr8: 2, jmx: 1, jak: 2, rho: 1, nga: 2, dha: 2, dhb: 2, main: 1, tec: 1, wha: 2, h90: 2, ess: 2, odx: 2, dmx: 2, dus: 2, bit: 2, ver: 2, box: 2, moo: 1, rav: 2, dnb: 2, jaz: 1, cha: 2 }; for (const k of B0.kits) { const i = PEGA[k.id]; if (i) { const a = k.p[0], b = k.p[i]; k.p[0] = b; k.p[i] = a; [a.n, b.n] = [b.n, a.n]; } }
-const IN = Object.fromEntries(B0.inst.map((x) => [x.id, x])), KI = Object.fromEntries(B0.kits.map((x) => [x.id, x])); B0.elInst = (id) => IN[id]; B0.elKit = (id) => KI[id];
+const IN = Object.fromEntries(B0.inst.map((x) => [x.id, x])), KI = Object.fromEntries(B0.kits.map((x) => [x.id, x])); B0.elInst = (id) => IN[id]; for (const id of ['ba2', 'gu2', 'mon']) if (IN[id]) IN[id].roto = 1; /* el pack de origen los trae cortados a 0,2 s: ya no se ofrecen, pero suenan en las canciones que los tenían */ B0.elKit = (id) => KI[id];
 
 // ---- audio tuyo (y el que nace aquí: grabaciones, pistas separadas, uniones)
 const idb = (mode, fn) => new Promise((ok, no) => { const r = indexedDB.open('yamvo', 1); r.onupgradeneeded = () => r.result.createObjectStore('a'); r.onerror = no; r.onsuccess = () => { const t = r.result.transaction('a', mode), q = fn(t.objectStore('a')); t.oncomplete = () => ok(q.result); t.onerror = no; t.onabort = no; }; });
