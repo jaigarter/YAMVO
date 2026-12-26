@@ -93,6 +93,7 @@ No hay nada que compilar. Todo cuelga de `window.Y`.
 - *Discos de referencia.* De ahí salen la anchura por bandas, el brillo, el bombeo y cuánto subgrave hay. Lo grabado en mono se abre con el mando Estéreo, que al juntar los dos lados desaparece sin dejar rastro.
 - *Baterías de verdad.* 34 tomas de hip hop del [Groove MIDI Dataset](https://magenta.tensorflow.org/datasets/groove) (Google, CC BY 4.0): el charles más fuerte cae con la caja y las semicorcheas sueltas van a la mitad.
 - *Quien inventó el swing de las cajas de ritmos.* [Roger Linn](https://www.attackmagazine.com/features/interview/roger-linn-swing-groove-magic-mpc-timing/): swing y fuerza de cada golpe, y nada de desajustes al azar.
+- *J Dilla.* El pulso «Detroit» del hip hop. [Dan Charnas](https://www.okayplayer.com/originals/j-dilla-time-book-dan-charnas-interview.html), que escribió su biografía, colocó una producción suya sobre la rejilla y vio los charles rectos y la caja adelantada. Las medidas de aquí salen de un disco de The Roots, comparado con uno de Pete Rock: charles sin swing, caja unos 10 ms antes que ellos y el bombo a unos 15 ms arriba o abajo. Cada pista lleva su propio tiempo, y el desajuste es siempre el mismo en cada vuelta: programado, no al azar. Los acordes se cortan y vuelven a entrar como en una caja de ritmos.
 
 Una canción guardada lleva su receta (`gen.libro` dice con qué versión del compositor se hizo), así que vuelve a salir igual aunque el compositor cambie.
 
