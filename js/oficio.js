@@ -376,5 +376,5 @@ O.examen = async (P) => {
   const [a, z] = P.pleno || P.gan, y = await A.render(P, { a, b: Math.min(z, a + 16), cola: 0 }), n = 4096, E = new Float64Array(9), re = new Float32Array(n), im = new Float32Array(n); for (let p = 0; p + n <= y[0].length; p += n * 2) { for (let i = 0; i < n; i++) { const w = .5 - .5 * Math.cos(2 * Math.PI * i / n); re[i] = y[0][p + i] * w; im[i] = y[1][p + i] * w; } Y.dsp.fft(re, im); for (let k = 2; k < n / 2; k++) { const f = k * 44100 / n; if (f >= 16000) break; E[f < 60 ? 0 : cl(Math.floor(Math.log2(f / 60 * (f < 120 ? 1 : .96))) + 1, 1, 8)] += re[k] * re[k] + im[k] * im[k] + re[n - k] * re[n - k] + im[n - k] * im[n - k]; } }
   const T = E.reduce((s, v) => s + v, 1e-12), v = [...E].map((x) => 10 * Math.log10(x / T + 1e-9)); return { v, mal: BANDA.reduce((s, [, lo, hi], i) => s + Math.max(0, lo - v[i], v[i] - hi), 0) };
 };
-O.util = { de, baraja, K, I, en, mod, mano, Obra, manos4, dedos, bajo, anda, letra, BOM2, CAJ2, CHA2, BJH }; O.Obra = Obra; O.trocea = trocea; O.DISCOS = DISCOS; O.ACO = ACO;
+O.util = { de, baraja, K, I, en, mod, mano, Obra, manos4, dedos, bajo, anda, letra, BOM2, CAJ2, CHA2, BJH, GOL }; O.Obra = Obra; O.trocea = trocea; O.DISCOS = DISCOS; O.ACO = ACO;
 })();

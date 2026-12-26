@@ -69,7 +69,7 @@ No hay nada que compilar. Todo cuelga de `window.Y`.
 | `js/oficio.js` | Cómo se hacen el hip hop y el house. El hip hop sale de un disco troceado, de unas teclas tocadas a mano o de un kit grabado por los mismos músicos; el house, de acordes tocados; el bajo se toca y las partes salen de quitar y poner |
 | `js/familias.js` | Qué bucles se grabaron juntos (`tools/familias.py`): se afinan y se proponen a la vez |
 | `js/igual.js` | Cuánto sobra o falta en cada nota de cada instrumento (`tools/iguala.py`). Solo lo usan las pistas nuevas: las canciones guardadas suenan como estaban |
-| `js/temas.js` | El cancionero: treinta y cuatro temas escritos a mano, con sus acordes y una melodía de pocas notas |
+| `js/temas.js` | El cancionero: cuarenta y dos temas escritos a mano, con sus acordes y una melodía de pocas notas |
 | `js/libro.js` | Quien toca el cancionero: elige tema (o una banda que grabó junta), tono, instrumento, bajo y batería, y lo monta con un orden claro. De aquí sale todo el hip hop y el house nuevo |
 | `js/autor.js` | El compositor de la v25. Solo se usa para rehacer sus canciones, igual que `oficio.js` rehace las de antes |
 | `js/criba.js`, `js/ideas.js` | La criba, los votos y el gusto; las treinta ideas de salida |
@@ -86,6 +86,15 @@ No hay nada que compilar. Todo cuelga de `window.Y`.
 **Cómo elige el montador.** De cada loop con notas se guardan sus acordes medio compás a medio compás, y de cada ritmo dónde pega y cuánto swing tiene. El tema manda; el bajo y las demás capas entran solo si comparten notas con lo que ya suena, moviéndolas como mucho cuatro semitonos. `test/canciones.js` monta canciones de todos los estilos y comprueba que ninguna región esté rota.
 
 **Cómo mezcla.** Escucha el trozo más lleno grupo a grupo (bombo, resto del ritmo, bajo, música y voz) y los coloca con el reparto medido en ocho canciones de referencia ya separadas: más de media canción es grave, la batería manda y la música queda un escalón detrás.
+
+**De dónde sale lo que hace.** Nada de esto es de oído: son medidas y entrevistas.
+
+- *Los votos.* Entre las canciones que gustan y las que no, la mezcla mide casi igual; lo que cambia es qué se toca. En el house gustan los golpes de acorde a contratiempo con la mano recogida y otro teclado debajo, el swing del 57 % para arriba y melodías de pocas notas; en el hip hop, empezar por la melodía.
+- *Discos de referencia.* De ahí salen la anchura por bandas, el brillo, el bombeo y cuánto subgrave hay. Lo grabado en mono se abre con el mando Estéreo, que al juntar los dos lados desaparece sin dejar rastro.
+- *Baterías de verdad.* 34 tomas de hip hop del [Groove MIDI Dataset](https://magenta.tensorflow.org/datasets/groove) (Google, CC BY 4.0): el charles más fuerte cae con la caja y las semicorcheas sueltas van a la mitad.
+- *Quien inventó el swing de las cajas de ritmos.* [Roger Linn](https://www.attackmagazine.com/features/interview/roger-linn-swing-groove-magic-mpc-timing/): swing y fuerza de cada golpe, y nada de desajustes al azar.
+
+Una canción guardada lleva su receta (`gen.libro` dice con qué versión del compositor se hizo), así que vuelve a salir igual aunque el compositor cambie.
 
 ## Pruebas
 

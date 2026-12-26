@@ -54,6 +54,15 @@ const T = [
   ['cocina', 1, 'Cm9 Fm7 | Cm9 Fm7 | Cm9 Fm7 | Cm9 Bb13', '0G4-3 3Bb4-3 8C5-7 | 8Ab4-7 | 0G4-3 3Bb4-3 8C5-7 | 8D5-7', '0Bb4-6 8G4-8', 'c'],
   ['verano', 0, 'Fmaj9 | Em7 | Fmaj9 | Em7', '4A4-2 6C5-2 8E5-7 | 8D5-2 10B4-6 | 4A4-2 6C5-2 8E5-7 | 8D5-2 10G4-6', '4D5-4 8B4-8', 'c'],
   ['almacen', 1, 'Cm9 Gm7 | Cm9 Gm7 | Abmaj9 Gm7 | Abmaj9 Gm7', '0D5-3 3C5-3 8Bb4-7 | 8G4-7 | 0C5-3 3Bb4-3 8D5-7 | 8Bb4-7', '0C5-3 3Bb4-3 8G4-8', 'c'],
+  // muy pocas notas, altas y a contratiempo, encima de unos acordes que no paran: así son los house que más gustan
+  ['patines', 1, 'Fm9 | Gm7 | Cm9 | Cm9', '3C5-3 6Eb5-9 | 3D5-3 6Bb4-9 | 3C5-3 6G4-9 | ', '8Bb4-2 10C5-6', 'c'],
+  ['vinilo', 1, 'Cm9 | Fm9 | Abmaj9 | Gm7', '8Eb5-2 10D5-2 12C5-4 | | 11D5-3 14C5-4 | ', '6Bb4-4 10G4-6', 'c'],
+  ['piscina', 1, 'Cm9 | Cm9 | Fm9 | Fm9', '6G4-4 10C5-6 | | 6Ab4-4 10C5-6 | 6Bb4-2 8G4-8', '6D5-4 10C5-6', 'c'],
+  ['ascensor', 1, 'Abmaj9 | Bb13 | Cm9 | Gm7', '0C5-3 3Eb5-5 | 3D5-3 6C5-8 | 0G4-3 3Bb4-5 | 10D5-2 12Bb4-4', '6D5-4 10G4-6', 'c'],
+  ['lunes', 1, 'Cm9 | Fm9 | Cm9 | Gm7', '2G4-2 6Bb4-2 10C5-6 | 2Ab4-2 6C5-2 10Eb5-6 | 2G4-2 6Bb4-2 10C5-6 | 10D5-6', '10Bb4-2 12G4-4', 'c'],
+  ['balcon', 0, 'Fmaj9 | Em7 | Am9 | Am9', '6E5-4 10C5-6 | 6D5-4 10B4-6 | 6C5-4 10A4-6 | ', '8G4-2 10A4-6', 'c'],
+  ['conserje', 1, 'Abmaj9 | Gm7 | Fm9 | Gm7', '0G4-6 6C5-8 | 0F4-6 6Bb4-8 | 0G4-6 6Ab4-8 | 6Bb4-2 8D5-7', '6F4-2 8G4-8', 'c'],
+  ['regreso', 1, 'Cm9 | Abmaj9 | Fm9 | Bb13', '11Bb4-2 13C5-6 | | 11Ab4-2 13C5-6 | 10D5-6', '10D5-2 12C5-4', 'c'],
 ];
 const NOTA = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 const nota = (s) => { const m = /^([A-G])([b#]?)(\d)$/.exec(s); return NOTA[m[1]] + (m[2] === 'b' ? -1 : m[2] ? 1 : 0) + 12 * (+m[3] + 1); };
