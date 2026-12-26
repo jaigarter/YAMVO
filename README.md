@@ -94,8 +94,10 @@ No hay nada que compilar. Todo cuelga de `window.Y`.
 - *Baterías de verdad.* 34 tomas de hip hop del [Groove MIDI Dataset](https://magenta.tensorflow.org/datasets/groove) (Google, CC BY 4.0): el charles más fuerte cae con la caja y las semicorcheas sueltas van a la mitad.
 - *Quien inventó el swing de las cajas de ritmos.* [Roger Linn](https://www.attackmagazine.com/features/interview/roger-linn-swing-groove-magic-mpc-timing/): swing y fuerza de cada golpe, y nada de desajustes al azar.
 - *J Dilla.* El pulso «Detroit» del hip hop. [Dan Charnas](https://www.okayplayer.com/originals/j-dilla-time-book-dan-charnas-interview.html), que escribió su biografía, colocó una producción suya sobre la rejilla y vio los charles rectos y la caja adelantada. Las medidas de aquí salen de un disco de The Roots, comparado con uno de Pete Rock: charles sin swing, caja unos 10 ms antes que ellos y el bombo a unos 15 ms arriba o abajo. Cada pista lleva su propio tiempo, y el desajuste es siempre el mismo en cada vuelta: programado, no al azar. Los acordes se cortan y vuelven a entrar como en una caja de ritmos.
+- *Menos alegre y sin agudos.* El compositor de ahora (`js/noche.js`) solo escribe en menor y nada pasa del Do de la quinta octava. Manda una grabación de un músico de verdad, elegida por medida entre más de mil: en menor y con muy poco por encima de 2.500 Hz. Se baja como en una cinta, tono y velocidad a la vez, y de ahí sale el tempo. Encima no hay melodía: cambia el filtro, el corte y quién toca.
+- *Las voces.* Medidas nota a nota contra el afinador, casi la mitad (328 de 671) se iban más de 20 centésimas. Esas ya no se ofrecen (`js/desafinan.js`). Las nuevas son 16 frases de [Producer Space](https://producerspace.com/) (CC0), las únicas de 324 que clavan la nota, y las canciones salen sin voz salvo muy de vez en cuando.
 
-Una canción guardada lleva su receta (`gen.libro` dice con qué versión del compositor se hizo), así que vuelve a salir igual aunque el compositor cambie.
+Una canción guardada lleva su receta (`gen.noche` o `gen.libro` dicen con qué compositor se hizo), así que vuelve a salir igual aunque el compositor cambie.
 
 ## Pruebas
 

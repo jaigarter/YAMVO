@@ -52,8 +52,10 @@ B0.casa = (x, key, men, max = 3) => {
   if (!x.cr) return { s: 0, v: .5 }; const E = Y.nucleo.ESC[men ? 1 : 0], c = FAM[x.id] && FAM[x.id][0].to.length > 1 && !B0.RITMO.has(x.r) ? FAM[x.id][0].c : [...x.cr].map(Number), tot = c.reduce((a, v) => a + v * v, 0) || 1; let best = null;
   for (let s = -max; s <= max; s++) { let ins = 0; for (let i = 0; i < 12; i++) if (E.includes((((i + s - key) % 12) + 12) % 12)) ins += c[i] * c[i]; const tri = [0, men ? 3 : 4, 7].reduce((a, q) => a + c[(((key + q - s) % 12) + 12) % 12] ** 2, 0); const v = ins / tot * .75 + tri / tot * .25 - Math.abs(s) * .035; if (!best || v > best.v) best = { s, v }; } return best;
 };
+/** Voces que se van del tono, medidas una a una: ya no se ofrecen, pero siguen sonando en las canciones que las tenían. */
+const NO = new Set((Y.DESAFINAN || '').split(' '));
 B0.busca = ({ q = '', r = null, g = null, pack = null, bpm = 0, key = null, men = 0, mio: soloMio = false } = {}) => {
-  const W = plano(q).split(/\s+/).filter(Boolean); let L = soloMio ? B0.mios() : B0.lista; if (r) { const R = new Set([].concat(r)); L = L.filter((x) => R.has(x.r)); } if (g) L = L.filter((x) => x.p && x.p.g === g); if (pack) L = L.filter((x) => x.p && x.p.id === pack);
+  const W = plano(q).split(/\s+/).filter(Boolean); let L = soloMio ? B0.mios() : B0.lista.filter((x) => !NO.has(x.id)); if (r) { const R = new Set([].concat(r)); L = L.filter((x) => R.has(x.r)); } if (g) L = L.filter((x) => x.p && x.p.g === g); if (pack) L = L.filter((x) => x.p && x.p.id === pack);
   if (W.length) L = L.filter((x) => { const t = plano(`${x.n} ${B0.ROL[x.r] || ''} ${x.r} ${x.p ? x.p.n + ' ' + x.p.g : 'mio'} ${x.bpm || ''}`); return W.every((w) => t.includes(w)); });
   if (bpm) { const d = (x) => x.bpm ? Math.min(...[1, 2, .5].map((m) => Math.abs(Math.log2(x.bpm * m / bpm)))) : .12; L = L.filter((x) => d(x) < .13); }
   if (key !== null) L = L.filter((x) => !x.cr || B0.casa(x, key, men).v > .72); return L;
