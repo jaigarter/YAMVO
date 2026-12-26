@@ -46,7 +46,7 @@ B0.NOTA = ['Do', 'Do♯', 'Re', 'Mi♭', 'Mi', 'Fa', 'Fa♯', 'Sol', 'La♭', 'L
 const FAM = {}; for (const f of Y.FAMILIAS || []) { const T = f.split(' ').filter((id) => byId[id]), to = T.filter((id) => byId[id].cr && !B0.RITMO.has(byId[id].r)), c = Array(12).fill(0); for (const id of to) [...byId[id].cr].forEach((v, i) => { c[i] += +v / to.length; }); for (const id of T) (FAM[id] = FAM[id] || []).push({ T, to, c }); }
 /** Con qué se grabó este sonido: los demás bucles de su kit. */
 B0.familia = (id) => FAM[id] ? [...new Set(FAM[id].flatMap((f) => f.T))].filter((x) => x !== id) : [];
-B0.familias = () => (Y.FAMILIAS || []).map((f) => f.split(' ').map((id) => byId[id]).filter(Boolean));
+B0.familias = () => (Y.FAMILIAS || []).map((f) => f.split(' ').map((id) => byId[id]).filter(Boolean)).filter((f) => f.length > 1);
 /** Cuánto casa un sonido con la tonalidad, de 0 a 1, y con cuántos semitonos. Mide las notas que suenan de verdad. */
 B0.casa = (x, key, men, max = 3) => {
   if (!x.cr) return { s: 0, v: .5 }; const E = Y.nucleo.ESC[men ? 1 : 0], c = FAM[x.id] && FAM[x.id][0].to.length > 1 && !B0.RITMO.has(x.r) ? FAM[x.id][0].c : [...x.cr].map(Number), tot = c.reduce((a, v) => a + v * v, 0) || 1; let best = null;
