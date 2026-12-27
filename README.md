@@ -9,6 +9,7 @@ Estudio de música en el navegador, al estilo de Logic pero sin pelearse con bot
 - **Un pianista detrás.** En cada canción hay alguien que toca por debajo del tema, y nunca igual: gotas sueltas arriba, arpegios, acordes rodados, piano de salsa, de iglesia, de bar, a contratiempo, en octavas, contestando o improvisando. Encima va una melodía de ocho compases que dice algo, lo repite cambiado, lo contesta y lo cierra, a veces con una segunda voz.
 - **Voces con coros.** 134 frases cantadas, cada una con sus dos coros, agrupadas en letras que cuentan algo, más improvisaciones para los huecos.
 - **Moldes.** Seis maneras de hacer house (el acorde, el piano, el disco filtrado, de noche, la voz y el riff) y cinco de hip hop (el disco, el piano, la voz, la melodía y la niebla), cada una con sus formas.
+- **Tu letra, cantada.** Escribes una letra, en inglés o en español, y la rapea un rapero o la canta una cantante, o los dos: uno las estrofas y la otra el estribillo. Las voces son inventadas y se hacen en tu equipo. La canción sale de la letra: cada parte mide lo que se canta en ella.
 - **Tu voz.** Rapeas o cantas encima de un ritmo, o subes una grabación, y monta el tema alrededor: saca el tempo de las sílabas, pone las estrofas donde hablas, deja sitio y contesta en los huecos.
 - **Tus discos y tus loops.** Echas un puñado de loops o un .zip (de Looperman o de donde los tengas): los que llevan notas se cortan solos y salen en la criba con ideas hechas con ellos. También un vinilo grabado o cualquier audio: le quita la batería y la voz si quieres, propone los mejores trozos y hace un tema con el que elijas.
 - **Teclados que responden.** El piano de cola, el Rhodes del 77 y el Wurlitzer están grabados a varias fuerzas: tocar más fuerte cambia el timbre, no solo el volumen. Todos los instrumentos están igualados y afinados nota a nota, para que ninguna salte por encima de su vecina.
@@ -74,8 +75,11 @@ No hay nada que compilar. Todo cuelga de `window.Y`.
 | `js/autor.js` | El compositor de la v25. Solo se usa para rehacer sus canciones, igual que `oficio.js` rehace las de antes |
 | `js/criba.js`, `js/ideas.js` | La criba, los votos y el gusto; las treinta ideas de salida |
 | `js/voz.js` | Oír una voz: frases, sílabas, tempo y tono, y el tema hecho a su medida |
+| `js/cantor.js`, `js/cantor-obrero.js` | Las voces: cómo se dice cada palabra, en qué semicorchea cae cada sílaba, qué nota lleva, y el modelo que las canta en un hilo aparte |
+| `js/letra.js` | La canción hecha a la medida de una letra |
+| `voz/`, `vendor/ort*` | El modelo de voz, en trozos, y el motor que lo ejecuta |
 | `js/disco.js` | Buscar en un disco los trozos que dan juego y cortarlos por los golpes |
-| `js/tuyo.js` | Las pantallas de Tu voz y Tus discos |
+| `js/tuyo.js` | Las pantallas de Tu letra, Tu voz y Tus discos |
 | `js/vista.js` | La línea de tiempo |
 | `js/editor.js` | Biblioteca, editor de notas y de audio, canal, mezcla y teclado |
 | `js/app.js` | Inicio, transporte, órdenes, grabación, guardar, exportar |
@@ -98,6 +102,8 @@ No hay nada que compilar. Todo cuelga de `window.Y`.
 - *Las voces.* Medidas nota a nota contra el afinador, casi la mitad (328 de 671) se iban más de 20 centésimas. Esas ya no se ofrecen (`js/desafinan.js`). Las nuevas son 16 frases de [Producer Space](https://producerspace.com/) (CC0), escogidas entre las que clavan la nota de 324 medidas, y las canciones salen sin voz salvo muy de vez en cuando.
 - *La vida.* Medido contra discos de verdad, de una vuelta de dos compases a la siguiente ellos cambian entre un 20 y un 60 %; aquí era entre un 6 y un 16 %. `js/vida.js` es una segunda pasada sobre la misma canción: frases de ocho compases que dicen, contestan y rematan, un bajo que camina por la escala hacia el acorde que viene, otra toma del mismo batería y, si lo hay, otro músico de la misma sesión, elegido por las notas que comparte con el primero.
 - *La historia.* `js/historia.js` hace que la canción se cocine: una melodía suave y lejos, una base floja detrás del filtro, el bajo, la melodía con eco, la base de verdad, la melodía dicha de otra manera, un respiro, la cumbre y la recogida. Son los mismos sonidos; cambia cuándo entran, a qué volumen y cuánto se abre el filtro. Medido parte a parte, va de unos −25 a unos −10 LUFS.
+- *Más deprisa y con más discos.* De la v32: el hip hop va casi siempre entre 88 y 103 BPM (antes, entre 74 y 95) y el house entre 121 y 127. Entran 35 grabaciones más, y 36 tienen una hermana de la misma sesión que hace de segunda parte, en vez de repetir el mismo bucle. La base completa llega entre los 15 y los 40 segundos. Fuera las melodías inventadas y los pianos y wurlitzer del house, que en la criba no gustaron.
+- *Las voces que cantan.* Son de [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), que en origen lee en voz alta. `tools/parte_kokoro.py` lo parte en tres para meterse en medio: el primer trozo dice cuánto dura cada sonido, el segundo la altura y la fuerza, y el tercero hace el audio. Yamvo escribe el ritmo y las notas entre un trozo y otro, así que no puede desafinar más que el vibrato. Se graba tres semitonos por debajo y se sube como una cinta, porque el modelo se rompe en los agudos. Comprobado con [Whisper](https://github.com/openai/whisper), que transcribe lo que oye: al rapero se le entiende más del 90 % de las palabras.
 
 Una canción guardada lleva su receta (`gen.noche` o `gen.libro` dicen con qué compositor se hizo), así que vuelve a salir igual aunque el compositor cambie.
 
@@ -123,7 +129,7 @@ node test/pagina.js
 node test/tuyo.js
 ```
 
-Las tres últimas usan Playwright. `test/pagina.js` maneja el estudio con ratón y teclado; `test/tuyo.js`, la criba, la voz y los discos, con un micro de mentira.
+Las tres últimas usan Playwright. `test/pagina.js` maneja el estudio con ratón y teclado; `test/tuyo.js`, la criba, la letra, la voz y los discos, con un micro de mentira.
 
 ## Las canciones
 
@@ -142,6 +148,9 @@ Las tres últimas usan Playwright. `test/pagina.js` maneja el estudio con ratón
 | Bandas de jazz de la Fuerza Aérea y NORAD de Estados Unidos | Discos troceados, pack «Discos olvidados» | Grabaciones federales, de dominio público en Estados Unidos. Las composiciones pueden tener dueño: hay que comprobarlo antes de publicar |
 | [OpenAIR](https://www.openair.hosted.york.ac.uk/), Universidad de York | Salas `ir/cuarto.wav` e `ir/capilla.wav` | CC BY-SA |
 | Andi, 2011, en [Reverb.js](https://reverbjs.org) | Midiverb II de Alesis, `ir/larga.wav` | CC BY-SA 3.0 |
+| [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), hexgrad, exportado por [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx) | Las voces que cantan la letra (`voz/`) | Apache 2.0 |
+| [misaki](https://github.com/hexgrad/misaki) | El diccionario de pronunciación (`voz/dic.txt`) | Apache 2.0 |
+| [ONNX Runtime Web](https://github.com/microsoft/onnxruntime), Microsoft | Ejecutar el modelo de voz | MIT |
 | [Signalsmith Stretch](https://github.com/Signalsmith-Audio/signalsmith-stretch) | Estirar y cambiar el tono | MIT |
 | [SCNet](https://github.com/starrytong/SCNet), con pesos de [ZFTurbo](https://github.com/ZFTurbo/Music-Source-Separation-Training) | Separar canciones | MIT |
 | [lamejs](https://github.com/zhuker/lamejs) | Codificar MP3 | LGPL |

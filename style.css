@@ -101,3 +101,7 @@ dialog p.mv { margin: 14px 0 8px; font-size: 14px; }
 #cr-m { width: min(360px, 84vw, calc((100dvh - 236px) / 1.483)); transition: width .28s cubic-bezier(.2,.9,.25,1); } #criba:has(#cr-q:not([hidden])) #cr-m { width: min(360px, 84vw, calc((100dvh - 352px) / 1.483)); }
 @media (prefers-reduced-motion: reduce) { #cr-m { transition: none; } }
 #go-cre { display: block; margin: 40px auto 0; min-height: 44px; padding: 0 18px; border-radius: 22px; font-size: 14px; color: #ffffffb0; background: none; } #go-cre:hover { color: #fff; background: #ffffff14; } .cre { display: grid; gap: 12px; margin: 0; } .cre dt { font-weight: 650; } .cre dd { margin: 2px 0 0; color: #ffffffb8; font-size: 14px; } .cre a { color: inherit; }
+
+/* tu letra */
+#lt-t { width: 100%; resize: vertical; min-height: 150px; border: 0; border-radius: 18px; padding: 14px 16px; background: var(--well); color: var(--text); font-size: 16px; line-height: 1.55; } .fila3 { display: flex; gap: 8px; margin: 10px 0 0; } .fila3 input { flex: 1; min-width: 0; border: 0; border-radius: 999px; padding: 0 16px; background: var(--well); font-size: 16px; }
+.seg.an { display: flex; margin-top: 10px; } .seg.an button { flex: 1; height: 38px; font-size: 15px; justify-content: center; } dialog .seg.an button span { display: inline; }
