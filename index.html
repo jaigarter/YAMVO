@@ -11,9 +11,9 @@
 <div id="home" class="screen" inert>
   <header class="who"><span class="ava" aria-hidden="true">Y</span><div><h1>Yamvo</h1><p id="stats"></p></div></header>
   <form id="ask" class="ask"><label for="ask-q">¿Qué quieres que suene?</label><div><input id="ask-q" maxlength="300" autocomplete="off" placeholder="House con piano y órgano, a 124, tarde de azotea"><button class="txt go">Móntala</button></div></form>
-  <button id="go-cri" class="hero"><span class="mz" aria-hidden="true"><i></i><i></i><i></i></span><span><b>La criba</b><small>Te pongo ideas de veinte segundos. Tú dices sí, no o casi, y yo aprendo.</small></span></button>
+  <button id="go-cri" class="hero"><span class="mz" aria-hidden="true"><i></i><i></i><i></i></span><span><b>La criba</b><small>Canciones nuevas, una detrás de otra. Dices sí, no o casi, y aprendo.</small></span></button>
   <section><h2>Canción nueva</h2><div id="new" class="tiles row"></div></section>
-  <section id="mine"><h2>Tus canciones</h2><div id="songs" class="tiles"></div></section>
+  <section id="mine"><div class="cab2"><h2>Tus canciones</h2><div id="filtra" hidden><input type="search" id="fi-q" placeholder="Buscar" aria-label="Buscar en tus canciones" autocomplete="off"><div role="group" aria-label="Estilo"></div></div></div><div id="songs" class="tiles"></div></section>
   <div class="doors">
     <button id="go-voz" class="door"><span class="art" aria-hidden="true"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#f2b23c"/><rect x="37" y="16" width="26" height="42" rx="13" fill="#1d1a16"/><g stroke="#f2b23c" stroke-width="3"><path d="M37 30h26M37 38h26M37 46h26"/></g><path d="M27 48a23 23 0 0 0 46 0M50 71v13M36 84h28" fill="none" stroke="#1d1a16" stroke-width="5" stroke-linecap="round"/></svg></span><span><b>Con voz</b><small>Escribe una letra y te la cantan, o ponla tú</small></span></button>
     <button id="go-dis" class="door"><span class="art" aria-hidden="true"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#2f6f63"/><circle cx="46" cy="52" r="34" fill="#141414"/><g fill="none" stroke="#3b3b3b" stroke-width="1.500"><circle cx="46" cy="52" r="28"/><circle cx="46" cy="52" r="22"/></g><circle cx="46" cy="52" r="12" fill="#e8623d"/><circle cx="46" cy="52" r="2.500" fill="#141414"/><path d="M86 14v34L66 68" fill="none" stroke="#e9e3d2" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Tus discos y tus loops</b><small>Échalos y te salen ideas hechas con ellos</small></span></button>
@@ -54,6 +54,7 @@
       <div id="tools" role="toolbar" aria-label="Editar">
         <div class="seg" role="group" aria-label="Herramienta"><button data-tool="p" aria-pressed="true" title="Puntero (V)"><svg viewBox="0 0 24 24"><path d="M6 3.500 18.500 12l-6 1.200L9 19z"/></svg><span>Mover</span></button><button data-tool="t" aria-pressed="false" title="Tijera (T): toca una región para partirla"><svg viewBox="0 0 24 24"><circle cx="6.500" cy="6.500" r="2.700"/><circle cx="6.500" cy="17.500" r="2.700"/><path d="M8.800 8 20 17M8.800 16 20 7"/></svg><span>Cortar</span></button></div>
         <label class="pick" title="A qué se pega lo que mueves">Rejilla <select id="grid"></select></label>
+        <button id="b-reto" class="txt sm" title="Otra batería, otro bajo, o arreglar lo que desafine">Retocar</button>
         <button id="b-auto" class="txt sm" aria-pressed="false" title="Dibujar volumen, filtro y espacio (A)">Automatizar</button>
         <span id="hint" aria-live="polite"></span>
         <div class="zz" role="group" aria-label="Zoom"><button data-z="v-" aria-label="Pistas más bajas" title="Pistas más bajas"><svg viewBox="0 0 24 24"><path d="M5 9h14M5 15h14"/></svg></button><button data-z="v+" aria-label="Pistas más altas" title="Pistas más altas"><svg viewBox="0 0 24 24"><path d="M5 5h14M5 19h14M12 9v6"/></svg></button><button data-z="-" aria-label="Alejar" title="Alejar (−)"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button data-z="0" aria-label="Ver toda la canción" title="Ver toda la canción (Z)"><svg viewBox="0 0 24 24"><path d="M4 8V5h16v3M4 16v3h16v-3"/></svg></button><button data-z="+" aria-label="Acercar" title="Acercar (+)"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
@@ -73,6 +74,12 @@
   </section>
 </div>
 
+<div id="suena" hidden role="region" aria-label="Sonando">
+  <button id="su-i" aria-label="Abrir en el editor" title="Abrir en el editor"><span id="su-a" class="art" aria-hidden="true"></span><span><b id="su-n"></b><small id="su-e"></small></span></button>
+  <div class="su-c"><button id="su-b" aria-label="Anterior"><svg viewBox="0 0 24 24"><path class="f" d="M7 6h2.200v12H7zM19 6v12l-8.500-6z"/></svg></button><button id="su-p" aria-label="Escuchar"><svg class="pl" viewBox="0 0 24 24"><path class="f" d="M8 5v14l11.500-7z"/></svg><svg class="pa" viewBox="0 0 24 24"><path class="f" d="M7 5.500h3.600v13H7zM13.400 5.500H17v13h-3.600z"/></svg></button><button id="su-s" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path class="f" d="M14.800 6H17v12h-2.200zM5 6v12l8.500-6z"/></svg></button></div>
+  <div class="su-l"><div id="su-m" class="mapa"></div><i></i><small id="su-t"></small></div>
+  <button id="su-x" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></button>
+</div>
 <div id="pop" class="menu" role="menu" hidden></div>
 <div id="fant" hidden></div>
 <dialog id="dlg"></dialog>
@@ -96,6 +103,12 @@
 <script src="js/vida.js"></script>
 <script src="js/historia.js"></script>
 <script src="js/noche.js"></script>
+<script src="js/golpes.js"></script>
+<script src="js/notas.js"></script>
+<script src="js/afina.js"></script>
+<script src="js/pulso.js"></script>
+<script src="js/canta.js"></script>
+<script src="js/duro.js"></script>
 <script src="js/art.js"></script>
 <script src="js/dsp.js"></script>
 <script src="js/oido.js"></script>
@@ -110,6 +123,7 @@
 <script src="js/disco.js"></script>
 <script src="js/letra.js"></script>
 <script src="js/criba.js"></script>
+<script src="js/salon.js"></script>
 <script src="js/app.js"></script>
 <script src="js/tuyo.js"></script>
 </body>

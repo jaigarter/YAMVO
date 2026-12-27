@@ -9,7 +9,7 @@ SR = ('MusicRadar, SampleRadar', 'Libre de derechos en tu música; prohibido red
 CC0 = ('Karoryfer Samples y Versilian Studios', 'CC0', 'verde', 'https://github.com/sfzinstruments')
 IOWA = ('Universidad de Iowa, Lawrence Fritts', 'Sin restricciones', 'verde', 'https://theremin.music.uiowa.edu/')
 PACK = {'ds': ('Bandas de jazz de la Fuerza Aérea de EE. UU. y NORAD', 'Grabación federal, dominio público en EE. UU.; la composición puede tener dueño', 'ámbar', ''), 'sv': ('Producer Space', 'CC0', 'verde', 'https://producerspace.com/'), 'cv': ('Yamvo, con el modelo ACE-Step 1.5', 'MIT', 'verde', 'https://github.com/ace-step/ACE-Step-1.5')}
-AU = json.load(open('tools/autores.json', encoding='utf8')); VP = json.load(open('tools/gente_fichas.json', encoding='utf8'))
+AU = json.load(open('tools/autores.json', encoding='utf8')); VP = {**json.load(open('tools/gente_fichas.json', encoding='utf8')), **json.load(open('tools/habladas_fichas.json', encoding='utf8'))}
 def loop(id):
     if id in VP: return VP[id]
     if id not in AU: return PACK.get(id.split('.')[0], SR)
