@@ -115,8 +115,11 @@ NO.hiphop = (S0, o, e, base) => {
   if (HI) Y.historia.pinta({ hh: 1, w, S, G, x });
   // ---- el corte: al final de algunas partes se calla la batería, o se queda solo el bajo
   const jg = E('for.juego', ['paron', 'bombo', 'bajo', 'nada']); for (const z of S) if (z.fin) { const b = z.b * 4; if (jg === 'paron') G.calla(() => 1, b - 1, b); if (jg === 'bombo') G.calla((id) => id === 'bom' || id === 'bo2' || id === 'sub', b - 2, b); if (jg === 'bajo') G.calla((id) => id !== 'baj' && id !== 'sub', b - 2, b); }
-  return cierra(w, S, ras, [-8, -5]);
+  if (NU) limpia(w, false); return cierra(w, S, ras, [-8, -5]);
 };
+
+/** v32: medido contra los discos de referencia sobraba retumbe por debajo de 45 Hz y faltaba aire en la batería (unos 5 dB en el house, 2 en el hip hop). El brillo lo ponen los platos, nunca las notas; lo que toca notas pierde el barro que se pisa con el bajo. */
+const limpia = (w, casa) => { for (const [id, t] of Object.entries(w.T)) { const f = t.fx; if (t.gr === 'pla') { f.hi = N.clamp((f.hi || 0) + (casa ? 4 : 2), -12, casa ? 5 : 4); if (t.nivel !== undefined && /^(hat|top|to2|abi|pla|per)/.test(id)) t.nivel += casa ? 1.2 : .6; } if (id === 'sub') { t.nivel -= casa ? 1.5 : 3; f.hp = Math.max(f.hp || 0, 40); } if (id === 'baj') f.hp = Math.max(f.hp || 0, 36); if (id === 'bom') { f.hp = Math.max(f.hp || 0, 30); f.lo = (f.lo || 0) + (casa ? 0 : 1); } if (t.gr === 'mus' && !/pad|chelo/i.test(t.n)) { f.hi = N.clamp((f.hi || 0) + (casa ? 1.5 : 1), -12, 6); f.lo = N.clamp((f.lo || 0) - 1, -12, 12); } } };
 
 /** Percusión de mano grabada, bajita y sin brillo. */
 function percusion(w, G, S, E, bpm, tol, niv) { const L = B.lista.filter((x) => x.r === 'perc' && ['af', 'cd', 'pl', 'hp', 'mh', 'wp', 'ss'].includes(x.p.id) && /shak|tamb|cong|bong|conga|cabasa/i.test(x.n) && !/bell/i.test(x.n) && x.lu > -34 && x.b >= 4 && Math.abs(Math.log2(bpm / x.bpm)) < tol); if (!L.length) return; const p = E('bat.per', L, { f: (x) => x.id }); w.pista('per', 'Percusión de mano', null, 3, niv, { gr: 'pla', fx: { hp: 200, sp: .35, hi: -3.5, rv: .08, rt: 'cuarto', es: .4 }, pan: .25 }); detalle(S, 'per', (a, b) => { for (let c = a * 4; c < b * 4 - .1; c += p.b) G.aud('per', p.id, c, Math.min(p.b, b * 4 - c)); }); }
@@ -155,7 +158,7 @@ NO.house = (S0, o, e, base) => {
   if (VI) Y.vida.house({ HI, w, G, S, E, RP, gb, qt, top, pal, fx, x, bpm, key });
   if (HI) Y.historia.pinta({ w, S, G, x });
   for (const z of S) if (z.fin) { const b = z.b * 4; if (jg === 'bombo') G.calla((id) => id === 'bom' || id === 'bo2' || id === 'sub', b - 4, b); if (jg === 'bajo') G.calla((id) => id !== 'baj' && id !== 'sub', b - 2, b); }
-  return cierra(w, S, ras, [-4.6, -2.4]);
+  if (NU) limpia(w, true); return cierra(w, S, ras, [-4.6, -2.4]);
 };
 
 /** Frases que clavan la nota, medidas: su tónica en menor y con qué otra van. Solo se usan si se piden, o muy de vez en cuando. */

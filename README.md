@@ -3,9 +3,9 @@
 Estudio de música en el navegador, al estilo de Logic pero sin pelearse con botones. Hecho sobre todo para house y hip hop; también garage, disco, soul, jazz, funk y afrobeat.
 
 - **Edición libre.** Las pistas son regiones que se ponen donde se quiera: mover, recortar, estirar sin cambiar el tono, repetir en bucle, partir, unir, copiar, pegar, duplicar, dar la vuelta, fundir. Las pistas se reordenan arrastrándolas. Hay automatización de volumen, filtro y espacio, partes de la canción que se mueven enteras, y deshacer para todo.
-- **Sonidos de verdad.** 2.295 loops, voces y golpes, 73 instrumentos muestreados y 36 baterías. Son de los packs de [SampleRadar](https://www.musicradar.com/news/tech/free-music-samples-royalty-free-loops-hits-and-multis-to-download), de instrumentos libres grabados nota a nota y de discos de bandas de jazz militares de Estados Unidos. Yamvo no fabrica ninguno. La biblioteca enseña primero los que casan con el tempo y la tonalidad de tu canción.
+- **Sonidos de verdad.** 2.327 loops, voces y golpes, 73 instrumentos muestreados y 36 baterías. Son de los packs de [SampleRadar](https://www.musicradar.com/news/tech/free-music-samples-royalty-free-loops-hits-and-multis-to-download), de instrumentos libres grabados nota a nota y de discos de bandas de jazz militares de Estados Unidos. Yamvo no fabrica ninguno. La biblioteca enseña primero los que casan con el tempo y la tonalidad de tu canción.
 - **Canciones montadas.** Eliges un estilo o lo dices con palabras, y monta una canción entera: de 25 a 33 pistas en hip hop y house, con partes de largos distintos, cortes y cambios de cara; de 13 a 27 en los demás.
-- **La criba.** Canciones enteras, desde el primer segundo, que se pasan con el dedo. Debajo de la portada hay un mapa: cada parte es un botón, más alto cuanto más suena, y tocándolo se salta ahí. Se vota sí, no, o «casi» y dices qué parte sobra. Con un sí, la canción entra entera en Tus canciones. De lo que votas sale tu gusto (qué disco, qué batería, qué bajo…), que pesa en todo lo que se monta después. Trae treinta ideas y, cuando se acaban, hace más. Cuatro de cada diez ideas nuevas salen de cruzar dos que te han gustado, y la tarjeta dice cuáles.
+- **La criba.** Canciones enteras, desde el primer segundo, que se pasan con el dedo. Debajo de la portada hay un mapa: cada parte es un botón, más alto cuanto más suena, y tocándolo se salta ahí. Se vota sí, no, o «casi» y dices qué parte sobra. Con un sí, la canción entra entera en Tus canciones. De lo que votas sale tu gusto (qué disco, qué batería, qué bajo…), que pesa en todo lo que se monta después. Trae veinticuatro canciones, ocho de ellas cantadas, y, cuando se acaban, hace más. Cuatro de cada diez ideas nuevas salen de cruzar dos que te han gustado, y la tarjeta dice cuáles.
 - **Un pianista detrás.** En cada canción hay alguien que toca por debajo del tema, y nunca igual: gotas sueltas arriba, arpegios, acordes rodados, piano de salsa, de iglesia, de bar, a contratiempo, en octavas, contestando o improvisando. Encima va una melodía de ocho compases que dice algo, lo repite cambiado, lo contesta y lo cierra, a veces con una segunda voz.
 - **Voces con coros.** 134 frases cantadas, cada una con sus dos coros, agrupadas en letras que cuentan algo, más improvisaciones para los huecos.
 - **Moldes.** Seis maneras de hacer house (el acorde, el piano, el disco filtrado, de noche, la voz y el riff) y cinco de hip hop (el disco, el piano, la voz, la melodía y la niebla), cada una con sus formas.
@@ -73,7 +73,7 @@ No hay nada que compilar. Todo cuelga de `window.Y`.
 | `js/temas.js` | El cancionero: cuarenta y dos temas escritos a mano, con sus acordes y una melodía de pocas notas |
 | `js/libro.js` | Quien toca el cancionero: elige tema (o una banda que grabó junta), tono, instrumento, bajo y batería, y lo monta con un orden claro. De aquí sale todo el hip hop y el house nuevo |
 | `js/autor.js` | El compositor de la v25. Solo se usa para rehacer sus canciones, igual que `oficio.js` rehace las de antes |
-| `js/criba.js`, `js/ideas.js` | La criba, los votos y el gusto; las treinta ideas de salida |
+| `js/criba.js`, `js/ideas.js` | La criba, los votos y el gusto; las canciones de salida |
 | `js/voz.js` | Oír una voz: frases, sílabas, tempo y tono, y el tema hecho a su medida |
 | `js/cantor.js`, `js/cantor-obrero.js` | Las voces: cómo se dice cada palabra, en qué semicorchea cae cada sílaba, qué nota lleva, y el modelo que las canta en un hilo aparte |
 | `js/letra.js` | La canción hecha a la medida de una letra |
@@ -153,4 +153,7 @@ Las tres últimas usan Playwright. `test/pagina.js` maneja el estudio con ratón
 | [ONNX Runtime Web](https://github.com/microsoft/onnxruntime), Microsoft | Ejecutar el modelo de voz | MIT |
 | [Signalsmith Stretch](https://github.com/Signalsmith-Audio/signalsmith-stretch) | Estirar y cambiar el tono | MIT |
 | [SCNet](https://github.com/starrytong/SCNet), con pesos de [ZFTurbo](https://github.com/ZFTurbo/Music-Source-Separation-Training) | Separar canciones | MIT |
+| [Producer Space](https://producerspace.com/) | 16 frases cantadas | CC0 |
 | [lamejs](https://github.com/zhuker/lamejs) | Codificar MP3 | LGPL |
+
+`tools/fichas.py` escribe `tools/fichas.json`: quién hizo cada sonido, con qué licencia, si se puede repartir suelto y en qué canciones de la criba suena.
