@@ -107,4 +107,3 @@ dialog p.mv { margin: 14px 0 8px; font-size: 14px; }
 .seg.an { display: flex; margin-top: 10px; } .seg.an button { flex: 1; height: 38px; font-size: 15px; justify-content: center; } dialog .seg.an button span { display: inline; }
 
 /* las voces, cuando viven en otra página */
-.puente { height: 96px; margin-top: 14px; border-radius: 12px; }

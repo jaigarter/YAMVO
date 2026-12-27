@@ -8,7 +8,7 @@ B = trae('bank/banco.js', 'Y.BANCO = '); ID = trae('js/ideas.js', 'Y.IDEAS = ')
 SR = ('MusicRadar, SampleRadar', 'Libre de derechos en tu música; prohibido redistribuir las muestras', 'rojo', 'https://www.musicradar.com/news/tech/free-music-samples-royalty-free-loops-hits-and-multis-to-download')
 CC0 = ('Karoryfer Samples y Versilian Studios', 'CC0', 'verde', 'https://github.com/sfzinstruments')
 IOWA = ('Universidad de Iowa, Lawrence Fritts', 'Sin restricciones', 'verde', 'https://theremin.music.uiowa.edu/')
-PACK = {'ds': ('Bandas de jazz de la Fuerza Aérea de EE. UU. y NORAD', 'Grabación federal, dominio público en EE. UU.; la composición puede tener dueño', 'ámbar', ''), 'sv': ('Producer Space', 'CC0', 'verde', 'https://producerspace.com/'), 'cv': ('Yamvo, con el modelo Kokoro-82M de hexgrad', 'Apache 2.0', 'verde', 'https://huggingface.co/hexgrad/Kokoro-82M')}
+PACK = {'ds': ('Bandas de jazz de la Fuerza Aérea de EE. UU. y NORAD', 'Grabación federal, dominio público en EE. UU.; la composición puede tener dueño', 'ámbar', ''), 'sv': ('Producer Space', 'CC0', 'verde', 'https://producerspace.com/'), 'cv': ('Yamvo, con el modelo ACE-Step 1.5', 'MIT', 'verde', 'https://github.com/ace-step/ACE-Step-1.5')}
 INST = {'pia': ('Alexander Holm, Salamander', 'CC BY 3.0', 'ámbar', 'https://github.com/sfzinstruments/SalamanderGrandPiano'), 'r77': ('Jeff Learman, jRhodes3d', 'CC BY', 'ámbar', 'https://github.com/sfzinstruments/jlearman.jRhodes3d'), 'wur': ('Greg Sullivan, E-Pianos', 'CC BY 3.0', 'ámbar', 'https://github.com/sfzinstruments/GregSullivan.E-Pianos'), **{k: IOWA for k in ('cb2', 'fal', 'fba', 'cba', 'sax')}, **{k: CC0 for k in ('par', 'con', 'ten', 'alt', 'tps', 'tpt', 'fla', 'vln', 'chl', 'vib')}}
 USO = collections.defaultdict(set)
 for i in ID:
