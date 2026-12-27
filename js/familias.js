@@ -1,5 +1,26 @@
 /* Generado con tools/familias.py: bucles que se grabaron juntos. Casan entre sí, así que se afinan y se proponen a la vez. */
 window.Y = window.Y || {}; Y.FAMILIAS = [
+  "ym.rhod1 ym.rhod2 ym.bajo1",
+  "ym.rhod3 ym.rhod4 ym.bajo2",
+  "ym.rhod5 ym.rhod6 ym.bajo3",
+  "ym.rhod7 ym.rhod8 ym.bajo4",
+  "ym.rhod9 ym.rhod10 ym.bajo5",
+  "ym.rhod11 ym.rhod12 ym.bajo6",
+  "ym.rhod13 ym.rhod14 ym.bajo7",
+  "ym.rhod15 ym.rhod16 ym.bajo8",
+  "ym.rhod17 ym.rhod18 ym.bajo9",
+  "ym.rhod19 ym.rhod20 ym.bajo10",
+  "ym.rhod21 ym.rhod22 ym.bajo11",
+  "ym.rhod23 ym.rhod24 ym.bajo12",
+  "ym.rhod25 ym.rhod26 ym.bajo13",
+  "ym.rhod27 ym.rhod28 ym.bajo14",
+  "ym.rhod29 ym.rhod30 ym.bajo15",
+  "ym.rhod31 ym.rhod32 ym.bajo16",
+  "ym.rhod33 ym.rhod34 ym.bajo17",
+  "ym.rhod35 ym.rhod36 ym.bajo18",
+  "ym.rhod37 ym.rhod38 ym.bajo19",
+  "ym.rhod39 ym.rhod40 ym.bajo20",
+  "ym.rhod41 ym.rhod42 ym.bajo21",
   "af.bajo1 af.guit1 af.guit4 af.rhod1 af.bate1 af.bate2 af.bate3 af.perc1 af.perc2 af.perc3 af.perc4 af.perc5",
   "af.bajo2 af.guit2 af.rhod2 af.bate1 af.bate2 af.bate3 af.perc1 af.perc2 af.perc3 af.perc4 af.perc5",
   "af.bajo3 af.guit5 af.rhod3 af.bate1 af.bate2 af.bate3 af.perc1 af.perc2 af.perc3 af.perc4 af.perc5",
@@ -73,3 +94,4 @@ window.Y = window.Y || {}; Y.FAMILIAS = [
   "lu.bajo4 lu.bajo5 lu.bajo6 lu.guit3 lu.guit4 lu.guit5 lu.guit6 lu.sint1 lu.sint2 lu.bate4 lu.bate5 lu.bate6",
   "lu.bajo7 lu.bajo8 lu.bajo9 lu.guit7 lu.guit8 lu.orga1 lu.orga2 lu.rhod4 lu.rhod5 lu.rhod6 lu.bate7 lu.bate8 lu.bate9 lu.rhod10 lu.rhod11 lu.rhod12 lu.rhod13 lu.rhod14"
 ];
+Y.PROPIOS = 'ym.rhod1:5 ym.rhod2:5 ym.rhod3:0 ym.rhod4:0 ym.rhod5:10 ym.rhod6:10 ym.rhod7:2 ym.rhod8:2 ym.rhod9:0 ym.rhod10:0 ym.rhod11:5 ym.rhod12:5 ym.rhod13:1 ym.rhod14:1 ym.rhod15:10 ym.rhod16:10 ym.rhod17:9 ym.rhod18:9 ym.rhod19:7 ym.rhod20:7 ym.rhod21:1 ym.rhod22:1 ym.rhod23:9 ym.rhod24:9 ym.rhod25:11 ym.rhod26:11 ym.rhod27:2 ym.rhod28:2 ym.rhod29:2 ym.rhod30:2 ym.rhod31:3 ym.rhod32:3 ym.rhod33:11 ym.rhod34:11 ym.rhod35:3 ym.rhod36:3 ym.rhod37:1 ym.rhod38:1 ym.rhod39:6 ym.rhod40:6 ym.rhod41:0 ym.rhod42:0';

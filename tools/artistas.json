@@ -1,0 +1,1052 @@
+{
+"packs": [
+[
+"ym",
+"Fábrica Yamvo",
+"Yamvo"
+],
+[
+"er",
+"Erokia",
+"Artistas"
+],
+[
+"cc",
+"Carlos Carty",
+"Artistas"
+],
+[
+"sx",
+"Stixthule",
+"Artistas"
+],
+[
+"sa",
+"SandyRB",
+"Artistas"
+],
+[
+"rp",
+"RytmenPinnen",
+"Artistas"
+]
+],
+"loops": [
+[
+102357,
+"sa",
+"perc",
+"Manos 020",
+130,
+0,
+2,
+0
+],
+[
+102359,
+"sa",
+"perc",
+"Manos 022",
+130,
+0,
+4,
+0
+],
+[
+102363,
+"sa",
+"perc",
+"Manos 026",
+130,
+0,
+4,
+0
+],
+[
+102392,
+"sa",
+"perc",
+"Manos 055",
+130,
+0,
+2,
+0
+],
+[
+102358,
+"sa",
+"perc",
+"Manos 021",
+130,
+0,
+2,
+0
+],
+[
+102481,
+"sa",
+"perc",
+"Manos 093",
+130,
+0,
+2,
+0
+],
+[
+102364,
+"sa",
+"perc",
+"Manos 027",
+130,
+0,
+4,
+0
+],
+[
+102400,
+"sa",
+"perc",
+"Manos 063",
+130,
+0,
+2,
+0
+],
+[
+102401,
+"sa",
+"perc",
+"Manos 064",
+130,
+0,
+2,
+0
+],
+[
+102391,
+"sa",
+"perc",
+"Manos 054",
+130,
+0,
+2,
+0
+],
+[
+102389,
+"sa",
+"perc",
+"Manos 052",
+130,
+0,
+2,
+0
+],
+[
+102403,
+"sa",
+"perc",
+"Manos 066",
+130,
+0,
+2,
+0
+],
+[
+102361,
+"sa",
+"perc",
+"Manos 024",
+130,
+0,
+2,
+0
+],
+[
+102398,
+"sa",
+"perc",
+"Manos 061",
+130,
+0,
+2,
+0
+],
+[
+102509,
+"sa",
+"perc",
+"Manos 118",
+130,
+0,
+2,
+0
+],
+[
+102369,
+"sa",
+"perc",
+"Manos 032",
+130,
+0,
+4,
+0
+],
+[
+102462,
+"sa",
+"perc",
+"Manos 074",
+130,
+0,
+2,
+0
+],
+[
+102367,
+"sa",
+"perc",
+"Manos 030",
+130,
+0,
+2,
+0
+],
+[
+102408,
+"sa",
+"perc",
+"Manos 071",
+130,
+0,
+2,
+0
+],
+[
+102362,
+"sa",
+"perc",
+"Manos 025",
+130,
+0,
+4,
+0
+],
+[
+102407,
+"sa",
+"perc",
+"Manos 070",
+130,
+0,
+4,
+0
+],
+[
+102405,
+"sa",
+"perc",
+"Manos 068",
+130,
+0,
+2,
+0
+],
+[
+86660,
+"sa",
+"perc",
+"Congas, Jana Heyer",
+100,
+0,
+8,
+-5
+],
+[
+86662,
+"sa",
+"perc",
+"Shaker",
+100,
+0,
+4,
+0
+],
+[
+102011,
+"rp",
+"bateria",
+"Charles 1",
+110,
+0,
+2,
+10
+],
+[
+102015,
+"rp",
+"bateria",
+"Charles 2",
+110,
+0,
+4,
+28
+],
+[
+102017,
+"rp",
+"bateria",
+"Charles 4",
+110,
+0,
+2,
+33
+],
+[
+102016,
+"rp",
+"bateria",
+"Charles 3",
+110,
+0,
+4,
+24
+],
+[
+102012,
+"rp",
+"bateria",
+"Charles 10",
+110,
+0,
+4,
+20
+],
+[
+102020,
+"rp",
+"bateria",
+"Charles 7",
+110,
+0,
+4,
+27
+],
+[
+102022,
+"rp",
+"bateria",
+"Charles 9",
+110,
+0,
+4,
+30
+],
+[
+102021,
+"rp",
+"bateria",
+"Charles 8",
+110,
+0,
+2,
+23
+],
+[
+102018,
+"rp",
+"bateria",
+"Charles 5",
+110,
+0,
+2,
+28
+],
+[
+102019,
+"rp",
+"bateria",
+"Charles 6",
+110,
+0,
+2,
+26
+],
+[
+102013,
+"rp",
+"bateria",
+"Charles 11",
+110,
+0,
+8,
+42
+],
+[
+102024,
+"rp",
+"bateria",
+"Caja 1",
+110,
+0,
+4,
+13
+],
+[
+101903,
+"rp",
+"tops",
+"Charles 6",
+130,
+0,
+4,
+29
+],
+[
+101915,
+"rp",
+"tops",
+"Ride 1",
+130,
+0,
+4,
+31
+],
+[
+101900,
+"rp",
+"tops",
+"Charles 3",
+130,
+0,
+4,
+19
+],
+[
+101901,
+"rp",
+"tops",
+"Charles 4",
+130,
+0,
+4,
+48
+],
+[
+101898,
+"rp",
+"tops",
+"Charles 16",
+130,
+0,
+2,
+6
+],
+[
+101904,
+"rp",
+"tops",
+"Charles 7",
+130,
+0,
+4,
+22
+],
+[
+101895,
+"rp",
+"tops",
+"Vuelta 3",
+130,
+0,
+2,
+14
+],
+[
+101906,
+"rp",
+"tops",
+"Charles 1",
+130,
+0,
+2,
+18
+],
+[
+101908,
+"rp",
+"tops",
+"Charles 1",
+130,
+0,
+4,
+15
+],
+[
+101909,
+"rp",
+"tops",
+"Charles 2",
+130,
+0,
+4,
+20
+],
+[
+371723,
+"er",
+"piano",
+"Piano de niebla",
+90,
+12,
+4,
+0
+],
+[
+399370,
+"er",
+"piano",
+"Piano hundido",
+90,
+4,
+4,
+0
+],
+[
+402401,
+"er",
+"piano",
+"Piano de niebla, otra vez",
+90,
+0,
+4,
+0
+],
+[
+399510,
+"er",
+"piano",
+"Piano al fondo",
+90,
+0,
+4,
+0
+],
+[
+387588,
+"er",
+"piano",
+"Piano a oscuras",
+120,
+0,
+4,
+0
+],
+[
+476259,
+"er",
+"piano",
+"Piano de madrugada",
+120,
+4,
+4,
+0
+],
+[
+474348,
+"er",
+"piano",
+"Piano lento",
+120,
+0,
+4,
+0
+],
+[
+476334,
+"er",
+"piano",
+"Piano entre dos luces",
+110,
+0,
+4,
+0
+],
+[
+477280,
+"er",
+"piano",
+"Piano con capa",
+128,
+0,
+4,
+0
+],
+[
+477224,
+"er",
+"sinte",
+"Teclas de noche",
+90,
+0,
+4,
+0
+],
+[
+477245,
+"er",
+"sinte",
+"Neón",
+90,
+0,
+4,
+0
+],
+[
+477230,
+"er",
+"sinte",
+"Marea",
+90,
+12,
+4,
+0
+],
+[
+477231,
+"er",
+"sinte",
+"Marea, la otra",
+90,
+4,
+4,
+0
+],
+[
+477302,
+"er",
+"sinte",
+"Humo",
+90,
+0,
+4,
+0
+],
+[
+477251,
+"er",
+"sinte",
+"Sótano",
+120,
+0,
+4,
+0
+],
+[
+477266,
+"er",
+"sinte",
+"Bruma",
+90,
+4,
+4,
+0
+],
+[
+428142,
+"er",
+"sinte",
+"Neón, segunda",
+90,
+12,
+4,
+0
+],
+[
+474525,
+"er",
+"sinte",
+"Avenida",
+110,
+4,
+4,
+0
+],
+[
+477297,
+"er",
+"sinte",
+"Avenida vacía",
+110,
+4,
+4,
+0
+],
+[
+419413,
+"er",
+"pad",
+"Colchón de sueño",
+90,
+0,
+4,
+0
+],
+[
+412910,
+"sx",
+"piano",
+"Piano sin nombre",
+84,
+0,
+4,
+0
+],
+[
+412909,
+"sx",
+"piano",
+"Piano sin nombre, dos",
+75,
+4,
+4,
+0
+],
+[
+413089,
+"sx",
+"guitarra",
+"Guitarra 570A",
+105,
+4,
+4,
+0
+],
+[
+413088,
+"sx",
+"guitarra",
+"Guitarra 570B",
+105,
+12,
+4,
+0
+],
+[
+413092,
+"sx",
+"guitarra",
+"Guitarra 570C",
+105,
+4,
+4,
+0
+],
+[
+412913,
+"sx",
+"sinte",
+"Analógico 6802",
+108,
+4,
+4,
+0
+],
+[
+413138,
+"sx",
+"sinte",
+"Sinte de las 105",
+105,
+4,
+4,
+0
+],
+[
+413058,
+"sx",
+"bajo",
+"Bajo 8900B",
+118,
+0,
+4,
+0
+],
+[
+413059,
+"sx",
+"bajo",
+"Bajo 8900A",
+118,
+0,
+4,
+0
+],
+[
+402650,
+"sx",
+"bateria",
+"Batería 108",
+108,
+0,
+4,
+7
+],
+[
+413134,
+"sx",
+"bateria",
+"Batería 8082",
+110,
+0,
+2,
+18
+],
+[
+413080,
+"sx",
+"bateria",
+"Batería 981A",
+80,
+0,
+4,
+9
+],
+[
+413081,
+"sx",
+"bateria",
+"Batería 6880A",
+114,
+0,
+4,
+10
+],
+[
+412905,
+"sx",
+"bateria",
+"Chispa 86",
+86,
+0,
+4,
+12
+],
+[
+469514,
+"cc",
+"metal",
+"Quena grave, 1",
+98,
+0,
+4,
+0
+],
+[
+469514,
+"cc",
+"metal",
+"Quena grave, 2",
+98,
+4,
+4,
+0
+],
+[
+474984,
+"cc",
+"metal",
+"Flauta nativa del cañón, 1",
+120,
+0,
+4,
+0
+],
+[
+474984,
+"cc",
+"metal",
+"Flauta nativa del cañón, 2",
+120,
+4,
+4,
+0
+],
+[
+463037,
+"cc",
+"metal",
+"Flauta nativa con eco, 1",
+131,
+0,
+4,
+0
+],
+[
+463037,
+"cc",
+"metal",
+"Flauta nativa con eco, 2",
+131,
+4,
+4,
+0
+],
+[
+463037,
+"cc",
+"metal",
+"Flauta nativa con eco, 3",
+131,
+8,
+4,
+0
+],
+[
+427218,
+"cc",
+"guitarra",
+"Del Mar, 1",
+110,
+8,
+4,
+0
+],
+[
+427218,
+"cc",
+"guitarra",
+"Del Mar, 2",
+110,
+12,
+4,
+0
+],
+[
+427218,
+"cc",
+"guitarra",
+"Del Mar, 3",
+110,
+16,
+4,
+0
+],
+[
+427705,
+"cc",
+"piano",
+"Piano de jazz a 50",
+100,
+8,
+4,
+0
+],
+[
+390878,
+"cc",
+"sinte",
+"Inca 02",
+80,
+0,
+4,
+0
+],
+[
+390879,
+"cc",
+"sinte",
+"Inca 01",
+80,
+0,
+4,
+0
+]
+],
+"fabrica": [
+[
+"hi164",
+"Ceniza"
+],
+[
+"hi132",
+"Portal 14"
+],
+[
+"hi108",
+"Lluvia en el toldo"
+],
+[
+"hi120",
+"Segundo piso"
+],
+[
+"hi111",
+"Humo de cocina"
+],
+[
+"hi141",
+"Cristal esmerilado"
+],
+[
+"hi148",
+"Tren de cercanías"
+],
+[
+"hi162",
+"Farola fundida"
+],
+[
+"hi146",
+"Abrigo gris"
+],
+[
+"hi113",
+"Cinta gastada"
+],
+[
+"hi127",
+"Medianoche en obras"
+],
+[
+"hi169",
+"Escalera de incendios"
+],
+[
+"ho133",
+"Pista vacía"
+],
+[
+"ho130",
+"Hielo seco"
+],
+[
+"ho136",
+"Guardarropa"
+],
+[
+"ho134",
+"Última copa"
+],
+[
+"ho138",
+"Niebla en el andén"
+],
+[
+"ho140",
+"Sala dos"
+],
+[
+"ho160",
+"Luz de emergencia"
+],
+[
+"ho129",
+"Sudadera negra"
+],
+[
+"ho137",
+"Antes del amanecer"
+]
+]
+}

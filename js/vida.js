@@ -37,7 +37,7 @@ V.bajo = (L, como, r, sg, key, sube) => {
 };
 
 /** Otra percusión de mano, que se turna con la que haya: cuatro compases sí y cuatro no. */
-const turno = (c, sec, tol, niv) => { const { w, G, E, bpm } = c, ya = w.T.per && w.T.per.cl[0] && w.T.per.cl[0].src, L = B.lista.filter((x) => x.r === 'perc' && ['af', 'cd', 'pl', 'hp', 'mh', 'wp', 'ss'].includes(x.p.id) && /shak|tamb|cong|bong|conga|cabasa/i.test(x.n) && !/bell/i.test(x.n) && x.lu > -34 && x.b >= 4 && x.id !== ya && Math.abs(Math.log2(bpm / x.bpm)) < tol); if (!L.length) return; const p = E('vid.per', L, { f: (x) => x.id });
+const turno = (c, sec, tol, niv) => { const { w, G, E, bpm } = c, ya = w.T.per && w.T.per.cl[0] && w.T.per.cl[0].src, L = Y.noche.manos(bpm, tol, c.N5).filter((x) => x.id !== ya); if (!L.length) return; const p = E('vid.per', L, { f: (x) => x.id });
   w.pista('pe2', 'Percusión, la otra mano', null, 3, niv, { gr: 'pla', fx: { hp: 180, sp: .35, hi: -4, rv: .1, rt: 'cuarto', es: .4 }, pan: -.28 });
   for (const z of sec) for (let a = z.a + 4; a < z.b; a += 8) for (let t = a * 4, b = Math.min(z.b, a + 4) * 4; t < b - .1; t += p.b) G.aud('pe2', p.id, t, Math.min(p.b, b - t)); };
 

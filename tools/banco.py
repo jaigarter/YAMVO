@@ -229,7 +229,7 @@ def hecho(a):  # un sonido listo para empaquetar
     m = (y[:, 0] - y[:, 1]); mono = db(rms(m / 2)) < db(rms(y)) - 34; on = y[np.abs(y).max(1) > .02]
     return dict(n=nombre(x['f']), w=onda(y), h='' if not b else armonia(y, be) if cr else ritmo(y, be), r=papel, bpm=b or 0, b=be, root=r, cr=cr, lu=round(db(rms(on if len(on) > 2000 else y)), 1), k=lote, y=y.mean(1, keepdims=True).astype('float32') if mono else y, src=x['f'])
 
-def empaqueta(cosas, sal, pre, tope=1.6e6, wav=False):  # varios sonidos por archivo, con un clic de referencia delante para cuadrar la muestra exacta
+def empaqueta(cosas, sal, pre, tope=1.6e6, wav=False, q=None):  # varios sonidos por archivo, con un clic de referencia delante para cuadrar la muestra exacta
     F = []; 
     for ch in (1, 2):
         G = [c for c in cosas if c['y'].shape[1] == ch]; i = 0; bps = SR * 2 * ch if wav else 11500 * ch
@@ -240,7 +240,7 @@ def empaqueta(cosas, sal, pre, tope=1.6e6, wav=False):  # varios sonidos por arc
                 a, z = (y[-p:], y[:p]) if c.get('b') else (np.zeros((p, ch), 'float32'),) * 2
                 c['at'] = (pos + p - int(.05 * SR)) / SR; c['d'] = len(y) / SR; c['f'] = len(F); part += [a, y, z]; pos += len(y) + 2 * p; i += 1
             f = f'{pre}{len(F) + 1}{"m" if ch == 1 else ""}.{"flac" if wav else "mp3"}'; F.append(f); raw = (np.clip(np.concatenate(part), -1, 1) * 32767).round().astype('<i2').tobytes()
-            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', str(SR), '-ac', str(ch), '-i', '-', *(['-c:a', 'flac', '-compression_level', '12'] if wav else ['-c:a', 'libmp3lame', '-q:a', '1' if ch == 1 else '2', '-compression_level', '1']), f'{sal}/{f}'], input=raw, check=True)
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', str(SR), '-ac', str(ch), '-i', '-', *(['-c:a', 'flac', '-compression_level', '12'] if wav else ['-c:a', 'libmp3lame', '-q:a', q or ('1' if ch == 1 else '2'), '-compression_level', '1']), f'{sal}/{f}'], input=raw, check=True)
     return F
 
 def haz_pack(a):
