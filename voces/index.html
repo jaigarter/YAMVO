@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yamvo voces</title>
+<meta name="claude:search" content="Motor de voz de Yamvo estudio: un rapero y una cantante que cantan la letra que se escribe en Yamvo. No se usa sola; Yamvo la abre cuando hace falta.">
+<style>
+:root{color-scheme:dark}
+body{margin:0;min-height:44px;display:grid;place-items:center;background:#0c0e12;color:#e9ecf2;font:500 14px/1.45 system-ui,-apple-system,sans-serif;text-align:center}
+p{margin:0;padding:12px 16px;max-width:42ch}
+</style>
+</head>
+<body>
+<p id="t" role="status">Aquí viven el rapero y la cantante de Yamvo. Para que canten, escribe la letra en Yamvo estudio, en «Con voz».</p>
+<script>
+// Yamvo pasa {pide: [{id, k, plan, o}]}; cada petición la canta un hilo y vuelve en trozos de 16 bits.
+{
+const t = document.getElementById('t'), W = {}, visto = new Map(), TR = 180000; let listo = false;
+const b64 = (u) => { let s = ''; for (let i = 0; i < u.length; i += 8190) s += String.fromCharCode.apply(null, u.subarray(i, i + 8190)); return btoa(s); };
+const devuelve = async (e, id, ok) => { const n = {}, g = {}; for (const f of ['voz', 'izq', 'der']) { const x = ok[f]; let p = 1e-6; for (let i = 0; i < x.length; i++) p = Math.max(p, Math.abs(x[i])); g[f] = p; n[f] = x.length; const b = new Uint8Array(x.length * 2), v = new DataView(b.buffer); for (let i = 0; i < x.length; i++) v.setInt16(i * 2, Math.round(x[i] / p * 32767), true); for (let a = 0, i = 0; a < b.length; a += TR, i++) { if (!visto.has(id)) return; e.emit({ id, f, i, b: b64(b.subarray(a, a + TR)) }); if (i % 4 === 3) await new Promise((r) => setTimeout(r, 0)); } } e.emit({ id, fin: { n, g, ini: ok.ini, notas: ok.notas } }); };
+const hilo = (e, k) => { if (W[k]) return W[k]; const w = W[k] = new Worker('js/cantor-obrero.js'); let ult = 0; w.onmessage = ({ data: d }) => { if (!visto.has(d.id)) return; if (d.ok) { t.textContent = 'Listo'; devuelve(e, d.id, d.ok).catch((x) => e.emit({ id: d.id, err: String(x.message || x) })); } else if (d.err) e.emit({ id: d.id, err: d.err }); else { const v = d.baja ?? d.canta, a = performance.now(); t.textContent = d.canta !== undefined ? 'Cantando' : 'Preparando las voces'; if (a - ult > 150 || v >= 1) { ult = a; e.emit(d.canta !== undefined ? { id: d.id, canta: v } : { id: d.id, baja: v }); } } }; w.onerror = () => { delete W[k]; for (const [id, q] of visto) if (q === k) e.emit({ id, err: 'La voz no ha podido arrancar en este navegador.' }); }; return w; };
+const lee = (e, d) => { d = d && d.pide ? d : d && d.input; if (!d || !Array.isArray(d.pide)) return; if (!listo) { listo = true; t.textContent = 'Preparando las voces'; e.emit({ listo: 1 }); } const hay = new Set(d.pide.map((q) => q.id)); for (const [id, k] of visto) if (!hay.has(id)) { visto.delete(id); if (![...visto.values()].includes(k) && W[k]) { W[k].terminate(); delete W[k]; } } for (const q of d.pide) if (!visto.has(q.id)) { const k = q.k ? 1 : 0; visto.set(q.id, k); hilo(e, k).postMessage({ id: q.id, plan: q.plan, o: q.o }); } };
+(async () => { const e = window.claude && window.claude.use ? await window.claude.use('embed') : null; if (!e || !e.onInput) return; e.onInput((d) => lee(e, d)); lee(e, e.input()); })();
+}
+</script>
+</body>
+</html>

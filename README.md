@@ -156,4 +156,6 @@ Las tres últimas usan Playwright. `test/pagina.js` maneja el estudio con ratón
 | [Producer Space](https://producerspace.com/) | 16 frases cantadas | CC0 |
 | [lamejs](https://github.com/zhuker/lamejs) | Codificar MP3 | LGPL |
 
+Cuando `voz/` no cabe junto a los sonidos (una página de claude.ai admite 256 MB), el motor vive en otra página, `voces/index.html`, y `voz/donde.json` (`{"en": "…"}`) dice cuál. Sin ese archivo canta un hilo de la misma página. Lo reparte `js/puente.js`.
+
 `tools/fichas.py` escribe `tools/fichas.json`: quién hizo cada sonido, con qué licencia, si se puede repartir suelto y en qué canciones de la criba suena.

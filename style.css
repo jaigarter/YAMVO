@@ -105,3 +105,6 @@ dialog p.mv { margin: 14px 0 8px; font-size: 14px; }
 /* tu letra */
 #lt-t { width: 100%; resize: vertical; min-height: 150px; border: 0; border-radius: 18px; padding: 14px 16px; background: var(--well); color: var(--text); font-size: 16px; line-height: 1.55; } .fila3 { display: flex; gap: 8px; margin: 10px 0 0; } .fila3 input { flex: 1; min-width: 0; border: 0; border-radius: 999px; padding: 0 16px; background: var(--well); font-size: 16px; }
 .seg.an { display: flex; margin-top: 10px; } .seg.an button { flex: 1; height: 38px; font-size: 15px; justify-content: center; } dialog .seg.an button span { display: inline; }
+
+/* las voces, cuando viven en otra página */
+.puente { height: 96px; margin-top: 14px; border-radius: 12px; }
