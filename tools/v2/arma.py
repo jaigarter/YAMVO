@@ -62,7 +62,26 @@ def hace(i):
         Z.append(Y)
     m=int(.006*SR);r=np.linspace(0,1,m,dtype='f4')[:,None]
     for a_,b_ in zip(Z[:-1],Z[1:]):a_[-m:]*=1-r;b_[:m//3]*=r[::3][:m//3]
-    X=np.concatenate(Z);n=len(X);T={k:X[:,2*z:2*z+2] for z,k in enumerate(T)};mez=sum(T.values());dr=T['drums'].mean(1)
+    X=np.concatenate(Z)
+    # segundo repaso, con los golpes ya oídos: en qué corchea del compás va cada momento (bombo en el uno, caja en el dos y el cuatro). Si se desliza media negra, se corta y se sigue en el uno
+    dy=X[:,0:2].mean(1);oc=s3/2;h0=f0%oc;ne=int((len(dy)/SR-h0)/oc);KE=np.zeros(ne);CE=np.zeros(ne)
+    for A_,L in((KE,golpes(dy,35,110,0,.3,.11)),(CE,golpes(dy,1800,6000,0,.42,.13))):
+        for t_,v in L:
+            e=(t_-h0)/oc;q_=int(round(e))
+            if 0<=q_<ne and abs(e-q_)*oc<.05:A_[q_]=max(A_[q_],v)
+    wk=np.array([1.1,-.4,.1,-.4,.35,-.4,.1,-.4]);wc=np.array([-.8,-.2,1.1,-.2,-.8,-.2,1.1,-.2]);po=(np.arange(ne)[:,None]-np.arange(8)[None])%8;EM=wk[po]*KE[:,None]+wc[po]*CE[:,None];A_=EM[0].copy();BK=[]
+    for v in EM[1:]:
+        g_=int(A_.argmax());sa=A_[g_]-12>A_;BK.append(np.where(sa,g_,np.arange(8)));A_=np.where(sa,A_[g_]-12,A_)+v
+    ph=[int(A_.argmax())]
+    for b_ in BK[::-1]:ph.append(int(b_[ph[-1]]))
+    ph=np.array(ph[::-1]);cz=[0]+[q for q in range(1,ne) if ph[q]!=ph[q-1]]+[ne];Z=[];en8=lambda e:int(round((h0+e*oc)*SR))
+    for g_,(a_,b_) in enumerate(zip(cz[:-1],cz[1:])):
+        u_=ph[a_];d1=a_+(u_-a_)%8;fi=b_-(b_-u_)%8 if g_<len(cz)-2 else None
+        if fi is not None and fi<=d1:continue
+        Z.append(X[0 if not Z else en8(d1):en8(fi) if fi is not None else len(X)].copy())
+    for a_,b_ in zip(Z[:-1],Z[1:]):a_[-m:]*=1-r;b_[:m//3]*=r[::3][:m//3]
+    if len(Z)>1:print(i,'deslices de corchea en los compases',[round(q/8,1) for q in cz[1:-1]])
+    f0=h0+oc*(ph[0]%8);X=np.concatenate(Z);n=len(X);T={k:X[:,2*z:2*z+2] for z,k in enumerate(T)};mez=sum(T.values());dr=T['drums'].mean(1)
     print(i,'enderezada: %.3f → %.2f, venía %+.0f centésimas, se movía %d ms'%(bpm,b3,af0,max(np.ptp(g[4]) for g in G)*1000),'| tramos (compases)',[round((g[1]-g[0])/4,1) for g in G]);bpm=b3;s=s3
     # el uno: donde más cambian las cosas y donde pega el bombo
     z=lambda v:(np.array(v)-np.mean(v))/(np.std(v)+1e-9)
