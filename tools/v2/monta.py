@@ -11,6 +11,16 @@ def lu(x):
 def mp3(x,f,q):
     c=np.zeros((int(.1*SR),x.shape[1]),'f4');n0=int(.05*SR);c[n0]=.99;y=np.concatenate([c,x,np.zeros((int(.08*SR),x.shape[1]),'f4')]) # el clic va delante, como en el resto del banco
     subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac',str(x.shape[1]),'-i','-','-c:a','libmp3lame','-q:a',str(q),'-compression_level','1',f'{BK}/{f}'],input=y.astype('f4').tobytes(),check=True);return .05
+def partes(o,m):
+    """Cada parte se llama por lo que cambia al llegar: qué entra, qué se va, si sube o si baja."""
+    C=[p[0] for p in o['par']]+[o['com']];D_={k:np.array(v) for k,v in o['en'].items()};X=dict(d='batería',b='bajo',p='piano',g='guitarra',o='melodía',v='voz');X.update(m.get('nc') or {});X={k:('las ' if v.endswith('as') or v=='voces' else 'los ' if v.endswith('os') else 'la ' if v.endswith('a') or v=='voz' else 'el ')+v for k,v in X.items()};T_=lambda a,b:10*np.log10(sum(np.mean(10**(np.maximum(-60,v[a:b])/10)) for v in D_.values()));me=lambda k,a,b:max(float(np.mean(D_[k][a:b])),float(np.percentile(D_[k],85))-30)
+    R=[[C[0],'Entrada']];t=[T_(a,b) for a,b in zip(C[:-1],C[1:])];cu=int(np.argmax([x if b-a>=4 else -99 for x,a,b in zip(t,C[:-1],C[1:])]))
+    for q in range(1,len(C)-1):
+        a0,a,b=C[q-1],C[q],C[q+1];d={k:me(k,a,b)-me(k,a0,a) for k in D_};k=max(d,key=lambda z:abs(d[z]));e=t[q]-t[q-1]
+        n='Salida' if q==len(C)-2 and o['par'][q][1]=='Salida' else f'Entra {X[k]}' if d[k]>6 else f'Se va {X[k]}' if d[k]<-6 else 'Cumbre' if q==cu else 'Sube' if e>1 else 'Baja' if e<-1 else 'Sigue'
+        if n=='Sigue' and R[-1][1] in('Sigue','Cumbre','Entrada') and a-R[-1][0]<16:continue   # nada cambió: es la misma parte
+        R.append([a,n])
+    return R
 L=[];OBRA=[]
 def hace(m):
     i=m['id'];o=json.load(open(f'{D}/{i}.json'));filas=[];en={};on={};mx=dict(m.get('mx',{}));mm=[]
@@ -25,7 +35,7 @@ def hace(m):
     for q,t in enumerate(m['tomas']):
         fp=f"{D}/tomas/{t['id']}.flac"
         if os.path.exists(fp):x=sf.read(fp,dtype='float32')[0];at=mp3(x,f't-{i}-{q}.mp3',5);filas.append([f't.{i}.{q}',f"{m['n']}, toma {q+1}",'textura',0,0,-1,'',lu(x),f't-{i}-{q}.mp3',at,round(len(x)/SR,4),'','',''])
-    L.extend(filas);O={k:m[k] for k in('n','est','art','enc','apr','nm','nc','kit','fx','mez','out') if k in m};O.update(id=i,bpm=o['bpm'],key=o['key'],men=o['men'],com=o['com'],par=m.get('par',o['par']),en=o['en'],on=on,cr=o['cr'],loops=o['loops'],mx=mx,tomas=[dict(d=t['d'],q=t['q'],**({'si':1} if t.get('si') else {})) for t in m['tomas']]);O.update({k:o[k] for k in 'KCH'} if m.get('kit') else dict(K=[],C=[],H=[]));return O
+    L.extend(filas);O={k:m[k] for k in('n','est','art','enc','apr','nm','nc','kit','fx','mez','out') if k in m};O.update(id=i,bpm=o['bpm'],key=o['key'],men=o['men'],com=o['com'],par=m.get('par') or partes(o,m),en=o['en'],on=on,cr=o['cr'],loops=o['loops'],mx=mx,tomas=[dict(d=t['d'],q=t['q'],**({'si':1} if t.get('si') else {})) for t in m['tomas']]);O.update({k:o[k] for k in 'KCH'} if m.get('kit') else dict(K=[],C=[],H=[]));return O
 with ThreadPoolExecutor(3) as ex:OBRA=list(ex.map(hace,META))
 open(BK+'/obra.js','w').write('/* Generado con tools/v2/monta.py */\nwindow.Y = window.Y || {}; Y.OBRA = '+json.dumps(OBRA,ensure_ascii=False,separators=(',',':'))+';\nY.CREDITOS = '+json.dumps(json.load(open(R+'/tools/v2/creditos.json')),ensure_ascii=False)+';\n')
 js=open(R+'/bank/banco.js').read();B=json.loads(subprocess.run(['node','-e',"global.window=global;eval(require('fs').readFileSync(process.argv[1],'utf8'));console.log(JSON.stringify(Y.BANCO))",R+'/bank/banco.js'],capture_output=True,text=True,check=True).stdout)
