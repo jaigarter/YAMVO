@@ -20,7 +20,7 @@ def fir(db,lim=(-4.5,6)):
 from scipy.signal import oaconvolve,butter,sosfiltfilt
 lu=lambda x:(lambda q:10*np.log10(q[q>q.max()*.02].mean()+1e-12))(np.array([np.mean(x[i:i+SR//2]**2) for i in range(0,len(x)-SR//2,SR//2)]))
 def hace(i):
-    e=i[:2];T={os.path.basename(g).split('.')[1]:sf.read(g,dtype='float32')[0] for g in glob.glob(f'{D}/pistas/{i}.*.flac')};mz=sum(T.values());v=esp(mz);v=v-10*np.log10((10**(v/10)).sum());c=ref(e)-v;m=np.sqrt(B[:-1]*B[1:]);c=c-np.average(c,weights=((m>90)&(m<3000)).astype(float));h=fir(c*.8)
+    e=i[:2];T={os.path.basename(g).split('.')[1]:sf.read(g,dtype='float32')[0] for g in glob.glob(f'{D}/pistas/{i}.*.flac')};mz=sum(T.values());v=esp(mz);v=v-10*np.log10((10**(v/10)).sum());c=ref(e)-v;m=np.sqrt(B[:-1]*B[1:]);c=(c-np.average(c,weights=((m>90)&(m<3000)).astype(float)))*.65;c=np.clip(c,-4,np.where(m>4500,3.5,np.where(m<45,4,5)));h=fir(c)  # arriba, con cuidado: subir mucho el aire saca soplido
     O={k:oaconvolve(x,h[:,None],mode='same',axes=0) for k,x in T.items()}
     if 'b' in O:  # por debajo de 150 Hz, el bajo al centro
         s=butter(3,150,'low',fs=SR,output='sos');lo=sosfiltfilt(s,O['b'],axis=0);O['b']=O['b']-lo+lo.mean(1,keepdims=True)
@@ -28,6 +28,6 @@ def hace(i):
     tot=lu(sum(O.values()));g=10**((-17-tot)/20)
     for k,x in O.items():
         y=x*g*(10**(sube/20) if k in mu else 1);p=np.abs(y).max();y=y if p<.98 else y*(.98/p);sf.write(f'{D}/pule/{i}.{k}.flac',y.astype('f4'),SR,subtype='PCM_24')
-    json.dump(dict(sube=round(sube,1),eq=[round(float(q),1) for q in np.clip(c*.8,-4.5,6)]),open(f'{D}/{i}.eq.json','w'));print(i,'música +%.1f'%sube,'| eq',' '.join(f'{int(a)}:{q:+.0f}' for a,q in zip(m[::3],(c*.8)[::3])),flush=True)
+    json.dump(dict(sube=round(sube,1),eq=[round(float(q),1) for q in c]),open(f'{D}/{i}.eq.json','w'));print(i,'música +%.1f'%sube,'| eq',' '.join(f'{int(a)}:{q:+.0f}' for a,q in zip(m[::3],c[::3])),flush=True)
 if __name__=='__main__':
     for i in sys.argv[1:]:hace(i)
