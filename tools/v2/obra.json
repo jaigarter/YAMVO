@@ -46,7 +46,8 @@
   },
   "nc": {
    "o": "trompeta"
-  }
+  },
+  "out": 5.54
  },
  {
   "id": "ho0-1",
@@ -72,7 +73,7 @@
    }
   ],
   "kit": {
-   "id": "909"
+   "id": "jak"
   },
   "n": "Las tres en Jersey",
   "est": "house",
@@ -95,7 +96,8 @@
   },
   "nc": {
    "o": "guitarra"
-  }
+  },
+  "out": 5.21
  },
  {
   "id": "ni1-2",
@@ -121,7 +123,7 @@
    }
   ],
   "kit": {
-   "id": "jmx"
+   "id": "tr8"
   },
   "n": "Lejos del piano",
   "est": "niebla",
@@ -144,7 +146,8 @@
   },
   "nc": {
    "o": "colchón"
-  }
+  },
+  "out": 6.62
  },
  {
   "id": "du1-3",
@@ -188,7 +191,7 @@
    }
   ],
   "kit": {
-   "id": "909"
+   "id": "tr8"
   },
   "n": "Motor frío",
   "est": "duro",
@@ -212,7 +215,8 @@
   },
   "nc": {
    "g": "sinte"
-  }
+  },
+  "out": 6.99
  },
  {
   "id": "de1-1",
@@ -238,7 +242,7 @@
    }
   ],
   "kit": {
-   "id": "dhb"
+   "id": "dha"
   },
   "n": "Autovía",
   "est": "deep",
@@ -258,7 +262,8 @@
   ],
   "nm": {
    "o": "Sintes de carretera"
-  }
+  },
+  "out": 5.49
  },
  {
   "id": "hh2-4",
@@ -335,7 +340,8 @@
   },
   "nc": {
    "o": "trompeta"
-  }
+  },
+  "out": 5.91
  },
  {
   "id": "ho2-1",
@@ -361,7 +367,7 @@
    }
   ],
   "kit": {
-   "id": "909"
+   "id": "jak"
   },
   "n": "Confianza",
   "est": "house",
@@ -384,7 +390,8 @@
   },
   "nc": {
    "o": "guitarra"
-  }
+  },
+  "out": 5.69
  },
  {
   "id": "ga0-2",
@@ -409,9 +416,7 @@
     "si": 1
    }
   ],
-  "kit": {
-   "id": "nga"
-  },
+  "kit": null,
   "n": "Dos pasos",
   "est": "garage",
   "art": "bloque",
@@ -431,7 +436,8 @@
   "key": 11,
   "nm": {
    "o": "Acordes de madrugada"
-  }
+  },
+  "out": 6.41
  },
  {
   "id": "du1-5",
@@ -475,7 +481,7 @@
    }
   ],
   "kit": {
-   "id": "909"
+   "id": "tr8"
   },
   "n": "Chapa",
   "est": "duro",
@@ -538,7 +544,8 @@
   "mez": "La toma no traía batería hasta el minuto y medio: hasta ahí se la pusimos nosotros.",
   "nm": {
    "o": "Colchón y órgano"
-  }
+  },
+  "out": 5.07
  },
  {
   "id": "hh1-1",
@@ -564,7 +571,7 @@
    }
   ],
   "kit": {
-   "id": "h90"
+   "id": "dmx"
   },
   "n": "Orgullo de barrio",
   "est": "hiphop",
@@ -584,7 +591,8 @@
   ],
   "nm": {
    "o": "Vientos y guitarra"
-  }
+  },
+  "out": 6.69
  },
  {
   "id": "ho1-2",
@@ -610,7 +618,7 @@
    }
   ],
   "kit": {
-   "id": "909"
+   "id": "jak"
   },
   "n": "Sótano C",
   "est": "house",
@@ -633,7 +641,8 @@
   },
   "nc": {
    "o": "Rhodes"
-  }
+  },
+  "out": 5.63
  },
  {
   "id": "ni0-2",
@@ -659,7 +668,7 @@
    }
   ],
   "kit": {
-   "id": "jmx"
+   "id": "tr8"
   },
   "n": "Nave en la niebla",
   "est": "niebla",
@@ -679,7 +688,8 @@
   ],
   "nm": {
    "o": "Melodía con niebla"
-  }
+  },
+  "out": 6.71
  },
  {
   "id": "de0-2",
@@ -705,7 +715,7 @@
    }
   ],
   "kit": {
-   "id": "dha"
+   "id": "dhb"
   },
   "n": "Terciopelo",
   "est": "deep",
@@ -725,6 +735,7 @@
   ],
   "nm": {
    "o": "Acordes con cinta"
-  }
+  },
+  "out": 5.41
  }
 ]

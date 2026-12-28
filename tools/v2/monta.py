@@ -18,10 +18,14 @@ def partes(o,m):
     for q in range(1,len(C)-1):
         a0,a,b=C[q-1],C[q],C[q+1];d={k:me(k,a,b)-me(k,a0,a) for k in D_};k=max(d,key=lambda z:abs(d[z]));e=t[q]-t[q-1]
         n='Salida' if q==len(C)-2 and o['par'][q][1]=='Salida' else f'Entra {X[k]}' if d[k]>6 else f'Se va {X[k]}' if d[k]<-6 else 'Cumbre' if q==cu else 'Sube' if e>1 else 'Baja' if e<-1 else 'Sigue'
-        if n==R[-1][1]:n='Sube' if e>0 else 'Baja'   # dos veces lo mismo no dice nada
+        if n==R[-1][1] and n!='Sigue':n='Sube' if e>0 else 'Baja'   # dos veces lo mismo no dice nada
         if n=='Sigue' and R[-1][1] in('Sigue','Cumbre','Entrada') and a-R[-1][0]<16:continue   # nada cambió: es la misma parte
         R.append([a,n])
     return R
+def final(o):
+    """Quita los compases mudos del final. Si la toma se corta de golpe, se apaga poco a poco: devuelve cuántos compases dura."""
+    t=[max(v[c] for v in o['en'].values()) for c in range(o['com'])];c=max(q for q,v in enumerate(t) if v>-50)+1;f=0 if c<o['com'] or t[-1]<-26 else 8 if o['bpm']<105 else 6
+    o['com']=c;o['en']={k:v[:c] for k,v in o['en'].items()};o['par']=[p for p in o['par'] if p[0]<=c-2];return f
 def negras(o,m,P):
     """Techno: el bombo va a negras. Si el de la toma va a saltos se cambia por uno grabado, y si no hay rotura se hace: ocho compases sin batería antes de la parte más fuerte."""
     if m['est'] not in('niebla','duro') or not m.get('kit'):return m.get('kit'),P
@@ -33,7 +37,7 @@ def negras(o,m,P):
     b=max(C,key=lambda c:mu[c:c+8].mean()+.6*mu[c-8:c].mean()+(3 if c in [p[0] for p in P] else 0)-abs(c/o['com']-.6)*6);R=[p for p in P if not b-8<=p[0]<=b]+[[b-8,'Respiro'],[b,'Cumbre']];return k,[[c,'Sigue' if n=='Cumbre' and c!=b else n] for c,n in sorted(R)]
 L=[];OBRA=[]
 def hace(m):
-    i=m['id'];o=json.load(open(f'{D}/{i}.json'));o['key']=m.get('key',o['key']);filas=[];en={};on={};mx=dict(m.get('mx',{}));mm=[]
+    i=m['id'];o=json.load(open(f'{D}/{i}.json'));o['key']=m.get('key',o['key']);fun=final(o);filas=[];en={};on={};mx=dict(m.get('mx',{}));mm=[]
     for k in o['en']:
         x=sf.read(f'{D}/{m.get("dir","pule")}/{i}.{k}.flac',dtype='float32')[0];mm.append(x)
         if k=='b':x=x.mean(1,keepdims=True)
@@ -46,8 +50,9 @@ def hace(m):
         fp=f"{D}/tomas/{t['id']}.flac"
         if os.path.exists(fp):x=sf.read(fp,dtype='float32')[0];at=mp3(x,f't-{i}-{q}.mp3',5);filas.append([f't.{i}.{q}',f"{m['n']}, toma {q+1}",'textura',0,0,-1,'',lu(x),f't-{i}-{q}.mp3',at,round(len(x)/SR,4),'','',''])
     kit,PA=negras(o,m,m.get('par') or partes(o,m));m=dict(m,kit=kit)
+    if fun:PA=[p for p in PA if p[0]<o['com']-fun]+[[o['com']-fun,'Se apaga']]
     if kit and kit.get('cuatro'):mx.setdefault('K',-5);mx['b']=round(mx.get('b',0)-2,2)   # bombo delante, bajo un paso atrás
-    L.extend(filas);O={k:m[k] for k in('n','est','art','enc','apr','nm','nc','kit','fx','mez','out') if k in m};O.update(id=i,bpm=o['bpm'],key=o['key'],men=o['men'],com=o['com'],par=PA,en=o['en'],on=on,cr=o['cr'],loops=o['loops'],mx=mx,tomas=[dict(d=t['d'],q=t['q'],**({'si':1} if t.get('si') else {})) for t in m['tomas']]);O.update({k:o[k] for k in 'KCH'} if m.get('kit') else dict(K=[],C=[],H=[]));return O
+    L.extend(filas);O={k:m[k] for k in('n','est','art','enc','apr','nm','nc','kit','fx','mez','out') if k in m};O.update(id=i,bpm=o['bpm'],key=o['key'],men=o['men'],com=o['com'],fun=fun,par=PA,en=o['en'],on=on,cr=o['cr'],loops=o['loops'],mx=mx,tomas=[dict(d=t['d'],q=t['q'],**({'si':1} if t.get('si') else {})) for t in m['tomas']]);O.update({k:o[k] for k in 'KCH'} if m.get('kit') else dict(K=[],C=[],H=[]));return O
 with ThreadPoolExecutor(3) as ex:OBRA=list(ex.map(hace,META))
 open(BK+'/obra.js','w').write('/* Generado con tools/v2/monta.py */\nwindow.Y = window.Y || {}; Y.OBRA = '+json.dumps(OBRA,ensure_ascii=False,separators=(',',':'))+';\nY.CREDITOS = '+json.dumps(json.load(open(R+'/tools/v2/creditos.json')),ensure_ascii=False)+';\n')
 js=open(R+'/bank/banco.js').read();B=json.loads(subprocess.run(['node','-e',"global.window=global;eval(require('fs').readFileSync(process.argv[1],'utf8'));console.log(JSON.stringify(Y.BANCO))",R+'/bank/banco.js'],capture_output=True,text=True,check=True).stdout)
