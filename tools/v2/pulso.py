@@ -21,7 +21,7 @@ def mide(x,sr,b0,cuatro):
     for a in range(0,len(T)-16,8):
         s=np.arange(-.06,.0601,.002);v=[g(o,T[a:a+16]+d,1).sum() for d in s];dr.append(s[int(np.argmax(v))]*1000)
     return b,f0,int(np.argmax(pc)),np.array(dr)
-def sigue(o,dt,f0,s):
+def sigue(o,dt,f0,s,kb):
     """Por dónde va de verdad el pulso. El músico se adelanta y se atrasa poco a poco (camino suave), y a veces mete una pausa que no mide lo justo (salto).
     Solo con las negras, para que el swing no engañe. Devuelve los tramos: [negra inicial, negra final, desplazamiento, negras de la curva, curva en segundos]."""
     N=int((len(o)*dt-.1-f0)/s);t=np.arange(len(o))*dt;nd=int(round(s/.003));D=np.arange(nd)/nd*s;D=np.where(D>=s/2,D-s,D)
@@ -38,6 +38,18 @@ def sigue(o,dt,f0,s):
         if len(G)>q+1 and abs(dif(np.median(R[G[q-1][0]:G[q-1][1]][-4:]),np.median(R[G[q+1][0]:G[q+1][1]][:4])))<8:R[G[q][0]:G[q][1]]=int(np.median(R[G[q-1][0]:G[q-1][1]][-4:]));G[q-1][1]=G[q+1][1];del G[q:q+2]
         elif G[q][1]-G[q][0]<4 and q==len(G)-1:R[G[q][0]:]=R[G[q][0]-1];G[q-1][1]=G[q][1];del G[q]
         else:q+=1
+    q=1               # media negra de salto casi siempre es confundir el charles con el bombo: manda el bombo
+    KB=np.array([np.interp(f0+np.arange(N)*s+d,t,kb) for d in D]).T
+    while q<len(G):
+        (a,b),(b,c)=G[q-1],G[q];x=dif(np.median(R[b:b+4]),np.median(R[max(a,b-4):b]))
+        if abs(abs(x)-nd/2)<nd*.12:
+            pk=lambda a,b,m:np.mean([KB[C[z]:C[z]+4,(R[z]+m)%nd].sum() for z in range(a,b)]);h=nd//2;v1=pk(a,b,h)/(pk(a,b,0)+1e-9);v2=pk(b,c,h)/(pk(b,c,0)+1e-9)
+            if max(v1,v2)>1.15:
+                if v1>=v2:R[a:b]=(R[a:b]+h)%nd
+                else:R[b:c]=(R[b:c]+h)%nd
+                u=int(dif(np.median(R[b:b+4]),np.median(R[max(a,b-4):b])))
+                if abs(u)<10:G[q-1][1]=c;del G[q];continue
+        q+=1
     if len(G)>1 and G[0][1]<4:R[:G[0][1]]=R[G[0][1]];G[1][0]=0;del G[0]
     g=np.exp(-.5*(np.arange(-6,7)/2.2)**2);g/=g.sum();T=[]
     for a,b in G:
