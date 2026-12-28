@@ -31,6 +31,9 @@ F.roce = (C, P, c, grave) => { let s = 0, T = 0; for (const [a, b, p] of F.trozo
 /** Quita los trozos grabados que se pisan con lo que manda. */
 F.fuera = (C, P, t, tope = .16) => { const n = t.cl.length; t.cl = t.cl.filter((c) => c.notes || F.roce(C, P, c) <= tope); return n - t.cl.length; };
 
+/** Los bombos y los timbales también tienen nota (js/tonos.js): se acercan a la fundamental o la quinta, lo justo para que no peleen con el bajo. solo = clases de nota permitidas. */
+F.golpes = (P, T = P.tr, solo) => { let n = 0; for (const t of T) { const s = t.snd, M = s && s.t === 'k' && (Y.TONOS || {})[s.id]; if (!M || t.m) continue; const U = new Set(); for (const c of t.cl) for (const q of c.notes || []) U.add(q.p - 36); for (const i of U) { const a = M[i]; if (a === undefined || (s.pd && s.pd[i] && s.pd[i][1])) continue; const cerca = (L) => { let m = null; for (const d of L) { const z = mod(P.key + d - a + 6) - 6; if (m === null || Math.abs(z) < Math.abs(m)) m = z; } return m; }, bom = t.gr === 'bom'; let z = cerca(solo || (bom ? [0, 7] : P.men ? [0, 3, 5, 7, 10] : [0, 2, 4, 7, 9])); if (!solo && bom && Math.abs(z) > 2.2) z = cerca(P.men ? [0, 3, 5, 7, 10] : [0, 2, 4, 7, 9]); if (solo && a + z < 28) z += 12; if (Math.abs(z) < .08) continue; const pd = Object.assign({}, s.pd); pd[i] = [(pd[i] && pd[i][0]) || 0, Math.round(z * 100) / 100]; s.pd = pd; n++; } } return n; };
+
 /** La nota media de una canción entera: qué parte del tiempo hay dos pistas pisándose a un semitono, y quiénes son. */
 F.juzga = (P) => {
   const T = P.tr.filter((t) => t.gr !== 'bom' && t.gr !== 'pla' && t.k !== 'drum' && !t.m), fin = N.fin(P), n = Math.ceil(fin * 2) + 2, G = Array.from({ length: n }, () => []), por = {}; T.forEach((t, k) => { for (const c of t.cl) for (const [a, b, p, v] of F.trozo(P, c)) for (let i = Math.floor(a * 2 + .3), z = Math.min(n, Math.max(i + 1, Math.ceil(b * 2 - .3))); i < z; i++) if (i >= 0) G[i].push([k, Math.round(p), v]); });
@@ -39,8 +42,8 @@ F.juzga = (P) => {
 };
 /** Arregla una canción cualquiera: manda la pista que más notas pone (o la voz con notas), y las demás se acercan a ella. No toca lo que ya casa. */
 F.arregla = (P) => {
-  const antes = F.juzga(P).mal, T = P.tr.filter((t) => t.gr !== 'bom' && t.gr !== 'pla' && t.gr !== 'voz' && t.k !== 'drum' && !t.m && t.cl.length), fin = N.fin(P), esc = N.ESC[P.men ? 1 : 0], mide = (t) => t.cl.reduce((s, c) => s + F.trozo(P, c).reduce((a, [x, y]) => a + y - x, 0), 0) * Math.pow(10, (t.vol || 0) / 40) * (t.cl.some((c) => c.src) ? 1.6 : 1) * (t.gr === 'bajo' ? .2 : 1); if (T.length < 2) return { antes, ahora: antes, mu: 0, qu: 0 };
+  const antes = F.juzga(P).mal, T = P.tr.filter((t) => t.gr !== 'bom' && t.gr !== 'pla' && t.gr !== 'voz' && t.k !== 'drum' && !t.m && t.cl.length), fin = N.fin(P), esc = N.ESC[P.men ? 1 : 0], mide = (t) => t.cl.reduce((s, c) => s + F.trozo(P, c).reduce((a, [x, y]) => a + y - x, 0), 0) * Math.pow(10, (t.vol || 0) / 40) * (t.cl.some((c) => c.src) ? 1.6 : 1) * (t.gr === 'bajo' ? .2 : 1); if (T.length < 2) return { antes, ahora: antes, mu: F.golpes(P), qu: 0 };
   const O = T.map((t) => [mide(t), t]).sort((a, b) => b[0] - a[0]).map((q) => q[1]), man = [O[0]]; let mu = 0, qu = 0; for (const t of O.slice(1)) { const C = F.cama(P, man, fin), g = t.gr === 'bajo'; const [a, b] = F.pista(C, t, { grave: g, key: P.key, esc, tope: .2 }); mu += a; qu += b; if (!g || !t.cl.some((c) => c.src)) qu += F.fuera(C, P, t, .22); man.push(t); }
-  return { antes, ahora: F.juzga(P).mal, mu, qu };
+  mu += F.golpes(P); return { antes, ahora: F.juzga(P).mal, mu, qu };
 };
 })();
