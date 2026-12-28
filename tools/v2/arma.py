@@ -33,6 +33,14 @@ def rejilla(G,bpm,paso):
         b=t*bpm/60;q=round(b/paso)*paso;b=q if abs(b-q)*60/bpm<.012 else b;k=round(b*24)
         if b>=-.01 and (k not in o or v>o[k][1]):o[k]=[round(max(0,b),3),round(v,2)]
     return [o[k] for k in sorted(o)]
+def afina(x):
+    """Cuántas centésimas se aparta de La 440: todos los picos del espectro votan, con más peso los fuertes, dando la vuelta cada semitono."""
+    N=16384;w=np.hanning(N);F=np.fft.rfftfreq(N,1/SR);z=0
+    for a in range(0,len(x)-N,N//2):
+        S_=np.abs(np.fft.rfft(x[a:a+N]*w));j=np.flatnonzero((S_[1:-1]>S_[:-2])&(S_[1:-1]>=S_[2:])&(S_[1:-1]>S_.max()*.05))+1;j=j[(F[j]>110)&(F[j]<1800)]
+        if not len(j) or S_.max()<1e-3:continue
+        l=np.log(S_+1e-9);d=.5*(l[j-1]-l[j+1])/(l[j-1]-2*l[j]+l[j+1]-1e-12);c=69+12*np.log2((j+d)*SR/N/440);z=z+(np.sqrt(S_[j])*np.exp(2j*np.pi*c)).sum()
+    return float(np.angle(z)/(2*np.pi)*100)
 def croma(x):
     c=librosa.feature.chroma_cqt(y=x,sr=SR,hop_length=4096,fmin=65.4,n_octaves=5,tuning=0);return c
 def tono(C,m=1):
@@ -50,7 +58,7 @@ def hace(i):
     if abs(b2-round(b2))<.03:b2=float(round(b2))
     T0=[np.interp(np.arange(f0+d,t[-1]-.1,60/b2),t,o).mean() for d in np.arange(-.03,.031,.001)];f0=float(f0+np.arange(-.03,.031,.001)[int(np.argmax(T0))]);bpm=b2;s=60/bpm
     # el músico respira: se sigue el pulso y se endereza todo a un tempo fijo, y de paso se afina a 440 (menos de un 1 % de velocidad: no se oye). Si una pausa no mide lo justo, se empalma por compases enteros
-    G=sigue(o,dt,f0,s,k/(k.std()+1e-9));b3=float(round(bpm*2)/2) if abs(bpm-round(bpm*2)/2)<bpm*.003 else round(bpm,2);ar=sum(T[z] for z in('bass','other','piano','guitar')).mean(1);w0=int(n*.25);af0=float(librosa.estimate_tuning(y=ar[w0:w0+SR*60],sr=SR))*100;b3=round(b3*2**(-af0/1200),2) if abs(af0)>2.5 else b3;s3=60/b3;X=np.concatenate(list(T.values()),1);Z=[]
+    G=sigue(o,dt,f0,s,k/(k.std()+1e-9));b3=float(round(bpm*2)/2) if abs(bpm-round(bpm*2)/2)<bpm*.003 else round(bpm,2);ar=sum(T[z] for z in('bass','other','piano','guitar')).mean(1);af0=afina(ar);b3=round(b3*2**(-af0/1200),2) if abs(af0)>1.5 else b3;s3=60/b3;X=np.concatenate(list(T.values()),1);Z=[]
     for g,(na,nb,_,C,d) in enumerate(G):
         ini=-f0/s3 if g==0 else 0;fin=(n/SR-f0)/s if g==len(G)-1 else nb;q=np.arange(int((ini if g==0 else na)*s3*SR),int(fin*s3*SR))/SR/s3;Y=tuerce(X,(f0+q*s+np.interp(q,C,d))*SR)
         if len(G)>1:   # dónde está el uno de este tramo
@@ -146,7 +154,7 @@ def hace(i):
     # tono
     X=sum(pis[k] for k in pis if k!='d').mean(1);cm=croma(X).mean(1);cm=cm/cm.max();k0=tono(cm)
     # afinación general en centésimas
-    af=float(librosa.estimate_tuning(y=X[len(X)//4:len(X)//4+SR*60],sr=SR))*100
+    af=afina(X)
     # 5. loops
     loops=[];ES={1:[0,2,3,5,7,8,10],0:[0,2,4,5,7,9,11]}[k0[2]]
     for k,v in pis.items():
