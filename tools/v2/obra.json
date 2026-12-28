@@ -1,0 +1,518 @@
+[
+ {
+  "id": "hh0-1",
+  "tomas": [
+   {
+    "id": "hh0-1",
+    "d": "La que mejor suena",
+    "q": [
+     8.2,
+     8.47,
+     5.77
+    ],
+    "si": 1
+   },
+   {
+    "id": "hh0-2",
+    "d": "Suena más apagada",
+    "q": [
+     8.03,
+     7.9,
+     5.93
+    ]
+   }
+  ],
+  "kit": {
+   "id": "h90"
+  },
+  "n": "Humo de trompeta",
+  "est": "hiphop",
+  "art": "buhardilla",
+  "enc": "Boom bap de Nueva York: contrabajo que canta, Rhodes con humo, trompeta con sordina y saxo contestándose, y una guitarra que se cuela.",
+  "apr": [
+   [
+    "Pete Rock monta la canción por capas: cortes, metales y bajo encima de la batería.",
+    "https://create.routenote.com/blog/producer-profile-pete-rock/",
+    "Su método"
+   ],
+   [
+    "Bob Power hizo del bajo el centro del sonido de aquellos discos.",
+    "https://www.theroot.com/10-essential-tracks-engineered-by-bob-power-the-white-2000092697",
+    "Sus mezclas"
+   ]
+  ]
+ },
+ {
+  "id": "ho0-1",
+  "tomas": [
+   {
+    "id": "ho0-1",
+    "d": "La que mejor suena",
+    "q": [
+     8.0,
+     8.4,
+     6.07
+    ],
+    "si": 1
+   },
+   {
+    "id": "ho0-2",
+    "d": "Suena más apagada",
+    "q": [
+     7.4,
+     7.87,
+     5.67
+    ]
+   }
+  ],
+  "kit": {
+   "id": "909"
+  },
+  "n": "Las tres en Jersey",
+  "est": "house",
+  "art": "jersey",
+  "enc": "House con alma: bombo redondo, bajo tocado con los dedos, acordes de Rhodes y piano, guitarra rítmica y metales.",
+  "apr": [
+   [
+    "Kerri Chandler trata cada elemento como una capa que se rehace en el momento.",
+    "https://xlr8r.com/features/interview-kerri-chandler/",
+    "Entrevista en XLR8R"
+   ],
+   [
+    "Las capas que casi no se notan son las que hacen crecer un estribillo.",
+    "https://www.soundonsound.com/techniques/mix-rescue-strong-arrangements",
+    "Sound on Sound"
+   ]
+  ]
+ },
+ {
+  "id": "ni1-2",
+  "tomas": [
+   {
+    "id": "ni1-1",
+    "d": "Más simple que la otra",
+    "q": [
+     7.23,
+     7.73,
+     5.27
+    ]
+   },
+   {
+    "id": "ni1-2",
+    "d": "Más capas y más cosas pasando",
+    "q": [
+     7.37,
+     7.77,
+     5.93
+    ],
+    "si": 1
+   }
+  ],
+  "kit": {
+   "id": "jmx"
+  },
+  "n": "Lejos del piano",
+  "est": "niebla",
+  "art": "detroit",
+  "enc": "Techno de bombo seco con acordes borrosos, como un piano a cien metros, y un coro que casi no se ve.",
+  "apr": [
+   [
+    "Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
+    "https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
+    "iZotope"
+   ],
+   [
+    "Abrir el filtro poco a poco y rematar cada dos compases mantiene la tensión.",
+    "https://www.attackmagazine.com/technique/deconstructed/jamie-xx-girl/",
+    "Attack Magazine"
+   ]
+  ]
+ },
+ {
+  "id": "de1-1",
+  "tomas": [
+   {
+    "id": "de1-1",
+    "d": "La que mejor suena",
+    "q": [
+     7.97,
+     8.47,
+     5.9
+    ],
+    "si": 1
+   },
+   {
+    "id": "de1-2",
+    "d": "Suena más apagada",
+    "q": [
+     7.4,
+     7.8,
+     5.5
+    ]
+   }
+  ],
+  "kit": {
+   "id": "dhb"
+  },
+  "n": "Autovía",
+  "est": "deep",
+  "art": "marea",
+  "enc": "Deep house para conducir de noche: guitarra apagada, bajo elástico y una melodía con nostalgia.",
+  "apr": [
+   [
+    "Larry Heard hace que las máquinas suenen a grupo tocando junto.",
+    "https://www.dazeddigital.com/music/article/45158/1/larry-heard-chicago-deep-house-music-interview",
+    "Entrevista en Dazed"
+   ],
+   [
+    "Las capas que casi no se notan son las que hacen crecer un estribillo.",
+    "https://www.soundonsound.com/techniques/mix-rescue-strong-arrangements",
+    "Sound on Sound"
+   ]
+  ]
+ },
+ {
+  "id": "hh2-2",
+  "tomas": [
+   {
+    "id": "hh2-1",
+    "d": "Suena más apagada",
+    "q": [
+     7.97,
+     7.47,
+     5.5
+    ]
+   },
+   {
+    "id": "hh2-2",
+    "d": "La que mejor suena",
+    "q": [
+     8.0,
+     8.23,
+     5.8
+    ],
+    "si": 1
+   }
+  ],
+  "kit": {
+   "id": "h90"
+  },
+  "n": "Lluvia en el parabrisas",
+  "est": "hiphop",
+  "art": "tienda",
+  "enc": "Hip hop de madrugada: contrabajo caminando, guitarra de jazz con cinta que tiembla y una trompeta lejos.",
+  "apr": [
+   [
+    "Frank Dukes no busca samples: los compone y los toca con músicos, y luego los corta.",
+    "https://www.thefader.com/2016/02/04/frank-dukes-producer-interview",
+    "Entrevista en The Fader"
+   ],
+   [
+    "Bob Power hizo del bajo el centro del sonido de aquellos discos.",
+    "https://www.theroot.com/10-essential-tracks-engineered-by-bob-power-the-white-2000092697",
+    "Sus mezclas"
+   ]
+  ]
+ },
+ {
+  "id": "ho1-1",
+  "tomas": [
+   {
+    "id": "ho1-1",
+    "d": "La más seria",
+    "q": [
+     7.67,
+     8.13,
+     5.43
+    ],
+    "si": 1
+   },
+   {
+    "id": "ho1-2",
+    "d": "Le sale un punto de juguete",
+    "q": [
+     7.73,
+     8.13,
+     5.77
+    ]
+   }
+  ],
+  "kit": {
+   "id": "909"
+  },
+  "n": "Sótano C",
+  "est": "house",
+  "art": "chicago",
+  "enc": "House de sótano: caja de ritmos cruda, bajo de órgano, acordes menores y ecos de dub.",
+  "apr": [
+   [
+    "Kerri Chandler trata cada elemento como una capa que se rehace en el momento.",
+    "https://xlr8r.com/features/interview-kerri-chandler/",
+    "Entrevista en XLR8R"
+   ],
+   [
+    "Larry Heard hace que las máquinas suenen a grupo tocando junto.",
+    "https://www.dazeddigital.com/music/article/45158/1/larry-heard-chicago-deep-house-music-interview",
+    "Entrevista en Dazed"
+   ]
+  ]
+ },
+ {
+  "id": "du1-1",
+  "tomas": [
+   {
+    "id": "du1-1",
+    "d": "La que mejor suena",
+    "q": [
+     7.5,
+     8.03,
+     6.0
+    ],
+    "si": 1
+   },
+   {
+    "id": "du1-2",
+    "d": "Suena más apagada",
+    "q": [
+     7.6,
+     7.83,
+     6.0
+    ]
+   }
+  ],
+  "kit": {
+   "id": "909"
+  },
+  "n": "Motor frío",
+  "est": "duro",
+  "art": "sheffield",
+  "enc": "Hard house techno: 909 pasada de vueltas, sinte que gruñe y acordes menores.",
+  "apr": [
+   [
+    "Abrir el filtro poco a poco y rematar cada dos compases mantiene la tensión.",
+    "https://www.attackmagazine.com/technique/deconstructed/jamie-xx-girl/",
+    "Attack Magazine"
+   ],
+   [
+    "Las capas que casi no se notan son las que hacen crecer un estribillo.",
+    "https://www.soundonsound.com/techniques/mix-rescue-strong-arrangements",
+    "Sound on Sound"
+   ]
+  ]
+ },
+ {
+  "id": "ga0-2",
+  "tomas": [
+   {
+    "id": "ga0-1",
+    "d": "Suena más apagada",
+    "q": [
+     7.83,
+     8.0,
+     5.33
+    ]
+   },
+   {
+    "id": "ga0-2",
+    "d": "La que mejor suena",
+    "q": [
+     8.0,
+     8.3,
+     5.47
+    ],
+    "si": 1
+   }
+  ],
+  "kit": {
+   "id": "nga"
+  },
+  "n": "Dos pasos",
+  "est": "garage",
+  "art": "bloque",
+  "enc": "UK garage a dos pasos: batería que salta, sub con meneo, Rhodes y órgano de madrugada.",
+  "apr": [
+   [
+    "Kerri Chandler trata cada elemento como una capa que se rehace en el momento.",
+    "https://xlr8r.com/features/interview-kerri-chandler/",
+    "Entrevista en XLR8R"
+   ],
+   [
+    "Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
+    "https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
+    "iZotope"
+   ]
+  ]
+ },
+ {
+  "id": "hh1-2",
+  "tomas": [
+   {
+    "id": "hh1-1",
+    "d": "Más simple que la otra",
+    "q": [
+     7.87,
+     8.27,
+     5.53
+    ]
+   },
+   {
+    "id": "hh1-2",
+    "d": "Más capas y más cosas pasando",
+    "q": [
+     8.03,
+     8.33,
+     5.77
+    ],
+    "si": 1
+   }
+  ],
+  "kit": {
+   "id": "h90"
+  },
+  "n": "Orgullo de barrio",
+  "est": "hiphop",
+  "art": "escalera",
+  "enc": "Hip hop con alma: batería que golpea, órgano y teclas como de un disco viejo, bajo gordo y tapado, y golpes de metal.",
+  "apr": [
+   [
+    "Pete Rock monta la canción por capas: cortes, metales y bajo encima de la batería.",
+    "https://create.routenote.com/blog/producer-profile-pete-rock/",
+    "Su método"
+   ],
+   [
+    "Frank Dukes no busca samples: los compone y los toca con músicos, y luego los corta.",
+    "https://www.thefader.com/2016/02/04/frank-dukes-producer-interview",
+    "Entrevista en The Fader"
+   ]
+  ]
+ },
+ {
+  "id": "ho2-1",
+  "tomas": [
+   {
+    "id": "ho2-1",
+    "d": "Más capas y más cosas pasando",
+    "q": [
+     7.93,
+     8.43,
+     6.23
+    ],
+    "si": 1
+   },
+   {
+    "id": "ho2-2",
+    "d": "Más simple que la otra",
+    "q": [
+     7.93,
+     8.37,
+     5.97
+    ]
+   }
+  ],
+  "kit": {
+   "id": "909"
+  },
+  "n": "Confianza",
+  "est": "house",
+  "art": "filtro",
+  "enc": "House moderno: guitarra disco tapada, bajo que rueda, acordes de Juno y una melodía de Moog grave.",
+  "apr": [
+   [
+    "Abrir el filtro poco a poco y rematar cada dos compases mantiene la tensión.",
+    "https://www.attackmagazine.com/technique/deconstructed/jamie-xx-girl/",
+    "Attack Magazine"
+   ],
+   [
+    "Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
+    "https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
+    "iZotope"
+   ]
+  ]
+ },
+ {
+  "id": "ni0-2",
+  "tomas": [
+   {
+    "id": "ni0-1",
+    "d": "Le sale un punto de juguete",
+    "q": [
+     7.33,
+     7.83,
+     5.43
+    ]
+   },
+   {
+    "id": "ni0-2",
+    "d": "La más seria",
+    "q": [
+     7.33,
+     8.0,
+     5.53
+    ],
+    "si": 1
+   }
+  ],
+  "kit": {
+   "id": "jmx"
+  },
+  "n": "Nave en la niebla",
+  "est": "niebla",
+  "art": "niebla",
+  "enc": "Techno con el bombo duro y una melodía bonita muy al fondo, metida en niebla.",
+  "apr": [
+   [
+    "Las capas que casi no se notan son las que hacen crecer un estribillo.",
+    "https://www.soundonsound.com/techniques/mix-rescue-strong-arrangements",
+    "Sound on Sound"
+   ],
+   [
+    "Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
+    "https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
+    "iZotope"
+   ]
+  ]
+ },
+ {
+  "id": "de0-2",
+  "tomas": [
+   {
+    "id": "de0-1",
+    "d": "Suena más apagada",
+    "q": [
+     7.77,
+     7.53,
+     5.6
+    ]
+   },
+   {
+    "id": "de0-2",
+    "d": "La que mejor suena",
+    "q": [
+     7.87,
+     7.97,
+     5.77
+    ],
+    "si": 1
+   }
+  ],
+  "kit": {
+   "id": "dha"
+  },
+  "n": "Terciopelo",
+  "est": "deep",
+  "art": "azotea",
+  "enc": "Deep house lento de cocer: sub suave, golpes de acorde con eco de cinta, Rhodes improvisando y un saxo que casi solo respira.",
+  "apr": [
+   [
+    "Larry Heard hace que las máquinas suenen a grupo tocando junto.",
+    "https://www.dazeddigital.com/music/article/45158/1/larry-heard-chicago-deep-house-music-interview",
+    "Entrevista en Dazed"
+   ],
+   [
+    "Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
+    "https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
+    "iZotope"
+   ]
+  ]
+ }
+]
