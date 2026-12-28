@@ -18,6 +18,7 @@ def partes(o,m):
     for q in range(1,len(C)-1):
         a0,a,b=C[q-1],C[q],C[q+1];d={k:me(k,a,b)-me(k,a0,a) for k in D_};k=max(d,key=lambda z:abs(d[z]));e=t[q]-t[q-1]
         n='Salida' if q==len(C)-2 and o['par'][q][1]=='Salida' else f'Entra {X[k]}' if d[k]>6 else f'Se va {X[k]}' if d[k]<-6 else 'Cumbre' if q==cu else 'Sube' if e>1 else 'Baja' if e<-1 else 'Sigue'
+        if n==R[-1][1]:n='Sube' if e>0 else 'Baja'   # dos veces lo mismo no dice nada
         if n=='Sigue' and R[-1][1] in('Sigue','Cumbre','Entrada') and a-R[-1][0]<16:continue   # nada cambió: es la misma parte
         R.append([a,n])
     return R
