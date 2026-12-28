@@ -40,7 +40,13 @@
     "https://www.theroot.com/10-essential-tracks-engineered-by-bob-power-the-white-2000092697",
     "Sus mezclas"
    ]
-  ]
+  ],
+  "nm": {
+   "o": "Trompeta y saxo"
+  },
+  "nc": {
+   "o": "trompeta"
+  }
  },
  {
   "id": "ho0-1",
@@ -83,7 +89,13 @@
     "https://www.soundonsound.com/techniques/mix-rescue-strong-arrangements",
     "Sound on Sound"
    ]
-  ]
+  ],
+  "nm": {
+   "o": "Teclas y guitarra funk"
+  },
+  "nc": {
+   "o": "guitarra"
+  }
  },
  {
   "id": "ni1-2",
@@ -126,7 +138,13 @@
     "https://www.attackmagazine.com/technique/deconstructed/jamie-xx-girl/",
     "Attack Magazine"
    ]
-  ]
+  ],
+  "nm": {
+   "o": "Colchón y coro lejano"
+  },
+  "nc": {
+   "o": "colchón"
+  }
  },
  {
   "id": "du1-3",
@@ -187,7 +205,14 @@
     "https://www.soundonsound.com/techniques/mix-rescue-strong-arrangements",
     "Sound on Sound"
    ]
-  ]
+  ],
+  "nm": {
+   "o": "Melodía lejana",
+   "g": "Sinte punteado"
+  },
+  "nc": {
+   "g": "sinte"
+  }
  },
  {
   "id": "de1-1",
@@ -230,7 +255,10 @@
     "https://www.soundonsound.com/techniques/mix-rescue-strong-arrangements",
     "Sound on Sound"
    ]
-  ]
+  ],
+  "nm": {
+   "o": "Sintes de carretera"
+  }
  },
  {
   "id": "hh2-4",
@@ -300,7 +328,14 @@
     "https://www.theroot.com/10-essential-tracks-engineered-by-bob-power-the-white-2000092697",
     "Sus mezclas"
    ]
-  ]
+  ],
+  "nm": {
+   "o": "Trompeta y teclas",
+   "g": "Guitarra de jazz"
+  },
+  "nc": {
+   "o": "trompeta"
+  }
  },
  {
   "id": "ho2-1",
@@ -343,7 +378,13 @@
     "https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
     "iZotope"
    ]
-  ]
+  ],
+  "nm": {
+   "o": "Guitarra disco y sintes"
+  },
+  "nc": {
+   "o": "guitarra"
+  }
  },
  {
   "id": "ga0-2",
@@ -386,7 +427,11 @@
     "https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
     "iZotope"
    ]
-  ]
+  ],
+  "key": 11,
+  "nm": {
+   "o": "Acordes de madrugada"
+  }
  },
  {
   "id": "du1-5",
@@ -430,12 +475,12 @@
    }
   ],
   "kit": {
-   "id": "jmx"
+   "id": "909"
   },
   "n": "Chapa",
   "est": "duro",
   "art": "fundicion",
-  "enc": "Hard techno en menor, más lento y más bonito: el bombo manda, la melodía viene de lejos y cada parte quita o pone algo.",
+  "enc": "Hard techno más lento y más bonito: el bombo manda, la melodía viene de lejos y cada parte quita o pone algo.",
   "apr": [
    [
     "Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
@@ -447,7 +492,53 @@
     "https://www.attackmagazine.com/technique/deconstructed/jamie-xx-girl/",
     "Attack Magazine"
    ]
-  ]
+  ],
+  "neg": [
+   [
+    16,
+    48,
+    32
+   ],
+   [
+    56,
+    64,
+    56
+   ]
+  ],
+  "par": [
+   [
+    0,
+    "Entrada"
+   ],
+   [
+    16,
+    "Entra el bombo"
+   ],
+   [
+    32,
+    "Entra el bajo"
+   ],
+   [
+    48,
+    "Respiro"
+   ],
+   [
+    56,
+    "Vuelve el bombo"
+   ],
+   [
+    66,
+    "Cumbre"
+   ],
+   [
+    80,
+    "Salida"
+   ]
+  ],
+  "mez": "La toma no traía batería hasta el minuto y medio: hasta ahí se la pusimos nosotros.",
+  "nm": {
+   "o": "Colchón y órgano"
+  }
  },
  {
   "id": "hh1-1",
@@ -490,7 +581,10 @@
     "https://www.thefader.com/2016/02/04/frank-dukes-producer-interview",
     "Entrevista en The Fader"
    ]
-  ]
+  ],
+  "nm": {
+   "o": "Vientos y guitarra"
+  }
  },
  {
   "id": "ho1-2",
@@ -533,7 +627,13 @@
     "https://www.dazeddigital.com/music/article/45158/1/larry-heard-chicago-deep-house-music-interview",
     "Entrevista en Dazed"
    ]
-  ]
+  ],
+  "nm": {
+   "o": "Rhodes con eco"
+  },
+  "nc": {
+   "o": "Rhodes"
+  }
  },
  {
   "id": "ni0-2",
@@ -576,7 +676,10 @@
     "https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
     "iZotope"
    ]
-  ]
+  ],
+  "nm": {
+   "o": "Melodía con niebla"
+  }
  },
  {
   "id": "de0-2",
@@ -619,6 +722,9 @@
     "https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
     "iZotope"
    ]
-  ]
+  ],
+  "nm": {
+   "o": "Acordes con cinta"
+  }
  }
 ]
