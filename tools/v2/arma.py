@@ -4,7 +4,7 @@
    4. Las partes: dónde entra y sale cada cosa.      5. Los loops: los mejores compases de cada pista.
    Deja D/<id>.json y D/pistas/<id>.<pista>.flac"""
 import sys,os,json,numpy as np,soundfile as sf,librosa
-sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from pulso import mide
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from pulso import mide,sigue,tuerce
 SR=44100;S='/tmp/claude-0/s/762393244951/scratchpad';E=os.environ.get('E',S+'/v40/sep');D=os.environ.get('D',S+'/v40/obra');os.makedirs(D+'/pistas',exist_ok=True)
 J={j['id']:j for f in os.environ.get('T',S+'/ace/v2/tanda.json').split(',') for j in json.load(open(f))}
 db=lambda x:20*np.log10(np.sqrt(np.mean(np.square(x)))+1e-9)
@@ -49,6 +49,21 @@ def hace(i):
         k,h,dt=on(mez.mean(1),SR);t=np.arange(len(k))*dt;o=k/(k.std()+1e-9)+.6*h/(h.std()+1e-9);B=np.arange(bpm-.12,bpm+.12,.004);v=[max(np.interp(np.arange(f0+d,t[-1]-.1,60/b),t,o).mean() for d in np.arange(-.02,.021,.002)) for b in B];b2=float(B[int(np.argmax(v))])
     if abs(b2-round(b2))<.03:b2=float(round(b2))
     T0=[np.interp(np.arange(f0+d,t[-1]-.1,60/b2),t,o).mean() for d in np.arange(-.03,.031,.001)];f0=float(f0+np.arange(-.03,.031,.001)[int(np.argmax(T0))]);bpm=b2;s=60/bpm
+    # el músico respira: se sigue el pulso y se endereza todo a un tempo redondo (menos de un 0,3 % de velocidad: no se oye). Si una pausa no mide lo justo, se empalma por compases enteros
+    G=sigue(o,dt,f0,s);b3=float(round(bpm*2)/2) if abs(bpm-round(bpm*2)/2)<bpm*.003 else round(bpm,2);s3=60/b3;X=np.concatenate(list(T.values()),1);Z=[]
+    for g,(na,nb,_,C,d) in enumerate(G):
+        ini=-f0/s3 if g==0 else 0;fin=(n/SR-f0)/s if g==len(G)-1 else nb;q=np.arange(int((ini if g==0 else na)*s3*SR),int(fin*s3*SR))/SR/s3;Y=tuerce(X,(f0+q*s+np.interp(q,C,d))*SR)
+        if len(G)>1:   # dónde está el uno de este tramo
+            dy=Y[:,0:2].mean(1);h0=f0 if g==0 else 0.;c4=int((len(dy)/SR-h0)/(4*s3))-1;kk=golpes(dy,35,110,0,.3,.11);cc=[z for z in golpes(dy,1800,6000,0,.42,.13)]
+            pe=lambda L,u,p:np.mean([max([v for t_,v in L if abs(t_-(h0+(u+c*4+p)*s3))<.045] or [0]) for c in range(max(1,c4))]);u=int(np.argmax([1.1*pe(kk,u,0)+.35*pe(kk,u,2)+1.1*(pe(cc,u,1)+pe(cc,u,3))-.8*(pe(cc,u,0)+pe(cc,u,2)) for u in range(4)]))
+            c0=int(round((h0+u*s3)*SR));W4=4*s3*SR
+            if g>0:Y=Y[c0:]
+            if g<len(G)-1:l=int(round((c0 if g==0 else 0)+int((len(Y)-(c0 if g==0 else 0))/W4+.06)*W4));Y=np.pad(Y[:l],((0,max(0,l-len(Y))),(0,0)))
+        Z.append(Y)
+    m=int(.006*SR);r=np.linspace(0,1,m,dtype='f4')[:,None]
+    for a_,b_ in zip(Z[:-1],Z[1:]):a_[-m:]*=1-r;b_[:m//3]*=r[::3][:m//3]
+    X=np.concatenate(Z);n=len(X);T={k:X[:,2*z:2*z+2] for z,k in enumerate(T)};mez=sum(T.values());dr=T['drums'].mean(1)
+    print(i,'enderezada: %.3f → %.1f, se movía %d ms'%(bpm,b3,max(np.ptp(g[4]) for g in G)*1000),'| tramos (compases)',[round((g[1]-g[0])/4,1) for g in G]);bpm=b3;s=s3
     # el uno: donde más cambian las cosas y donde pega el bombo
     z=lambda v:(np.array(v)-np.mean(v))/(np.std(v)+1e-9)
     e=np.array([db(mez[int((f0+q*s)*SR):int((f0+(q+1)*s)*SR)]) for q in range(int((n/SR-f0)/s)-1)]);low=banda(T['bass'].mean(1)+dr,30,130);W=int(4*s*SR);
