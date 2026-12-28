@@ -83,7 +83,7 @@ const FE = {
 const FEP = { edit: 1.5, golpe: 1.5 };
 
 /** Con qué se toca. Solo sintes de verdad, graves y sucios. */
-const IR7 = { tb1: 1.7, mon: 1.6, aci: 1, tb2: .9, s09: .9, mo4: .25 }, IT = { mbr: 1.5, thr: 1.3, sui: .9, fad: .8, epi: .6, rus: .3 } /* medido: lo que suena entre 500 y 2.000 Hz, que es lo que se oye en un móvil */, IR = { aci: 1.3, tb1: 1.2, gru: .8, mo4: .8, s09: 1, mon: .9, tb2: .9 }, IG = { rus: 1, or4: .8, or3: 1.1, r77: .8, mbr: .6 };
+const IR7 = { tb1: 1.9, mon: 1, tb2: 1.1, gru: 1.2, s09: .4 }, IT = { mbr: 1.5, thr: 1.3, sui: .9, fad: .8, epi: .6, rus: .3 } /* medido: lo que suena entre 500 y 2.000 Hz, que es lo que se oye en un móvil */, IR = { aci: 1.3, tb1: 1.2, gru: .8, mo4: .8, s09: 1, mon: .9, tb2: .9 }, IG = { rus: 1, or4: .8, or3: 1.1, r77: .8, mbr: .6 };
 const KD = [['909', 'main', 'tr8'], ['909', 'rho', '909'], ['main', '909', 'dig'], ['tr8', '909', '909'], ['rho', 'main', 'urb']];
 
 /** Las formas: compases de 1,7 segundos. suelo = el grave está; sin él, es un corte. */
@@ -109,11 +109,11 @@ const baraja = (S, R) => { if (S.some((z) => z[2].li !== undefined)) return S; c
 // ================= las transiciones
 /* Lo que hace que un vídeo corte bien: se oye venir la caída, hay un silencio justo antes y cae con peso. Cuatro maneras de subir, y dentro de una canción no se repite la misma dos veces seguidas.
    Los efectos son dos grabaciones sin nota: un soplido (del revés sube, del derecho baja) y un golpe grave. */
-const SOPLO = 'rh.efec5', GOLPAZO = 'rh.efec1', SUBE = ['redoble', 'tartaja', 'vacio', 'bombos'];
-const pasa = (c, E, RP, { pel, nM, RF }) => {
-  const { w, G, S } = c, R = RP('fin'), q0 = E('tra.modo', SUBE, { su: 'tra' }), Q = [q0].concat(SUBE.filter((q) => q !== q0).sort(() => R() - .5)); let k = 0;
+const SOPLO = 'rh.efec8', GOLPAZO = 'rh.efec1', SUBE = ['redoble', 'tartaja', 'vacio', 'bombos'];
+const pasa = (c, E, RP, { pel, nM, RF, modos = SUBE }) => {
+  const { w, G, S } = c, R = RP('fin'), q0 = E('tra.modo', modos, { su: 'tra' }), Q = [q0].concat(modos.filter((q) => q !== q0).sort(() => R() - .5)); let k = 0;
   const suelo = (id) => ['bom', 'bo2', 'rum', 'baj', 'ba2'].includes(id), fxs = (id) => ['sop', 'imp', 'pla', 'col'].includes(id), L = w.P.tr, x = B.es(SOPLO), hay = !!x && !!B.es(GOLPAZO), sp = c.bpm / 60;
-  if (hay) { w.pista('sop', 'Soplido', null, 11, -25, { gr: 'fx', fx: { hp: 180, hi: -5, fil: -.16, es: .6, rv: .2, rt: 'cuarto' } }); w.pista('imp', 'Golpe grave de la caída', null, 11, -21, { gr: 'fx', fx: { hi: -6, lo: 2, rv: .3, rt: 'capilla' } }); } w.pista('pla', 'Plato de la caída', K('jre'), 2, -25, { gr: 'pla', fx: { hp: 400, hi: -3, es: .5, rv: .2, rt: 'capilla' } }); w.pista('col', 'Bombo con cola', K('909'), 0, -19, { gr: 'bom', fx: { lo: 1, hi: -6, dr: .2, rv: .5, rt: 'larga' } });
+  if (hay) { w.pista('sop', 'Soplido', null, 11, -25, { gr: 'fx', fx: { hp: 180, hi: -7, fil: -.6, es: .6, rv: .2, rt: 'cuarto' } }); w.pista('imp', 'Golpe grave de la caída', null, 11, -21, { gr: 'fx', fx: { hi: -6, lo: 2, rv: .3, rt: 'capilla' } }); } w.pista('pla', 'Plato de la caída', K('jre'), 2, -25, { gr: 'pla', fx: { hp: 400, hi: -3, es: .5, rv: .2, rt: 'capilla' } }); w.pista('col', 'Bombo con cola', K('909'), 0, -19, { gr: 'bom', fx: { lo: 1, hi: -6, dr: .2, rv: .5, rt: 'larga' } });
   const uno = (id, pad, n, v) => { if (w.T[id]) w.T[id].cl.push(N.region({ n: w.T[id].n, at: n * 4, len: 4, dur: 4, notes: [{ id: N.uid('n'), p: w.pad(id, pad), s: 0, l: 1, v }] })); };
   // dentro de lo lleno, cada ocho compases pasa algo pequeño
   { const Rr = RP('rel'); let an = ''; for (const z of S) if (z.bat === 'todo') for (let u = z.a + 7; u < z.b - 1; u += 8) { const f = de(Rr, ['bombo', 'timbal', 'palma', 'suelo'].filter((q) => q !== an)); an = f; if (f === 'bombo') G.calla((id) => id === 'bom' || id === 'bo2' || id === 'rum', u * 4 + 3, u * 4 + 4); else if (f === 'suelo') G.calla((id) => suelo(id), u * 4 + 2, u * 4 + 4); else if (f === 'timbal') PU.pinta(w, [[8, 'u', 6, 0], [10, 'v', 7, 0], [11, 'u', 5, 0], [13, 'v', 7, 0], [14, 'u', 8, 0], [15, 'v', 8, 0]], u, 1, c.pads); else PU.pinta(w, [[10, 'c', 5, 0], [13, 'c', 6, 0], [14, 'c', 7, 0], [15, 'c', 8, 0]], u, 1, c.pads); } }
@@ -121,7 +121,7 @@ const pasa = (c, E, RP, { pel, nM, RF }) => {
     if (z.bat && z.bat !== 'platos' && !s.bat) { uno('col', 'Bombo 1', z.b, .9); if (hay) G.aud('sop', SOPLO, b, Math.min(x.d * sp, s.c * 4), 0, { g: -3, fo: 1 }); } // se va el suelo: el último bombo se queda en la sala
     if (!z.fin) { if (s.bat === 'todo' && z.bat !== 'todo') uno('pla', 'Plato', z.b, .7); return; }
     if (z.fin !== 'sube') { const q = de(R, ['bombo', 'todo', 'platos'].filter((y) => y !== c.fines[c.fines.length - 1])); c.fines.push(q); if (q === 'bombo') G.calla(suelo, b - 4, b); else if (q === 'todo') G.calla((id) => !fxs(id), b - 1, b); else G.calla((id, t) => t.gr === 'pla' && id !== 'caj', b - 4, b); uno('pla', 'Plato', z.b, .6); return; }
-    const q = Q[k++ % 4], n = Math.min(4, z.c), aire = q === 'vacio' ? 2 : 1; c.fines.push(q);
+    const q = Q[k++ % Q.length], n = Math.min(4, z.c), aire = q === 'vacio' ? 2 : 1; c.fines.push(q);
     if (hay) { const l = Math.min(x.d * sp, n * 4 - aire); G.aud('sop', SOPLO, b - aire - l, l, 0, { rev: 1, fi: l * .3, fo: .04 }); const r = w.T.sop.cl[w.T.sop.cl.length - 1]; r.off = Math.max(0, x.d - l / sp); }
     if (q === 'redoble' || q === 'bombos') { if (!w.T.red) w.pista('red', 'Redoble', K('909'), 1, -22, { gr: 'pla', fx: { hp: 180, hi: -2, dr: .2, rv: .24, rt: 'cuarto', es: .3 } }); if (q === 'bombos' && !w.T.reb) w.pista('reb', 'Bombos que se juntan', K('909'), 0, -15.5, { gr: 'bom', fx: { hp: 85, dr: .3, rv: .16, rt: 'cuarto' } }); const T = []; for (let j = 0; j < n * 16 - 4; j++) { const f = j / (n * 16); if (f < .5 ? j % 4 === 0 : f < .8 ? j % 2 === 0 : true) T.push([j, 'z', 3 + Math.round(f * 5), 0]); } PU.pinta(w, T, z.b - n, n, { z: q === 'bombos' ? [['reb', 'Bombo 1']] : [['red', 'Caja 1']] }); }
     if (q === 'tartaja') { const id = z.bat ? 'aco' : 'fil', P1 = pel(nM(z.b - 1)), g = RF.filter((y) => y[2] > 0).slice(0, 2).map((y) => y[2]), T = []; G.calla((y) => y === 'aco' || y === 'fil' || y === 'her', b - 8, b); for (let j = 0; j < 28; j++) if (j < 12 ? j % 3 === 0 : j < 20 ? j % 2 === 0 : true) T.push([j, P1[(j < 20 ? g[(j >> 2) % g.length] : 3) ?? 2], .7, .55 + j * .012]); G.not(id, z.b - 2, 2, T); if (z.bat) G.calla(suelo, b - 8, b); }
@@ -132,7 +132,7 @@ const pasa = (c, E, RP, { pel, nM, RF }) => {
   if (w.T.tem) { const C = [[0, .4]], A = [[0, .3]]; for (const z of S) if (z.te) { const l = z.bat ? [.46, .5] : (z.luz || [.34, .48]).map((v) => Math.min(.52, .3 + v * .46)); C.push([z.a + .01, l[0]], [z.b - .02, l[1]]); A.push([z.a + .01, z.agua || .2], [z.b - .02, z.agua || .2]); } w.au('tem', 'cut', C); w.au('tem', 'rv', A); if (w.T.te2) w.au('te2', 'cut', C.map(([t, v]) => [t, v * .8])); }
 };
 
-PU.DURO = { PROG, MOTIVO, CELULA, LINEA, melodia, peldanos, contesta, triada, FE }; PU.duro = (S0, o, e, base) => {
+PU.DURO = { PROG, MOTIVO, CELULA, LINEA, melodia, peldanos, contesta, triada, FE, D, PD, KD, RETUMBE, pasa }; PU.duro = (S0, o, e, base) => {
   const n7 = !(o.fija && +o.fija['gen.noche'] === 6), ras = { 'gen.noche': n7 ? 7 : 6 }, { R: RP, E } = mano(o, S0, 'd', ras), bpm = E('gen.bpm', o.bpm ? [cl(o.bpm, 130, 152)] : [138, 140, 141, 142, 143, 144, 145, 146]), key = E('gen.tono', o.key !== undefined ? [mod(o.key)] : [4, 5, 6, 7, 8, 9, 10]);
   const fams = Object.keys(D), n0 = E('bat.fam0', fams.filter((k) => k !== 'roto'), { su: 'bat0', peso: (k) => PD[k] }), n1 = E('bat.fam1', fams.filter((k) => k !== n0), { su: 'bat1', peso: (k) => PD[k] }), n2 = E('bat.fam2', fams.filter((k) => k !== n1 && k !== 'roto'), { su: 'bat2', peso: (k) => PD[k] });
   const w = new Obra(Object.assign(base, { bpm, key, men: 1, swing: .5, lufs: -8.4 })), G = new Autor(w, RP('forg'), false), P = (id, n, snd, c, niv, fx) => w.pista(id, n, snd, c, niv, fx), S = X.monta(w, G, o.forma ? PU.forma(E, RP, o, FD) : n7 ? (() => { const fn = E('for.forma', Object.keys(FE), { peso: (k) => FEP[k] || 1 }), R = RP('for'); return baraja(FE[fn]((...L) => de(R, L)), RP('forb')); })() : baraja(PU.forma(E, RP, o, FD), RP('forb'))), c = { w, G, casa: 1, key, bpm, fines: [], S };

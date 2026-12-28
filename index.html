@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Yamvo estudio</title>
-<meta name="claude:search" content="Estudio de música en el navegador, tipo Logic pero fácil, sobre todo para house y hip hop. La criba: ideas cortas que se votan con el dedo y Yamvo aprende tu gusto. Monta canciones alrededor de tu voz, rapeada o cantada, y trocea tus discos y tus loops. Pistas y regiones libres: mover, recortar, estirar, copiar y pegar. Más de dos mil loops tocados por músicos, instrumentos muestreados y baterías clásicas. Separa canciones para remezclarlas, graba y exporta. Oscuro, con cristal y línea de tiempo.">
+<meta name="claude:search" content="Estudio de música en el navegador, tipo Logic pero fácil, sobre todo para house, hip hop y techno. Montar: haces la canción capa a capa, con un profe al lado que te propone, te explica y te deja comparar. La criba: ideas cortas que se votan con el dedo y Yamvo aprende tu gusto. Monta canciones alrededor de tu voz, rapeada o cantada, y trocea tus discos y tus loops. Pistas y regiones libres: mover, recortar, estirar, copiar y pegar. Casi mil ochocientos loops tocados por músicos, instrumentos muestreados y baterías clásicas. Separa canciones para remezclarlas, graba y exporta. Oscuro, con cristal y línea de tiempo.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -11,7 +11,8 @@
 <div id="home" class="screen" inert>
   <header class="who"><span class="ava" aria-hidden="true">Y</span><div><h1>Yamvo</h1><p id="stats"></p></div></header>
   <form id="ask" class="ask"><label for="ask-q">¿Qué quieres que suene?</label><div><input id="ask-q" maxlength="300" autocomplete="off" placeholder="House con piano y órgano, a 124, tarde de azotea"><button class="txt go">Móntala</button></div></form>
-  <button id="go-cri" class="hero"><span class="mz" aria-hidden="true"><i></i><i></i><i></i></span><span><b>La criba</b><small>Canciones nuevas, una detrás de otra. Dices sí, no o casi, y aprendo.</small></span></button>
+  <div class="dos"><button id="go-mon" class="hero gorda"><span class="torre" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span><b>Montar una canción</b><small>La haces tú, capa a capa, con un profe al lado.</small></span></button>
+  <button id="go-cri" class="hero"><span class="mz" aria-hidden="true"><i></i><i></i><i></i></span><span><b>La criba</b><small>Canciones nuevas, una detrás de otra. Dices sí, no o casi, y aprendo.</small></span></button></div>
   <section><h2>Canción nueva</h2><div id="new" class="tiles row"></div></section>
   <section id="mine"><div class="cab2"><h2>Tus canciones</h2><div id="filtra" hidden><input type="search" id="fi-q" placeholder="Buscar" aria-label="Buscar en tus canciones" autocomplete="off"><div role="group" aria-label="Estilo"></div></div></div><div id="songs" class="tiles"></div></section>
   <div class="doors">
@@ -92,7 +93,7 @@
 <script src="js/nucleo.js"></script>
 <script src="bank/banco.js"></script>
 <script src="js/familias.js"></script>
-<script src="js/desafinan.js"></script>
+<script src="js/desafinan.js"></script><script src="js/criterio.js"></script>
 <script src="js/igual.js"></script>
 <script src="js/banco.js"></script>
 <script src="js/audio.js"></script>
@@ -112,9 +113,10 @@
 <script src="js/pulso.js"></script>
 <script src="js/canta.js"></script>
 <script src="js/duro.js"></script>
-<script src="js/suave.js"></script>
+<script src="js/suave.js"></script><script src="js/niebla.js"></script>
 <script src="js/recetas.js"></script>
 <script src="js/lab.js"></script>
+<script src="js/montar.js"></script>
 <script src="js/art.js"></script>
 <script src="js/dsp.js"></script>
 <script src="js/oido.js"></script>
@@ -134,5 +136,6 @@
 <script src="js/app.js"></script>
 <script src="js/tuyo.js"></script>
 <script src="js/labo.js"></script>
+<script src="js/profe.js"></script>
 </body>
 </html>

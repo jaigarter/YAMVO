@@ -24,7 +24,7 @@ const bajadas = (x, lo, hi, mn, mx) => { const L = []; for (let n = mn; n <= mx;
 const raices = NO.raices = (x, kk) => { const k = TONO[x.id] === undefined ? kk : TONO[x.id]; return M.arm(x).map(({ c, b }) => { const T = c.reduce((a, v) => a + v, 0) || 1, g = (i) => c[mod(i)] / T; let m = [.22, k]; for (const d of N.ESC[1]) { const r = mod(k + d), mn = N.ESC[1].includes(mod(d + 3)); const v = g(r) + g(r + 7) + g(r + (mn ? 3 : 4)) + .5 * g(r + (mn ? 10 : 11)) - g(r + 1) - .5 * g(r + 6) - .5 * g(r + (mn ? 4 : 3)) + (b === r ? .22 : 0) + (d === 0 ? .06 : d === 2 ? -.12 : 0); if (v > m[0]) m = [v, r]; } return m[1]; }); };
 /** v37: los loops del laboratorio también son material, como un disco más. */
 const DELAB = (hh) => { const L = Y.lab ? (hh ? ['h', 'n'] : ['c', 'g']).flatMap((v) => (Y.lab.BUENOS[v] || []).map((n) => `lb.${v}${n}`)) : []; for (const i of L) if (TONO[i] === undefined) TONO[i] = B.es(i).root; return L; };
-const TH = [72, 95, 0, 5], TC = [117, 125, -1, 2], TH4 = [76, 104, -3, 4], TC4 = [120, 128, -2, 3], fuente = NO.fuente = (hh, nu) => (nu > 1 ? OSCURAS.concat(NUEVAS, ARTISTAS, nu > 2 ? DELAB(hh) : []) : nu ? OSCURAS.concat(NUEVAS) : OSCURAS).map(B.es).filter((x) => x && M.arm(x) && M.arm(x).length >= 4 && bajadas(x, ...(hh ? nu ? TH4 : TH : nu ? TC4 : TC)).length);
+const FEO = new Set((Y.FEOS || '').split(' ')), TH = [72, 95, 0, 5], TC = [117, 125, -1, 2], TH4 = [76, 104, -3, 4], TC4 = [120, 128, -2, 3], fuente = NO.fuente = (hh, nu) => (nu > 1 ? OSCURAS.concat(NUEVAS, ARTISTAS, nu > 2 ? DELAB(hh) : []) : nu ? OSCURAS.concat(NUEVAS) : OSCURAS).map(B.es).filter((x) => x && !FEO.has(x.id) && M.arm(x) && M.arm(x).length >= 4 && bajadas(x, ...(hh ? nu ? TH4 : TH : nu ? TC4 : TC)).length);
 
 // ================= hip hop. gr: la grabación (lejos, entera, corta, otra) · bat · baj · x: detalles, con + entran a mitad · fin: se corta al final · g: lo que se enseña
 const FH = {
@@ -60,7 +60,7 @@ const nueva = (f) => cuenta(f) && (f['gen.noche'] === undefined || +f['gen.noche
 /** ¿Y de la v34? Con los loops de artistas, los propios y percusión tocada nueva. */
 const cinco = NO.cinco = (f) => nueva(f) && (f['gen.noche'] === undefined || +f['gen.noche'] >= 5);
 const cuenta = (f) => !!(Y.vida && Y.historia) && (f['gen.noche'] === undefined || +f['gen.noche'] >= 3);
-const peso = (T) => ({ peso: (x) => T[x] }), hay = (T) => Object.keys(T).filter((i) => B.elInst(i));
+const peso = (T) => ({ peso: (x) => T[x] }), hay = (T) => Object.keys(T).filter((i) => B.elInst(i) && !B.instFeo(i));
 /** Lo que comparten los dos: partes, marcas, entradas a mitad y el final limpio de cada pista. */
 const monta = (w, G, F) => { let at = 0; const S = F.map(([n, c, q]) => { const z = { n, c, ...q, a: at, b: at + c, x: (q.x || '').split(' ').filter(Boolean) }; at = z.b; w.P.mk.push({ at: z.a * 4, n }); return z; }); G.S = S; G.fin = at; return S; };
 const detalle = (S, id, f) => { for (const z of S) for (const q of z.x) if (q.replace('+', '') === id) f(z.a + (q[0] === '+' ? z.c / 2 : 0), z.b, z); };

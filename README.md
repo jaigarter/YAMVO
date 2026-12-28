@@ -2,8 +2,9 @@
 
 Estudio de música en el navegador, al estilo de Logic pero sin pelearse con botones. Hecho sobre todo para house, hip hop y hard techno; también garage, disco, soul, jazz, funk y afrobeat.
 
+- **Montar.** La manera de hacer una canción tú, capa a capa, con un profe al lado. En cada paso propone cuatro opciones que ya pegan con lo que llevas (cada una la escribe el compositor del estilo para tus mismos acordes), las oyes dentro de la canción, cuenta en dos frases qué hace esa capa y dice cuál pondría. Con las capas puestas se elige cómo contar la historia y cómo cae el golpe, y sale un mapa de partes por capas que se toca con el dedo: suena, se asoma o calla. Luego el profe va dando un consejo cada vez, con el arreglo hecho, y se oye el antes y el ahora. Lo que vas aprendiendo queda apuntado. Todo se puede pedir también con palabras.
 - **Edición libre.** Las pistas son regiones que se ponen donde se quiera: mover, recortar, estirar sin cambiar el tono, repetir en bucle, partir, unir, copiar, pegar, duplicar, dar la vuelta, fundir. Las pistas se reordenan arrastrándolas. Hay automatización de volumen, filtro y espacio, partes de la canción que se mueven enteras, y deshacer para todo.
-- **Sonidos de verdad.** 2.055 loops, voces y golpes, 73 instrumentos muestreados y 36 baterías. Son de los packs de [SampleRadar](https://www.musicradar.com/news/tech/free-music-samples-royalty-free-loops-hits-and-multis-to-download), de instrumentos libres grabados nota a nota, de cinco artistas de Freesound, de nuestra propia fábrica de loops y de discos de bandas de jazz militares de Estados Unidos. La biblioteca enseña primero los que casan con el tempo y la tonalidad de tu canción.
+- **Sonidos de verdad.** 1.786 loops, voces y golpes, 73 instrumentos muestreados y 37 baterías a la vista; otros 119 sonidos y 12 instrumentos están apartados porque suenan a juguete o chillan, y solo los usan canciones que ya los llevaban. Son de los packs de [SampleRadar](https://www.musicradar.com/news/tech/free-music-samples-royalty-free-loops-hits-and-multis-to-download), de instrumentos libres grabados nota a nota, de cinco artistas de Freesound, de nuestra propia fábrica de loops y de discos de bandas de jazz militares de Estados Unidos. La biblioteca enseña primero los que casan con el tempo y la tonalidad de tu canción.
 - **Canciones montadas.** Eliges un estilo o lo dices con palabras, y monta una canción entera: de 25 a 33 pistas en hip hop y house, con partes de largos distintos, cortes y cambios de cara; de 13 a 27 en los demás.
 - **La criba.** Canciones enteras, desde el primer segundo, que se pasan con el dedo. Debajo de la portada hay un mapa: cada parte es un botón, más alto cuanto más suena, y tocándolo se salta ahí. Se vota sí, no, o «casi» y dices qué parte sobra. Con un sí, la canción entra entera en Tus canciones. De lo que votas sale tu gusto (qué disco, qué batería, qué bajo…), que pesa en todo lo que se monta después. Trae cuarenta y cuatro canciones, siete de ellas con voz, y, cuando se acaban, hace más. Cuatro de cada diez ideas nuevas salen de cruzar dos que te han gustado, y la tarjeta dice cuáles.
 - **Un pianista detrás.** En cada canción hay alguien que toca por debajo del tema, y nunca igual: gotas sueltas arriba, arpegios, acordes rodados, piano de salsa, de iglesia, de bar, a contratiempo, en octavas, contestando o improvisando. Encima va una melodía de ocho compases que dice algo, lo repite cambiado, lo contesta y lo cierra, a veces con una segunda voz.
@@ -77,7 +78,10 @@ No hay nada que compilar. Todo cuelga de `window.Y`.
 | `js/temas.js` | El cancionero: cuarenta y dos temas escritos a mano, con sus acordes y una melodía de pocas notas |
 | `js/libro.js` | Quien toca el cancionero: elige tema (o una banda que grabó junta), tono, instrumento, bajo y batería, y lo monta con un orden claro. De aquí sale todo el hip hop y el house nuevo |
 | `js/pulso.js` | El compositor de ahora (v37) para hip hop, house, deep y garage: familias de ritmos, formas asimétricas, una segunda grabación y remates |
-| `js/suave.js` | El techno suave, de 118 a 126: el bombo por delante, un tema escrito y colchones que no lo tapan |
+| `js/suave.js` | El techno suave de la v37. Ya no se ofrece: solo rehace sus canciones |
+| `js/montar.js`, `js/profe.js` | Montar una canción: de dónde salen las opciones, las partes, los consejos y lo que se aprende; y la pantalla |
+| `js/niebla.js` | El techno con niebla (v38), de 124 a 135: bombo duro, retumbe y una grabación de verdad a media velocidad, tapada y con mucha sala |
+| `js/criterio.js` | Lo que opina el oído de cada sonido, y lo apartado (`tools/oido/`) |
 | `js/duro.js` | El hard techno house: progresión, motivo, tema, subidas y caídas |
 | `js/lab.js`, `js/recetas.js` | El laboratorio de loops: acordes, manos, bajo, frase, ritmo y cinta. `tools/laboratorio.js` escribe las recetas que no chocan; hay que volver a lanzarlo si cambia `js/lab.js` |
 | `js/labo.js` | Las pantallas del laboratorio y de las voces |
@@ -90,6 +94,7 @@ No hay nada que compilar. Todo cuelga de `window.Y`.
 | `js/voz.js` | Oír una voz: frases, sílabas, tempo y tono, y el tema hecho a su medida |
 | `js/letra.js` | La canción hecha a la medida de una letra |
 | `tools/canta/` | Las voces cantadas y rapeadas: el modelo que las hace, los medidores y la selección de tomas |
+| `tools/oido/` | El oído: escucha y puntúa sonidos y canciones |
 | `tools/nuevos.py` | Mete packs nuevos en el banco y le hace sitio quitando lo que no usa ninguna canción |
 | `tools/fabrica.py`, `tools/artistas.py`, `tools/voces_gente.py` | La fábrica de loops propios, los loops de artistas y las voces de personas |
 | `js/disco.js` | Buscar en un disco los trozos que dan juego y cortarlos por los golpes |
@@ -121,6 +126,8 @@ No hay nada que compilar. Todo cuelga de `window.Y`.
 - *Voces de personas (v34).* Medidas, las del modelo caían al azar respecto al pulso (acuerdo con la semicorchea de .04–.05, donde 0 es azar y 1 es clavado). Ahora son grabaciones de personas con licencia CC BY: se limpian o se separan de su mezcla, se mide dónde cae cada sílaba (`tools/gente.json` dice qué obra es cada una) y el tema se monta a su tempo. En la mezcla final quedan entre .38 y .60, a unos 10 ms de la rejilla. `tools/voces_gente.py` las mete en el banco con su ficha.
 - *Loops de artistas (v34).* De los 9.455 loops del [Freesound Loop Dataset](https://zenodo.org/records/3967852) se midieron los de quienes más se acercan a lo que aquí gusta (menor, oscuro, tocado) y entraron cinco autores: Erokia, Carlos Carty, stixthule, SandyRB y RytmenPinnen. `tools/artistas.py` recorta cada loop, lo pone en la rejilla y guarda autor y licencia en `tools/autores.json`.
 - *La fábrica de loops (v34).* `tools/fabrica.py` escribe y toca sesiones de cuatro compases: teclas A, teclas B y su bajo, con los mismos acordes para que casen. Cinco reglas sacadas de cómo trabajan quienes viven de esto: pocas notas y con hueco para la batería, un acorde que se queda cojo, manos que no caen a la vez, una sola textura (cinta, sala) para todo y dos vueltas distintas. Se hicieron 130 y se quedaron las 21 mejores.
+- *El techno con niebla (v38).* El de la v37 salió blando y no gustó ninguno. Ahora el bombo es duro y va delante, con su retumbe, y la melodía es una grabación entera tocada a media velocidad, hasta nueve semitonos más grave, con el brillo quitado y mucha sala, que se agacha con cada golpe: [atmósferas en el techno](https://www.musicradar.com/how-to/techno-ambience-atmosphere), [cómo se hizo «Morkhal»](https://magneticmag.com/2026/01/how-it-was-made-morkhal/), [samples para un techno ambiental](https://samplefocus.com/blog/how-to-make-ambient-techno-with-samples/). Se hicieron canciones con cuarenta y cinco grabaciones, se escucharon con el oído y pesan más las que salieron mejor.
+- *El oído (v38).* Se pasó por los 1.905 sonidos y los 85 instrumentos del banco. `tools/oido/LEEME.md` cuenta cómo está calibrado y hasta dónde acierta.
 - *El techno de ahora (v37).* Más lento, con el bombo redondo por delante y todo lo demás suave: [melodic house y techno paso a paso](https://www.beatportal.com/articles/899368-step-by-step-guide-to-creating-a-melodic-house-techno-track-anyma-miss-monique-artbat-stephan-bodzin), [el retumbe del bombo](https://www.musicradar.com/how-to/rumbling-techno-kick), [el dub techno por dentro](https://www.attackmagazine.com/technique/beat-dissected/basic-channel-style-dub-techno/) y [qué ha sido viral en 2026](https://www.edmsauce.com/2026/03/27/most-viral-tiktok-edm-electronic-tracks-of-2026-so-far/).
 - *El último repaso (v37).* `pule`, en `js/afina.js`, mira nota a nota: si una nota escrita cae a un semitono de lo que suena en otra pista, se acorta, se mueve al acorde o se calla. De 60 borradores de hip hop chocaban 20; ahora, 4, y cuando toca uno la canción se vuelve a empezar.
 - *Que nada desafine (v35).* Las notas de cada grabación se sacaron con [Basic Pitch](https://github.com/spotify/basic-pitch) y su afinación se midió al centésimo (`tools/centesimas.py`). Con eso se calcula qué parte del tiempo hay dos notas graves o largas a un semitono: antes llegaba al 29 % en la peor canción; ahora lo normal es menos del 1 %. `test/canciones.js` lo comprueba.
@@ -159,7 +166,15 @@ node test/tuyo.js
 node test/salon.js
 ```
 
-Las cuatro últimas usan Playwright. `test/pagina.js` maneja el estudio con ratón y teclado; `test/tuyo.js`, la criba, la letra, la voz y los discos, con un micro de mentira; `test/salon.js`, oír desde el inicio, retocar y arreglar lo desafinado.
+```bash
+node test/salas.js
+```
+
+```bash
+node test/montar.js
+```
+
+Las seis últimas usan Playwright. `test/pagina.js` maneja el estudio con ratón y teclado; `test/tuyo.js`, la criba, la letra, la voz y los discos, con un micro de mentira; `test/salon.js`, oír desde el inicio, retocar y arreglar lo desafinado; `test/salas.js`, el laboratorio y las voces; `test/montar.js`, una canción montada de principio a fin, en ordenador y en móvil.
 
 ## Las canciones
 
