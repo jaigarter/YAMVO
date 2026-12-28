@@ -29,4 +29,13 @@ ga1=F('Bus nocturno','garage','pirata','Garage oscuro: bajo reese que se retuerc
 'du1-3':F('Motor frío','duro','sheffield','Hard techno con historia: 909 pasada de vueltas, un bajo que gruñe y una melodía triste entre la niebla que se queda sola antes de la caída.',[JX,SS],['909','jmx','tr8']),
 'du1-5':F('Chapa','duro','fundicion','Hard techno más lento y más bonito: el bombo manda, la melodía viene de lejos y cada parte quita o pone algo.',[IZ,JX],['909','jmx','tr8'],neg=[[16,48,32],[56,64,56]],par=[[0,'Entrada'],[16,'Entra el bombo'],[32,'Entra el bajo'],[48,'Respiro'],[56,'Vuelve el bombo'],[66,'Cumbre'],[80,'Salida']],
   mez='La toma no traía batería hasta el minuto y medio: hasta ahí se la pusimos nosotros.')})
-def ficha(i):return FI.get(i) or FI[i[:3]]
+# lo que se oye en cada pista, según el oído (texto contra audio): nombre de la pista y cómo se llama en el mapa
+NOM={'hh0-1':({'o':'Trompeta y saxo'},{'o':'trompeta'}),'hh2-4':({'o':'Trompeta y teclas','g':'Guitarra de jazz'},{'o':'trompeta'}),'hh1-1':({'o':'Vientos y guitarra'},{}),
+ 'ho0-1':({'o':'Teclas y guitarra funk'},{'o':'guitarra'}),'ho1-2':({'o':'Rhodes con eco'},{'o':'Rhodes'}),'ho2-1':({'o':'Guitarra disco y sintes'},{'o':'guitarra'}),
+ 'ni0-2':({'o':'Melodía con niebla'},{}),'ni1-2':({'o':'Colchón y coro lejano'},{'o':'colchón'}),'du1-3':({'o':'Melodía lejana','g':'Sinte punteado'},{'g':'sinte'}),'du1-5':({'o':'Colchón y órgano'},{}),
+ 'de1-1':({'o':'Sintes de carretera'},{}),'de0-2':({'o':'Acordes con cinta'},{}),'ga0-2':({'o':'Acordes de madrugada'},{})}
+def ficha(i):
+    f=dict(FI.get(i) or FI[i[:3]]);a,b=NOM.get(i,({},{}))
+    if a:f['nm']=dict(a,**(f.get('nm') or {}))
+    if b:f['nc']=dict(b,**(f.get('nc') or {}))
+    return f
