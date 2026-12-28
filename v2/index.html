@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Yamvo V2</title>
+<meta name="claude:search" content="Yamvo V2: estudio de música en el navegador para house, hip hop y techno. Canciones enteras separadas en pistas, listas para tocar y cambiar; la Fábrica, donde se ve y se oye cómo se hizo cada loop, y una máquina para cortar, trocear, frenar y tratar los tuyos. Su voz sobre una canción tuya, vídeo vertical, exportar en WAV, MP3 y pistas. Oscuro, con cristal.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="v2.css">
+</head>
+<body>
+<div id="home" class="screen" inert>
+  <header class="who"><span class="ava" aria-hidden="true">Y</span><div><h1>Yamvo</h1><p id="stats"></p></div></header>
+  <section class="porta"><button id="go-fab"><svg viewBox="0 0 640 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="2" y="68" width="6" height="64" rx="3" class=""/><rect x="12" y="63" width="6" height="74" rx="3" class=""/><rect x="22" y="49" width="6" height="102" rx="3" class=""/><rect x="32" y="42" width="6" height="116" rx="3" class=""/><rect x="42" y="28" width="6" height="144" rx="3" class=""/><rect x="52" y="48" width="6" height="103" rx="3" class=""/><rect x="62" y="59" width="6" height="83" rx="3" class=""/><rect x="72" y="70" width="6" height="61" rx="3" class=""/><rect x="82" y="65" width="6" height="70" rx="3" class=""/><rect x="92" y="80" width="6" height="40" rx="3" class=""/><rect x="102" y="80" width="6" height="40" rx="3" class=""/><rect x="112" y="80" width="6" height="40" rx="3" class=""/><rect x="122" y="59" width="6" height="81" rx="3" class=""/><rect x="132" y="67" width="6" height="67" rx="3" class=""/><rect x="142" y="63" width="6" height="75" rx="3" class=""/><rect x="152" y="63" width="6" height="73" rx="3" class=""/><rect x="162" y="56" width="6" height="88" rx="3" class=""/><rect x="172" y="82" width="6" height="37" rx="3" class=""/><rect x="182" y="66" width="6" height="68" rx="3" class=""/><rect x="192" y="50" width="6" height="101" rx="3" class=""/><rect x="202" y="22" width="6" height="156" rx="3" class="on"/><rect x="212" y="28" width="6" height="145" rx="3" class="on"/><rect x="222" y="27" width="6" height="145" rx="3" class="on"/><rect x="232" y="36" width="6" height="129" rx="3" class="on"/><rect x="242" y="37" width="6" height="126" rx="3" class="on"/><rect x="252" y="72" width="6" height="57" rx="3" class="on"/><rect x="262" y="70" width="6" height="59" rx="3" class="on"/><rect x="272" y="51" width="6" height="99" rx="3" class="on"/><rect x="282" y="22" width="6" height="155" rx="3" class="on"/><rect x="292" y="30" width="6" height="140" rx="3" class="on"/><rect x="302" y="31" width="6" height="137" rx="3" class="on"/><rect x="312" y="40" width="6" height="120" rx="3" class="on"/><rect x="322" y="40" width="6" height="121" rx="3" class="on"/><rect x="332" y="69" width="6" height="62" rx="3" class="on"/><rect x="342" y="82" width="6" height="37" rx="3" class="on"/><rect x="352" y="72" width="6" height="56" rx="3" class="on"/><rect x="362" y="54" width="6" height="92" rx="3" class=""/><rect x="372" y="69" width="6" height="62" rx="3" class=""/><rect x="382" y="74" width="6" height="52" rx="3" class=""/><rect x="392" y="81" width="6" height="39" rx="3" class=""/><rect x="402" y="64" width="6" height="72" rx="3" class=""/><rect x="412" y="76" width="6" height="48" rx="3" class=""/><rect x="422" y="79" width="6" height="42" rx="3" class=""/><rect x="432" y="77" width="6" height="46" rx="3" class=""/><rect x="442" y="52" width="6" height="97" rx="3" class=""/><rect x="452" y="53" width="6" height="94" rx="3" class=""/><rect x="462" y="43" width="6" height="115" rx="3" class=""/><rect x="472" y="37" width="6" height="126" rx="3" class=""/><rect x="482" y="24" width="6" height="152" rx="3" class=""/><rect x="492" y="47" width="6" height="106" rx="3" class=""/><rect x="502" y="63" width="6" height="74" rx="3" class=""/><rect x="512" y="81" width="6" height="38" rx="3" class=""/><rect x="522" y="45" width="6" height="109" rx="3" class=""/><rect x="532" y="41" width="6" height="119" rx="3" class=""/><rect x="542" y="28" width="6" height="144" rx="3" class=""/><rect x="552" y="23" width="6" height="154" rx="3" class=""/><rect x="562" y="13" width="6" height="174" rx="3" class=""/><rect x="572" y="38" width="6" height="123" rx="3" class=""/><rect x="582" y="55" width="6" height="89" rx="3" class=""/><rect x="592" y="74" width="6" height="52" rx="3" class=""/><rect x="602" y="59" width="6" height="83" rx="3" class=""/><rect x="612" y="60" width="6" height="80" rx="3" class=""/><rect x="622" y="53" width="6" height="94" rx="3" class=""/><rect x="632" y="53" width="6" height="94" rx="3" class=""/><rect x="198" y="8" width="164" height="184" rx="16" class="marco"/></svg><span><b>La Fábrica</b><small>Cómo se hace cada loop, paso a paso y sonando</small></span></button><button id="go-maq"><b>Hacer un loop</b><small>Cortas, le das la vuelta y es tuyo</small></button></section>
+  <section><div class="cab2"><h2>Canciones de la fábrica</h2><div id="ob-f" class="chips"></div></div><div id="obras" class="tiles"></div></section>
+  <div id="mias" hidden><section id="mine"><div class="cab2"><h2>Tus canciones</h2><div id="filtra" hidden><input type="search" id="fi-q" placeholder="Buscar" aria-label="Buscar en tus canciones" autocomplete="off"><div role="group" aria-label="Estilo"></div></div></div><div id="songs" class="tiles"></div></section></div>
+  <section><h2>Más formas de empezar</h2><div class="doors">
+    <button id="go-mon" class="door"><span class="art" aria-hidden="true"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#1c2a33"/><g fill="#7fb7c9"><rect x="14" y="22" width="44" height="12" rx="3"/><rect x="34" y="40" width="52" height="12" rx="3" fill="#e8a24a"/><rect x="14" y="58" width="30" height="12" rx="3"/><rect x="50" y="58" width="36" height="12" rx="3" fill="#e2694a"/></g><path d="M34 12v76" stroke="#fff" stroke-width="2.500"/></svg></span><span><b>Empezar de cero</b><small>El estudio vacío: loops, instrumentos y tu voz</small></span></button>
+    <button id="go-rmx" class="door"><span class="art" aria-hidden="true"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#101319"/><g stroke-width="4" stroke-linecap="round"><path stroke="#ff7aa2" d="M14 22v8M24 18v16M34 22v8M44 16v20M54 20v12M64 23v6M74 17v18M84 22v8"/><path stroke="#ff8650" d="M14 42v14M24 45v8M34 42v14M44 45v8M54 42v14M64 45v8M74 42v14M84 45v8"/><path stroke="#57a6ff" d="M14 66v6M24 63v12M34 63v12M44 66v6M54 63v12M64 63v12M74 66v6M84 63v12"/><path stroke="#5fd08a" d="M14 84v6M24 83v8M34 82v10M44 83v8M54 84v6M64 82v10M74 83v8M84 84v6"/></g></svg></span><span><b>Su voz, mi canción</b><small>Sube un tema: saco la voz y la pongo sobre una canción de aquí</small></span></button>
+    <button id="go-mis" class="door"><span class="art" aria-hidden="true"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#e9dcc3"/><g fill="none" stroke="#1d1a16" stroke-width="5" stroke-linejoin="round"><path d="M18 40h64v40H18z"/><path d="M18 40l10-16h44l10 16"/></g><circle cx="50" cy="60" r="12" fill="#d8452f"/><circle cx="50" cy="60" r="3" fill="#e9dcc3"/></svg></span><span><b>Meter mis samples</b><small>Audios sueltos o packs en .zip: van a tu biblioteca</small></span></button>
+    <button id="go-spo" class="door"><span class="art" aria-hidden="true"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#12382a"/><g fill="none" stroke="#8ff0b4" stroke-linecap="round"><path d="M20 38c20-8 43-6 61 5" stroke-width="8"/><path d="M24 55c17-6 36-4 51 5" stroke-width="7"/><path d="M28 71c14-4 28-3 41 4" stroke-width="6"/></g></svg></span><span><b>Mi Spotify</b><small>Mira tus canciones y encarga una con ese rollo</small></span></button>
+  </div></section>
+  <button id="go-cre">De dónde sale el sonido</button>
+</div>
+
+<div id="studio" class="screen" hidden>
+  <header id="bar">
+    <button id="back" aria-label="Volver a tus canciones" title="Tus canciones"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+    <input id="name" aria-label="Nombre de la canción" maxlength="60" autocomplete="off" spellcheck="false">
+    <div class="trans">
+      <button id="rew" aria-label="Ir al principio" title="Al principio (Intro)"><svg viewBox="0 0 24 24"><path class="f" d="M7 6h2.500v12H7zM19 6v12l-8.500-6z"/></svg></button>
+      <button id="play" aria-label="Reproducir" title="Reproducir (espacio)"><svg viewBox="0 0 24 24"><path class="f i-play" d="M7 4.500v15L19.500 12z"/><path class="f i-stop" d="M6.500 6.500h11v11h-11z"/></svg></button>
+      <button id="rec" aria-label="Grabar" title="Grabar (R)" aria-pressed="false"><svg viewBox="0 0 24 24"><circle class="f" cx="12" cy="12" r="6"/></svg></button>
+      <button id="cycle" aria-label="Repetir un tramo" title="Repetir el tramo amarillo (C)" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M17 3l3.500 3.500L17 10M20 6.500H8a5 5 0 0 0-5 5M7 21l-3.500-3.500L7 14M4 17.500h12a5 5 0 0 0 5-5"/></svg></button>
+      <button id="metro" aria-label="Metrónomo" title="Metrónomo (K)" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 4h6l4 16H5zM12 16l5-9M7 15h10"/></svg></button>
+    </div>
+    <div class="lcd">
+      <div class="pos"><output id="pos">1.1.1</output><small id="where">Compás</small></div>
+      <label><input id="bpm" type="number" min="50" max="200" step="0.5" inputmode="decimal"><small>Tempo</small></label>
+      <label><select id="key"></select><small>Tonalidad</small></label>
+      <canvas id="vu" width="60" height="68" aria-hidden="true"></canvas>
+    </div>
+    <div class="acts">
+      <button id="undo" aria-label="Deshacer" title="Deshacer (Ctrl Z)"><svg viewBox="0 0 24 24"><path d="M8 5 3.500 9.500 8 14M4 9.500h10a5.500 5.500 0 0 1 0 11h-3"/></svg></button>
+      <button id="redo" aria-label="Rehacer" title="Rehacer (Ctrl Mayús Z)"><svg viewBox="0 0 24 24"><path d="M16 5l4.500 4.500L16 14M20 9.500H10a5.500 5.500 0 0 0 0 11h3"/></svg></button>
+      <button id="b-lib" class="txt" aria-pressed="false" title="Sonidos (O)">Sonidos</button>
+      <button id="b-exp" class="txt go">Exportar</button>
+    </div>
+  </header>
+
+  <div id="mid">
+    <main id="arr">
+      <div id="tools" role="toolbar" aria-label="Editar">
+        <div class="seg" role="group" aria-label="Herramienta"><button data-tool="p" aria-pressed="true" title="Puntero (V)"><svg viewBox="0 0 24 24"><path d="M6 3.500 18.500 12l-6 1.200L9 19z"/></svg><span>Mover</span></button><button data-tool="t" aria-pressed="false" title="Tijera (T): toca una región para partirla"><svg viewBox="0 0 24 24"><circle cx="6.500" cy="6.500" r="2.700"/><circle cx="6.500" cy="17.500" r="2.700"/><path d="M8.800 8 20 17M8.800 16 20 7"/></svg><span>Cortar</span></button></div>
+        <label class="pick" title="A qué se pega lo que mueves">Rejilla <select id="grid"></select></label>
+        <button id="b-auto" class="txt sm" aria-pressed="false" title="Dibujar volumen, filtro y espacio (A)">Automatizar</button>
+        <span id="hint" aria-live="polite"></span>
+        <div class="zz" role="group" aria-label="Zoom"><button data-z="v-" aria-label="Pistas más bajas" title="Pistas más bajas"><svg viewBox="0 0 24 24"><path d="M5 9h14M5 15h14"/></svg></button><button data-z="v+" aria-label="Pistas más altas" title="Pistas más altas"><svg viewBox="0 0 24 24"><path d="M5 5h14M5 19h14M12 9v6"/></svg></button><button data-z="-" aria-label="Alejar" title="Alejar (−)"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button data-z="0" aria-label="Ver toda la canción" title="Ver toda la canción (Z)"><svg viewBox="0 0 24 24"><path d="M4 8V5h16v3M4 16v3h16v-3"/></svg></button><button data-z="+" aria-label="Acercar" title="Acercar (+)"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+      </div>
+      <div id="hd0"><button id="b-add" class="txt sm" title="Añadir pista">+ Pista</button></div>
+      <canvas id="rul" aria-label="Regla: toca para ir a un punto, arrastra arriba para repetir un tramo"></canvas>
+      <div id="heads" role="list" aria-label="Pistas"></div>
+      <div id="scr" tabindex="0" aria-label="Línea de tiempo"><div id="spc"></div><canvas id="cv"></canvas><i id="ph" aria-hidden="true"></i></div>
+      <div id="vacia" hidden></div>
+    </main>
+    <aside id="lib" hidden aria-label="Sonidos"></aside>
+  </div>
+
+  <section id="dock">
+    <nav id="tabs" role="tablist"></nav>
+    <div id="pan"></div>
+  </section>
+</div>
+
+<div id="suena" hidden role="region" aria-label="Sonando">
+  <button id="su-i" aria-label="Abrir en el editor" title="Abrir en el editor"><span id="su-a" class="art" aria-hidden="true"></span><span><b id="su-n"></b><small id="su-e"></small></span></button>
+  <div class="su-c"><button id="su-b" aria-label="Anterior"><svg viewBox="0 0 24 24"><path class="f" d="M7 6h2.200v12H7zM19 6v12l-8.500-6z"/></svg></button><button id="su-p" aria-label="Escuchar"><svg class="pl" viewBox="0 0 24 24"><path class="f" d="M8 5v14l11.500-7z"/></svg><svg class="pa" viewBox="0 0 24 24"><path class="f" d="M7 5.500h3.600v13H7zM13.400 5.500H17v13h-3.600z"/></svg></button><button id="su-s" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path class="f" d="M14.800 6H17v12h-2.200zM5 6v12l8.500-6z"/></svg></button></div>
+  <div class="su-l"><div id="su-m" class="mapa"></div><i></i><small id="su-t"></small></div>
+  <button id="su-x" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></button>
+</div>
+<div id="pop" class="menu" role="menu" hidden></div>
+<div id="fant" hidden></div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" hidden></div>
+<input id="file" type="file" hidden multiple>
+<button id="lock" aria-label="Entrar en Yamvo"><span class="disc"><span class="spin"></span><span class="shine"></span></span><span class="label" aria-hidden="true"><b>Yamvo</b><i></i></span><span class="tip"><span>Toca para entrar</span></span></button>
+
+<script src="js/nucleo.js"></script>
+<script src="bank/banco.js"></script>
+<script src="bank/obra.js"></script>
+<script src="js/familias.js"></script>
+<script src="js/desafinan.js"></script>
+<script src="js/criterio.js"></script>
+<script src="js/igual.js"></script>
+<script src="js/banco.js"></script>
+<script src="js/audio.js"></script>
+<script src="v2/base.js"></script>
+<script src="v2/loops.js"></script>
+<script src="js/art.js"></script>
+<script src="js/dsp.js"></script>
+<script src="js/oido.js"></script>
+<script src="js/mochila.js"></script>
+<script src="js/spoti.js"></script>
+<script src="vendor/lame.min.js"></script>
+<script src="js/export.js"></script>
+<script src="js/corte.js"></script>
+<script src="js/video.js"></script>
+<script src="js/vista.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/voz.js"></script>
+<script src="js/salon.js"></script>
+<script src="v2/sala.js"></script>
+<script src="v2/app.js"></script>
+<script src="v2/fabrica.js"></script>
+</body>
+</html>

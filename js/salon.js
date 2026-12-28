@@ -8,7 +8,7 @@ const PL = '<svg class="pl" viewBox="0 0 24 24"><path class="f" d="M8 5v14l11.50
 let id = null, P = null, tk = 0, donde = 0, orden = [];
 SA.boton = (p) => `<button class="oye" data-oye="${p.id}" aria-label="Escuchar ${esc(p.name)}" aria-pressed="false">${PL}</button>`;
 /** Las canciones que pasan el filtro. */
-SA.pasan = (T) => { const q = plano(SA.f.q).trim(), L = T.filter((p) => (!SA.f.est || (p.est || '') === SA.f.est) && (!q || plano(p.name + ' ' + nom(p.est) + ' ' + (p.canta || '')).includes(q))); orden = L.map((p) => p.id); return L; };
+SA.pasan = (T) => { const q = plano(SA.f.q).trim(), L = T.filter((p) => (!SA.f.est || (p.est || '') === SA.f.est) && (!q || plano(p.name + ' ' + nom(p.est) + ' ' + (p.canta || '')).includes(q))); orden = (SA.antes || []).concat(L.map((p) => p.id)); return L; };
 SA.filtros = (T) => { const C = {}; for (const p of T) C[p.est || ''] = (C[p.est || ''] || 0) + 1; const K = Object.keys(C).filter((k) => corto[k]).sort((a, b) => C[b] - C[a]); if (SA.f.est && !C[SA.f.est]) SA.f.est = ''; const h = $('filtra'); h.hidden = T.length < 5; h.querySelector('div').innerHTML = [['', 'Todas', T.length]].concat(K.map((k) => [k, corto[k], C[k]])).map(([k, n, c]) => `<button class="txt sm" data-est="${k}" aria-pressed="${k === SA.f.est}">${n} <i>${c}</i></button>`).join(''); };
 $('filtra').addEventListener('click', (e) => { const b = e.target.closest('[data-est]'); if (!b) return; SA.f.est = b.dataset.est; Y.app.inicio(); }); $('fi-q').oninput = (e) => { SA.f.q = e.target.value; Y.app.inicio(); };
 
@@ -25,6 +25,6 @@ SA.cierra = () => { SA.para(); id = null; barra.hidden = true; document.body.cla
 SA.salta = (d) => { const L = orden.length ? orden : [id], i = L.indexOf(id), q = L[i + d]; if (q) SA.toca(q); else SA.para(); };
 const cambia = () => A.suena() ? SA.para() : SA.toca(id, donde >= N.fin(P) - 1 ? 0 : donde);
 $('su-p').onclick = cambia; $('su-s').onclick = () => SA.salta(1); $('su-b').onclick = () => donde > 16 ? SA.toca(id, 0) : SA.salta(-1); $('su-x').onclick = SA.cierra; $('su-m').onclick = (e) => { const b = e.target.closest('button'); if (b) SA.toca(id, +b.dataset.at); }; $('su-i').onclick = () => { const p = Y.app.canciones().get(id); if (p) Y.app.abreP(N.cp(p), $('su-a')); };
-$('songs').addEventListener('click', (e) => { const b = e.target.closest('[data-oye]'); if (!b) return; e.stopPropagation(); if (b.dataset.oye === id) cambia(); else SA.toca(b.dataset.oye); });
+SA.pulsa = (k) => { if (k === id) cambia(); else SA.toca(k); }; $('songs').addEventListener('click', (e) => { const b = e.target.closest('[data-oye]'); if (!b) return; e.stopPropagation(); SA.pulsa(b.dataset.oye); });
 addEventListener('keydown', (e) => { if (e.key !== ' ' || !id || $('home').hidden || $('home').inert || e.target.closest('input,textarea,button,dialog')) return; e.preventDefault(); cambia(); });
 })();

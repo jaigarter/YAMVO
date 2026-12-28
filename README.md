@@ -1,3 +1,24 @@
+# Yamvo V2
+
+Una página nueva, hecha con lo mejor del estudio de antes y sin sus compositores: `v2/`. La de antes sigue entera y se describe más abajo.
+
+- **Canciones de la fábrica.** Cada una se tocó entera, de principio a fin, por un músico artificial de código abierto ([ACE-Step 1.5 XL](https://github.com/ace-step/ACE-Step-1.5), licencia MIT); el oído de Yamvo eligió entre varias tomas, se separó en pistas y se reforzó con baterías grabadas de verdad. Se oyen al momento (un solo archivo) y se abren en el estudio con cada músico en su pista.
+- **La Fábrica.** Todos los loops, y en cada canción «Cómo se hizo»: qué se encargó y de quién se aprendió, las tomas que se tiraron con sus notas, las pistas sueltas sonando, los golpes doblados y por qué salieron de ahí esos loops.
+- **La máquina.** Eliges de dónde cortar, cambias los trozos de sitio, los pones al revés, frenas el disco, le das cinta, filtro y sala, siempre comparando con cómo era. Sale a la canción, a Míos, a WAV, o se convierte en una canción con partes. Un loop no es un archivo: es una receta en su nombre (`v2/loops.js`).
+- **Su voz, mi canción.** Subes un tema, saca la voz dentro de tu equipo y la pone sobre la canción de la fábrica que mejor le case en tempo y tono.
+- **Encargos y votos.** Lo que pides y lo que votas se guarda contigo, para la siguiente tanda.
+
+| | |
+|---|---|
+| `v2/base.js` | estilos, volúmenes, votos, y cómo una canción de la fábrica se vuelve proyecto |
+| `v2/loops.js` | la receta de un loop: corte, orden, tono, cinta, filtro y sala |
+| `v2/fabrica.js` | las pantallas de la Fábrica y la canción que sale de un loop |
+| `v2/app.js`, `v2/index.html`, `v2/v2.css` | la app; lo demás viene de `js/` y `style.css` |
+| `tools/v2/` | la cadena entera, en orden: `tanda.py` (los encargos), `ventanas.py` y `elige.py` (oír y elegir), `arma.py` (compás, golpes, partes y loops), `pule.py` (color y volúmenes), `monta.py` y `junta.sh` (la carpeta para subir), `disco.js` (la canción terminada) |
+| `test/v2.js` | la prueba de todo, con ratón |
+
+---
+
 # Yamvo
 
 Estudio de música en el navegador, al estilo de Logic pero sin pelearse con botones. Hecho sobre todo para house, hip hop y hard techno; también garage, disco, soul, jazz, funk y afrobeat.

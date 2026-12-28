@@ -8,3 +8,6 @@ tomas/
 # Los sonidos de SampleRadar se pueden usar en tu música pero no repartir: se montan con tools/banco.py
 /bank/*
 !/bank/separa.bin
+
+# la V2 montada para subir
+/v2/sal/

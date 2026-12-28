@@ -1,0 +1,40 @@
+"""monta.py [salida] : con las canciones elegidas (tools/v2/obra.json) y lo que dejó arma.py, hace el banco de la V2.
+   salida/bank: pistas enteras en mp3 (cada archivo con su clic delante), las tomas que se tiraron, kits e instrumentos elegidos, banco.js y obra.js"""
+import sys,os,json,re,subprocess,shutil,numpy as np,soundfile as sf
+from concurrent.futures import ThreadPoolExecutor
+SR=44100;S='/tmp/claude-0/s/762393244951/scratchpad';D=os.environ.get('D',S+'/v40/obra');R=os.path.abspath(os.path.dirname(__file__)+'/../..');SAL=sys.argv[1] if len(sys.argv)>1 else R+'/v2/sal';BK=SAL+'/bank';os.makedirs(BK,exist_ok=True)
+META=json.load(open(os.environ.get('M',R+'/tools/v2/obra.json')))
+KITS='808 909 tr8 jmx jak rho nga dha dhb dhc main h90 ess odx dmx dus bit urb dig ver moo bal jaz jre sou so2 rra rrb rrd s90'.split()
+INST='pi3 par r77 ep1 ep3 sui wur sno rlk or1 or2 or5 con cb2 ba1 ba3 obs s09 sub mbs gru mb9 fai cmo mo1 mo3 tb1 tb2 jsu cs5 sns fad mst s1a s1f pdl rus thr ody gu1 gu3 ten tpt fba cba'.split()
+def lu(x):
+    m=x.mean(1);w=SR//2;q=np.array([np.mean(m[i:i+w]**2) for i in range(0,len(m)-w,w)]);q=q[q>q.max()*.01];return round(float(10*np.log10(q.mean()+1e-9)),1)
+def mp3(x,f,q):
+    c=np.zeros((int(.1*SR),x.shape[1]),'f4');n0=int(.05*SR);c[n0]=.99;y=np.concatenate([c,x,np.zeros((int(.08*SR),x.shape[1]),'f4')]) # el clic va delante, como en el resto del banco
+    subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac',str(x.shape[1]),'-i','-','-c:a','libmp3lame','-q:a',str(q),'-compression_level','1',f'{BK}/{f}'],input=y.astype('f4').tobytes(),check=True);return .05
+L=[];OBRA=[]
+def hace(m):
+    i=m['id'];o=json.load(open(f'{D}/{i}.json'));filas=[];en={};on={};mx=dict(m.get('mx',{}));mm=[]
+    for k in o['en']:
+        x=sf.read(f'{D}/{m.get("dir","pule")}/{i}.{k}.flac',dtype='float32')[0];mm.append(x)
+        if k=='b':x=x.mean(1,keepdims=True)
+        g=.92/np.abs(x).max();e=x.mean(1);h=o['com']*8;n=len(e)/h;v=np.array([np.sqrt(np.mean(e[int(q*n):int((q+1)*n)]**2)) for q in range(h)]);v=np.clip((20*np.log10(v/(np.percentile(v,97)+1e-9)+1e-6)+34)/34,0,1)
+        on[k]=''.join('0123456789abcdefghijklmnopqrstuvwxyz'[int(round(q*35))] for q in v);f=f'o-{i}-{k}.mp3';at=mp3(x*g,f,4 if k=='b' else 1 if k=='d' else 2);d=round(len(x)/SR,4)
+        mx[k]=round(float(-20*np.log10(g))+m.get('dv',{}).get(k,0),2);filas.append([f'o.{i}.{k}',f"{m['n']}: {k}",dict(d='bateria',b='bajo',p='piano',g='guitarra',o='sinte',v='voz')[k],o['bpm'],0,-1 if k=='d' else o['key'],''.join(map(str,o['cr'].get(k,[]))),lu(x*g),f,at,d,'','',''])
+    fm=f'{D}/master/{i}.flac'
+    if os.path.exists(fm):x=sf.read(fm,dtype='float32')[0];at=mp3(x*min(1,.97/np.abs(x).max()),f'm-{i}.mp3',2);filas.append([f'm.{i}',m['n'],'textura',0,0,-1,'',lu(x),f'm-{i}.mp3',at,round(len(x)/SR,4),'','',''])
+    for q,t in enumerate(m['tomas']):
+        fp=f"{D}/tomas/{t['id']}.flac"
+        if os.path.exists(fp):x=sf.read(fp,dtype='float32')[0];at=mp3(x,f't-{i}-{q}.mp3',5);filas.append([f't.{i}.{q}',f"{m['n']}, toma {q+1}",'textura',0,0,-1,'',lu(x),f't-{i}-{q}.mp3',at,round(len(x)/SR,4),'','',''])
+    L.extend(filas);O={k:m[k] for k in('n','est','art','enc','apr','nm','nc','kit','fx','mez','out') if k in m};O.update(id=i,bpm=o['bpm'],key=o['key'],men=o['men'],com=o['com'],par=m.get('par',o['par']),en=o['en'],on=on,cr=o['cr'],loops=o['loops'],mx=mx,tomas=[dict(d=t['d'],q=t['q'],**({'si':1} if t.get('si') else {})) for t in m['tomas']]);O.update({k:o[k] for k in 'KCH'} if m.get('kit') else dict(K=[],C=[],H=[]));return O
+with ThreadPoolExecutor(3) as ex:OBRA=list(ex.map(hace,META))
+open(BK+'/obra.js','w').write('/* Generado con tools/v2/monta.py */\nwindow.Y = window.Y || {}; Y.OBRA = '+json.dumps(OBRA,ensure_ascii=False,separators=(',',':'))+';\nY.CREDITOS = '+json.dumps(json.load(open(R+'/tools/v2/creditos.json')),ensure_ascii=False)+';\n')
+js=open(R+'/bank/banco.js').read();B=json.loads(subprocess.run(['node','-e',"global.window=global;eval(require('fs').readFileSync(process.argv[1],'utf8'));console.log(JSON.stringify(Y.BANCO))",R+'/bank/banco.js'],capture_output=True,text=True,check=True).stdout)
+I=[x for x in B['I'] if x[0] in INST];K=[x for x in B['D'] if x[0] in KITS];F={z[1] for x in I for z in x[4]}|{p[2] for x in K for p in x[2]}
+for f in F|{'separa.bin'}:
+    if not os.path.exists(f'{BK}/{f}'):os.link(f'{R}/bank/{f}',f'{BK}/{f}')
+open(BK+'/banco.js','w').write('window.Y = window.Y || {}; Y.BANCO = '+json.dumps(dict(packs=[['o','Pistas',''],['m','Discos',''],['t','Tomas','']],L=L,I=I,D=K,V={},T=[]),ensure_ascii=False,separators=(',',':'))+';\n')
+hay={r[8] for r in L}|F|{'separa.bin','obra.js','banco.js'}
+for f in os.listdir(BK):
+    if f not in hay:os.remove(f'{BK}/{f}')  # de una vuelta anterior de este mismo programa
+peso=lambda P:sum(os.path.getsize(f'{BK}/{f}') for f in os.listdir(BK) if f.startswith(P))/1e6
+print('canciones',len(OBRA),'| pistas %.1f'%peso('o-'),'discos %.1f'%peso('m-'),'tomas %.1f'%peso('t-'),'total %.1f MB'%peso(''))

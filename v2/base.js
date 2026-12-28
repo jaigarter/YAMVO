@@ -1,0 +1,52 @@
+/* Yamvo V2, los cimientos: estilos, volúmenes, el mapa de una canción, los votos y las canciones que salen de la fábrica (Y.OBRA).
+   Cada canción se tocó entera, de principio a fin, y luego se separó en pistas: nada es un compás repetido. Encima van bombo, caja y platos
+   grabados de verdad, en los mismos golpes que tocó la batería. */
+window.Y = window.Y || {};
+(() => {
+'use strict';
+const N = Y.nucleo, B = Y.banco, clamp = N.clamp, M = (Y.montador = {});
+M.ESTILOS = [['hiphop', 'Hip hop', 'buhardilla'], ['house', 'House', 'jersey'], ['deep', 'Deep house', 'azotea'], ['garage', 'UK garage', 'bloque'], ['niebla', 'Techno con niebla', 'niebla'], ['duro', 'Hard techno', 'fundicion']].map(([id, n, art]) => ({ id, n, art }));
+M.est = (id) => M.ESTILOS.find((e) => e.id === id) || { id: '', n: 'A tu aire', art: 'vacio' };
+const SITIO = M.SITIO = { bateria: -18, tops: -27, bombo: -17, caja: -21, perc: -28, relleno: -19, bajo: -19.5, piano: -23, rhodes: -23, organo: -24, guitarra: -24.5, cuerdas: -26.5, metal: -24, arpa: -26, pad: -28, sinte: -23.5, acorde: -24, voz: -20.5, beatbox: -22, textura: -30, efecto: -27 };
+M.nivel = (x, P) => Math.round(clamp((SITIO[x.r] === undefined ? -24 : SITIO[x.r]) + 4 - x.lu + (P ? M.baja(P) : 0), -30, 6) * 10) / 10;
+/** Lo que entra nuevo se pone a la altura de lo que ya hay. */
+M.baja = (P) => { const d = P.tr.filter((t) => t.k === 'audio' && !t.m && t.cl.length).map((t) => { const c = t.cl.find((q) => q.src && B.es(q.src)); if (!c) return null; const x = B.es(c.src); return t.vol + (c.g || 0) + x.lu - (SITIO[x.r] === undefined ? -24 : SITIO[x.r]) - 4; }).filter((v) => v !== null).sort((a, b) => a - b); return d.length ? clamp(d[d.length >> 1], -20, 6) : 0; };
+M.tono = (S) => { const c = Array(12).fill(0); for (const q of S) for (let i = 0; i < 12; i++) c[i] += q.c[i] / S.length; let m = [-9]; for (let k = 0; k < 12; k++) for (const me of [1, 0]) { let v = 0; for (let i = 0; i < 12; i++) v += c[(k + i) % 12] * (N.ESC[me].includes(i) ? 1 : -1.4); v += 1.1 * c[k] + .5 * c[(k + 7) % 12] + .6 * c[(k + (me ? 3 : 4)) % 12]; if (v > m[0]) m = [v, k, me]; } return { key: m[1], men: m[2] }; };
+M.tiende = (P, t, id, an, dur, at) => { const tb = an.beats[an.bar0] / 44100, be = tb * an.bpm / 60, l = Math.ceil(be / 4 - 1e-6) * 4, c = N.region({ n: t.n, src: id, dur, bpm: an.bpm, at: (at || 0) + l - be, len: dur * an.bpm / 60 }); t.cl.push(c); return c; };
+/** Algo de la fábrica que pegue con lo que ya hay: mismo papel, tempo cercano y notas de la tonalidad. */
+M.sugiere = async (P, rol) => { const L = Y.lab.lista().filter((x) => x.r === rol || (rol === 'piano' && x.r === 'guitarra')).map((x) => { const c = B.casa(x, P.key, P.men), d = Math.min(...[1, 2, .5].map((m) => Math.abs(Math.log2(x.bpm * m / P.bpm)))); return { x, s: x.cr ? c.s : 0, v: (x.cr ? c.v : .8) - d * 1.6 - Math.abs(c.s) * .03 }; }).filter((q) => q.v > .45).sort((a, b) => b.v - a.v).slice(0, 6); if (!L.length) return null; const q = L[Math.floor(Math.random() * L.length)], x = q.x, k = Math.pow(2, Math.round(Math.log2(P.bpm / x.bpm))), t = N.pista({ n: x.n, k: 'audio', c: ({ bajo: 7, bateria: 0, piano: 5, guitarra: 11 })[rol] || 8, vol: M.nivel(x, P), fx: { hp: rol === 'bajo' ? 0 : 90 } }), m = P.mk.find((z) => z.at >= 16), at = m ? m.at : 0, f = Math.max(at + 32, N.fin(P)); t.cl = [N.region({ n: x.n, src: x.id, dur: x.d, bpm: x.bpm, k, at, len: f - at, loop: 1, semi: q.s })]; return { t }; };
+M.acordes = () => null;
+M.semilla = (s) => { let a = s >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+
+/** El mapa: cada parte con lo llena que está. */
+const C = (Y.criba = { gusto: () => null });
+C.mapa = (P) => { const f = N.fin(P), L = P.mk.length && P.mk[0].at === 0 ? P.mk : [{ at: 0, n: 'Principio' }, ...P.mk], Z = L.map((m, i) => { const a = m.at, b = L[i + 1] ? L[i + 1].at : f; let s = 0; for (const t of P.tr) { let u = 0; for (const c of t.cl) u += Math.max(0, Math.min(b, c.at + c.len) - Math.max(a, c.at)); s += Math.min(1, u / Math.max(1, b - a)) * Math.pow(10, clamp(t.vol, -30, 6) / 40); } return { a, b, n: m.n, s: m.f || s }; }).filter((m) => m.b > m.a), mx = Math.max(...Z.map((m) => m.s), .01); for (const m of Z) m.h = Math.round((.2 + .8 * m.s / mx) * 100) / 100; return Z; };
+
+// ================= lo que te gusta y lo que no: se guarda contigo y es lo que se escucha antes de la siguiente tanda
+const V = (Y.votos = { v: {}, enc: [], sube: null }), K = 'yamvo2:votos'; try { Object.assign(V, JSON.parse(localStorage.getItem(K) || '{}'), { sube: null }); } catch { /* sin permiso */ }
+const apunta = () => { const j = JSON.stringify({ v: V.v, enc: V.enc }); try { localStorage.setItem(K, j); } catch { /* lleno */ } V.sube && V.sube(j); };
+V.pon = (id, n) => { if (V.v[id] && V.v[id].n === n) delete V.v[id]; else V.v[id] = { n, ts: Date.now() }; apunta(); }; V.de = (id) => (V.v[id] ? V.v[id].n : 0);
+V.pide = (t, est) => { V.enc.push({ id: N.uid('e'), t, est, ts: Date.now() }); apunta(); }; V.quita = (id) => { V.enc = V.enc.filter((e) => e.id !== id); apunta(); };
+V.junta = (j) => { try { const o = JSON.parse(j); for (const k in o.v || {}) if (!V.v[k] || V.v[k].ts < o.v[k].ts) V.v[k] = o.v[k]; const ya = new Set(V.enc.map((e) => e.id)); for (const e of o.enc || []) if (!ya.has(e.id)) V.enc.push(e); try { localStorage.setItem(K, JSON.stringify({ v: V.v, enc: V.enc })); } catch { /* lleno */ } } catch { /* ilegible */ } };
+
+// ================= las canciones de la fábrica
+const OB = (Y.obra = {}), L = Y.OBRA || [], BY = Object.fromEntries(L.map((o) => [o.id, o])); OB.lista = L; OB.es = (id) => BY[id];
+const PISTA = OB.PISTA = { d: ['Batería', 'bateria', 0], b: ['Bajo', 'bajo', 7], p: ['Piano y teclas', 'piano', 5], g: ['Guitarra', 'guitarra', 11], o: ['Melodía y ambiente', 'sinte', 8], v: ['Voces', 'voz', 9] };
+OB.pista = (o, k) => (o.nm && o.nm[k]) || PISTA[k][0];
+const golpe = (kit, t, n = 0) => { const q = B.elKit(kit).p.map((p, i) => [p.t, i]).filter((p) => p[0] === t); return q.length ? 36 + q[Math.min(n, q.length - 1)][1] : null; };
+/** Un kit, como pista: qué golpe suena y dónde. */
+OB.kit = (o, k) => { const R = o.kit, id = R.id, no = (L2, f) => L2.map(f).filter((x) => x && x.p); if (k === 'K') return no(o.K, ([b, v]) => v < .34 ? null : { p: golpe(id, 'Bombo', R.k || 0), s: b, l: .25, v: Math.min(1, .62 + v * .36) }); if (k === 'C') return no(o.C, ([b, v]) => v < .5 ? null : { p: golpe(id, R.pal ? 'Palmas' : 'Caja', R.c || 0) || golpe(id, 'Caja', 0), s: b, l: .25, v: .55 + v * .4 }); return no(o.H, ([b, v]) => { if (v < .22) return null; const ab = R.ab && Math.abs((b % 1) - .5) < .06 && v > .55; return { p: (ab && golpe(id, 'Abierto')) || golpe(id, 'Charles', v > .6 ? 0 : 1), s: b, l: .25, v: .28 + v * .5 }; }); };
+/** La canción terminada, en un solo archivo: para oírla ya, sin bajar todas las pistas. */
+OB.disco = (id) => { const o = BY[id], x = o && B.es('m.' + id); if (!o) return null; const P = N.nuevo({ id: 'o-' + id, name: o.n, ts: 0, bpm: o.bpm, key: o.key, men: o.men, art: o.art, est: o.est, de: id, tec: '' }), v = o.par.map(([c], i) => { const e = o.par[i + 1] ? o.par[i + 1][0] : o.com; let f = 0; for (const k in o.en) f += o.en[k].slice(c, e).reduce((a, q) => a + Math.pow(10, q / 20), 0) / (e - c); return f; }); P.mk = o.par.map(([c, n], i) => ({ at: c * 4, n, f: Math.round(v[i] * 1e4) / 1e4 })); if (x) P.tr.push(N.pista({ id: 'm', n: 'Canción', k: 'audio', cl: [N.region({ n: o.n, src: x.id, dur: x.d, bpm: o.bpm, at: 0, len: x.d * o.bpm / 60 })] })); return P; };
+OB.proyecto = (id) => {
+  const o = BY[id]; if (!o) return null; const P = N.nuevo({ id: 'o-' + id, name: o.n, ts: 0, bpm: o.bpm, key: o.key, men: o.men, art: o.art, est: o.est, de: id, out: o.out || 0, tec: 'club' }), fin = o.com * 4, par = o.par.map(([c, n]) => ({ at: c * 4, n }));
+  par.forEach((m, i) => { const e = par[i + 1] ? par[i + 1].at / 4 : o.com; m.f = 0; for (const k in o.en) m.f += o.en[k].slice(m.at / 4, e).reduce((a, v) => a + Math.pow(10, v / 20), 0) / (e - m.at / 4); }); P.mk = par.map((m) => ({ at: m.at, n: m.n, f: Math.round(m.f * 1e4) / 1e4 }));
+  const zonas = par.map((m, i) => [m.at, par[i + 1] ? par[i + 1].at : fin, m.n]), mx = o.mx || {}, club = o.est !== 'hiphop';
+  if (o.kit) for (const [k, n, c, v] of [['K', 'Bombo', 0, -7], ['C', 'Caja', 1, -13], ['H', 'Platos', 2, -19]]) { if (o.kit['no' + k]) continue; const T = OB.kit(o, k); if (!T.length) continue; const t = N.pista({ id: 'k' + k, n, k: 'drum', c, vol: mx[k] === undefined ? v : mx[k], snd: { t: 'k', id: o.kit.id }, fx: k === 'H' ? { hp: 400, rv: .1, rt: 'cuarto' } : k === 'C' ? { hp: 120, rv: .2, rt: 'cuarto' } : {} }); for (const [a, b, z] of zonas) { const nt = T.filter((q) => q.s >= a - 1e-6 && q.s < b - 1e-6).map((q) => Object.assign({}, q, { s: Math.round((q.s - a) * 1e4) / 1e4 })); if (nt.length) t.cl.push(N.region({ n: z, at: a, len: b - a, dur: b - a, notes: nt })); } P.tr.push(t); }
+  for (const k of ['d', 'b', 'p', 'g', 'o', 'v']) { const src = `o.${id}.${k}`, x = B.es(src); if (!x) continue; const [, r, c] = PISTA[k], fx = Object.assign({}, k === 'd' ? { hp: o.kit && !o.kit.noK ? 95 : 25, hi: 2.5 } : k === 'b' ? { pu: club ? .3 : 0 } : { hi: 2, hp: 90, pu: club ? .22 : 0 }, (o.fx || {})[k]), t = N.pista({ id: 's' + k, n: OB.pista(o, k), k: 'audio', c, vol: mx[k] === undefined ? clamp(Math.round((SITIO[r] - x.lu) * 10) / 10, -6, 6) : mx[k], fx }); for (const [a, b, z] of zonas) { let hay = -99; for (let q = a / 4; q < b / 4; q++) hay = Math.max(hay, o.en[k][q] === undefined ? -99 : o.en[k][q]); if (hay < -56) continue; t.cl.push(N.region({ n: z, src, dur: x.d, bpm: o.bpm, at: a, off: a * 60 / o.bpm, len: b - a })); } P.tr.push(t); }
+  return P;
+};
+// las pistas enteras, los discos y las tomas no son loops: no salen en la biblioteca
+B.lista = B.lista.filter((x) => !/^[omt]\./.test(x.id)); B.packs = M.ESTILOS.filter((e) => L.some((o) => o.est === e.id)).map((e) => ({ id: 'lb', n: 'La Fábrica', g: e.n })).concat(B.packs.filter((p) => !/^[omt]$/.test(p.id)));
+B.familia = ((f) => (id) => { const m = /^lb\.([^.]+)\./.exec(id) || /^o\.([^.]+)\./.exec(id); return m && Y.lab ? Y.lab.deCancion(m[1]).map((x) => x.id).filter((x) => x !== id) : f(id); })(B.familia); B.busca = ((f) => (o) => f(Object.assign({}, o, { lab: !o.mio })))(B.busca);
+})();

@@ -1,0 +1,26 @@
+# Lo que cuenta la página de cada encargo: nombre, portada, qué se pidió, de quién se aprendió y con qué kit se refuerza (varios: gana el que prefiera el oído)
+PR=['Pete Rock monta la canción por capas: cortes, metales y bajo encima de la batería.','https://create.routenote.com/blog/producer-profile-pete-rock/','Su método']
+FD=['Frank Dukes no busca samples: los compone y los toca con músicos, y luego los corta.','https://www.thefader.com/2016/02/04/frank-dukes-producer-interview','Entrevista en The Fader']
+BP=['Bob Power hizo del bajo el centro del sonido de aquellos discos.','https://www.theroot.com/10-essential-tracks-engineered-by-bob-power-the-white-2000092697','Sus mezclas']
+KC=['Kerri Chandler trata cada elemento como una capa que se rehace en el momento.','https://xlr8r.com/features/interview-kerri-chandler/','Entrevista en XLR8R']
+LH=['Larry Heard hace que las máquinas suenen a grupo tocando junto.','https://www.dazeddigital.com/music/article/45158/1/larry-heard-chicago-deep-house-music-interview','Entrevista en Dazed']
+IZ=['Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.','https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting','iZotope']
+SS=['Las capas que casi no se notan son las que hacen crecer un estribillo.','https://www.soundonsound.com/techniques/mix-rescue-strong-arrangements','Sound on Sound']
+JX=['Abrir el filtro poco a poco y rematar cada dos compases mantiene la tensión.','https://www.attackmagazine.com/technique/deconstructed/jamie-xx-girl/','Attack Magazine']
+def F(n,est,art,enc,apr,kits,**k):return dict(n=n,est=est,art=art,enc=enc,apr=apr,kits=kits,**k)
+FI=dict(
+hh0=F('Humo de trompeta','hiphop','buhardilla','Boom bap de Nueva York: contrabajo que canta, Rhodes con humo, trompeta con sordina y saxo contestándose, y una guitarra que se cuela.',[PR,BP],['h90','ess','dmx']),
+hh1=F('Orgullo de barrio','hiphop','escalera','Hip hop con alma: batería que golpea, órgano y teclas como de un disco viejo, bajo gordo y tapado, y golpes de metal.',[PR,FD],['h90','dmx','ess']),
+hh2=F('Lluvia en el parabrisas','hiphop','tienda','Hip hop de madrugada: contrabajo caminando, guitarra de jazz con cinta que tiembla y una trompeta lejos.',[FD,BP],['h90','ess','so2']),
+ho0=F('Las tres en Jersey','house','jersey','House con alma: bombo redondo, bajo tocado con los dedos, acordes de Rhodes y piano, guitarra rítmica y metales.',[KC,SS],['909','jak','main']),
+ho1=F('Sótano C','house','chicago','House de sótano: caja de ritmos cruda, bajo de órgano, acordes menores y ecos de dub.',[KC,LH],['909','jak','rho']),
+ho2=F('Confianza','house','filtro','House moderno: guitarra disco tapada, bajo que rueda, acordes de Juno y una melodía de Moog grave.',[JX,IZ],['909','main','jak']),
+de0=F('Terciopelo','deep','azotea','Deep house lento de cocer: sub suave, golpes de acorde con eco de cinta, Rhodes improvisando y un saxo que casi solo respira.',[LH,IZ],['dha','dhb','909']),
+de1=F('Autovía','deep','marea','Deep house para conducir de noche: guitarra apagada, bajo elástico y una melodía con nostalgia.',[LH,SS],['dhb','dha','909']),
+ni0=F('Nave en la niebla','niebla','niebla','Techno con el bombo duro y una melodía bonita muy al fondo, metida en niebla.',[SS,IZ],['jmx','909','tr8']),
+ni1=F('Lejos del piano','niebla','detroit','Techno de bombo seco con acordes borrosos, como un piano a cien metros, y un coro que casi no se ve.',[IZ,JX],['jmx','909','tr8']),
+ni2=F('Turno de noche','niebla','deep','Techno de nave: bombo saturado, un motivo gastado por la cinta y platos que empujan.',[SS,JX],['jmx','909','tr8']),
+du0=F('Chapa','duro','fundicion','Hard techno con bajo a contratiempo, un golpe de sinte oscuro y subidas con mala leche.',[JX,IZ],['jmx','909','tr8']),
+du1=F('Motor frío','duro','sheffield','Hard house techno: 909 pasada de vueltas, sinte que gruñe y acordes menores.',[JX,SS],['909','jmx','tr8']),
+ga0=F('Dos pasos','garage','bloque','UK garage a dos pasos: batería que salta, sub con meneo, Rhodes y órgano de madrugada.',[KC,IZ],['nga','909','jak']),
+ga1=F('Bus nocturno','garage','pirata','Garage oscuro: bajo reese que se retuerce, acordes tristes y guitarra troceada bajo la lluvia.',[JX,SS],['nga','909','dhb']))
