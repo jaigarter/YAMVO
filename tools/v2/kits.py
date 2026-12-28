@@ -15,7 +15,7 @@ if '--elige' not in sys.argv:
 else:
     G=collections.defaultdict(list)
     for l in open(sys.argv[sys.argv.index('--elige')+1]):
-        m=re.match(r'(\S+?)=(\w+)-\d\S*\s+(-?[\d.]+) \| ([-\d. ]+) \| ([-\d. ]+) \|',l)
+        m=re.match(r'(\S+?)=(\w+?)(?:-\d)?\s+(-?[\d.]+) \| ([-\d. ]+) \| ([-\d. ]+) \|',l)
         if m:a=[float(x) for x in m[4].split()];b=[float(x) for x in m[5].split()];G[m[1],m[2]].append([float(m[3]),a[3],a[5]]+b)
     A=json.load(open(AJ)) if os.path.exists(AJ) else {}
     for m in M:
