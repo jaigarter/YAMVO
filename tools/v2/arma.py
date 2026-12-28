@@ -8,6 +8,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from pulso import 
 SR=44100;S='/tmp/claude-0/s/762393244951/scratchpad';E=os.environ.get('E',S+'/v40/sep');D=os.environ.get('D',S+'/v40/obra');os.makedirs(D+'/pistas',exist_ok=True)
 J={j['id']:j for f in os.environ.get('T',S+'/ace/v2/tanda.json').split(',') for j in json.load(open(f))}
 db=lambda x:20*np.log10(np.sqrt(np.mean(np.square(x)))+1e-9)
+FASE={'ho1-2':[(0,18),(24,18),(30,0),(54,0),(56,14),(62,14),(65,0)]}
 def banda(x,a,b,N=512,H=64):
     """Energía de una banda a pasos de 1,45 ms, en mono."""
     w=np.hanning(N).astype('f4');P=np.pad(x,(N//2,N));o=[]
@@ -106,6 +107,8 @@ def hace(i):
     while t0-4*s>-.35*4*s:t0-=4*s
     a=int(round(t0*SR));cor=lambda x:(x[a:] if a>=0 else np.concatenate([np.zeros((-a,2),'f4'),x]));T={k:cor(v) for k,v in T.items()}
     com=int((min(map(len,T.values()))/SR)/(4*s)+.02);L=int(round(com*4*s*SR));T={k:np.pad(v[:L],((0,max(0,L-len(v))),(0,0))) for k,v in T.items()}
+    if i in FASE:   # empujones de milisegundos, compás a compás, donde el seguidor se quedó corto junto a un parón
+        fc,fm=zip(*FASE[i]);k_=np.arange(L);k_=k_-np.interp(k_/SR/(4*s),fc,fm)/1000*SR;T={k:tuerce(v,k_) for k,v in T.items()}
     mu={k:T[k] for k in('piano','guitar','other','vocals')};niv={k:db(v) for k,v in mu.items()};mx=max(niv.values());pis={'d':T['drums'],'b':T['bass']}
     # lo que casi no suena se suma al resto: una pista de más con restos solo estorba
     res=mu['other'].copy();nom={'piano':'p','guitar':'g','vocals':'v'}
