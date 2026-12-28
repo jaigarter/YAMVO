@@ -90,7 +90,7 @@
   "tomas": [
    {
     "id": "ni1-1",
-    "d": "Más simple que la otra",
+    "d": "Más simple",
     "q": [
      7.23,
      7.73,
@@ -129,6 +129,67 @@
   ]
  },
  {
+  "id": "du1-3",
+  "tomas": [
+   {
+    "id": "du1-1",
+    "d": "Se repetía demasiado",
+    "q": [
+     7.5,
+     8.03,
+     6.0
+    ]
+   },
+   {
+    "id": "du1-2",
+    "d": "Le sale un punto de juguete",
+    "q": [
+     7.6,
+     7.83,
+     6.0
+    ]
+   },
+   {
+    "id": "du1-3",
+    "d": "La que mejor suena",
+    "q": [
+     7.33,
+     7.77,
+     5.93
+    ],
+    "si": 1
+   },
+   {
+    "id": "du1-4",
+    "d": "Suena más apagada",
+    "q": [
+     6.73,
+     7.23,
+     5.83
+    ]
+   }
+  ],
+  "kit": {
+   "id": "909"
+  },
+  "n": "Motor frío",
+  "est": "duro",
+  "art": "sheffield",
+  "enc": "Hard techno con historia: 909 pasada de vueltas, un bajo que gruñe y una melodía triste entre la niebla que se queda sola antes de la caída.",
+  "apr": [
+   [
+    "Abrir el filtro poco a poco y rematar cada dos compases mantiene la tensión.",
+    "https://www.attackmagazine.com/technique/deconstructed/jamie-xx-girl/",
+    "Attack Magazine"
+   ],
+   [
+    "Las capas que casi no se notan son las que hacen crecer un estribillo.",
+    "https://www.soundonsound.com/techniques/mix-rescue-strong-arrangements",
+    "Sound on Sound"
+   ]
+  ]
+ },
+ {
   "id": "de1-1",
   "tomas": [
    {
@@ -143,7 +204,7 @@
    },
    {
     "id": "de1-2",
-    "d": "Suena más apagada",
+    "d": "Se repetía demasiado",
     "q": [
      7.4,
      7.8,
@@ -172,11 +233,11 @@
   ]
  },
  {
-  "id": "hh2-2",
+  "id": "hh2-4",
   "tomas": [
    {
     "id": "hh2-1",
-    "d": "Suena más apagada",
+    "d": "Se repetía demasiado",
     "q": [
      7.97,
      7.47,
@@ -185,13 +246,40 @@
    },
    {
     "id": "hh2-2",
-    "d": "La que mejor suena",
+    "d": "Se repetía demasiado",
     "q": [
      8.0,
      8.23,
      5.8
+    ]
+   },
+   {
+    "id": "hh2-3",
+    "d": "Le sale un punto de juguete",
+    "q": [
+     8.1,
+     8.17,
+     5.73
+    ]
+   },
+   {
+    "id": "hh2-4",
+    "d": "La que mejor suena",
+    "q": [
+     8.17,
+     8.43,
+     5.77
     ],
     "si": 1
+   },
+   {
+    "id": "hh2-5",
+    "d": "Algún agudo que pincha",
+    "q": [
+     8.13,
+     8.37,
+     5.8
+    ]
    }
   ],
   "kit": {
@@ -200,7 +288,7 @@
   "n": "Lluvia en el parabrisas",
   "est": "hiphop",
   "art": "tienda",
-  "enc": "Hip hop de madrugada: contrabajo caminando, guitarra de jazz con cinta que tiembla y una trompeta lejos.",
+  "enc": "Hip hop de madrugada que cambia todo el rato: guitarra de jazz sola al empezar, contrabajo, trompeta con sordina, y un puente donde la batería se calla. Se pidió otra vez porque las dos primeras eran casi un bucle.",
   "apr": [
    [
     "Frank Dukes no busca samples: los compone y los toca con músicos, y luego los corta.",
@@ -215,78 +303,35 @@
   ]
  },
  {
-  "id": "ho1-1",
+  "id": "ho2-1",
   "tomas": [
    {
-    "id": "ho1-1",
-    "d": "La más seria",
+    "id": "ho2-1",
+    "d": "Más capas y más cosas pasando",
     "q": [
-     7.67,
-     8.13,
-     5.43
+     7.93,
+     8.43,
+     6.23
     ],
     "si": 1
    },
    {
-    "id": "ho1-2",
-    "d": "Le sale un punto de juguete",
+    "id": "ho2-2",
+    "d": "Más simple",
     "q": [
-     7.73,
-     8.13,
-     5.77
+     7.93,
+     8.37,
+     5.97
     ]
    }
   ],
   "kit": {
    "id": "909"
   },
-  "n": "Sótano C",
+  "n": "Confianza",
   "est": "house",
-  "art": "chicago",
-  "enc": "House de sótano: caja de ritmos cruda, bajo de órgano, acordes menores y ecos de dub.",
-  "apr": [
-   [
-    "Kerri Chandler trata cada elemento como una capa que se rehace en el momento.",
-    "https://xlr8r.com/features/interview-kerri-chandler/",
-    "Entrevista en XLR8R"
-   ],
-   [
-    "Larry Heard hace que las máquinas suenen a grupo tocando junto.",
-    "https://www.dazeddigital.com/music/article/45158/1/larry-heard-chicago-deep-house-music-interview",
-    "Entrevista en Dazed"
-   ]
-  ]
- },
- {
-  "id": "du1-1",
-  "tomas": [
-   {
-    "id": "du1-1",
-    "d": "La que mejor suena",
-    "q": [
-     7.5,
-     8.03,
-     6.0
-    ],
-    "si": 1
-   },
-   {
-    "id": "du1-2",
-    "d": "Suena más apagada",
-    "q": [
-     7.6,
-     7.83,
-     6.0
-    ]
-   }
-  ],
-  "kit": {
-   "id": "909"
-  },
-  "n": "Motor frío",
-  "est": "duro",
-  "art": "sheffield",
-  "enc": "Hard house techno: 909 pasada de vueltas, sinte que gruñe y acordes menores.",
+  "art": "filtro",
+  "enc": "House moderno: guitarra disco tapada, bajo que rueda, acordes de Juno y una melodía de Moog grave.",
   "apr": [
    [
     "Abrir el filtro poco a poco y rematar cada dos compases mantiene la tensión.",
@@ -294,9 +339,9 @@
     "Attack Magazine"
    ],
    [
-    "Las capas que casi no se notan son las que hacen crecer un estribillo.",
-    "https://www.soundonsound.com/techniques/mix-rescue-strong-arrangements",
-    "Sound on Sound"
+    "Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
+    "https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
+    "iZotope"
    ]
   ]
  },
@@ -344,26 +389,87 @@
   ]
  },
  {
-  "id": "hh1-2",
+  "id": "du1-5",
+  "tomas": [
+   {
+    "id": "du1-1",
+    "d": "Se repetía demasiado",
+    "q": [
+     7.5,
+     8.03,
+     6.0
+    ]
+   },
+   {
+    "id": "du1-2",
+    "d": "Le sale un punto de juguete",
+    "q": [
+     7.6,
+     7.83,
+     6.0
+    ]
+   },
+   {
+    "id": "du1-4",
+    "d": "Suena más apagada",
+    "q": [
+     6.73,
+     7.23,
+     5.83
+    ]
+   },
+   {
+    "id": "du1-5",
+    "d": "La que mejor suena",
+    "q": [
+     7.17,
+     8.07,
+     5.47
+    ],
+    "si": 1
+   }
+  ],
+  "kit": {
+   "id": "jmx"
+  },
+  "n": "Chapa",
+  "est": "duro",
+  "art": "fundicion",
+  "enc": "Hard techno en menor, más lento y más bonito: el bombo manda, la melodía viene de lejos y cada parte quita o pone algo.",
+  "apr": [
+   [
+    "Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
+    "https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
+    "iZotope"
+   ],
+   [
+    "Abrir el filtro poco a poco y rematar cada dos compases mantiene la tensión.",
+    "https://www.attackmagazine.com/technique/deconstructed/jamie-xx-girl/",
+    "Attack Magazine"
+   ]
+  ]
+ },
+ {
+  "id": "hh1-1",
   "tomas": [
    {
     "id": "hh1-1",
-    "d": "Más simple que la otra",
+    "d": "Sin agudos que molesten",
     "q": [
      7.87,
      8.27,
      5.53
-    ]
+    ],
+    "si": 1
    },
    {
     "id": "hh1-2",
-    "d": "Más capas y más cosas pasando",
+    "d": "Se repetía demasiado",
     "q": [
      8.03,
      8.33,
      5.77
-    ],
-    "si": 1
+    ]
    }
   ],
   "kit": {
@@ -387,45 +493,45 @@
   ]
  },
  {
-  "id": "ho2-1",
+  "id": "ho1-2",
   "tomas": [
    {
-    "id": "ho2-1",
-    "d": "Más capas y más cosas pasando",
+    "id": "ho1-1",
+    "d": "Se repetía demasiado",
     "q": [
-     7.93,
-     8.43,
-     6.23
-    ],
-    "si": 1
+     7.67,
+     8.13,
+     5.43
+    ]
    },
    {
-    "id": "ho2-2",
-    "d": "Más simple que la otra",
+    "id": "ho1-2",
+    "d": "Más capas y más cosas pasando",
     "q": [
-     7.93,
-     8.37,
-     5.97
-    ]
+     7.73,
+     8.13,
+     5.77
+    ],
+    "si": 1
    }
   ],
   "kit": {
    "id": "909"
   },
-  "n": "Confianza",
+  "n": "Sótano C",
   "est": "house",
-  "art": "filtro",
-  "enc": "House moderno: guitarra disco tapada, bajo que rueda, acordes de Juno y una melodía de Moog grave.",
+  "art": "chicago",
+  "enc": "House de sótano: caja de ritmos cruda, bajo de órgano, acordes menores y ecos de dub.",
   "apr": [
    [
-    "Abrir el filtro poco a poco y rematar cada dos compases mantiene la tensión.",
-    "https://www.attackmagazine.com/technique/deconstructed/jamie-xx-girl/",
-    "Attack Magazine"
+    "Kerri Chandler trata cada elemento como una capa que se rehace en el momento.",
+    "https://xlr8r.com/features/interview-kerri-chandler/",
+    "Entrevista en XLR8R"
    ],
    [
-    "Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
-    "https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
-    "iZotope"
+    "Larry Heard hace que las máquinas suenen a grupo tocando junto.",
+    "https://www.dazeddigital.com/music/article/45158/1/larry-heard-chicago-deep-house-music-interview",
+    "Entrevista en Dazed"
    ]
   ]
  },
@@ -477,7 +583,7 @@
   "tomas": [
    {
     "id": "de0-1",
-    "d": "Suena más apagada",
+    "d": "Se repetía demasiado",
     "q": [
      7.77,
      7.53,
