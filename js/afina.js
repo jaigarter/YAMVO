@@ -7,7 +7,7 @@ window.Y = window.Y || {};
 'use strict';
 const N = Y.nucleo, B = Y.banco, F = (Y.afina = {}), mod = (x) => ((x % 12) + 12) % 12, A64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_', I64 = Object.fromEntries([...A64].map((c, i) => [c, i])), MEM = {};
 /** Las notas de una grabación: { t, d } en negras suyas y p = altura. */
-F.notas = (id) => MEM[id] || (MEM[id] = (() => { const s = (Y.NOTAS || {})[id]; if (!s) return null; const L = []; for (let i = 0; i < s.length; i += 4) L.push({ t: (I64[s[i]] * 64 + I64[s[i + 1]]) / 8, d: I64[s[i + 2]] / 4, p: I64[s[i + 3]] + 24 }); return L; })());
+F.notas = (id) => MEM[id] || (MEM[id] = (() => { if (/^lb\./.test(id) && Y.lab) return Y.lab.suyas(id); const s = (Y.NOTAS || {})[id]; if (!s) return null; const L = []; for (let i = 0; i < s.length; i += 4) L.push({ t: (I64[s[i]] * 64 + I64[s[i + 1]]) / 8, d: I64[s[i + 2]] / 4, p: I64[s[i + 3]] + 24 }); return L; })());
 /** Cuántos semitonos se mueve un trozo al sonar en la canción. */
 F.sube = (P, c) => (c.semi || 0) + (c.modo === 'cinta' ? 12 * Math.log2(N.vel(P, c)) : 0);
 /** Todo lo que tiene altura en un trozo: [empieza, acaba, altura, fuerza] en negras de la canción. */
@@ -40,10 +40,19 @@ F.juzga = (P) => {
   let mal = 0, tot = 0; for (const g of G) { if (!g.length) continue; tot++; let m = 0; for (let i = 0; i < g.length; i++) for (let j = i + 1; j < g.length; j++) { const a = g[i], b = g[j]; if (a[0] === b[0]) continue; const lo = a[1] < b[1] ? a : b, hi = lo === a ? b : a, d = mod(hi[1] - lo[1]); let w = d === 1 ? 1 : d === 11 ? lo[1] < 47 ? .35 : .5 : d === 6 && lo[1] < 47 ? .3 : 0; if (!w) continue; if (g.some((x) => x[0] === lo[0] && mod(x[1]) === mod(hi[1])) || g.some((x) => x[0] === hi[0] && mod(x[1]) === mod(lo[1]))) w *= .3; w *= Math.min(1, a[2]) * Math.min(1, b[2]); if (w > .15) { const k = [a[0], b[0]].sort((x, y) => x - y).join(); por[k] = (por[k] || 0) + w; } m = Math.max(m, w); } if (m > .3) mal++; }
   return { mal: tot ? mal / tot : 0, por: Object.entries(por).sort((a, b) => b[1] - a[1]).map(([k, v]) => [...k.split(',').map((i) => T[+i]), v]) };
 };
+/** El último repaso, nota a nota: ninguna nota escrita se queda a un semitono de lo que suena en otra pista. Se acorta si el choque llega al final, se mueve a la nota del acorde más cercana, y si no hay sitio, se calla. */
+F.pule = (P) => {
+  const T = P.tr.filter((t) => t.gr !== 'bom' && t.gr !== 'pla' && t.k !== 'drum' && !t.m && t.cl.length), n = Math.ceil(N.fin(P) * 2) + 4, reja = (t) => { const L = Array.from({ length: n }, () => []); for (const c of t.cl) for (const [a, b, p, v] of F.trozo(P, c)) for (let i = Math.max(0, Math.floor(a * 2 + .3)), z = Math.min(n, Math.max(i + 1, Math.ceil(b * 2 - .3))); i < z; i++) L[i].push([Math.round(p), v]); return L; }, H = T.map(reja); let mu = 0, qu = 0;
+  const peso = (t) => t.gr === 'bajo' ? 1 : t.cl.some((c) => c.src) ? 9 : 2, orden = T.map((t, k) => k).filter((k) => !T[k].cl.some((c) => c.src)).sort((a, b) => peso(T[a]) - peso(T[b]));
+  for (const k of orden) { const t = T[k], g = t.gr === 'bajo', otras = H.filter((_, j) => j !== k && !(g && T[j].gr === 'bajo')); const pisa = (i, p, v) => { for (const L of otras) { let ya = 0, w = 0; for (const [q, u] of L[i]) { const lo = Math.min(p, q), d = mod(Math.max(p, q) - lo); if (!d) ya = 1; w = Math.max(w, (d === 1 ? 1 : d === 11 ? lo < 47 ? .35 : .5 : d === 6 && lo < 47 ? .3 : 0) * Math.min(1, v) * Math.min(1, u)); } if (w * (ya ? .3 : 1) > .28) return true; } return false; };
+    for (const c of t.cl) { if (c.loop && c.len > c.dur + .01) continue; c.notes = c.notes.filter((x) => { const a = c.at + x.s, i0 = Math.max(0, Math.floor(a * 2 + .3)), z = Math.min(n, Math.max(i0 + 1, Math.ceil((a + Math.min(x.l, c.len - x.s)) * 2 - .3))), malo = (p) => { let m = 0, i = i0; for (; i < z; i++) if (pisa(i, p, x.v)) { m++; if (m === 1) malo.d = i; } return m; }; const m = malo(x.p); if (!m) return true; if (malo.d - i0 >= Math.max(2, (z - i0) / 2)) { x.l = Math.round((malo.d / 2 - a) * 100) / 100; mu++; return x.l > .2; } let mj = null; for (const d of [-1, 1, -2, 2, -3, 3, -4, 4, -5, 5]) { const p = x.p + d; if (malo(p)) continue; let s = 0; for (let i = i0; i < z; i++) for (const L of otras) for (const [q, u] of L[i]) { const e = mod(p - q); s += u * (e === 0 ? 1 : e === 7 ? .6 : e === 3 || e === 4 ? .35 : 0); } s = s / (z - i0) - Math.abs(d) * .12; if (!mj || s > mj[0]) mj = [s, p]; } if (!mj || mj[0] < 0) { qu++; return false; } x.p = mj[1]; mu++; return true; }); }
+    t.cl = t.cl.filter((c) => c.src || c.notes.length); H[k] = reja(t); }
+  return [mu, qu];
+};
 /** Arregla una canción cualquiera: manda la pista que más notas pone (o la voz con notas), y las demás se acercan a ella. No toca lo que ya casa. */
 F.arregla = (P) => {
   const antes = F.juzga(P).mal, T = P.tr.filter((t) => t.gr !== 'bom' && t.gr !== 'pla' && t.gr !== 'voz' && t.k !== 'drum' && !t.m && t.cl.length), fin = N.fin(P), esc = N.ESC[P.men ? 1 : 0], mide = (t) => t.cl.reduce((s, c) => s + F.trozo(P, c).reduce((a, [x, y]) => a + y - x, 0), 0) * Math.pow(10, (t.vol || 0) / 40) * (t.cl.some((c) => c.src) ? 1.6 : 1) * (t.gr === 'bajo' ? .2 : 1); if (T.length < 2) return { antes, ahora: antes, mu: F.golpes(P), qu: 0 };
   const O = T.map((t) => [mide(t), t]).sort((a, b) => b[0] - a[0]).map((q) => q[1]), man = [O[0]]; let mu = 0, qu = 0; for (const t of O.slice(1)) { const C = F.cama(P, man, fin), g = t.gr === 'bajo'; const [a, b] = F.pista(C, t, { grave: g, key: P.key, esc, tope: .2 }); mu += a; qu += b; if (!g || !t.cl.some((c) => c.src)) qu += F.fuera(C, P, t, .22); man.push(t); }
-  mu += F.golpes(P); return { antes, ahora: F.juzga(P).mal, mu, qu };
+  { const [a, b] = F.pule(P); mu += a; qu += b; } mu += F.golpes(P); return { antes, ahora: F.juzga(P).mal, mu, qu };
 };
 })();

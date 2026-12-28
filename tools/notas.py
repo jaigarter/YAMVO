@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Qué notas suenan en cada tiempo de cada grabación con altura: python3 tools/notas.py salida.json nmp.onnx
+"""Qué notas suenan en cada tiempo de cada grabación con altura: python3 tools/notas.py salida.json nmp.onnx [solo.json]
 Con Basic Pitch (Spotify, Apache 2.0). Guarda [tiempo, duración, nota, fuerza], todo en tiempos de la propia grabación."""
 import json, sys, os
 from concurrent.futures import ProcessPoolExecutor
@@ -39,8 +39,9 @@ def arch(a):
     return R
 if __name__ == '__main__':
     s = open('bank/banco.js', encoding='utf8').read(); B = json.loads(s[s.index('Y.BANCO = ') + 10:s.rindex(';')]); F = {}
+    SOLO = json.load(open(sys.argv[3])) if len(sys.argv) > 3 else {}  # solo estos
     for l in B['L']:
-        if l[2] not in MUDO and l[2] != 'voz' and l[3]: F.setdefault(l[8], []).append(l)
+        if l[2] not in MUDO and l[2] != 'voz' and l[3] and (len(sys.argv) < 4 or l[0] in SOLO): F.setdefault(l[8], []).append(l)
     R = {}; T = [(k, v[i:i + 6]) for k, v in F.items() for i in range(0, len(v), 6)]
     with ProcessPoolExecutor(4) as E:
         for n, r in enumerate(E.map(arch, T)):

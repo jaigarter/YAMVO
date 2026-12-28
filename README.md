@@ -76,8 +76,11 @@ No hay nada que compilar. Todo cuelga de `window.Y`.
 | `js/igual.js` | Cuánto sobra o falta en cada nota de cada instrumento (`tools/iguala.py`). Solo lo usan las pistas nuevas: las canciones guardadas suenan como estaban |
 | `js/temas.js` | El cancionero: cuarenta y dos temas escritos a mano, con sus acordes y una melodía de pocas notas |
 | `js/libro.js` | Quien toca el cancionero: elige tema (o una banda que grabó junta), tono, instrumento, bajo y batería, y lo monta con un orden claro. De aquí sale todo el hip hop y el house nuevo |
-| `js/pulso.js` | El compositor de ahora (v36) para hip hop, house, deep y garage: familias de ritmos, formas asimétricas, una segunda grabación y remates |
+| `js/pulso.js` | El compositor de ahora (v37) para hip hop, house, deep y garage: familias de ritmos, formas asimétricas, una segunda grabación y remates |
+| `js/suave.js` | El techno suave, de 118 a 126: el bombo por delante, un tema escrito y colchones que no lo tapan |
 | `js/duro.js` | El hard techno house: progresión, motivo, tema, subidas y caídas |
+| `js/lab.js`, `js/recetas.js` | El laboratorio de loops: acordes, manos, bajo, frase, ritmo y cinta. `tools/laboratorio.js` escribe las recetas que no chocan; hay que volver a lanzarlo si cambia `js/lab.js` |
+| `js/labo.js` | Las pantallas del laboratorio y de las voces |
 | `js/afina.js`, `js/tonos.js` | El juez: qué notas suenan en cada momento, cuánto chocan y cómo se arregla; y la nota de cada bombo y timbal |
 | `js/canta.js` | Dónde entra una voz, a qué tono y con qué frase |
 | `js/notas.js`, `js/golpes.js` | Las notas de cada grabación (`tools/notas.py`) y ritmos tocados por baterías (`tools/golpes.py`) |
@@ -87,6 +90,7 @@ No hay nada que compilar. Todo cuelga de `window.Y`.
 | `js/voz.js` | Oír una voz: frases, sílabas, tempo y tono, y el tema hecho a su medida |
 | `js/letra.js` | La canción hecha a la medida de una letra |
 | `tools/canta/` | Las voces cantadas y rapeadas: el modelo que las hace, los medidores y la selección de tomas |
+| `tools/nuevos.py` | Mete packs nuevos en el banco y le hace sitio quitando lo que no usa ninguna canción |
 | `tools/fabrica.py`, `tools/artistas.py`, `tools/voces_gente.py` | La fábrica de loops propios, los loops de artistas y las voces de personas |
 | `js/disco.js` | Buscar en un disco los trozos que dan juego y cortarlos por los golpes |
 | `js/tuyo.js` | Las pantallas de Tu letra, Tu voz y Tus discos |
@@ -117,6 +121,8 @@ No hay nada que compilar. Todo cuelga de `window.Y`.
 - *Voces de personas (v34).* Medidas, las del modelo caían al azar respecto al pulso (acuerdo con la semicorchea de .04–.05, donde 0 es azar y 1 es clavado). Ahora son grabaciones de personas con licencia CC BY: se limpian o se separan de su mezcla, se mide dónde cae cada sílaba (`tools/gente.json` dice qué obra es cada una) y el tema se monta a su tempo. En la mezcla final quedan entre .38 y .60, a unos 10 ms de la rejilla. `tools/voces_gente.py` las mete en el banco con su ficha.
 - *Loops de artistas (v34).* De los 9.455 loops del [Freesound Loop Dataset](https://zenodo.org/records/3967852) se midieron los de quienes más se acercan a lo que aquí gusta (menor, oscuro, tocado) y entraron cinco autores: Erokia, Carlos Carty, stixthule, SandyRB y RytmenPinnen. `tools/artistas.py` recorta cada loop, lo pone en la rejilla y guarda autor y licencia en `tools/autores.json`.
 - *La fábrica de loops (v34).* `tools/fabrica.py` escribe y toca sesiones de cuatro compases: teclas A, teclas B y su bajo, con los mismos acordes para que casen. Cinco reglas sacadas de cómo trabajan quienes viven de esto: pocas notas y con hueco para la batería, un acorde que se queda cojo, manos que no caen a la vez, una sola textura (cinta, sala) para todo y dos vueltas distintas. Se hicieron 130 y se quedaron las 21 mejores.
+- *El techno de ahora (v37).* Más lento, con el bombo redondo por delante y todo lo demás suave: [melodic house y techno paso a paso](https://www.beatportal.com/articles/899368-step-by-step-guide-to-creating-a-melodic-house-techno-track-anyma-miss-monique-artbat-stephan-bodzin), [el retumbe del bombo](https://www.musicradar.com/how-to/rumbling-techno-kick), [el dub techno por dentro](https://www.attackmagazine.com/technique/beat-dissected/basic-channel-style-dub-techno/) y [qué ha sido viral en 2026](https://www.edmsauce.com/2026/03/27/most-viral-tiktok-edm-electronic-tracks-of-2026-so-far/).
+- *El último repaso (v37).* `pule`, en `js/afina.js`, mira nota a nota: si una nota escrita cae a un semitono de lo que suena en otra pista, se acorta, se mueve al acorde o se calla. De 60 borradores de hip hop chocaban 20; ahora, 4, y cuando toca uno la canción se vuelve a empezar.
 - *Que nada desafine (v35).* Las notas de cada grabación se sacaron con [Basic Pitch](https://github.com/spotify/basic-pitch) y su afinación se midió al centésimo (`tools/centesimas.py`). Con eso se calcula qué parte del tiempo hay dos notas graves o largas a un semitono: antes llegaba al 29 % en la peor canción; ahora lo normal es menos del 1 %. `test/canciones.js` lo comprueba.
 - *Ritmos y formas (v35).* Las familias de ritmo del house y del garage siguen los despieces de [Attack Magazine](https://www.attackmagazine.com/technique/beat-dissected/create-syncopated-2-step-grooves-like-a-pirate/), y las del hip hop son tomas del Groove MIDI Dataset. Cada canción usa dos o tres familias distintas. De veinticuatro canciones seguidas salen entre veinte y veinticuatro estructuras diferentes.
 - *Hard techno (v35).* Medido en dos discos de referencia, sin copiar nada de ellos: 140 a 146 BPM, el grave 9 dB por encima de los medios y cortes de 8 o 16 compases en los que desaparece entero.

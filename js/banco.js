@@ -14,7 +14,7 @@ const IN = Object.fromEntries(B0.inst.map((x) => [x.id, x])), KI = Object.fromEn
 // ---- audio tuyo (y el que nace aquí: grabaciones, pistas separadas, uniones)
 const idb = (mode, fn) => new Promise((ok, no) => { const r = indexedDB.open('yamvo', 1); r.onupgradeneeded = () => r.result.createObjectStore('a'); r.onerror = no; r.onsuccess = () => { const t = r.result.transaction('a', mode), q = fn(t.objectStore('a')); t.oncomplete = () => ok(q.result); t.onerror = no; t.onabort = no; }; });
 let mio = {}; try { mio = JSON.parse(localStorage.getItem('yamvo:mio') || '{}'); } catch { /* sin permiso */ } const apunta = () => { try { localStorage.setItem('yamvo:mio', JSON.stringify(mio)); } catch { /* lleno */ } };
-B0.mios = () => Object.values(mio).sort((a, b) => b.ts - a.ts); B0.es = (id) => byId[id] || mio[id] || null;
+B0.mios = () => Object.values(mio).sort((a, b) => b.ts - a.ts); B0.es = (id) => byId[id] || mio[id] || (Y.lab && typeof id === 'string' && id.startsWith('lb.') ? Y.lab.es(id) : null);
 B0.nombra = (id, o) => { Object.assign(mio[id], o); apunta(); }; B0.olvida = (id) => { delete mio[id]; apunta(); M.delete(id); return idb('readwrite', (s) => s.delete(id.slice(2))).catch(() => {}); };
 /** Guarda audio nuevo. chs = canales a 44,1 kHz; o = { n, r, bpm, b, root }. */
 B0.guarda = async (chs, o) => {
@@ -35,7 +35,7 @@ const archivo = (f) => { let p = F.get(f); if (p) { F.delete(f); F.set(f, p); re
 const corta = async (key, f, at, d) => { const h = B0.mem.get(key); if (h) return h; const { b, i0 } = await archivo(f), a = i0 + Math.round(at * SR), n = Math.round(d * SR), o = new AudioBuffer({ numberOfChannels: b.numberOfChannels, length: n, sampleRate: SR }); for (let c = 0; c < b.numberOfChannels; c++) o.copyToChannel(b.getChannelData(c).subarray(a, a + n), c); return mete(key, o); };
 const enc = new Map(), una = (k, f) => { if (enc.has(k)) return enc.get(k); const p = f().finally(() => enc.delete(k)); enc.set(k, p); return p; };
 /** El audio de un sonido, ya listo para sonar. */
-B0.audio = (id) => { const h = B0.mem.get(id); if (h) return Promise.resolve(h); return una(id, async () => { const x = byId[id]; if (x) return corta(id, x.f, x.at, x.d); const ab = await idb('readonly', (s) => s.get(id.slice(2))); if (!ab) throw new Error('Ese audio no está en este dispositivo.'); const u = new Int16Array(ab), C = u[0], n = (u.length - 4) / C, o = new AudioBuffer({ numberOfChannels: C, length: n, sampleRate: SR }); for (let c = 0; c < C; c++) { const y = o.getChannelData(c), z = 4 + c * n; for (let i = 0; i < n; i++) y[i] = u[z + i] / 32767; } return mete(id, o); }); };
+B0.audio = (id) => { const h = B0.mem.get(id); if (h) return Promise.resolve(h); return una(id, async () => { const x = byId[id]; if (x) return corta(id, x.f, x.at, x.d); if (id.startsWith('lb.')) return mete(id, await Y.lab.audio(id)); const ab = await idb('readonly', (s) => s.get(id.slice(2))); if (!ab) throw new Error('Ese audio no está en este dispositivo.'); const u = new Int16Array(ab), C = u[0], n = (u.length - 4) / C, o = new AudioBuffer({ numberOfChannels: C, length: n, sampleRate: SR }); for (let c = 0; c < C; c++) { const y = o.getChannelData(c), z = 4 + c * n; for (let i = 0; i < n; i++) y[i] = u[z + i] / 32767; } return mete(id, o); }); };
 B0.zona = (i, k) => { const z = IN[i].z[k]; return una('i:' + i + k, () => corta('i:' + i + k, z[1], z[2], z[3])); };
 B0.pad = (i, k) => { const p = KI[i].p[k]; return una('k:' + i + k, () => corta('k:' + i + k, p.f, p.at, p.d)); };
 
@@ -45,7 +45,7 @@ B0.NOTA = ['Do', 'Do♯', 'Re', 'Mi♭', 'Mi', 'Fa', 'Fa♯', 'Sol', 'La♭', 'L
 // bucles que se grabaron juntos: se miran como uno solo, para que nunca se muevan cada uno a un tono
 const FAM = {}; for (const f of Y.FAMILIAS || []) { const T = f.split(' ').filter((id) => byId[id]), to = T.filter((id) => byId[id].cr && !B0.RITMO.has(byId[id].r)), c = Array(12).fill(0); for (const id of to) [...byId[id].cr].forEach((v, i) => { c[i] += +v / to.length; }); for (const id of T) (FAM[id] = FAM[id] || []).push({ T, to, c }); }
 /** Con qué se grabó este sonido: los demás bucles de su kit. */
-B0.familia = (id) => FAM[id] ? [...new Set(FAM[id].flatMap((f) => f.T))].filter((x) => x !== id) : [];
+B0.familia = (id) => /^lb\.[a-z]\d+$/.test(id) && Y.lab ? [id + '-b'] : FAM[id] ? [...new Set(FAM[id].flatMap((f) => f.T))].filter((x) => x !== id) : [];
 B0.familias = () => (Y.FAMILIAS || []).map((f) => f.split(' ').map((id) => byId[id]).filter(Boolean)).filter((f) => f.length > 1);
 /** Cuánto casa un sonido con la tonalidad, de 0 a 1, y con cuántos semitonos. Mide las notas que suenan de verdad. */
 B0.casa = (x, key, men, max = 3) => {
@@ -54,8 +54,8 @@ B0.casa = (x, key, men, max = 3) => {
 };
 /** Voces que se van del tono, medidas una a una: ya no se ofrecen, pero siguen sonando en las canciones que las tenían. */
 const NO = new Set((Y.DESAFINAN || '').split(' '));
-B0.busca = ({ q = '', r = null, g = null, pack = null, bpm = 0, key = null, men = 0, mio: soloMio = false } = {}) => {
-  const W = plano(q).split(/\s+/).filter(Boolean); let L = soloMio ? B0.mios() : B0.lista.filter((x) => !NO.has(x.id)); if (r) { const R = new Set([].concat(r)); L = L.filter((x) => R.has(x.r)); } if (g) L = L.filter((x) => x.p && x.p.g === g); if (pack) L = L.filter((x) => x.p && x.p.id === pack);
+B0.busca = ({ q = '', r = null, g = null, pack = null, bpm = 0, key = null, men = 0, mio: soloMio = false, lab = false } = {}) => {
+  const W = plano(q).split(/\s+/).filter(Boolean); let L = soloMio ? B0.mios() : B0.lista.filter((x) => !NO.has(x.id)).concat(lab && Y.lab ? Y.lab.lista() : []); if (r) { const R = new Set([].concat(r)); L = L.filter((x) => R.has(x.r)); } if (g) L = L.filter((x) => x.p && x.p.g === g); if (pack) L = L.filter((x) => x.p && x.p.id === pack);
   if (W.length) L = L.filter((x) => { const t = plano(`${x.n} ${B0.ROL[x.r] || ''} ${x.r} ${x.p ? x.p.n + ' ' + x.p.g : 'mio'} ${x.bpm || ''}`); return W.every((w) => t.includes(w)); });
   if (bpm) { const d = (x) => x.bpm ? Math.min(...[1, 2, .5].map((m) => Math.abs(Math.log2(x.bpm * m / bpm)))) : .12; L = L.filter((x) => d(x) < .13); }
   if (key !== null) L = L.filter((x) => !x.cr || B0.casa(x, key, men).v > .72); return L;

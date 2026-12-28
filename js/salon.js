@@ -4,7 +4,7 @@ window.Y = window.Y || {};
 (() => {
 'use strict';
 const N = Y.nucleo, A = Y.audio, M = Y.montador, SA = (Y.salon = { f: { est: '', q: '' } }), $ = (i) => document.getElementById(i), esc = Y.esc, plano = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-const PL = '<svg class="pl" viewBox="0 0 24 24"><path class="f" d="M8 5v14l11.500-7z"/></svg><svg class="pa" viewBox="0 0 24 24"><path class="f" d="M7 5.500h3.600v13H7zM13.400 5.500H17v13h-3.600z"/></svg>', nom = (e) => (M.ESTILOS.find((x) => x.id === e) || { n: 'A tu aire' }).n, corto = { house: 'House', hiphop: 'Hip hop', duro: 'Hard techno', deep: 'Deep house', garage: 'Garage', disco: 'Disco', soul: 'Soul', jazz: 'Jazz', funk: 'Funk', afro: 'Afro' };
+const PL = '<svg class="pl" viewBox="0 0 24 24"><path class="f" d="M8 5v14l11.500-7z"/></svg><svg class="pa" viewBox="0 0 24 24"><path class="f" d="M7 5.500h3.600v13H7zM13.400 5.500H17v13h-3.600z"/></svg>', nom = (e) => (M.ESTILOS.find((x) => x.id === e) || { n: 'A tu aire' }).n, corto = { house: 'House', hiphop: 'Hip hop', suave: 'Techno suave', duro: 'Hard techno', deep: 'Deep house', garage: 'Garage', disco: 'Disco', soul: 'Soul', jazz: 'Jazz', funk: 'Funk', afro: 'Afro' };
 let id = null, P = null, tk = 0, donde = 0, orden = [];
 SA.boton = (p) => `<button class="oye" data-oye="${p.id}" aria-label="Escuchar ${esc(p.name)}" aria-pressed="false">${PL}</button>`;
 /** Las canciones que pasan el filtro. */
