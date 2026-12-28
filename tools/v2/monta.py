@@ -25,14 +25,14 @@ def negras(o,m,P):
     """Techno: el bombo va a negras. Si el de la toma va a saltos se cambia por uno grabado, y si no hay rotura se hace: ocho compases sin batería antes de la parte más fuerte."""
     if m['est'] not in('niebla','duro') or not m.get('kit'):return m.get('kit'),P
     G={round(b) for b,v in o['K'] if abs(b-round(b))<.06 and v>.4};D_=[c for c in range(o['com']) if o['en']['d'][c]>-34];cu=np.mean([(c*4+q in G) for c in D_ for q in range(4)])
-    print(o['id'],'bombo a negras en la toma: %d %%'%(cu*100));k=dict(m['kit'],cuatro=1) if cu<.88 else m['kit']
-    if any(n=='Se va la batería' for _,n in P):return k,P
+    print(o['id'],'bombo a negras en la toma: %d %%'%(cu*100));k=dict(m['kit'],cuatro=1,**({'neg':m['neg']} if 'neg' in m else {})) if cu<.88 or 'neg' in m else m['kit']
+    if any(n in('Se va la batería','Respiro') for _,n in P):return k,P
     mu=np.array([10*np.log10(sum(10**(v[c]/10) for q,v in o['en'].items() if q not in 'db')) for c in range(o['com'])]);C=[c for c in range(D_[0]+24,D_[-1]-18) if c%4==0 or c in [p[0] for p in P]]
     if not C or 'cuatro' not in k:return k,P
     b=max(C,key=lambda c:mu[c:c+8].mean()+.6*mu[c-8:c].mean()+(3 if c in [p[0] for p in P] else 0)-abs(c/o['com']-.6)*6);R=[p for p in P if not b-8<=p[0]<=b]+[[b-8,'Respiro'],[b,'Cumbre']];return k,[[c,'Sigue' if n=='Cumbre' and c!=b else n] for c,n in sorted(R)]
 L=[];OBRA=[]
 def hace(m):
-    i=m['id'];o=json.load(open(f'{D}/{i}.json'));filas=[];en={};on={};mx=dict(m.get('mx',{}));mm=[]
+    i=m['id'];o=json.load(open(f'{D}/{i}.json'));o['key']=m.get('key',o['key']);filas=[];en={};on={};mx=dict(m.get('mx',{}));mm=[]
     for k in o['en']:
         x=sf.read(f'{D}/{m.get("dir","pule")}/{i}.{k}.flac',dtype='float32')[0];mm.append(x)
         if k=='b':x=x.mean(1,keepdims=True)

@@ -22,10 +22,11 @@ ni1=F('Lejos del piano','niebla','detroit','Techno de bombo seco con acordes bor
 ni2=F('Turno de noche','niebla','deep','Techno de nave: bombo saturado, un motivo gastado por la cinta y platos que empujan.',[SS,JX],['jmx','909','tr8']),
 du0=F('Chapa','duro','fundicion','Hard techno con bajo a contratiempo, un golpe de sinte oscuro y subidas con mala leche.',[JX,IZ],['jmx','909','tr8']),
 du1=F('Motor frío','duro','sheffield','Hard house techno: 909 pasada de vueltas, sinte que gruñe y acordes menores.',[JX,SS],['909','jmx','tr8']),
-ga0=F('Dos pasos','garage','bloque','UK garage a dos pasos: batería que salta, sub con meneo, Rhodes y órgano de madrugada.',[KC,IZ],['nga','909','jak']),
+ga0=F('Dos pasos','garage','bloque','UK garage a dos pasos: batería que salta, sub con meneo, Rhodes y órgano de madrugada.',[KC,IZ],['nga','909','jak'],key=11),
 ga1=F('Bus nocturno','garage','pirata','Garage oscuro: bajo reese que se retuerce, acordes tristes y guitarra troceada bajo la lluvia.',[JX,SS],['nga','909','dhb']),
 # encargos rehechos porque los primeros salían repetitivos: van por la toma exacta
 **{'hh2-4':F('Lluvia en el parabrisas','hiphop','tienda','Hip hop de madrugada que cambia todo el rato: guitarra de jazz sola al empezar, contrabajo, trompeta con sordina, y un puente donde la batería se calla. Se pidió otra vez porque las dos primeras eran casi un bucle.',[FD,BP],['h90','ess','so2']),
 'du1-3':F('Motor frío','duro','sheffield','Hard techno con historia: 909 pasada de vueltas, un bajo que gruñe y una melodía triste entre la niebla que se queda sola antes de la caída.',[JX,SS],['909','jmx','tr8']),
-'du1-5':F('Chapa','duro','fundicion','Hard techno en menor, más lento y más bonito: el bombo manda, la melodía viene de lejos y cada parte quita o pone algo.',[IZ,JX],['jmx','909','tr8'])})
+'du1-5':F('Chapa','duro','fundicion','Hard techno más lento y más bonito: el bombo manda, la melodía viene de lejos y cada parte quita o pone algo.',[IZ,JX],['909','jmx','tr8'],neg=[[16,48,32],[56,64,56]],par=[[0,'Entrada'],[16,'Entra el bombo'],[32,'Entra el bajo'],[48,'Respiro'],[56,'Vuelve el bombo'],[66,'Cumbre'],[80,'Salida']],
+  mez='La toma no traía batería hasta el minuto y medio: hasta ahí se la pusimos nosotros.')})
 def ficha(i):return FI.get(i) or FI[i[:3]]
