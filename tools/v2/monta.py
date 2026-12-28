@@ -21,6 +21,15 @@ def partes(o,m):
         if n=='Sigue' and R[-1][1] in('Sigue','Cumbre','Entrada') and a-R[-1][0]<16:continue   # nada cambió: es la misma parte
         R.append([a,n])
     return R
+def negras(o,m,P):
+    """Techno: el bombo va a negras. Si el de la toma va a saltos se cambia por uno grabado, y si no hay rotura se hace: ocho compases sin batería antes de la parte más fuerte."""
+    if m['est'] not in('niebla','duro') or not m.get('kit'):return m.get('kit'),P
+    G={round(b) for b,v in o['K'] if abs(b-round(b))<.06 and v>.4};D_=[c for c in range(o['com']) if o['en']['d'][c]>-34];cu=np.mean([(c*4+q in G) for c in D_ for q in range(4)])
+    print(o['id'],'bombo a negras en la toma: %d %%'%(cu*100));k=dict(m['kit'],cuatro=1) if cu<.88 else m['kit']
+    if any(n=='Se va la batería' for _,n in P):return k,P
+    mu=np.array([10*np.log10(sum(10**(v[c]/10) for q,v in o['en'].items() if q not in 'db')) for c in range(o['com'])]);C=[c for c in range(D_[0]+24,D_[-1]-18) if c%4==0 or c in [p[0] for p in P]]
+    if not C or 'cuatro' not in k:return k,P
+    b=max(C,key=lambda c:mu[c:c+8].mean()+.6*mu[c-8:c].mean()+(3 if c in [p[0] for p in P] else 0)-abs(c/o['com']-.6)*6);R=[p for p in P if not b-8<=p[0]<=b]+[[b-8,'Respiro'],[b,'Cumbre']];return k,[[c,'Sigue' if n=='Cumbre' and c!=b else n] for c,n in sorted(R)]
 L=[];OBRA=[]
 def hace(m):
     i=m['id'];o=json.load(open(f'{D}/{i}.json'));filas=[];en={};on={};mx=dict(m.get('mx',{}));mm=[]
@@ -35,7 +44,9 @@ def hace(m):
     for q,t in enumerate(m['tomas']):
         fp=f"{D}/tomas/{t['id']}.flac"
         if os.path.exists(fp):x=sf.read(fp,dtype='float32')[0];at=mp3(x,f't-{i}-{q}.mp3',5);filas.append([f't.{i}.{q}',f"{m['n']}, toma {q+1}",'textura',0,0,-1,'',lu(x),f't-{i}-{q}.mp3',at,round(len(x)/SR,4),'','',''])
-    L.extend(filas);O={k:m[k] for k in('n','est','art','enc','apr','nm','nc','kit','fx','mez','out') if k in m};O.update(id=i,bpm=o['bpm'],key=o['key'],men=o['men'],com=o['com'],par=m.get('par') or partes(o,m),en=o['en'],on=on,cr=o['cr'],loops=o['loops'],mx=mx,tomas=[dict(d=t['d'],q=t['q'],**({'si':1} if t.get('si') else {})) for t in m['tomas']]);O.update({k:o[k] for k in 'KCH'} if m.get('kit') else dict(K=[],C=[],H=[]));return O
+    kit,PA=negras(o,m,m.get('par') or partes(o,m));m=dict(m,kit=kit)
+    if kit and kit.get('cuatro'):mx.setdefault('K',-5);mx['b']=round(mx.get('b',0)-2,2)   # bombo delante, bajo un paso atrás
+    L.extend(filas);O={k:m[k] for k in('n','est','art','enc','apr','nm','nc','kit','fx','mez','out') if k in m};O.update(id=i,bpm=o['bpm'],key=o['key'],men=o['men'],com=o['com'],par=PA,en=o['en'],on=on,cr=o['cr'],loops=o['loops'],mx=mx,tomas=[dict(d=t['d'],q=t['q'],**({'si':1} if t.get('si') else {})) for t in m['tomas']]);O.update({k:o[k] for k in 'KCH'} if m.get('kit') else dict(K=[],C=[],H=[]));return O
 with ThreadPoolExecutor(3) as ex:OBRA=list(ex.map(hace,META))
 open(BK+'/obra.js','w').write('/* Generado con tools/v2/monta.py */\nwindow.Y = window.Y || {}; Y.OBRA = '+json.dumps(OBRA,ensure_ascii=False,separators=(',',':'))+';\nY.CREDITOS = '+json.dumps(json.load(open(R+'/tools/v2/creditos.json')),ensure_ascii=False)+';\n')
 js=open(R+'/bank/banco.js').read();B=json.loads(subprocess.run(['node','-e',"global.window=global;eval(require('fs').readFileSync(process.argv[1],'utf8'));console.log(JSON.stringify(Y.BANCO))",R+'/bank/banco.js'],capture_output=True,text=True,check=True).stdout)

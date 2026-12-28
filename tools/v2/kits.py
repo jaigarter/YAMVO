@@ -6,7 +6,7 @@ R=os.path.abspath(os.path.dirname(__file__)+'/../..');O=sys.argv[1];M=json.load(
 if '--elige' not in sys.argv:
     os.makedirs(O,exist_ok=True)
     for n in range(-1,max(len(ficha(m['id'])['kits']) for m in M)):
-        V={m['id']:({'sin':1} if n<0 else {'kit':ficha(m['id'])['kits'][n]}) for m in M if n<len(ficha(m['id'])['kits'])};d=f'{O}/_';os.makedirs(d,exist_ok=True)
+        V={m['id']:({'sin':1} if n<0 and m['est'] not in('niebla','duro') else {'kit':ficha(m['id'])['kits'][max(0,n)]}) for m in M if n<len(ficha(m['id'])['kits'])};d=f'{O}/_';os.makedirs(d,exist_ok=True)
         subprocess.run(['node',R+'/tools/v2/disco.js',d,','.join(V),json.dumps(V),'0.42,24'],check=True,stdout=subprocess.DEVNULL)
         for i,v in V.items():
             x,sr=sf.read(f'{d}/{i}.flac',dtype='float32')
