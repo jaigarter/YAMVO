@@ -135,6 +135,7 @@ N.ajustaEscala = (P, c, sel) => cada(c, sel, (q) => { if (!N.enEscala(P, q.p)) q
 
 // ---- la canción entera: hueco, quitar, partes
 const corta = (P, x) => { for (const t of P.tr) for (const c of t.cl.slice()) if (c.at < x - 1e-3 && c.at + c.len > x + 1e-3) N.parte(P, t, c, x); };
+N.corta = corta;
 const auto = (P, f) => { for (const t of P.tr) for (const k in t.au) t.au[k] = f(t.au[k]); };
 N.meteHueco = (P, x, n) => { corta(P, x); for (const t of P.tr) for (const c of t.cl) if (c.at >= x - 1e-3) c.at = r6(c.at + n); for (const m of P.mk) if (m.at >= x - 1e-3 && m.at > 0) m.at = r6(m.at + n); auto(P, (L) => L.map((q) => q[0] >= x - 1e-3 ? [r6(q[0] + n), q[1]] : q)); };
 N.quitaTramo = (P, a, b) => { corta(P, a); corta(P, b); const n = b - a; for (const t of P.tr) { t.cl = t.cl.filter((c) => !(c.at >= a - 1e-3 && c.at + c.len <= b + 1e-3)); for (const c of t.cl) if (c.at >= b - 1e-3) c.at = r6(c.at - n); } P.mk = P.mk.filter((m) => m.at < a - 1e-3 || m.at >= b - 1e-3); for (const m of P.mk) if (m.at >= b - 1e-3) m.at = r6(m.at - n); auto(P, (L) => L.filter((q) => q[0] < a || q[0] >= b).map((q) => q[0] >= b ? [r6(q[0] - n), q[1]] : q)); };
