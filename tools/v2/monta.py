@@ -9,8 +9,9 @@ INST='pi3 par r77 ep1 ep3 sui wur sno rlk or1 or2 or5 con cb2 ba1 ba3 obs s09 su
 def lu(x):
     m=x.mean(1);w=SR//2;q=np.array([np.mean(m[i:i+w]**2) for i in range(0,len(m)-w,w)]);q=q[q>q.max()*.01];return round(float(10*np.log10(q.mean()+1e-9)),1)
 def mp3(x,f,q):
-    c=np.zeros((int(.1*SR),x.shape[1]),'f4');n0=int(.05*SR);c[n0]=.99;y=np.concatenate([c,x,np.zeros((int(.08*SR),x.shape[1]),'f4')]) # el clic va delante, como en el resto del banco
-    subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac',str(x.shape[1]),'-i','-','-c:a','libmp3lame','-q:a',str(q),'-compression_level','1',f'{BK}/{f}'],input=y.astype('f4').tobytes(),check=True);return .05
+    c=np.zeros((int(.27*SR),x.shape[1]),'f4');n0=int(.05*SR);c[n0]=.99;y=np.concatenate([c,x,np.zeros((int(.08*SR),x.shape[1]),'f4')]) # el clic va delante, y la música empieza fuera de los 200 ms donde la app lo busca: si no, un bombo en el uno se confunde con él
+    if os.environ.get('YA') and os.path.exists(f'{BK}/{f}'):return .22   # YA=1: lo que ya está convertido no se repite
+    subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac',str(x.shape[1]),'-i','-','-c:a','libmp3lame','-q:a',str(q),'-compression_level','1',f'{BK}/{f}'],input=y.astype('f4').tobytes(),check=True);return .22
 def partes(o,m):
     """Cada parte se llama por lo que cambia al llegar: qué entra, qué se va, si sube o si baja."""
     C=[p[0] for p in o['par']]+[o['com']];D_={k:np.array(v) for k,v in o['en'].items()};X=dict(d='batería',b='bajo',p='piano',g='guitarra',o='melodía',v='voz');X.update(m.get('nc') or {});X={k:('las ' if v.endswith('as') or v=='voces' else 'los ' if v.endswith('os') else 'la ' if v.endswith('a') or v=='voz' else 'el ')+v for k,v in X.items()};T_=lambda a,b:10*np.log10(sum(np.mean(10**(np.maximum(-60,v[a:b])/10)) for v in D_.values()));me=lambda k,a,b:max(float(np.mean(D_[k][a:b])),float(np.percentile(D_[k],85))-30)
@@ -37,25 +38,28 @@ def negras(o,m,P):
     b=max(C,key=lambda c:mu[c:c+8].mean()+.6*mu[c-8:c].mean()+(3 if c in [p[0] for p in P] else 0)-abs(c/o['com']-.6)*6);R=[p for p in P if not b-8<=p[0]<=b]+[[b-8,'Respiro'],[b,'Cumbre']];return k,[[c,'Sigue' if n=='Cumbre' and c!=b else n] for c,n in sorted(R)]
 L=[];OBRA=[]
 def hace(m):
-    i=m['id'];o=json.load(open(f'{D}/{i}.json'));o['key']=m.get('key',o['key']);fun=final(o);filas=[];en={};on={};mx=dict(m.get('mx',{}));mm=[]
+    i=m['id'];o=json.load(open(f'{D}/{i}.json'));lim=o.get('limpia');o['key']=m.get('key',o['key']);fun=0 if lim else final(o);filas=[];en={};on={};mx=dict(m.get('mx',{}));mm=[]
     for k in o['en']:
-        x=sf.read(f'{D}/{m.get("dir","pule")}/{i}.{k}.flac',dtype='float32')[0];mm.append(x)
-        if k=='b':x=x.mean(1,keepdims=True)
-        g=.92/np.abs(x).max();e=x.mean(1);h=o['com']*8;n=len(e)/h;v=np.array([np.sqrt(np.mean(e[int(q*n):int((q+1)*n)]**2)) for q in range(h)]);v=np.clip((20*np.log10(v/(np.percentile(v,97)+1e-9)+1e-6)+34)/34,0,1)
-        on[k]=''.join('0123456789abcdefghijklmnopqrstuvwxyz'[int(round(q*35))] for q in v);f=f'o-{i}-{k}.mp3';at=mp3(x*g,f,4 if k=='b' else 3);d=round(len(x)/SR,4)
-        mx[k]=round(float(-20*np.log10(g))+m.get('dv',{}).get(k,0),2);filas.append([f'o.{i}.{k}',f"{m['n']}: {k}",dict(d='bateria',b='bajo',p='piano',g='guitarra',o='sinte',v='voz')[k],o['bpm'],0,-1 if k=='d' else o['key'],''.join(map(str,o['cr'].get(k,[]))),lu(x*g),f,at,d,'','',''])
+        x=sf.read(f'{D}/{"limpia" if lim else m.get("dir","pule")}/{i}.{k}.flac',dtype='float32')[0];mm.append(x)
+        if k in 'bk':x=x.mean(1,keepdims=True)
+        g=.92/np.abs(x).max();e=x.mean(1) if k!='d' or not lim else (x+sf.read(f'{D}/limpia/{i}.k.flac',dtype='float32')[0]).mean(1);h=o['com']*8;n=60/o['bpm']/2*SR if lim else len(e)/h;v=np.array([np.sqrt(np.mean(e[int(q*n):int((q+1)*n)]**2)) for q in range(h)]);v=np.clip((20*np.log10(v/(np.percentile(v,97)+1e-9)+1e-6)+34)/34,0,1)
+        on[k]=''.join('0123456789abcdefghijklmnopqrstuvwxyz'[int(round(q*35))] for q in v);f=f'o-{i}-{k}.mp3';at=mp3(x*g,f,dict(k=7,d=5,b=5,p=4,g=5,o=6,s=6,r=8)[k] if lim else 4 if k=='b' else 3);d=round(len(x)/SR,4)
+        mx[k]=round(float(-20*np.log10(g))+m.get('dv',{}).get(k,0),2);filas.append([f'o.{i}.{k}',f"{m['n']}: {k}",dict(d='bateria',b='bajo',p='piano',g='guitarra',o='sinte',v='voz',k='bombo',s='sinte',r='pad')[k],o['bpm'],0,-1 if k in 'dk' else o['key'],''.join(map(str,o['cr'].get(k,[]))),lu(x*g),f,at,d,'','',''])
     fm=f'{D}/master/{i}.flac'
     if os.path.exists(fm):x=sf.read(fm,dtype='float32')[0];at=mp3(x*min(1,.92/np.abs(x).max()),f'm-{i}.mp3',2);filas.append([f'm.{i}',m['n'],'textura',0,0,-1,'',lu(x),f'm-{i}.mp3',at,round(len(x)/SR,4),'','',''])
-    for q,t in enumerate(m['tomas']):
+    for q,t in enumerate(m.get('tomas',[])):
         fp=f"{D}/tomas/{t['id']}.flac"
         if os.path.exists(fp):x=sf.read(fp,dtype='float32')[0];at=mp3(x,f't-{i}-{q}.mp3',5);filas.append([f't.{i}.{q}',f"{m['n']}, toma {q+1}",'textura',0,0,-1,'',lu(x),f't-{i}-{q}.mp3',at,round(len(x)/SR,4),'','',''])
-    kit,PA=negras(o,m,m.get('par') or partes(o,m));m=dict(m,kit=kit)
+    kit,PA=(None,o['par']) if lim else negras(o,m,m.get('par') or partes(o,m));m=dict(m,kit=kit)
     if fun:PA=[p for p in PA if p[0]<o['com']-fun]+[[o['com']-fun,'Se apaga']]
     if kit and kit.get('cuatro'):mx.setdefault('K',-5);mx['b']=round(mx.get('b',0)-2,2)   # bombo delante, bajo un paso atrás
-    L.extend(filas);O={k:m[k] for k in('n','est','art','enc','apr','nm','nc','kit','fx','mez','out') if k in m};O.update(id=i,bpm=o['bpm'],key=o['key'],men=o['men'],com=o['com'],fun=fun,par=PA,en=o['en'],on=on,cr=o['cr'],loops=o['loops'],mx=mx,tomas=[dict(d=t['d'],q=t['q'],**({'si':1} if t.get('si') else {})) for t in m['tomas']]);mz=f'{D}/{i}.mz.json'
+    L.extend(filas);O={k:m[k] for k in('n','est','art','enc','apr','nm','nc','kit','fx','mez','out','pasos','rit') if k in m};O.update(id=i,bpm=o['bpm'],key=o['key'],men=o['men'],com=o['com'],fun=fun,par=PA,en=o['en'],on=on,cr=o['cr'],loops=o['loops'],mx=mx,tomas=[dict(d=t['d'],q=t['q'],**({'si':1} if t.get('si') else {})) for t in m.get('tomas',[])]);mz=f'{D}/{i}.mz.json'
     if os.path.exists(mz):O['mz']=json.load(open(mz))
-    O.update({k:o[k] for k in 'KCH'} if m.get('kit') else dict(K=[],C=[],H=[]));return O
+    O.update(dict(limpia=1,lim=o['lim'],out=o['out']) if lim else {});O.update({k:o[k] for k in 'KCH'} if m.get('kit') or lim else dict(K=[],C=[],H=[]));return O
 with ThreadPoolExecutor(3) as ex:OBRA=list(ex.map(hace,META))
+for g in json.load(open(R+'/tools/v2/guardadas.json')) if not os.environ.get('M') else []:   # canciones de otra tanda que tienen un sí: se quedan tal cual, con sus archivos de entonces
+    for f in {r[8] for r in g['filas']}:shutil.copy(f'{S}/guardadas/{f}',f'{BK}/{f}')
+    L.extend(g['filas']);OBRA.insert(g['sitio'],g['obra'])
 open(BK+'/obra.js','w').write('/* Generado con tools/v2/monta.py */\nwindow.Y = window.Y || {}; Y.OBRA = '+json.dumps(OBRA,ensure_ascii=False,separators=(',',':'))+';\nY.CREDITOS = '+json.dumps(json.load(open(R+'/tools/v2/creditos.json')),ensure_ascii=False)+';\n')
 js=open(R+'/bank/banco.js').read();B=json.loads(subprocess.run(['node','-e',"global.window=global;eval(require('fs').readFileSync(process.argv[1],'utf8'));console.log(JSON.stringify(Y.BANCO))",R+'/bank/banco.js'],capture_output=True,text=True,check=True).stdout)
 I=[x for x in B['I'] if x[0] in INST];K=[x for x in B['D'] if x[0] in KITS];F={z[1] for x in I for z in x[4]}|{p[2] for x in K for p in x[2]}
