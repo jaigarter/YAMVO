@@ -7,6 +7,11 @@ LH=['Larry Heard hace que las máquinas suenen a grupo tocando junto.','https://
 IZ=['Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.','https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting','iZotope']
 SS=['Las capas que casi no se notan son las que hacen crecer un estribillo.','https://www.soundonsound.com/techniques/mix-rescue-strong-arrangements','Sound on Sound']
 JX=['Abrir el filtro poco a poco y rematar cada dos compases mantiene la tensión.','https://www.attackmagazine.com/technique/deconstructed/jamie-xx-girl/','Attack Magazine']
+NU=['Nujabes juntaba hip hop con soul y jazz: de ahí sale casi todo el lofi.','https://en.wikipedia.org/wiki/Nujabes','Su historia']
+KX=['Knxwledge parte de golpes sueltos de batería, algunos de bateristas amigos como Karriem Riggins.','https://www.ableton.com/en/blog/knxwledge-staying-in-go-mode/','Entrevista en Ableton']
+OS=['Dos bombos en capa, la palma un pelo tarde y la música agachándose cuando pegan bombo y caja.','https://splice.com/blog/lo-fi-beat-origin-sound/','Origin Sound en Splice']
+MN=['Mndsgn aparta el bajo cuando entra el bombo, para que no se pisen.','https://daily.redbullmusicacademy.com/2018/06/modern-approaches-hip-hop-mixing','Red Bull Music Academy']
+HF=['Harry Fraud junta bombo y caja y los aprieta entre 3 y 6 dB, nunca más.','https://daily.redbullmusicacademy.com/2018/06/modern-approaches-hip-hop-mixing','Red Bull Music Academy']
 def F(n,est,art,enc,apr,kits,**k):return dict(n=n,est=est,art=art,enc=enc,apr=apr,kits=kits,**k)
 FI=dict(
 hh0=F('Humo de trompeta','hiphop','buhardilla','Boom bap de Nueva York: contrabajo que canta, Rhodes con humo, trompeta con sordina y saxo contestándose, y una guitarra que se cuela.',[PR,BP],['h90','ess','dmx']),
@@ -24,6 +29,18 @@ du0=F('Chapa','duro','fundicion','Hard techno con bajo a contratiempo, un golpe 
 du1=F('Motor frío','duro','sheffield','Hard house techno: 909 pasada de vueltas, sinte que gruñe y acordes menores.',[JX,SS],['909','jmx','tr8']),
 ga0=F('Dos pasos','garage','bloque','UK garage a dos pasos: batería que salta, sub con meneo, Rhodes y órgano de madrugada.',[KC,IZ],['nga','909','jak'],key=11),
 ga1=F('Bus nocturno','garage','pirata','Garage oscuro: bajo reese que se retuerce, acordes tristes y guitarra troceada bajo la lluvia.',[JX,SS],['nga','909','dhb']),
+lf0=F('Las dos y media','lofi','lofi','Lofi con peso de hip hop: guitarra de jazz con los dedos, contrabajo que le contesta, un Rhodes debajo y una batería que mueve la cabeza.',[NU,OS],['h90','so2','ess']),
+lf1=F('Cenicero','lofi','cascos','Lofi oscuro: acordes de novena en un Rhodes gastado, sub gordo, golpes con notas fantasma y un saxo grave que pasa lejos.',[KX,MN],['h90','dus','ess']),
+lf2=F('Ventana al patio','lofi','ventana','Lofi de lluvia: guitarra eléctrica limpia con eco largo, bajo de Moog, colchones con niebla y una trompeta tapada.',[NU,OS],['h90','so2','dus']),
+lf3=F('Trío de guardia','lofi','farola','Un trío de jazz sampleado: contrabajo caminando, piano grave con intención, fiscorno y una batería con plato tocado a mano.',[NU,KX],['h90','jaz','ess']),
+lf4=F('De lado','lofi','buhardilla','Compás borracho: caja perezosa, bajo que resbala, órgano con alma y una guitarra cortada a trozos.',[KX,OS],['h90','dus','so2']),
+hh3=F('Callejón','hiphop','carta','Boom bap de película: batería enorme, contrabajo rasposo, metales graves y una guitarra que tiembla.',[PR,HF],['h90','dmx','ess']),
+hh4=F('Verano en Queens','hiphop','parque','Hip hop con jazz de verano: el bajo lleva la canción, Rhodes cálido, saxo con aire y guitarra apagada.',[BP,MN],['h90','ess','so2']),
+ho3=F('Quinto sin ascensor','house','ukg','House de Nueva York: bajo tocado con carácter, órgano Hammond, guitarra de jazz, congas y pandereta.',[KC,SS],['jak','909','main']),
+ho4=F('Se hace de noche','house','rimini','House para cuando cae el sol: bombo limpio, bajo que rueda y acordes anchos que se abren muy despacio.',[JX,IZ],['jak','909','main']),
+ni3=F('Tren nocturno','niebla','marea','Techno triste y bonito: bombo seco y duro, sub que ruge y acordes borrosos con una guitarra lejos.',[SS,IZ],['tr8','909','jmx']),
+ni4=F('Hormigón','niebla','deep','Techno de nave: bombo saturado, bajo oscuro que rueda y una melodía grave entre la bruma.',[JX,SS],['tr8','909','jmx']),
+de2=F('Sordina azul','deep','azotea','Deep house con humo: Rhodes con fase lenta, trompeta con sordina, escobillas y un sub con meneo.',[LH,IZ],['dha','dhb','909']),
 # encargos rehechos porque los primeros salían repetitivos: van por la toma exacta
 **{'hh2-4':F('Lluvia en el parabrisas','hiphop','tienda','Hip hop de madrugada que cambia todo el rato: guitarra de jazz sola al empezar, contrabajo, trompeta con sordina, y un puente donde la batería se calla. Se pidió otra vez porque las dos primeras eran casi un bucle.',[FD,BP],['h90','ess','so2']),
 'du1-3':F('Motor frío','duro','sheffield','Hard techno con historia: 909 pasada de vueltas, un bajo que gruñe y una melodía triste entre la niebla que se queda sola antes de la caída.',[JX,SS],['909','jmx','tr8']),

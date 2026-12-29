@@ -42,17 +42,19 @@ def hace(m):
         x=sf.read(f'{D}/{m.get("dir","pule")}/{i}.{k}.flac',dtype='float32')[0];mm.append(x)
         if k=='b':x=x.mean(1,keepdims=True)
         g=.92/np.abs(x).max();e=x.mean(1);h=o['com']*8;n=len(e)/h;v=np.array([np.sqrt(np.mean(e[int(q*n):int((q+1)*n)]**2)) for q in range(h)]);v=np.clip((20*np.log10(v/(np.percentile(v,97)+1e-9)+1e-6)+34)/34,0,1)
-        on[k]=''.join('0123456789abcdefghijklmnopqrstuvwxyz'[int(round(q*35))] for q in v);f=f'o-{i}-{k}.mp3';at=mp3(x*g,f,4 if k=='b' else 1 if k=='d' else 2);d=round(len(x)/SR,4)
+        on[k]=''.join('0123456789abcdefghijklmnopqrstuvwxyz'[int(round(q*35))] for q in v);f=f'o-{i}-{k}.mp3';at=mp3(x*g,f,3 if k=='b' else 1);d=round(len(x)/SR,4)
         mx[k]=round(float(-20*np.log10(g))+m.get('dv',{}).get(k,0),2);filas.append([f'o.{i}.{k}',f"{m['n']}: {k}",dict(d='bateria',b='bajo',p='piano',g='guitarra',o='sinte',v='voz')[k],o['bpm'],0,-1 if k=='d' else o['key'],''.join(map(str,o['cr'].get(k,[]))),lu(x*g),f,at,d,'','',''])
     fm=f'{D}/master/{i}.flac'
-    if os.path.exists(fm):x=sf.read(fm,dtype='float32')[0];at=mp3(x*min(1,.97/np.abs(x).max()),f'm-{i}.mp3',2);filas.append([f'm.{i}',m['n'],'textura',0,0,-1,'',lu(x),f'm-{i}.mp3',at,round(len(x)/SR,4),'','',''])
+    if os.path.exists(fm):x=sf.read(fm,dtype='float32')[0];at=mp3(x*min(1,.92/np.abs(x).max()),f'm-{i}.mp3',0);filas.append([f'm.{i}',m['n'],'textura',0,0,-1,'',lu(x),f'm-{i}.mp3',at,round(len(x)/SR,4),'','',''])
     for q,t in enumerate(m['tomas']):
         fp=f"{D}/tomas/{t['id']}.flac"
         if os.path.exists(fp):x=sf.read(fp,dtype='float32')[0];at=mp3(x,f't-{i}-{q}.mp3',5);filas.append([f't.{i}.{q}',f"{m['n']}, toma {q+1}",'textura',0,0,-1,'',lu(x),f't-{i}-{q}.mp3',at,round(len(x)/SR,4),'','',''])
     kit,PA=negras(o,m,m.get('par') or partes(o,m));m=dict(m,kit=kit)
     if fun:PA=[p for p in PA if p[0]<o['com']-fun]+[[o['com']-fun,'Se apaga']]
     if kit and kit.get('cuatro'):mx.setdefault('K',-5);mx['b']=round(mx.get('b',0)-2,2)   # bombo delante, bajo un paso atrás
-    L.extend(filas);O={k:m[k] for k in('n','est','art','enc','apr','nm','nc','kit','fx','mez','out') if k in m};O.update(id=i,bpm=o['bpm'],key=o['key'],men=o['men'],com=o['com'],fun=fun,par=PA,en=o['en'],on=on,cr=o['cr'],loops=o['loops'],mx=mx,tomas=[dict(d=t['d'],q=t['q'],**({'si':1} if t.get('si') else {})) for t in m['tomas']]);O.update({k:o[k] for k in 'KCH'} if m.get('kit') else dict(K=[],C=[],H=[]));return O
+    L.extend(filas);O={k:m[k] for k in('n','est','art','enc','apr','nm','nc','kit','fx','mez','out') if k in m};O.update(id=i,bpm=o['bpm'],key=o['key'],men=o['men'],com=o['com'],fun=fun,par=PA,en=o['en'],on=on,cr=o['cr'],loops=o['loops'],mx=mx,tomas=[dict(d=t['d'],q=t['q'],**({'si':1} if t.get('si') else {})) for t in m['tomas']]);mz=f'{D}/{i}.mz.json'
+    if os.path.exists(mz):O['mz']=json.load(open(mz))
+    O.update({k:o[k] for k in 'KCH'} if m.get('kit') else dict(K=[],C=[],H=[]));return O
 with ThreadPoolExecutor(3) as ex:OBRA=list(ex.map(hace,META))
 open(BK+'/obra.js','w').write('/* Generado con tools/v2/monta.py */\nwindow.Y = window.Y || {}; Y.OBRA = '+json.dumps(OBRA,ensure_ascii=False,separators=(',',':'))+';\nY.CREDITOS = '+json.dumps(json.load(open(R+'/tools/v2/creditos.json')),ensure_ascii=False)+';\n')
 js=open(R+'/bank/banco.js').read();B=json.loads(subprocess.run(['node','-e',"global.window=global;eval(require('fs').readFileSync(process.argv[1],'utf8'));console.log(JSON.stringify(Y.BANCO))",R+'/bank/banco.js'],capture_output=True,text=True,check=True).stdout)

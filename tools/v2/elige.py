@@ -9,7 +9,7 @@ for f in sys.argv[1].split(','):
 # gusto | duro niebla hipnot goofy cursi chillon | disfr util compl prod
 T={k:np.mean(v,0) for k,v in G.items()}
 def nota(k):
-    v=T[k];e=k[:2];g=v[0]/(2 if e=='hh' else 1);return .9*(v[7]-7)+.8*(v[10]-7.7)+.9*(v[9]-5.6)+.5*g+(1.2*v[2]+.8*v[1] if e in('ni','du') else 0)-1.1*max(0,v[4]-.25)-1.5*max(0,v[6]-.08)
+    v=T[k];e=k[:2];g=v[0]/(2 if e in('hh','lf') else 1);return .9*(v[7]-7)+.8*(v[10]-7.7)+.9*(v[9]-5.6)+.5*g+(1.2*v[2]+.8*v[1] if e in('ni','du') else 0)-1.1*max(0,v[4]-.25)-1.5*max(0,v[6]-.08)
 def dice(k,otras):  # qué le pasó a cada toma, en llano, comparada con sus hermanas
     v=T[k];m=np.mean([T[o] for o in otras],0);D=[(v[9]-m[9],'Más capas y más cosas pasando','Más simple'),((v[7]-m[7])*1.1,'La que más engancha','No engancha igual'),((v[10]-m[10])*1.3,'La que mejor suena','Suena más apagada'),((m[4]-v[4])*4,'La más seria','Le sale un punto de juguete'),((m[6]-v[6])*5,'Sin agudos que molesten','Algún agudo que pincha')];return D
 if __name__=='__main__':
