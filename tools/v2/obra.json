@@ -1,53 +1,100 @@
 [
  {
-  "id": "hh0-1",
+  "id": "lf0-3",
   "tomas": [
    {
-    "id": "hh0-1",
+    "id": "lf0-1",
+    "d": "Le sale un punto de juguete",
+    "q": [
+     7.87,
+     8.2,
+     5.27
+    ]
+   },
+   {
+    "id": "lf0-2",
+    "d": "Suena más apagada",
+    "q": [
+     7.7,
+     8.0,
+     5.13
+    ]
+   },
+   {
+    "id": "lf0-3",
     "d": "La que mejor suena",
     "q": [
-     8.2,
-     8.47,
-     5.77
+     8.0,
+     8.37,
+     5.43
+    ],
+    "si": 1
+   }
+  ],
+  "kit": {
+   "id": "h90"
+  },
+  "n": "Las dos y media",
+  "est": "lofi",
+  "art": "lofi",
+  "enc": "Lofi con peso de hip hop: guitarra de jazz con los dedos, contrabajo que le contesta, un Rhodes debajo y una batería que mueve la cabeza.",
+  "apr": [
+   [
+    "Nujabes juntaba hip hop con soul y jazz: de ahí sale casi todo el lofi.",
+    "https://en.wikipedia.org/wiki/Nujabes",
+    "Su historia"
+   ],
+   [
+    "Dos bombos en capa, la palma un pelo tarde y la música agachándose cuando pegan bombo y caja.",
+    "https://splice.com/blog/lo-fi-beat-origin-sound/",
+    "Origin Sound en Splice"
+   ]
+  ],
+  "out": 3.49
+ },
+ {
+  "id": "hh4-1",
+  "tomas": [
+   {
+    "id": "hh4-1",
+    "d": "La que mejor suena",
+    "q": [
+     8.0,
+     8.3,
+     5.9
     ],
     "si": 1
    },
    {
-    "id": "hh0-2",
+    "id": "hh4-2",
     "d": "Suena más apagada",
     "q": [
-     8.03,
-     7.9,
-     5.93
+     7.93,
+     8.1,
+     5.9
     ]
    }
   ],
   "kit": {
    "id": "h90"
   },
-  "n": "Humo de trompeta",
+  "n": "Verano en Queens",
   "est": "hiphop",
-  "art": "buhardilla",
-  "enc": "Boom bap de Nueva York: contrabajo que canta, Rhodes con humo, trompeta con sordina y saxo contestándose, y una guitarra que se cuela.",
+  "art": "parque",
+  "enc": "Hip hop con jazz de verano: el bajo lleva la canción, Rhodes cálido, saxo con aire y guitarra apagada.",
   "apr": [
-   [
-    "Pete Rock monta la canción por capas: cortes, metales y bajo encima de la batería.",
-    "https://create.routenote.com/blog/producer-profile-pete-rock/",
-    "Su método"
-   ],
    [
     "Bob Power hizo del bajo el centro del sonido de aquellos discos.",
     "https://www.theroot.com/10-essential-tracks-engineered-by-bob-power-the-white-2000092697",
     "Sus mezclas"
+   ],
+   [
+    "Mndsgn aparta el bajo cuando entra el bombo, para que no se pisen.",
+    "https://daily.redbullmusicacademy.com/2018/06/modern-approaches-hip-hop-mixing",
+    "Red Bull Music Academy"
    ]
   ],
-  "nm": {
-   "o": "Trompeta y saxo"
-  },
-  "nc": {
-   "o": "trompeta"
-  },
-  "out": 5.54
+  "out": 4.66
  },
  {
   "id": "ho0-1",
@@ -97,57 +144,104 @@
   "nc": {
    "o": "guitarra"
   },
-  "out": 5.21
+  "out": 6.48
  },
  {
-  "id": "ni1-2",
+  "id": "ni4-1",
   "tomas": [
    {
-    "id": "ni1-1",
-    "d": "Más simple",
-    "q": [
-     7.23,
-     7.73,
-     5.27
-    ]
-   },
-   {
-    "id": "ni1-2",
+    "id": "ni4-1",
     "d": "Más capas y más cosas pasando",
     "q": [
-     7.37,
-     7.77,
-     5.93
+     7.5,
+     8.1,
+     6.0
     ],
     "si": 1
+   },
+   {
+    "id": "ni4-2",
+    "d": "Más simple",
+    "q": [
+     7.4,
+     7.8,
+     5.57
+    ]
    }
   ],
   "kit": {
    "id": "tr8"
   },
-  "n": "Lejos del piano",
+  "n": "Hormigón",
   "est": "niebla",
-  "art": "detroit",
-  "enc": "Techno de bombo seco con acordes borrosos, como un piano a cien metros, y un coro que casi no se ve.",
+  "art": "deep",
+  "enc": "Techno de nave: bombo saturado, bajo oscuro que rueda y una melodía grave entre la bruma.",
   "apr": [
-   [
-    "Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
-    "https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
-    "iZotope"
-   ],
    [
     "Abrir el filtro poco a poco y rematar cada dos compases mantiene la tensión.",
     "https://www.attackmagazine.com/technique/deconstructed/jamie-xx-girl/",
     "Attack Magazine"
+   ],
+   [
+    "Las capas que casi no se notan son las que hacen crecer un estribillo.",
+    "https://www.soundonsound.com/techniques/mix-rescue-strong-arrangements",
+    "Sound on Sound"
    ]
   ],
-  "nm": {
-   "o": "Colchón y coro lejano"
+  "out": 8.43
+ },
+ {
+  "id": "lf1-2",
+  "tomas": [
+   {
+    "id": "lf1-1",
+    "d": "Se repetía demasiado",
+    "q": [
+     7.93,
+     7.63,
+     5.8
+    ]
+   },
+   {
+    "id": "lf1-2",
+    "d": "La más seria",
+    "q": [
+     7.8,
+     7.67,
+     5.6
+    ],
+    "si": 1
+   },
+   {
+    "id": "lf1-3",
+    "d": "No engancha igual",
+    "q": [
+     7.8,
+     7.77,
+     5.63
+    ]
+   }
+  ],
+  "kit": {
+   "id": "h90"
   },
-  "nc": {
-   "o": "colchón"
-  },
-  "out": 6.62
+  "n": "Cenicero",
+  "est": "lofi",
+  "art": "cascos",
+  "enc": "Lofi oscuro: acordes de novena en un Rhodes gastado, sub gordo, golpes con notas fantasma y un saxo grave que pasa lejos.",
+  "apr": [
+   [
+    "Knxwledge parte de golpes sueltos de batería, algunos de bateristas amigos como Karriem Riggins.",
+    "https://www.ableton.com/en/blog/knxwledge-staying-in-go-mode/",
+    "Entrevista en Ableton"
+   ],
+   [
+    "Mndsgn aparta el bajo cuando entra el bombo, para que no se pisen.",
+    "https://daily.redbullmusicacademy.com/2018/06/modern-approaches-hip-hop-mixing",
+    "Red Bull Music Academy"
+   ]
+  ],
+  "out": 4.48
  },
  {
   "id": "du1-3",
@@ -172,7 +266,7 @@
    },
    {
     "id": "du1-3",
-    "d": "La que mejor suena",
+    "d": "Más capas y más cosas pasando",
     "q": [
      7.33,
      7.77,
@@ -187,6 +281,15 @@
      6.73,
      7.23,
      5.83
+    ]
+   },
+   {
+    "id": "du1-5",
+    "d": "Más simple",
+    "q": [
+     7.17,
+     8.07,
+     5.47
     ]
    }
   ],
@@ -216,7 +319,7 @@
   "nc": {
    "g": "sinte"
   },
-  "out": 6.99
+  "out": 8.1
  },
  {
   "id": "de1-1",
@@ -341,7 +444,253 @@
   "nc": {
    "o": "trompeta"
   },
-  "out": 5.91
+  "out": 4.42
+ },
+ {
+  "id": "lf3-1",
+  "tomas": [
+   {
+    "id": "lf3-1",
+    "d": "Más capas y más cosas pasando",
+    "q": [
+     7.87,
+     8.27,
+     5.47
+    ],
+    "si": 1
+   },
+   {
+    "id": "lf3-2",
+    "d": "Más simple",
+    "q": [
+     7.87,
+     8.13,
+     5.13
+    ]
+   },
+   {
+    "id": "lf3-3",
+    "d": "Se repetía demasiado",
+    "q": [
+     7.7,
+     8.13,
+     5.33
+    ]
+   }
+  ],
+  "kit": {
+   "id": "h90"
+  },
+  "n": "Trío de guardia",
+  "est": "lofi",
+  "art": "farola",
+  "enc": "Un trío de jazz sampleado: contrabajo caminando, piano grave con intención, fiscorno y una batería con plato tocado a mano.",
+  "apr": [
+   [
+    "Nujabes juntaba hip hop con soul y jazz: de ahí sale casi todo el lofi.",
+    "https://en.wikipedia.org/wiki/Nujabes",
+    "Su historia"
+   ],
+   [
+    "Knxwledge parte de golpes sueltos de batería, algunos de bateristas amigos como Karriem Riggins.",
+    "https://www.ableton.com/en/blog/knxwledge-staying-in-go-mode/",
+    "Entrevista en Ableton"
+   ]
+  ],
+  "out": 3.81
+ },
+ {
+  "id": "ho3-1",
+  "tomas": [
+   {
+    "id": "ho3-1",
+    "d": "La que más engancha",
+    "q": [
+     8.07,
+     8.4,
+     5.5
+    ],
+    "si": 1
+   },
+   {
+    "id": "ho3-2",
+    "d": "No engancha igual",
+    "q": [
+     7.1,
+     7.97,
+     5.57
+    ]
+   }
+  ],
+  "kit": {
+   "id": "jak"
+  },
+  "n": "Quinto sin ascensor",
+  "est": "house",
+  "art": "ukg",
+  "enc": "House de Nueva York: bajo tocado con carácter, órgano Hammond, guitarra de jazz, congas y pandereta.",
+  "apr": [
+   [
+    "Kerri Chandler trata cada elemento como una capa que se rehace en el momento.",
+    "https://xlr8r.com/features/interview-kerri-chandler/",
+    "Entrevista en XLR8R"
+   ],
+   [
+    "Las capas que casi no se notan son las que hacen crecer un estribillo.",
+    "https://www.soundonsound.com/techniques/mix-rescue-strong-arrangements",
+    "Sound on Sound"
+   ]
+  ],
+  "out": 6.11
+ },
+ {
+  "id": "ga0-2",
+  "tomas": [
+   {
+    "id": "ga0-1",
+    "d": "Suena más apagada",
+    "q": [
+     7.83,
+     8.0,
+     5.33
+    ]
+   },
+   {
+    "id": "ga0-2",
+    "d": "La que mejor suena",
+    "q": [
+     8.0,
+     8.3,
+     5.47
+    ],
+    "si": 1
+   }
+  ],
+  "kit": null,
+  "n": "Dos pasos",
+  "est": "garage",
+  "art": "bloque",
+  "enc": "UK garage a dos pasos: batería que salta, sub con meneo, Rhodes y órgano de madrugada.",
+  "apr": [
+   [
+    "Kerri Chandler trata cada elemento como una capa que se rehace en el momento.",
+    "https://xlr8r.com/features/interview-kerri-chandler/",
+    "Entrevista en XLR8R"
+   ],
+   [
+    "Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
+    "https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
+    "iZotope"
+   ]
+  ],
+  "key": 11,
+  "nm": {
+   "o": "Acordes de madrugada"
+  },
+  "out": 7.03
+ },
+ {
+  "id": "lf2-2",
+  "tomas": [
+   {
+    "id": "lf2-1",
+    "d": "No engancha igual",
+    "q": [
+     7.67,
+     7.9,
+     5.3
+    ]
+   },
+   {
+    "id": "lf2-2",
+    "d": "Más capas y más cosas pasando",
+    "q": [
+     7.93,
+     7.9,
+     5.67
+    ],
+    "si": 1
+   },
+   {
+    "id": "lf2-3",
+    "d": "Le sale un punto de juguete",
+    "q": [
+     7.9,
+     8.13,
+     5.47
+    ]
+   }
+  ],
+  "kit": {
+   "id": "h90"
+  },
+  "n": "Ventana al patio",
+  "est": "lofi",
+  "art": "ventana",
+  "enc": "Lofi de lluvia: guitarra eléctrica limpia con eco largo, bajo de Moog, colchones con niebla y una trompeta tapada.",
+  "apr": [
+   [
+    "Nujabes juntaba hip hop con soul y jazz: de ahí sale casi todo el lofi.",
+    "https://en.wikipedia.org/wiki/Nujabes",
+    "Su historia"
+   ],
+   [
+    "Dos bombos en capa, la palma un pelo tarde y la música agachándose cuando pegan bombo y caja.",
+    "https://splice.com/blog/lo-fi-beat-origin-sound/",
+    "Origin Sound en Splice"
+   ]
+  ],
+  "out": 3.73
+ },
+ {
+  "id": "hh0-1",
+  "tomas": [
+   {
+    "id": "hh0-1",
+    "d": "La que mejor suena",
+    "q": [
+     8.2,
+     8.47,
+     5.77
+    ],
+    "si": 1
+   },
+   {
+    "id": "hh0-2",
+    "d": "Suena más apagada",
+    "q": [
+     8.03,
+     7.9,
+     5.93
+    ]
+   }
+  ],
+  "kit": {
+   "id": "h90"
+  },
+  "n": "Humo de trompeta",
+  "est": "hiphop",
+  "art": "buhardilla",
+  "enc": "Boom bap de Nueva York: contrabajo que canta, Rhodes con humo, trompeta con sordina y saxo contestándose, y una guitarra que se cuela.",
+  "apr": [
+   [
+    "Pete Rock monta la canción por capas: cortes, metales y bajo encima de la batería.",
+    "https://create.routenote.com/blog/producer-profile-pete-rock/",
+    "Su método"
+   ],
+   [
+    "Bob Power hizo del bajo el centro del sonido de aquellos discos.",
+    "https://www.theroot.com/10-essential-tracks-engineered-by-bob-power-the-white-2000092697",
+    "Sus mezclas"
+   ]
+  ],
+  "nm": {
+   "o": "Trompeta y saxo"
+  },
+  "nc": {
+   "o": "trompeta"
+  },
+  "out": 4.59
  },
  {
   "id": "ho2-1",
@@ -391,91 +740,27 @@
   "nc": {
    "o": "guitarra"
   },
-  "out": 5.69
+  "out": 6.54
  },
  {
-  "id": "ga0-2",
+  "id": "ni3-2",
   "tomas": [
    {
-    "id": "ga0-1",
-    "d": "Suena más apagada",
+    "id": "ni3-1",
+    "d": "Algún agudo que pincha",
     "q": [
-     7.83,
-     8.0,
-     5.33
-    ]
-   },
-   {
-    "id": "ga0-2",
-    "d": "La que mejor suena",
-    "q": [
-     8.0,
-     8.3,
-     5.47
-    ],
-    "si": 1
-   }
-  ],
-  "kit": null,
-  "n": "Dos pasos",
-  "est": "garage",
-  "art": "bloque",
-  "enc": "UK garage a dos pasos: batería que salta, sub con meneo, Rhodes y órgano de madrugada.",
-  "apr": [
-   [
-    "Kerri Chandler trata cada elemento como una capa que se rehace en el momento.",
-    "https://xlr8r.com/features/interview-kerri-chandler/",
-    "Entrevista en XLR8R"
-   ],
-   [
-    "Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
-    "https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
-    "iZotope"
-   ]
-  ],
-  "key": 11,
-  "nm": {
-   "o": "Acordes de madrugada"
-  },
-  "out": 6.41
- },
- {
-  "id": "du1-5",
-  "tomas": [
-   {
-    "id": "du1-1",
-    "d": "Se repetía demasiado",
-    "q": [
-     7.5,
-     8.03,
+     7.7,
+     8.23,
      6.0
     ]
    },
    {
-    "id": "du1-2",
-    "d": "Le sale un punto de juguete",
+    "id": "ni3-2",
+    "d": "Sin agudos que molesten",
     "q": [
      7.6,
-     7.83,
-     6.0
-    ]
-   },
-   {
-    "id": "du1-4",
-    "d": "Suena más apagada",
-    "q": [
-     6.73,
-     7.23,
+     8.13,
      5.83
-    ]
-   },
-   {
-    "id": "du1-5",
-    "d": "La que mejor suena",
-    "q": [
-     7.17,
-     8.07,
-     5.47
     ],
     "si": 1
    }
@@ -483,69 +768,76 @@
   "kit": {
    "id": "tr8"
   },
-  "n": "Chapa",
-  "est": "duro",
-  "art": "fundicion",
-  "enc": "Hard techno más lento y más bonito: el bombo manda, la melodía viene de lejos y cada parte quita o pone algo.",
+  "n": "Tren nocturno",
+  "est": "niebla",
+  "art": "marea",
+  "enc": "Techno triste y bonito: bombo seco y duro, sub que ruge y acordes borrosos con una guitarra lejos.",
   "apr": [
+   [
+    "Las capas que casi no se notan son las que hacen crecer un estribillo.",
+    "https://www.soundonsound.com/techniques/mix-rescue-strong-arrangements",
+    "Sound on Sound"
+   ],
    [
     "Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
     "https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
     "iZotope"
-   ],
-   [
-    "Abrir el filtro poco a poco y rematar cada dos compases mantiene la tensión.",
-    "https://www.attackmagazine.com/technique/deconstructed/jamie-xx-girl/",
-    "Attack Magazine"
    ]
   ],
-  "neg": [
-   [
-    16,
-    48,
-    32
-   ],
-   [
-    56,
-    64,
-    56
-   ]
+  "out": 9.23
+ },
+ {
+  "id": "lf4-3",
+  "tomas": [
+   {
+    "id": "lf4-1",
+    "d": "Suena más apagada",
+    "q": [
+     7.93,
+     7.87,
+     5.5
+    ]
+   },
+   {
+    "id": "lf4-2",
+    "d": "Se repetía demasiado",
+    "q": [
+     7.97,
+     8.13,
+     5.57
+    ]
+   },
+   {
+    "id": "lf4-3",
+    "d": "La que mejor suena",
+    "q": [
+     8.0,
+     8.3,
+     5.43
+    ],
+    "si": 1
+   }
   ],
-  "par": [
-   [
-    0,
-    "Entrada"
-   ],
-   [
-    16,
-    "Entra el bombo"
-   ],
-   [
-    32,
-    "Entra el bajo"
-   ],
-   [
-    48,
-    "Respiro"
-   ],
-   [
-    56,
-    "Vuelve el bombo"
-   ],
-   [
-    66,
-    "Cumbre"
-   ],
-   [
-    80,
-    "Salida"
-   ]
-  ],
-  "mez": "La toma no traía batería hasta el minuto y medio: hasta ahí se la pusimos nosotros.",
-  "nm": {
-   "o": "Colchón y órgano"
+  "kit": {
+   "id": "h90"
   },
-  "out": 5.07
+  "n": "De lado",
+  "est": "lofi",
+  "art": "buhardilla",
+  "enc": "Compás borracho: caja perezosa, bajo que resbala, órgano con alma y una guitarra cortada a trozos.",
+  "apr": [
+   [
+    "Knxwledge parte de golpes sueltos de batería, algunos de bateristas amigos como Karriem Riggins.",
+    "https://www.ableton.com/en/blog/knxwledge-staying-in-go-mode/",
+    "Entrevista en Ableton"
+   ],
+   [
+    "Dos bombos en capa, la palma un pelo tarde y la música agachándose cuando pegan bombo y caja.",
+    "https://splice.com/blog/lo-fi-beat-origin-sound/",
+    "Origin Sound en Splice"
+   ]
+  ],
+  "out": 5.67
  },
  {
   "id": "hh1-1",
@@ -592,104 +884,7 @@
   "nm": {
    "o": "Vientos y guitarra"
   },
-  "out": 6.69
- },
- {
-  "id": "ho1-2",
-  "tomas": [
-   {
-    "id": "ho1-1",
-    "d": "Se repetía demasiado",
-    "q": [
-     7.67,
-     8.13,
-     5.43
-    ]
-   },
-   {
-    "id": "ho1-2",
-    "d": "Más capas y más cosas pasando",
-    "q": [
-     7.73,
-     8.13,
-     5.77
-    ],
-    "si": 1
-   }
-  ],
-  "kit": {
-   "id": "jak"
-  },
-  "n": "Sótano C",
-  "est": "house",
-  "art": "chicago",
-  "enc": "House de sótano: caja de ritmos cruda, bajo de órgano, acordes menores y ecos de dub.",
-  "apr": [
-   [
-    "Kerri Chandler trata cada elemento como una capa que se rehace en el momento.",
-    "https://xlr8r.com/features/interview-kerri-chandler/",
-    "Entrevista en XLR8R"
-   ],
-   [
-    "Larry Heard hace que las máquinas suenen a grupo tocando junto.",
-    "https://www.dazeddigital.com/music/article/45158/1/larry-heard-chicago-deep-house-music-interview",
-    "Entrevista en Dazed"
-   ]
-  ],
-  "nm": {
-   "o": "Rhodes con eco"
-  },
-  "nc": {
-   "o": "Rhodes"
-  },
-  "out": 5.63
- },
- {
-  "id": "ni0-2",
-  "tomas": [
-   {
-    "id": "ni0-1",
-    "d": "Le sale un punto de juguete",
-    "q": [
-     7.33,
-     7.83,
-     5.43
-    ]
-   },
-   {
-    "id": "ni0-2",
-    "d": "La más seria",
-    "q": [
-     7.33,
-     8.0,
-     5.53
-    ],
-    "si": 1
-   }
-  ],
-  "kit": {
-   "id": "tr8"
-  },
-  "n": "Nave en la niebla",
-  "est": "niebla",
-  "art": "niebla",
-  "enc": "Techno con el bombo duro y una melodía bonita muy al fondo, metida en niebla.",
-  "apr": [
-   [
-    "Las capas que casi no se notan son las que hacen crecer un estribillo.",
-    "https://www.soundonsound.com/techniques/mix-rescue-strong-arrangements",
-    "Sound on Sound"
-   ],
-   [
-    "Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
-    "https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
-    "iZotope"
-   ]
-  ],
-  "nm": {
-   "o": "Melodía con niebla"
-  },
-  "out": 6.71
+  "out": 5.35
  },
  {
   "id": "de0-2",
@@ -736,6 +931,6 @@
   "nm": {
    "o": "Acordes con cinta"
   },
-  "out": 5.41
+  "out": 4.83
  }
 ]

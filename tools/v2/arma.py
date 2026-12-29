@@ -156,6 +156,7 @@ def hace(i):
         par.append([c,nm])
     # tono
     X=sum(pis[k] for k in pis if k!='d').mean(1);cm=croma(X).mean(1);cm=cm/cm.max();k0=tono(cm)
+    if f'{i}' in(TO:={'hh4-1':6,'lf2-2':11,'ni4-1':4}):k0=(k0[0],TO[i],1)  # mayor y menor empatan: decide el bajo
     # afinación general en centésimas
     af=afina(X)
     # 5. loops

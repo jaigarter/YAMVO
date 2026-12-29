@@ -17,6 +17,8 @@ Una página nueva, hecha con lo mejor del estudio de antes y sin sus compositore
 | `tools/v2/` | la cadena entera, en orden: `tanda.py` (los encargos), `ventanas.py` y `elige.py` (oír y elegir), `arma.py` (compás, golpes, partes y loops), `pule.py` (color, anchura que aguanta en un solo altavoz, golpe de la batería, bajo que se aparta y volúmenes), `monta.py` y `junta.sh` (la carpeta para subir), `disco.js` (la canción terminada, a un volumen por estilo), `corrige.py` (la compara con los discos y le devuelve lo que falta a `pule.py`; dos vueltas) y `mezcla.py` (el antes y el después que enseña la Fábrica) |
 | `test/v2.js` | la prueba de todo, con ratón |
 
+La página admite 256 MiB en total. Con dieciocho canciones ocupa 250: discos en MP3 de calidad 2, pistas en 3 y bajo en 4 (`monta.py`). Para meter una canción nueva tiene que salir otra.
+
 ---
 
 # Yamvo

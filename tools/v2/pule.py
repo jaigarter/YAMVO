@@ -63,8 +63,13 @@ def brillo(d,falta):
     s=sosfiltfilt(butter(3,[3500,8500],'band',fs=SR,output='sos'),d,axis=0);h=np.abs(s);h=sosfiltfilt(butter(5,8500,'high',fs=SR,output='sos'),h,axis=0);h=sosfiltfilt(butter(3,15500,'low',fs=SR,output='sos'),h,axis=0);r=sosfiltfilt(butter(5,8500,'high',fs=SR,output='sos'),d,axis=0);pr=(r**2).mean()+1e-12;ph=(h**2).mean()+1e-12
     return (d+h*np.sqrt(max(0,10**(falta/10)-1)*pr/ph)).astype('f4')
 PEGA=dict(hh=(6,3.5,1),lf=(5,3,0),ho=(3,1,0),de=(2.5,1,0),ga=(3,1.5,0),ni=(3,0,0),du=(3,0,0))
+AFINA={'lf1-2':{'b':12}}  # centésimas: una pista que sale baja respecto a las demás
+def afina(x,ct):
+    from pedalboard import time_stretch
+    y=time_stretch(x.T,SR,1.0,ct/100,high_quality=False).T;n=len(x);return np.pad(y,((0,max(0,n-len(y))),(0,0)))[:n].astype('f4')
 def hace(i):
     e=i[:2];T={os.path.basename(g).split('.')[1]:sf.read(g,dtype='float32')[0] for g in glob.glob(f'{D}/pistas/{i}.*.flac')};O0=json.load(open(f'{D}/{i}.json'))
+    for k,c in AFINA.get(i,{}).items():T[k]=afina(T[k],c)
     for k in T:
         if k!='b':T[k]=centra(T[k],'d' if k=='d' else 'm')
     T['d']=ataque(T['d'],PEGA[e])
