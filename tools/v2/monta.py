@@ -58,7 +58,7 @@ open(BK+'/obra.js','w').write('/* Generado con tools/v2/monta.py */\nwindow.Y = 
 js=open(R+'/bank/banco.js').read();B=json.loads(subprocess.run(['node','-e',"global.window=global;eval(require('fs').readFileSync(process.argv[1],'utf8'));console.log(JSON.stringify(Y.BANCO))",R+'/bank/banco.js'],capture_output=True,text=True,check=True).stdout)
 I=[x for x in B['I'] if x[0] in INST];K=[x for x in B['D'] if x[0] in KITS];F={z[1] for x in I for z in x[4]}|{p[2] for x in K for p in x[2]}
 for f in F|{'separa.bin'}:
-    if not os.path.exists(f'{BK}/{f}'):os.link(f'{R}/bank/{f}',f'{BK}/{f}')
+    if not os.path.exists(f'{BK}/{f}'):shutil.copy(f'{R}/bank/{f}',f'{BK}/{f}')
 open(BK+'/banco.js','w').write('window.Y = window.Y || {}; Y.BANCO = '+json.dumps(dict(packs=[['o','Pistas',''],['m','Discos',''],['t','Tomas','']],L=L,I=I,D=K,V={},T=[]),ensure_ascii=False,separators=(',',':'))+';\n')
 hay={r[8] for r in L}|F|{'separa.bin','obra.js','banco.js'}
 for f in os.listdir(BK):
