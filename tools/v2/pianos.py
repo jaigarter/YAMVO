@@ -1,130 +1,102 @@
-"""pianos.py id… : canciones llevadas por un piano. Las melodías están escritas nota a nota; las toca un piano grabado (hay tres distintos) y todos los músicos comparten el mismo pulso.
-   Notación: (casilla, dura, notas, fuerza), en semicorcheas dentro de la vuelta. ac = acordes (mano izquierda), a y b = tema y segunda idea."""
+"""pianos.py id… : canciones llevadas por un piano. La armonía y las melodías están escritas aquí; cómo se colocan las manos lo decide teclas.py, que no deja que dos teclas se muerdan.
+   Lo aprendido de pianistas de verdad (loops tocados por personas, pasados a notas): uno o dos golpes por segundo, dos o tres notas por golpe, flojo, y dejar sonar hasta el acorde siguiente.
+   Melodía: (casilla, dura, nota) dentro de la vuelta de cuatro compases. mano = cuándo se posan los acordes: (casilla, dura)."""
 import sys
-from musicos import *
-Q=lambda t:[tuple(x) for x in t]
-# acorde: casillas donde se posa la mano izquierda
-def mano(ac,pat,L=16):return[(c*L+s,d,A,v) for c,A in enumerate(ac) for s,d,v in pat[c%len(pat)]]
+from teclas import *
+from musicos import _midi
+NOTA=lambda t:_midi(t)
+def frase(*C):
+    """Cuatro compases escritos como texto: '0 6 G5, 6 2 Eb5' (casilla, dura, nota)."""
+    return[(c*16+float(a),float(b),NOTA(n)) for c,t in enumerate(C) for a,b,n in(x.split() for x in t.split(',') if x.strip())]
 estante_g=lambda K:campana(K,62,3,.8)
 P={}
 # ---------------------------------------------------------------- hip hop
-P['pi1']=dict(n='Traje negro',est='hiphop',bpm=91,key=0,sw=.56,piano='cola',eco='r77',bat='hh1',bajo='contrabajo',L=-13.6,
- raiz=[[48-12],[53-12],[44-12+12],[43]],
- ac=[[51,55,58,62],[51,55,56,60],[51,55,58,60],[53,56,59,62]],acb=[[51,55,58,60],[53,56,59,63],[51,55,58,62],[56,60,61,65]],raizb=[[44],[43],[36],[46-12]],
- a=[(3,1,67,.5),(4,2,72,.62),(6,2,74,.6),(8,5,75,.8),(14,2,74,.52), (16,3,72,.68),(20,2,68,.5),(22,6,67,.66),(30,2,72,.5), (35,1,68,.5),(36,2,72,.6),(38,2,75,.66),(40,5,79,.86),(46,2,77,.56), (48,3,77,.72),(52,2,74,.6),(54,5,71,.66),(60,2,68,.48),(62,2,67,.52)],
- a2=[(3,1,67,.5),(4,2,72,.62),(6,2,74,.6),(8,3,75,.8),(12,1,77,.5),(13,1,75,.45),(14,2,74,.52), (16,3,72,.68),(20,2,68,.5),(22,6,67,.66),(28,1,67,.4),(29,1,68,.45),(30,2,72,.5), (35,1,68,.5),(36,2,72,.6),(38,2,75,.66),(40,5,79,.86),(46,2,80,.6), (48,3,79,.76),(52,2,77,.6),(54,5,74,.66),(60,2,71,.5),(62,2,74,.5)],
- b=[(0,6,84,.86),(6,2,82,.6),(8,4,79,.72),(12,4,75,.6), (16,3,77,.72),(20,2,80,.7),(22,6,79,.78),(28,4,71,.55), (32,3,72,.62),(35,3,74,.62),(38,6,75,.76),(46,2,79,.62), (48,6,77,.76),(54,2,73,.58),(56,6,72,.7),(62,2,70,.5)])
-P['pi2']=dict(n='Catorce escalones',est='hiphop',bpm=95,key=7,sw=.57,piano='pared',eco='wur',bat='hh2',bajo='contrabajo',L=-13.4,
- raiz=[[43],[43,48],[39],[38]],raizb=[[36],[41],[46-12],[38]],
- ac=[[53,57,58,62],[52,58,60,62],[55,58,62,65],[54,60,63,65]],acb=[[55,58,60,63],[55,57,60,63],[53,57,58,62],[54,60,63,65]],
- a=[(0,3,74,.84),(3,1,72,.55),(4,2,70,.66),(6,3,67,.6),(10,2,70,.6),(12,2,72,.66),(14,2,74,.6), (16,3,77,.86),(19,1,74,.55),(20,5,72,.7),(26,2,70,.56),(28,2,69,.6),(30,2,70,.5), (32,3,79,.88),(35,1,77,.56),(36,2,74,.66),(38,3,70,.6),(42,2,74,.6),(44,2,77,.66),(46,2,79,.62), (48,3,78,.84),(51,1,74,.55),(52,5,72,.7),(58,2,77,.62),(60,4,74,.66)],
- a2=[(0,3,74,.84),(3,1,72,.55),(4,2,70,.66),(6,3,67,.6),(10,1,70,.5),(11,1,72,.5),(12,2,74,.66),(14,2,75,.6), (16,3,77,.86),(19,1,74,.55),(20,5,72,.7),(26,2,70,.56),(28,2,69,.6),(30,2,70,.5), (32,3,79,.88),(35,1,77,.56),(36,2,74,.66),(38,3,70,.6),(42,2,74,.6),(44,2,77,.66),(46,2,82,.66), (48,3,81,.82),(51,1,78,.55),(52,3,74,.66),(56,2,72,.6),(58,2,69,.55),(60,4,67,.66)],
- b=[(0,4,79,.8),(4,2,75,.6),(6,4,72,.62),(12,2,70,.52),(14,2,72,.56), (16,4,77,.8),(20,2,75,.6),(22,4,72,.62),(28,4,69,.56), (32,4,74,.78),(36,2,77,.62),(38,6,81,.76),(46,2,79,.55), (48,6,78,.8),(56,2,75,.56),(58,2,72,.56),(60,4,70,.6)])
-# ---------------------------------------------------------------- lofi con alma
-P['pi3']=dict(n='Carta sin enviar',est='lofi',bpm=86,key=5,sw=.57,piano='salon',eco='r77',bat='lf1',bajo='contrabajo',L=-14.2,
- raiz=[[37],[36],[41],[39,44]],raizb=[[46-12],[39],[44],[36]],
- ac=[[53,56,60,63],[52,58,61,67-12],[51,55,56,60],[49,53,54,58]],acb=[[53,56,61,65],[53,55,58,61],[51,55,58,60],[52,58,61,63]],
- a=[(0,4,72,.62),(4,2,77,.6),(6,6,75,.72),(12,4,72,.5), (16,6,70,.6),(24,2,73,.55),(26,2,72,.5),(28,4,67,.52), (32,6,68,.62),(38,2,67,.46),(40,7,72,.66), (48,3,70,.55),(51,3,73,.58),(54,4,77,.7),(58,2,75,.52),(60,4,72,.56)],
- a2=[(0,4,72,.62),(4,2,77,.6),(6,3,75,.72),(9,1,77,.45),(10,2,75,.5),(12,4,72,.5), (16,6,70,.6),(24,2,73,.55),(26,2,76,.55),(28,4,79,.6), (32,6,80,.68),(38,2,79,.5),(40,7,75,.62), (48,3,70,.55),(51,3,73,.58),(54,4,77,.7),(58,2,75,.52),(60,2,72,.56),(62,2,75,.5)],
- b=[(0,6,82,.74),(6,2,80,.55),(8,6,77,.64),(14,2,75,.5), (16,6,79,.7),(22,2,77,.52),(24,6,73,.6), (32,6,75,.66),(38,2,72,.5),(40,4,68,.55),(44,2,70,.5),(46,2,72,.52), (48,6,76,.7),(54,2,73,.52),(56,6,72,.6),(62,2,70,.45)])
-P['pi4']=dict(n='El último tranvía',est='lofi',bpm=89,key=4,sw=.56,piano='cola',eco='wur',bat='lf2',bajo='contrabajo',L=-14,
- raiz=[[40],[36],[45-12],[47-12]],raizb=[[36],[38],[40],[45-12]],
- ac=[[55,59,62,66],[55,59,60,64],[55,59,60,64],[54,57,61,64]],acb=[[55,59,62,64],[54,57,61,64],[55,59,62,66],[55,60,64,66]],
- a=[(0,2,71,.62),(2,2,76,.6),(4,2,78,.62),(6,6,79,.78),(14,2,78,.5), (16,2,76,.62),(18,2,79,.58),(20,2,83,.66),(22,6,79,.72),(30,2,76,.48), (32,2,72,.6),(34,2,76,.58),(36,2,79,.62),(38,6,76,.7),(46,2,74,.48), (48,4,73,.62),(52,2,76,.55),(54,6,78,.68),(62,2,74,.46)],
- a2=[(0,2,71,.62),(2,2,76,.6),(4,2,78,.62),(6,4,79,.78),(10,2,81,.55),(12,2,79,.52),(14,2,78,.5), (16,2,76,.62),(18,2,79,.58),(20,2,83,.66),(22,6,84,.74),(30,2,83,.52), (32,2,79,.62),(34,2,76,.58),(36,2,72,.6),(38,6,76,.7),(46,2,78,.48), (48,4,81,.66),(52,2,78,.55),(54,6,74,.64),(62,2,71,.46)],
- b=[(0,4,83,.76),(4,4,79,.62),(8,6,76,.66),(14,2,78,.5), (16,4,81,.74),(20,4,78,.6),(24,6,73,.62),(30,2,74,.48), (32,6,79,.74),(38,2,78,.52),(40,6,74,.62),(46,2,76,.5), (48,4,76,.66),(52,2,79,.6),(54,8,84,.76)])
-# ---------------------------------------------------------------- house: la mano derecha son golpes de acorde, con la melodía en la nota de arriba
-H1=lambda A,T,v=(.84,.66,.74,.6,.78,.62):[(s,1.5 if i%2 else 2,A+[t],w) for (s,t),w,i in zip(T,v*2,range(99))]
-P['pi5']=dict(n='Suelo de madera',est='house',bpm=124,key=9,sw=.53,piano='cola',eco='or2',bat='ho1',bajo='ba3',L=-12,
- raiz=[[45-12],[41],[38],[40]],raizb=[[41],[43],[45-12],[40]],
- ac=[[52,55,60],[52,57,60],[53,57,60],[50,56,62]],acb=[[52,57,60],[53,57,59],[52,55,60],[50,56,60]],
- stab=1,top=[[(0,76),(3,76),(6,74),(10,72),(13,74)],[(0,76),(3,76),(6,79),(10,76),(13,74)],[(0,77),(3,77),(6,76),(10,74),(13,72)],[(0,74),(3,74),(6,71),(10,72),(13,74)]],
- topb=[[(0,81),(3,79),(6,76),(11,77),(14,79)],[(0,79),(3,77),(6,74),(11,76),(14,77)],[(0,76),(3,79),(6,84),(11,83),(14,79)],[(0,80),(3,76),(6,74),(11,76),(14,80)]],
- lin=[(4,3,88,.5),(8,6,84,.55),(20,3,83,.5),(24,6,79,.52),(36,3,81,.5),(40,6,77,.52),(52,3,80,.5),(56,7,76,.55)])
-P['pi6']=dict(n='Persianas',est='house',bpm=122,key=6,sw=.54,piano='pared',eco='r77',bat='ho2',bajo='ba3',L=-12,
- raiz=[[42],[38],[35],[37]],raizb=[[38],[40],[42],[37]],
- ac=[[52,57,61],[54,57,61],[54,57,62],[53,59,62]],acb=[[54,57,61],[52,56,59],[52,57,61],[53,59,62]],
- stab=1,top=[[(2,73),(5,73),(8,76),(11,73),(14,71)],[(2,73),(5,73),(8,78),(11,76),(14,73)],[(2,74),(5,74),(8,78),(11,74),(14,73)],[(2,71),(5,71),(8,74),(11,73),(14,71)]],
- topb=[[(0,78),(3,78),(6,81),(10,78),(13,76)],[(0,76),(3,76),(6,80),(10,76),(13,75)],[(0,81),(3,81),(6,85),(10,81),(13,80)],[(0,80),(3,80),(6,83),(10,81),(13,77)]],
- lin=[(0,6,85,.55),(8,3,81,.5),(12,3,80,.48),(16,10,78,.55),(32,6,83,.55),(40,3,81,.5),(44,3,78,.48),(48,10,77,.55)])
-# ---------------------------------------------------------------- temas que compuso el músico artificial tocando el piano solo; aquí los toca un piano de verdad (temas.py)
-TEMAS=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/temas.json'))
-for k,t,o in(('pj1','pa-1',dict(n='Humo y corbata',est='hiphop',sw=.55,piano='cola',eco='r77',bat='hh1',bajo='contrabajo',L=-13.6)),
-             ('pj2','pb-1',dict(n='Cama de hotel',est='lofi',sw=.56,piano='salon',eco='wur',bat='lf1',bajo='contrabajo',L=-14)),
-             ('pj3','pd-1',dict(n='Medio cigarro',est='hiphop',bpm=90,sw=.56,piano='pared',eco='r77',bat='hh2',bajo='contrabajo',L=-13.4)),
-             ('pj4','ph-1',dict(n='Nadie llama',est='lofi',bpm=84,sw=.55,piano='cola',eco='r77',bat='lf2',bajo='contrabajo',L=-14)),
-             ('pj5','pe-1',dict(n='Agua negra',est='deep',bpm=123,sw=.53,piano='cola',eco='r77',bat='ho1',bajo='ba3',L=-12)),
-             ('pj6','pf-1',dict(n='Antes de que amanezca',est='house',bpm=123,sw=.53,piano='cola',eco='or2',bat='ho1',bajo='ba3',L=-12)),
-             ('pj7','pg-1',dict(n='Tercer piso',est='house',bpm=125,sw=.53,piano='pared',eco='or2',bat='ho2',bajo='ba3',L=-12))):
-    if t in TEMAS:P[k]={**TEMAS[t],**o,'src':t}
+P['pn1']=dict(n='Traje negro',est='hiphop',bpm=90,key=0,sw=.56,piano='steinway',bat='hh1',bajo='contrabajo',eco='r77',L=-13.6,
+ ac='Cm9 Abmaj7 Fm9 G7',acb='Abmaj7 Bb7sus Cm9 Gm7',mano=[[(0,9),(10,6)],[(0,9),(10,6)]],
+ a=frase('2 2 C5, 4 2 D5, 6 9 Eb5','2 2 Eb5, 4 2 D5, 6 9 C5','2 2 C5, 4 2 D5, 6 4 Eb5, 10 6 G5','0 4 F5, 4 4 D5, 8 7 B4'),
+ a2=frase('2 2 C5, 4 2 D5, 6 9 Eb5','2 2 Eb5, 4 2 D5, 6 9 C5','2 2 C5, 4 2 D5, 6 4 Eb5, 10 6 G5','0 4 F5, 4 4 G5, 8 7 D5'),
+ b=frase('0 6 G5, 6 2 Eb5, 8 7 C5','0 6 F5, 6 2 D5, 8 7 Bb4','0 4 Eb5, 4 2 D5, 6 9 G4','0 4 Bb4, 4 4 D5, 8 7 F5'))
+P['pn2']=dict(n='Catorce escalones',est='hiphop',bpm=94,key=7,sw=.57,piano='yamaha',bat='hh2',bajo='contrabajo',eco='wur',L=-13.4,
+ ac='Gm9 Ebmaj7 Cm9 D7',acb='Cm9 F13 Bbmaj7 D7',mano=[[(0,5),(6,9)],[(0,5),(6,9)]],
+ a=frase('0 3 D5, 3 3 F5, 6 8 D5','0 3 D5, 3 3 Bb4, 6 8 G4','0 3 D5, 3 3 F5, 6 8 G5','0 4 D5, 4 4 C5, 8 6 A4'),
+ a2=frase('0 3 D5, 3 3 F5, 6 8 D5','0 3 D5, 3 3 Bb4, 6 8 G4','0 3 D5, 3 3 F5, 6 8 G5','0 4 A5, 4 4 F#5, 8 6 D5'),
+ b=frase('2 2 G5, 4 2 F5, 6 6 Eb5, 12 3 D5','2 2 Eb5, 4 2 D5, 6 8 C5','2 2 D5, 4 2 F5, 6 8 D5','0 4 C5, 4 4 A4, 8 6 D5'))
+P['pn3']=dict(n='Medio cigarro',est='hiphop',bpm=88,key=2,sw=.56,piano='yamaha',bat='hh1',bajo='contrabajo',eco='r77',L=-13.6,
+ ac='Dm9 G13 Bbmaj9 A7',acb='Gm9 C13 Fmaj7 A7',mano=[[(0,6),(7,3),(10,6)],[(0,6),(7,9)]],
+ a=frase('4 2 A4, 6 2 C5, 8 7 E5','4 2 G4, 6 2 B4, 8 7 D5','4 2 A4, 6 2 C5, 8 7 D5','4 2 A4, 6 2 C#5, 8 7 E5'),
+ b=frase('0 6 A5, 6 2 F5, 8 7 D5','0 6 G5, 6 2 E5, 8 7 D5','0 4 E5, 4 4 C5, 8 7 A4','0 4 G4, 4 4 A4, 8 7 C#5'))
+P['pn4']=dict(n='Humo y corbata',est='hiphop',bpm=92,key=5,sw=.54,piano='steinway',bat='hh2',bajo='contrabajo',eco='r77',L=-13.6,arp=1,
+ ac='Fm9 Dbmaj7 Bbm9 C7',acb='Dbmaj7 Eb7sus Abmaj7 C7',mano=[[(0,16)]],
+ a=frase('0 12 C5, 12 3 G4','0 12 F5, 12 3 Eb5','0 12 Db5, 12 3 C5','0 8 E5, 8 7 G5'),
+ b=frase('0 8 F5, 8 7 Ab5','0 8 Bb5, 8 7 F5','0 8 Eb5, 8 7 C5','0 8 Bb4, 8 7 E5'))
+# ---------------------------------------------------------------- lofi
+P['pn5']=dict(n='Carta sin enviar',est='lofi',bpm=82,key=1,sw=.57,piano='sala',bat='lf1',bajo='contrabajo',eco='r77',L=-14.2,rueda=.022,
+ ac='C#m9 Amaj7 F#m9 B7sus',acb='Amaj7 B7sus G#m7 C#m9',mano=[[(0,10),(10,6)],[(0,16)]],
+ a=frase('0 6 G#5, 6 2 E5, 8 7 D#5','0 6 C#5, 6 2 B4, 8 7 G#4','0 4 A4, 4 4 C#5, 8 7 G#5','0 6 F#5, 6 2 E5, 8 7 C#5'),
+ b=frase('0 4 E5, 4 4 G#5, 8 7 B5','0 4 A5, 4 4 F#5, 8 7 E5','0 4 D#5, 4 4 F#5, 8 7 B5','0 14 G#5'))
+P['pn6']=dict(n='Cama de hotel',est='lofi',bpm=78,key=9,sw=.57,piano='steinway',bat='lf2',bajo='contrabajo',eco='wur',L=-14,rueda=.028,suave=1,
+ ac='Am9 Fmaj7 Dm9 Em7',acb='Dm9 G13 Cmaj7 E7',mano=[[(0,16)],[(0,10),(10,6)]],
+ a=frase('6 2 E5, 8 2 C5, 10 6 B4','6 2 C5, 8 2 A4, 10 6 G4','6 2 F5, 8 2 E5, 10 5 C5','4 2 D5, 6 2 E5, 8 7 G5'),
+ b=frase('0 4 A5, 4 2 F5, 6 9 E5','0 4 E5, 4 2 D5, 6 9 B4','0 4 E5, 4 2 G5, 6 9 B4','0 4 D5, 4 4 B4, 8 7 G#4'))
+P['pn7']=dict(n='El último tranvía',est='lofi',bpm=85,key=11,sw=.55,piano='vertical',bat='lf2',bajo='contrabajo',eco='r77',L=-14,arp=1,rueda=.02,
+ ac='Bm9 Gmaj7 Em9 F#7',acb='Gmaj7 A7sus F#m7 Bm9',mano=[[(0,16)]],
+ a=frase('0 12 F#5, 12 3 D5','0 12 B4','0 12 G5, 12 3 F#5','0 8 E5, 8 7 C#5'),
+ b=frase('0 8 D5, 8 7 F#5','0 8 E5, 8 7 B5','0 8 A5, 8 7 E5','0 14 F#5'))
+# ---------------------------------------------------------------- house: acordes cortos, siempre la misma figura, y la melodía encima
+P['pn8']=dict(n='Suelo de madera',est='house',bpm=123,key=2,sw=.53,piano='yamaha',bat='ho1',bajo='ba3',eco='or2',L=-12,stab=1,
+ ac='Dm9 Bbmaj7 Gm9 A7',acb='Gm9 C13 Fmaj7 A7',mano=[[(0,2),(3,2),(6,3),(10,2),(13,2)]],
+ a=frase('6 9 A5','6 9 F5','6 9 D5','6 4 E5, 10 5 G5'),
+ b=frase('2 4 D5, 6 9 A5','2 4 E5, 6 9 G5','2 4 C5, 6 9 E5','2 4 C#5, 6 9 E5'))
+P['pn9']=dict(n='Agua negra',est='deep',bpm=121,key=7,sw=.53,piano='steinway',bat='ho1',bajo='ba3',eco='r77',L=-12,
+ ac='Gm9 Ebmaj9 Cm9 Dm7',acb='Ebmaj9 F13 Gm9 Dm7',mano=[[(0,3),(6,4),(11,5)],[(0,3),(6,10)]],
+ a=frase('8 7 D5','8 7 Bb4','8 7 G4','8 7 A4'),
+ b=frase('0 6 G5, 6 9 F5','0 6 D5, 6 9 C5','0 6 Bb4, 6 9 D5','0 6 F5, 6 9 A4'))
 # ---------------------------------------------------------------- baterías: patrones de siempre, sin experimentos. K bombo, C caja o palma
 BAT=dict(hh1=dict(kit='h90',K=[[0,10],[0,7,10]],C='Caja 1',KN='Bombo 1',hat='real'),hh2=dict(kit='ess',K=[[0,2,10],[0,10,11]],C='Caja 1',KN='Bombo 1',hat='real'),
  lf1=dict(kit='so2',K=[[0,10],[0,8,10]],C='Caja 1',KN='Bombo 1',hat='real'),lf2=dict(kit='h90',K=[[0,10],[0,7,10]],C='Caja 2',KN='Bombo 2',hat='real'),
  ho1=dict(kit='909'),ho2=dict(kit='909'))
-MAPA=dict(hip2=[('a',8,'p','El piano solo'),('a',8,'pbh','Entra el contrabajo'),('b',8,'pbhd','Cae la batería'),('a',8,'pbhde','Vuelve el tema'),('b',4,'pe','Solo el piano'),('b',12,'pbhdeg8','Lo más grande'),('a',8,'pbhd','Se va quitando'),('a',4,'p','El piano solo, y fin')],
- house2=[('a',4,'dh','Bombo y platos'),('a',12,'dhb','Entra el bajo'),('a',16,'dhpbc','Entra el piano'),('b',8,'dhpbce','Cambian los acordes'),('a',8,'pe','El piano solo'),('a',16,'dhpbce8','Cae todo'),('b',16,'dhpbce','Otra vez la segunda parte'),('a',8,'dhb','Se va el piano'),('a',4,'dh','Salida')],
- hip=[('a',4,'p','El piano solo'),('a',4,'pbh','Entra el contrabajo'),('a',8,'pbhd','Cae la batería'),('b',8,'pbhde','La melodía sube'),('a',8,'pbhdg','Vuelve el tema'),('b',4,'pbe','Se va la batería'),('b',8,'pbhdeg8','Lo más grande'),('a',8,'pbhd','El tema otra vez'),('a',4,'p','El piano solo, y fin')],
- house=[('a',8,'dh','Bombo y platos'),('a',8,'dhpf','Se asoma el piano'),('a',16,'dhpbc','Entran bajo y palmas'),('b',8,'dhpbce','Cambian los acordes'),('b',8,'pe','El piano solo'),('a',16,'dhpbcel','Cae todo'),('b',8,'dhpbcel8','Lo más alto'),('a',8,'dhpb','Se va quitando'),('a',4,'dh','Salida')])
-MAPA2=('pi2','pi4','pi6','pj1','pj4','pj6')   # la mitad de las canciones se cuentan en otro orden
-def saca(T,v0):
-    """De un tema tocado (ocho compases): las notas de este bloque, y por compás el bajo y el acorde que suenan debajo."""
-    z=(v0%8)*16;N=[[s-z,d,m,v] for s,d,m,v in T if z<=s<z+64];ra=[];ac=[];u=None
-    for c in range(4):
-        q=[]
-        for h in(0,8):
-            L=[m for s,d,m,v in N if c*16+h<=s<c*16+h+6 and m<60];u=min(L) if L else u;q.append(u)
-        q=[x if x is not None else min(m for _,_,m,_ in N) for x in q];q=[28+(x-28)%12 for x in q];ra.append(q if q[0]!=q[1] else q[:1])
-        W={}
-        for s,d,m,v in N:
-            if c*16<=s<c*16+16:W[m%12]=W.get(m%12,0)+d*v
-        ac.append(sorted(52+(k-52)%12 for k in sorted(W,key=lambda k:-W[k])[:4]))
-    return N,ra,ac
+# p acordes, m melodía, b bajo, e fondo (Rhodes u órgano, con las mismas notas que el piano), h platos, d batería, c palmas, 8 melodía también una octava abajo
+MAPA=dict(hip=[('a',4,'p','El piano solo'),('a',8,'pmbh','Entran melodía y contrabajo'),('a',8,'pmbhd','Cae la batería'),('b',8,'pmbhde','La melodía sube'),('a',8,'pbhd','Solo los acordes'),('b',4,'pm','El piano solo otra vez'),('b',8,'pmbhde8','Lo más grande'),('a',8,'pmbhde','Vuelve el tema'),('a',4,'pm','El piano, y fin')],
+ hip2=[('a',8,'pm','El piano solo'),('a',8,'pmbhd','Entra el grupo'),('b',8,'pmbhde','Segunda parte'),('a',8,'pmbhd','Vuelve el tema'),('b',4,'pmb','Se va la batería'),('b',8,'pmbhde8','Lo más grande'),('a',8,'pbhde','Solo los acordes'),('a',4,'pm','El piano, y fin')],
+ house=[('a',8,'dh','Bombo y platos'),('a',8,'dhp','Se asoma el piano'),('a',16,'dhpbc','Entran bajo y palmas'),('a',8,'dhpmbce','Llega la melodía'),('b',8,'pme','El piano solo'),('b',16,'dhpmbce','Cae todo'),('a',8,'dhpmbce8','Lo más alto'),('a',8,'dhpb','Se va quitando'),('a',4,'dh','Salida')])
+MAPA2=('pn2','pn4','pn6')
 def hace(i):
-    p=P[i];bpm=p['bpm'];house=p['est'] in('house','deep');b16=60/bpm/4;sw=p['sw'];M=MAPA[('house' if house else 'hip')+('2' if i in MAPA2 else '')];com=sum(m[1] for m in M);n=int(com*16*b16*SR)+int(3*SR);r=np.random.default_rng(sum(map(ord,i))*7)
-    t16=lambda s:(s+(2*sw-1 if int(np.floor(s))%2 else 0))*b16       # el swing: el mismo para todos
-    pia=[];col=[];baj=[];lin=[];gui=[];LK=[];LC=[];LH=[];KK=[];CC=[];HH=[];seg=[];PE=[];c0=0;par=[]
-    hu=lambda s=.0035:float(np.clip(r.normal(0,s),-.007,.007))      # unos milisegundos de persona, nunca más de siete
+    p=P[i];bpm=p['bpm'];house=p['est'] in('house','deep');b16=60/bpm/4;sw=p['sw'];M=MAPA['house' if house else 'hip2' if i in MAPA2 else 'hip'];com=sum(m[1] for m in M);n=int(com*16*b16*SR)+int(3*SR);r=np.random.default_rng(sum(map(ord,i))*7)
+    t16=lambda s:(s+(2*sw-1 if int(np.floor(s+1e-6))%2 else 0))*b16       # el swing: el mismo para todos
+    pia=[];col=[];baj=[];LK=[];LC=[];LH=[];KK=[];CC=[];HH=[];PE=[];c0=0;par=[]
+    hu=lambda s=.003:float(np.clip(r.normal(0,s),-.006,.006));ruta=p.get('rueda',.009);fl=.86 if p.get('suave') else 1.
+    ant=None;PO={}
+    for te in 'ab':   # las posturas se eligen una vez: el pianista ya se sabe la canción
+        AC=(p['acb'] if te=='b' else p['ac']).split();ME=p[te]+p.get('a2',[]) if te=='a' else p[te]
+        for c,ch in enumerate(AC):
+            me=sorted({m for s,d,m in ME if s<c*16+16 and s+d>c*16});PO[te,c]=ant=postura(ch,ant,me,50 if not house else 53,69 if not house else 71)
     for q,(tema,l,cap,nom) in enumerate(M):
         par.append([c0,nom])
         for v0 in range(0,l,4):
-            B0=(c0+v0)*16;ult=v0+4>=l;TT=None
-            if 'src' in p:TT,ra,ac=saca(p[tema],v0)
-            else:ac=p['acb' if tema=='b' else 'ac'];ra=p['raizb' if tema=='b' else 'raiz']
-            f=.82 if cap=='p' else 1.
+            B0=(c0+v0)*16;ult=v0+4>=l;AC=(p['acb'] if tema=='b' else p['ac']).split();T=p[tema] if tema=='b' or not(v0//4)%2 else p.get('a2',p['a'])
+            f=fl*(.9 if 'd' not in cap else 1.);fin_=q==len(M)-1 and ult
             if 'p' in cap:
-                if TT:
-                    hs={}
-                    for s,d,m,v in TT:
-                        h=hs.setdefault(s,hu());pia.append((t16(B0+s)+h+.0012*(m%5),d*b16*1.03,m,v*r.uniform(.95,1.05)*f))
-                        if '8' in cap and s%8==0 and m>=70 and m==max(q_[2] for q_ in TT if q_[0]==s) and m<84:pia.append((t16(B0+s)+h+.006,d*b16,m+12,v*.5))
-                elif p.get('stab'):
-                    tp=p['topb' if tema=='b' else 'top']
-                    for c in range(4):
-                        for (s,d,A,v) in H1(ac[c],tp[c]):
-                            if 'f' in cap and s>8:v*=.8
-                            h=hu(.0025)
-                            for j,m in enumerate(A):pia.append((t16(B0+c*16+s)+h+.0015*j,(d*.92 if 'd' in cap or c%2==0 else d*1.6)*b16,m,v*(.9 if j<len(A)-1 else 1.08)*r.uniform(.95,1.04)*f))
-                        if tema=='b' or q in(5,6):
-                            for s in(0,6):pia.append((t16(B0+c*16+s)+hu(.002),2.4*b16,ra[c][0]+12 if ra[c][0]<43 else ra[c][0],.5))
-                else:
-                    T=p['b'] if tema=='b' else (p['a2'] if (v0//4)%2 else p['a'])
-                    for s,d,m,v in T:
-                        h=hu();pia.append((t16(B0+s)+h,d*b16*1.04,m,v*r.uniform(.94,1.05)*f))
-                        if '8' in cap and s%16 in(0,6,8):pia.append((t16(B0+s)+h+.004,d*b16,m-12,v*.62))
-                    pt=[[(0,7,.44),(10,5,.34)],[(0,6,.42),(7,2,.28),(10,5,.34)]] if tema=='a' else [[(0,9,.46),(10,5,.36)]]
-                    for s,d,A,v in mano(ac,pt):
-                        h=hu()
-                        for j,m in enumerate(A):pia.append((t16(B0+s)+h+.007*j,d*b16*1.02,m,v*r.uniform(.92,1.06)*f))
-                    if 'b' not in cap:
-                        for c in range(4):pia.append((t16(B0+c*16)+hu(),14*b16,ra[c][0] if ra[c][0]>=36 else ra[c][0]+12,.42*f))
+                for c in range(4):
+                    V=PO[tema,c];G=p['mano'][(c+v0)%len(p['mano'])];g=B0+c*16
+                    if fin_ and c==3:G=[(0,16)]
+                    if p.get('arp') and not(fin_ and c==3):   # la mano derecha abre el acorde en corcheas y todo queda sonando hasta el siguiente
+                        W=(V+[V[-2]] if len(V)==3 else V[:4]);O=[W[0],W[2],W[1],W[3]]*2
+                        for j,m in enumerate(O):pia.append((t16(g+2*j)+hu(),(16-2*j if j<4 else 16-2*j)*b16*.97 if j>=4 else 7.8*b16,m,(.42 if j%4==0 else .33)*r.uniform(.94,1.06)*f))
+                    else:
+                        for s,d in G:
+                            h=hu();sig=.40 if s==0 else .34
+                            if p.get('stab'):sig=(.56 if s in(0,6) else .47)
+                            for j,m in enumerate(V):pia.append((t16(g+s)+h+ruta*(j if s==0 else j*.4),d*b16*(.97 if not p.get('stab') else .9),m,sig*(1.06 if j==len(V)-1 else .96)*r.uniform(.95,1.05)*f))
+                    if 'b' not in cap:   # sin bajo, la mano izquierda pone la fundamental
+                        R=acorde(AC[c])[0];R=R+36 if R+36>=38 else R+48;pia.append((t16(g)+hu(),15.4*b16,R,.36*f))
+            if 'm' in cap:
+                top=max(m for _,_,m in T)
+                for s,d,m in T:
+                    v=(.5+.10*min(1,d/8)+.05*(m==top)-(.06 if s%4 else 0))*(1.1 if house else 1.)*r.uniform(.96,1.04)*f;h=hu()+.004;dd=(t16(B0+s+d)-t16(B0+s))*.98;pia.append((t16(B0+s)+h,dd,m,v))
+                    if '8' in cap and m-12>max(PO[tema,int(s//16)])+1:pia.append((t16(B0+s)+h+.004,dd,m-12,v*.6))
             if 'e' in cap:
                 for c in range(4):
-                    for j,m in enumerate(ac[c]):col.append((t16(B0+c*16)+.01*j,15*b16,m+(12 if j==0 and house else 0),.42+.04*r.random()))
-            # el segundo piano, otro distinto: contesta arriba y flojito donde la melodía respira
-            if ('e' in cap or 'g' in cap) and not('l' in cap and 'lin' in p):
-                for c in ((1,3) if tema=='a' else (0,2)):
-                    A=sorted(ac[c]);A=[A[-1]+12,A[-2]+12,A[1]+12,A[-1]+12] if c%2 else [A[1]+12,A[-2]+12,A[-1]+12,A[1]+24]
-                    for s,m,v in zip((9,10,12,14) if c==3 else (11,12,14),A,(.34,.38,.42,.3)):seg.append((t16(B0+c*16+s)+hu(),(3 if s<14 else 6)*b16,m,v))
+                    for j,m in enumerate(PO[tema,c]):col.append((t16(B0+c*16)+.012*j,15.2*b16,m,.4))
             if 'd' in cap and q>=2:
                 for c in range(4):
                     for s in range(16):
@@ -134,19 +106,13 @@ def hace(i):
                         elif s%2==0:PE.append((t16(B0+c*16+s)+hu(.002),(.34 if s%4==0 else .6)*r.uniform(.88,1.08),'sa'))
                     if not house and tema=='b':
                         for s in(4,12):PE.append((t16(B0+c*16+s)+.006,.5,'pa'))
-            if 'l' in cap and 'lin' in p:
-                for s,d,m,v in p['lin']:lin.append((t16(B0+s)+hu(),d*b16,m,v))
-            if 'g' in cap and not TT:   # contesta en los huecos de la melodía, con las notas del acorde
-                for c in range(4):
-                    A=ac[c]
-                    for s,j,d in((12,1,1.6),(13.999 if 0 else 14,2,2.2)) if c%2 else ((10,3,3),):gui.append((t16(B0+c*16+s)+hu(),d*b16,A[j]+12,.5))
             if 'b' in cap:
                 for c in range(4):
-                    R0=ra[c][0];R1=ra[c][-1];sg=ra[(c+1)%4][0];ap=sg+(-1 if sg>R1 else 1)
-                    if house:pa=[(0,1.4,R0,.8),(3,1.2,R0,.6),(6,2.2,R0+12 if R0<40 else R0,.7),(10,1.4,R0,.72),(11,1,R0,.5),(14,1.6,R0+7 if R0<38 else R0-5,.66)] if c%2==0 else [(0,1.4,R0,.8),(3,1.2,R0,.6),(6,2.2,R0+12 if R0<40 else R0,.7),(10,1.4,R0,.7),(13,1,R0+7 if R0<38 else R0-5,.55),(14,1.8,ap,.62)]
-                    else:pa=[(0,6.5,R0,.84),(7,1.8,R0,.5),(10,3.4,R1 if len(ra[c])>1 else R0+7 if R0<38 else R0-5,.7),(14,1.8,ap,.56)] if (c+v0//4)%2 else [(0,8,R0,.84),(10,4.6,R1 if len(ra[c])>1 else R0,.72),(15,.9,ap,.46)]
-                    if cap=='pbe':pa=[(0,14,R0,.7)]
-                    for s,d,m,v in pa:baj.append((t16(B0+c*16+s)+hu(.002),d*b16*.95,m+12 if m<28 else m-12 if m>46 else m,v*r.uniform(.95,1.04)))
+                    R0=acorde(AC[c])[0]+24;R0=R0 if R0>=28 else R0+12;Q5=R0+7 if R0<=36 else R0-5;q5=acorde(AC[c])[1]!='m7b5'
+                    if house:pa=[(0,1.5,R0,.8),(3,1.4,R0,.6),(6,2.4,R0+12 if R0<34 else R0,.7),(10,2,R0,.7),(14,1.6,Q5,.58)]
+                    elif c%2:pa=[(0,9,R0,.84),(10,3.6,Q5,.6),(14,1.7,R0,.5)]
+                    else:pa=[(0,9.4,R0,.84),(10,5.4,R0,.66)]
+                    for s,d,m,v in pa:baj.append((t16(B0+c*16+s)+hu(.002),d*b16*.95,m,v*r.uniform(.96,1.03)))
             for c in range(4):
                 g=B0+c*16;fin=ult and c==3
                 if house:
@@ -173,21 +139,17 @@ def hace(i):
                         else:HH.append((t16(g+s)+hu(.002),v*(.8 if 'd' not in cap else 1),'ch'))
                         LH.append((g/4+s/4,v))
         c0+=l
-    if os.environ.get('SOLO'):   # solo el piano, para que lo juzgue el oído
-        q0=8*16*b16;x=Musico(p['piano']).toca([(t-(4 if house else 0)*0,d,m,v) for t,d,m,v in pia if t<40*16*b16],int(40*16*b16*SR),.14,.8);os.makedirs(D+'/solo',exist_ok=True);sf.write(f'{D}/solo/{i}.flac',x/np.abs(x).max()*.8,SR);return
+    cho=revisa(i,dict(piano=pia,fondo=col,bajo=baj),b16)
+    if os.environ.get('MIRA'):
+        N='C Db D Eb E F Gb G Ab A Bb B'.split();print(i,p['n'],'parejas de notas a la vez',cho,'choques 0 |',' | '.join((p['acb'] if te=='b' else p['ac']).split()[c]+': '+' '.join(N[m%12]+str(m//12-1) for m in V) for (te,c),V in PO.items()));return
+    pi_=Pianista(p['piano'])
+    if os.environ.get('SOLO'):
+        a_=(M[0][1]+(M[1][1] if house else 0)+(16 if house else 0))*16*b16;L_=24*b16*16 if house else 28*b16*16;x=pi_.toca([(t-a_,d,m,v) for t,d,m,v in pia if a_<=t<a_+L_],int((L_+2)*SR),.065,.85);os.makedirs(D+'/solo',exist_ok=True);x=x+moja(x,sala(1.7,22,.022,350,7000))*.1;sf.write(f'{D}/solo/{i}.flac',x/np.abs(x).max()*.8,SR);return
     # ---- cada músico con su instrumento, y su sitio
-    T={};cu=sala(.45,21,.008,300,9000);gr=sala(1.7,22,.022,350,7000);pianista=Musico(p['piano']);X=pianista.toca(pia,n,.14,.8)
-    X=corta(X,75 if not house else 130);X=campana(X,280,-3,.8);X=campana(X,650,-1.5,.8);X=estante(X,2600,dict(cola=5.5,pared=3.5,salon=4)[p['piano']]-(2 if house else 0));X=doma(X,10.5);T['p']=X+moja(X,cu)*.12+moja(corta(X,400,5000),gr)*(.16 if not house else .10)
-    if baj:
-        Y=Musico(p['bajo']).toca(baj,n,.05,.0);Y=corta(Y,32,2600 if not house else 3500);Y=campana(Y,95,2,.8);Y=campana(Y,300,-2.5,.9);Y=doma(Y,8);T['b']=Y
-    e=corta(Musico(p['eco']).toca(col,n,.35,1.1),180,2600 if p['eco']!='or2' else 1800);T['o']=(e+moja(e,gr)*.35)
-    if lin:Y=Musico('r77' if p['eco']!='r77' else 'cola').toca(lin,n,.2,1.);Y=corta(Y,300,5200);T['g']=Y+moja(Y,gr)*.5
-    if seg:
-        q2=dict(cola='salon',pared='cola',salon='cola')[p['piano']];Y=corta(Musico(q2).toca(seg,n,.3,1.1),350,6000);Y=Y+moja(Y,gr)*.45;Y=Y/np.sqrt((Y[np.abs(Y).max(1)>1e-3]**2).mean()+1e-9)*.05
-        if gui:
-            G_=Musico('gu1').toca(gui,n,.08,.6);G_=corta(G_,220,4200);G_=G_+moja(G_,cu)*.25;Y=Y+G_/np.sqrt((G_[np.abs(G_).max(1)>1e-3]**2).mean()+1e-9)*.05
-        T['s']=Y
-    if gui and not seg:Y=Musico('gu1').toca(gui,n,.08,.6);Y=corta(Y,220,4200);T['g']=Y+moja(Y,cu)*.25+moja(Y,gr)*.2
+    T={};cu=sala(.45,21,.008,300,9000);gr=sala(1.7,22,.022,350,7000);X=pi_.toca(pia,n,.065,.85)
+    X=corta(X,60 if not house else 120);X=campana(X,300,-1.5,.8);X=estante(X,3000,dict(yamaha=2,steinway=1.,vertical=0.,sala=2.5)[p['piano']]);X=doma(X,11.5);T['p']=X+moja(X,cu)*.08+moja(corta(X,400,6000),gr)*(.14 if not house else .10)
+    if baj:Y=Musico(p['bajo']).toca(baj,n,.05,.0);Y=corta(Y,32,2600 if not house else 3500);Y=campana(Y,95,2,.8);Y=campana(Y,300,-2.5,.9);T['b']=doma(Y,8)
+    if col:e=corta(Musico(p['eco']).toca(col,n,.35,1.1),180,2200 if p['eco']!='or2' else 1600);T['o']=e+moja(e,gr)*.35
     if PE:
         U=np.zeros((n,2));sh=corta(golpe(*(('jak','Sacudir') if house else ('h90','Sacudir'))),2500,11000);mk=dict(sa=(sh,-.35,.5),m1=(corta(golpe('jak','Mano 1'),180),.35,.8),m2=(corta(golpe('jak','Mano 2'),180),.45,.8),pa=(corta(golpe('jak','Palmas 1'),500),.2,.8))
         for t,v,z in PE:w,pn,g=mk[z];pon(U,w,t*SR,v*g,pn)

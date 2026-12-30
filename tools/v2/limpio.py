@@ -82,7 +82,7 @@ def centro(y,f=140):
     s=(y[:,0]-y[:,1])/2;s=sosfiltfilt(bw(f,'highpass'),s);m=y.mean(1);return np.stack([m+s,m-s],1)
 # ---- dejar la canción lista
 def croma(x):
-    import librosa;c=librosa.feature.chroma_stft(y=x.mean(1).astype('f4'),sr=SR,n_fft=8192,hop_length=8192).mean(1);return [int(9*q) for q in c/c.max()]
+    import librosa;c=librosa.feature.chroma_stft(y=x.mean(1).astype('f4'),sr=SR,n_fft=8192,hop_length=8192,tuning=0.).mean(1);return [int(9*q) for q in c/c.max()]
 def deja(i,bpm,key,men,com,par,T,L,K=(),C=(),H=(),cola=2.5):
     """T: pistas en su volumen (la suma es la mezcla). Escribe pistas, máster y la ficha con la que trabaja monta.py."""
     ba=240/bpm*SR;n=int(round(com*ba));N=n+int(cola*SR);T={k:np.pad(v[:N],((0,max(0,N-len(v))),(0,0))) for k,v in T.items()};fa=max(1.,max(np.abs(v).max() for v in T.values())/.97);T={k:v/fa for k,v in T.items()};bat=[k for k in 'chx' if k in T];T['d']=sum(T.pop(k) for k in bat);mez=sum(T.values());z,G,red=master(mez,L);os.makedirs(D+'/limpia',exist_ok=True);os.makedirs(D+'/master',exist_ok=True)

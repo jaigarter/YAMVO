@@ -46,11 +46,11 @@
 }
 },
 {
-"id": "pj1",
-"n": "Humo y corbata",
+"id": "pn1",
+"n": "Traje negro",
 "est": "hiphop",
-"art": "buhardilla",
-"enc": "Boom bap elegante llevado por un piano de jazz con acordes grandes.",
+"art": "tienda",
+"enc": "Una melodía de piano seria y con clase sobre una batería de los noventa.",
 "apr": [
 [
 "Pete Rock monta la canción por capas: cortes, metales y bajo encima de la batería.",
@@ -58,23 +58,27 @@
 "Su método"
 ],
 [
-"Frank Dukes no busca samples: los compone y los toca con músicos, y luego los corta.",
-"https://www.thefader.com/2016/02/04/frank-dukes-producer-interview",
-"Entrevista en The Fader"
+"Bob Power hizo del bajo el centro del sonido de aquellos discos.",
+"https://www.theroot.com/10-essential-tracks-engineered-by-bob-power-the-white-2000092697",
+"Sus mezclas"
 ]
 ],
 "pasos": [
 [
+"Los acordes",
+"Primera parte: Cm9, Abmaj7, Fm9, G7. Segunda: Abmaj7, Bb7sus, Cm9, Gm7. De ahí leen todos, así que el bajo y el fondo nunca tocan una nota que no esté en el acorde."
+],
+[
+"Las manos",
+"Dos golpes por compás, flojos, y el pedal los deja sonar. Cada acorde se coloca lo más cerca posible del anterior, y un revisor comprueba que no suenen a la vez dos teclas pegadas."
+],
+[
 "La melodía",
-"La compuso el músico artificial de Yamvo tocando el piano solo. De esa toma se sacó cada nota, se quitaron las fantasma y se eligieron los ocho compases que mejor funcionan como tema y como segunda parte."
+"Tres notas que suben y se quedan. Al compás siguiente bajan, y a la cuarta frase se resuelve."
 ],
 [
 "El piano",
-"La toca un Yamaha de cola, grabado tecla a tecla, con la fuerza de cada nota: flojo suena oscuro y fuerte suena abierto. Se apaga del todo antes de que se oiga el soplido de la grabación."
-],
-[
-"El resto del grupo",
-"Un contrabajo que sigue la mano izquierda, un teclado muy al fondo y un segundo piano, distinto, que contesta donde la melodía respira."
+"Es un Steinway de cola, grabado tecla a tecla con varias fuerzas y afinado al centésimo antes de tocar."
 ]
 ],
 "rit": "Bombo en el uno y caja en el dos y el cuatro, como en los discos de los noventa. El balanceo es el mismo para todos los músicos, así que nadie llega tarde.",
@@ -82,63 +86,61 @@
 "p": "Piano",
 "b": "Contrabajo",
 "o": "Rhodes de fondo",
-"s": "Piano de pared, contestando y guitarra",
 "d": "Caja y platos"
 },
 "nc": {
 "p": "piano",
 "o": "Rhodes",
-"s": "segundo piano",
-"b": "contrabajo",
-"g": "Rhodes"
+"b": "contrabajo"
 }
 },
 {
-"id": "pj6",
-"n": "Antes de que amanezca",
-"est": "house",
-"art": "rimini",
-"enc": "House con emoción: acordes que se abren y una frase que vuelve.",
+"id": "pn5",
+"n": "Carta sin enviar",
+"est": "lofi",
+"art": "lofi",
+"enc": "Lofi con alma: una melodía que se queda en la cabeza y un piano viejo.",
 "apr": [
 [
-"Larry Heard hace que las máquinas suenen a grupo tocando junto.",
-"https://www.dazeddigital.com/music/article/45158/1/larry-heard-chicago-deep-house-music-interview",
-"Entrevista en Dazed"
+"Nujabes juntaba hip hop con soul y jazz: de ahí sale casi todo el lofi.",
+"https://en.wikipedia.org/wiki/Nujabes",
+"Su historia"
 ],
 [
-"Las capas que casi no se notan son las que hacen crecer un estribillo.",
-"https://www.soundonsound.com/techniques/mix-rescue-strong-arrangements",
-"Sound on Sound"
+"Dos bombos en capa, la palma un pelo tarde y la música agachándose cuando pegan bombo y caja.",
+"https://splice.com/blog/lo-fi-beat-origin-sound/",
+"Origin Sound en Splice"
 ]
 ],
 "pasos": [
 [
+"Los acordes",
+"Primera parte: C#m9, Amaj7, F#m9, B7sus. Segunda: Amaj7, B7sus, G#m7, C#m9. De ahí leen todos, así que el bajo y el fondo nunca tocan una nota que no esté en el acorde."
+],
+[
+"Las manos",
+"Un acorde por compás, abierto con los dedos de abajo arriba. Cada acorde se coloca lo más cerca posible del anterior, y un revisor comprueba que no suenen a la vez dos teclas pegadas."
+],
+[
 "La melodía",
-"La compuso el músico artificial de Yamvo tocando el piano solo. De esa toma se sacó cada nota, se quitaron las fantasma y se eligieron los ocho compases que mejor funcionan como tema y como segunda parte."
+"Pregunta larga, respuesta corta, y el final se queda en el aire."
 ],
 [
 "El piano",
-"La toca un Yamaha de cola, grabado tecla a tecla, con la fuerza de cada nota: flojo suena oscuro y fuerte suena abierto. Se apaga del todo antes de que se oiga el soplido de la grabación."
-],
-[
-"El resto del grupo",
-"Un bajo tocado con los dedos que responde al bombo, un fondo que casi no se nota y un segundo piano que contesta."
+"Es un piano de pared antiguo, de sala pequeña, grabado tecla a tecla con varias fuerzas y afinado al centésimo antes de tocar."
 ]
 ],
-"rit": "Bombo a negras, palma en el dos y el cuatro, charles abierto en medio y congas. La batería se calla solo donde la canción lo pide.",
+"rit": "Bombo en el uno y caja en el dos y el cuatro, como en los discos de los noventa. El balanceo es el mismo para todos los músicos, así que nadie llega tarde.",
 "nm": {
 "p": "Piano",
-"b": "Bajo con dedos",
-"o": "Órgano de fondo",
-"s": "Piano de pared, contestando",
-"d": "Platos, palmas y congas"
+"b": "Contrabajo",
+"o": "Rhodes de fondo",
+"d": "Caja y platos"
 },
 "nc": {
 "p": "piano",
-"o": "órgano",
-"s": "segundo piano",
-"b": "bajo",
-"g": "Rhodes"
+"o": "Rhodes",
+"b": "contrabajo"
 }
 },
 {
@@ -188,11 +190,60 @@
 }
 },
 {
-"id": "pj3",
+"id": "pn8",
+"n": "Suelo de madera",
+"est": "house",
+"art": "jersey",
+"enc": "House de piano de los noventa, pero en serio.",
+"apr": [
+[
+"Kerri Chandler trata cada elemento como una capa que se rehace en el momento.",
+"https://xlr8r.com/features/interview-kerri-chandler/",
+"Entrevista en XLR8R"
+],
+[
+"Las capas que casi no se notan son las que hacen crecer un estribillo.",
+"https://www.soundonsound.com/techniques/mix-rescue-strong-arrangements",
+"Sound on Sound"
+]
+],
+"pasos": [
+[
+"Los acordes",
+"Primera parte: Dm9, Bbmaj7, Gm9, A7. Segunda: Gm9, C13, Fmaj7, A7. De ahí leen todos, así que el bajo y el fondo nunca tocan una nota que no esté en el acorde."
+],
+[
+"Las manos",
+"Cinco golpes cortos por compás, siempre la misma figura: es la de los clásicos. Cada acorde se coloca lo más cerca posible del anterior, y un revisor comprueba que no suenen a la vez dos teclas pegadas."
+],
+[
+"La melodía",
+"Una sola nota larga por compás, por encima de los acordes."
+],
+[
+"El piano",
+"Es un Yamaha de cola, grabado tecla a tecla con varias fuerzas y afinado al centésimo antes de tocar."
+]
+],
+"rit": "Bombo a negras, palma en el dos y el cuatro, charles abierto en medio y congas. La batería se calla solo donde la canción lo pide.",
+"nm": {
+"p": "Piano",
+"b": "Bajo con dedos",
+"o": "Órgano de fondo",
+"d": "Platos, palmas y congas"
+},
+"nc": {
+"p": "piano",
+"o": "órgano",
+"b": "bajo"
+}
+},
+{
+"id": "pn3",
 "n": "Medio cigarro",
 "est": "hiphop",
-"art": "escalera",
-"enc": "Hip hop con jazz: el piano pregunta y el contrabajo contesta.",
+"art": "carta",
+"enc": "Hip hop con jazz: acordes grandes y una melodía que entra tarde.",
 "apr": [
 [
 "Frank Dukes no busca samples: los compone y los toca con músicos, y luego los corta.",
@@ -207,16 +258,20 @@
 ],
 "pasos": [
 [
+"Los acordes",
+"Primera parte: Dm9, G13, Bbmaj9, A7. Segunda: Gm9, C13, Fmaj7, A7. De ahí leen todos, así que el bajo y el fondo nunca tocan una nota que no esté en el acorde."
+],
+[
+"Las manos",
+"El acorde se repite con ritmo, como un sample cortado. Cada acorde se coloca lo más cerca posible del anterior, y un revisor comprueba que no suenen a la vez dos teclas pegadas."
+],
+[
 "La melodía",
-"La compuso el músico artificial de Yamvo tocando el piano solo. De esa toma se sacó cada nota, se quitaron las fantasma y se eligieron los ocho compases que mejor funcionan como tema y como segunda parte."
+"Espera a que suene el acorde y contesta con tres notas que suben."
 ],
 [
 "El piano",
-"La toca un piano de pared Yamaha, con la fuerza de cada nota: flojo suena oscuro y fuerte suena abierto. Se apaga del todo antes de que se oiga el soplido de la grabación."
-],
-[
-"El resto del grupo",
-"Un contrabajo que sigue la mano izquierda, un teclado muy al fondo y un segundo piano, distinto, que contesta donde la melodía respira."
+"Es un Yamaha de cola, grabado tecla a tecla con varias fuerzas y afinado al centésimo antes de tocar."
 ]
 ],
 "rit": "Bombo en el uno y caja en el dos y el cuatro, como en los discos de los noventa. El balanceo es el mismo para todos los músicos, así que nadie llega tarde.",
@@ -224,111 +279,12 @@
 "p": "Piano",
 "b": "Contrabajo",
 "o": "Rhodes de fondo",
-"s": "Piano de cola, contestando y guitarra",
 "d": "Caja y platos"
 },
 "nc": {
 "p": "piano",
 "o": "Rhodes",
-"s": "segundo piano",
-"b": "contrabajo",
-"g": "Rhodes"
-}
-},
-{
-"id": "pi3",
-"n": "Carta sin enviar",
-"est": "lofi",
-"art": "lofi",
-"enc": "Lofi con alma: una melodía que se queda en la cabeza y un piano viejo.",
-"apr": [
-[
-"Nujabes juntaba hip hop con soul y jazz: de ahí sale casi todo el lofi.",
-"https://en.wikipedia.org/wiki/Nujabes",
-"Su historia"
-],
-[
-"Dos bombos en capa, la palma un pelo tarde y la música agachándose cuando pegan bombo y caja.",
-"https://splice.com/blog/lo-fi-beat-origin-sound/",
-"Origin Sound en Splice"
-]
-],
-"pasos": [
-[
-"La melodía",
-"Está escrita nota a nota: una frase que pregunta, otra que contesta, y la segunda vez cambia el final."
-],
-[
-"El piano",
-"La toca un piano de pared antiguo, de sala pequeña, con la fuerza de cada nota: flojo suena oscuro y fuerte suena abierto. Se apaga del todo antes de que se oiga el soplido de la grabación."
-],
-[
-"El resto del grupo",
-"Un contrabajo, un Rhodes al fondo, y una guitarra y otro piano que contestan en los huecos."
-]
-],
-"rit": "Bombo en el uno y caja en el dos y el cuatro, como en los discos de los noventa. El balanceo es el mismo para todos los músicos, así que nadie llega tarde.",
-"nm": {
-"p": "Piano",
-"b": "Contrabajo",
-"o": "Rhodes de fondo",
-"s": "Piano de cola, contestando y guitarra",
-"d": "Caja y platos"
-},
-"nc": {
-"p": "piano",
-"o": "Rhodes",
-"s": "segundo piano",
-"b": "contrabajo",
-"g": "Rhodes"
-}
-},
-{
-"id": "pj5",
-"n": "Agua negra",
-"est": "deep",
-"art": "azotea",
-"enc": "Deep house de noche: el piano se mete entre los golpes del bombo.",
-"apr": [
-[
-"Larry Heard hace que las máquinas suenen a grupo tocando junto.",
-"https://www.dazeddigital.com/music/article/45158/1/larry-heard-chicago-deep-house-music-interview",
-"Entrevista en Dazed"
-],
-[
-"Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
-"https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
-"iZotope"
-]
-],
-"pasos": [
-[
-"La melodía",
-"La compuso el músico artificial de Yamvo tocando el piano solo. De esa toma se sacó cada nota, se quitaron las fantasma y se eligieron los ocho compases que mejor funcionan como tema y como segunda parte."
-],
-[
-"El piano",
-"La toca un Yamaha de cola, grabado tecla a tecla, con la fuerza de cada nota: flojo suena oscuro y fuerte suena abierto. Se apaga del todo antes de que se oiga el soplido de la grabación."
-],
-[
-"El resto del grupo",
-"Un bajo tocado con los dedos que responde al bombo, un fondo que casi no se nota y un segundo piano que contesta."
-]
-],
-"rit": "Bombo a negras, palma en el dos y el cuatro, charles abierto en medio y congas. La batería se calla solo donde la canción lo pide.",
-"nm": {
-"p": "Piano",
-"b": "Bajo con dedos",
-"o": "Rhodes de fondo",
-"s": "Piano de pared, contestando",
-"d": "Platos, palmas y congas"
-},
-"nc": {
-"p": "piano",
-"o": "Rhodes",
-"s": "segundo piano",
-"b": "bajo",
-"g": "Rhodes"
+"b": "contrabajo"
 }
 },
 {
@@ -378,59 +334,11 @@
 }
 },
 {
-"id": "pi1",
-"n": "Traje negro",
-"est": "hiphop",
-"art": "tienda",
-"enc": "Una melodía de piano seria y con clase sobre una batería de los noventa.",
-"apr": [
-[
-"Pete Rock monta la canción por capas: cortes, metales y bajo encima de la batería.",
-"https://create.routenote.com/blog/producer-profile-pete-rock/",
-"Su método"
-],
-[
-"Bob Power hizo del bajo el centro del sonido de aquellos discos.",
-"https://www.theroot.com/10-essential-tracks-engineered-by-bob-power-the-white-2000092697",
-"Sus mezclas"
-]
-],
-"pasos": [
-[
-"La melodía",
-"Está escrita nota a nota: una frase que pregunta, otra que contesta, y la segunda vez cambia el final."
-],
-[
-"El piano",
-"La toca un Yamaha de cola, grabado tecla a tecla, con la fuerza de cada nota: flojo suena oscuro y fuerte suena abierto. Se apaga del todo antes de que se oiga el soplido de la grabación."
-],
-[
-"El resto del grupo",
-"Un contrabajo, un Rhodes al fondo, y una guitarra y otro piano que contestan en los huecos."
-]
-],
-"rit": "Bombo en el uno y caja en el dos y el cuatro, como en los discos de los noventa. El balanceo es el mismo para todos los músicos, así que nadie llega tarde.",
-"nm": {
-"p": "Piano",
-"b": "Contrabajo",
-"o": "Rhodes de fondo",
-"s": "Piano de pared, contestando y guitarra",
-"d": "Caja y platos"
-},
-"nc": {
-"p": "piano",
-"o": "Rhodes",
-"s": "segundo piano",
-"b": "contrabajo",
-"g": "Rhodes"
-}
-},
-{
-"id": "pj2",
+"id": "pn6",
 "n": "Cama de hotel",
 "est": "lofi",
 "art": "ventana",
-"enc": "Lofi con peso de hip hop: pocas notas y mucho aire.",
+"enc": "Lofi muy lento y muy suave, para un vídeo de noche.",
 "apr": [
 [
 "Nujabes juntaba hip hop con soul y jazz: de ahí sale casi todo el lofi.",
@@ -445,16 +353,20 @@
 ],
 "pasos": [
 [
+"Los acordes",
+"Primera parte: Am9, Fmaj7, Dm9, Em7. Segunda: Dm9, G13, Cmaj7, E7. De ahí leen todos, así que el bajo y el fondo nunca tocan una nota que no esté en el acorde."
+],
+[
+"Las manos",
+"Casi no pisa: un acorde y silencio. Cada acorde se coloca lo más cerca posible del anterior, y un revisor comprueba que no suenen a la vez dos teclas pegadas."
+],
+[
 "La melodía",
-"La compuso el músico artificial de Yamvo tocando el piano solo. De esa toma se sacó cada nota, se quitaron las fantasma y se eligieron los ocho compases que mejor funcionan como tema y como segunda parte."
+"La frase espera medio compás antes de entrar y siempre cae."
 ],
 [
 "El piano",
-"La toca un piano de pared antiguo, de sala pequeña, con la fuerza de cada nota: flojo suena oscuro y fuerte suena abierto. Se apaga del todo antes de que se oiga el soplido de la grabación."
-],
-[
-"El resto del grupo",
-"Un contrabajo que sigue la mano izquierda, un teclado muy al fondo y un segundo piano, distinto, que contesta donde la melodía respira."
+"Es un Steinway de cola, grabado tecla a tecla con varias fuerzas y afinado al centésimo antes de tocar."
 ]
 ],
 "rit": "Bombo en el uno y caja en el dos y el cuatro, como en los discos de los noventa. El balanceo es el mismo para todos los músicos, así que nadie llega tarde.",
@@ -462,15 +374,61 @@
 "p": "Piano",
 "b": "Contrabajo",
 "o": "Wurlitzer de fondo",
-"s": "Piano de cola, contestando y guitarra",
 "d": "Caja y platos"
 },
 "nc": {
 "p": "piano",
 "o": "Wurlitzer",
-"s": "segundo piano",
-"b": "contrabajo",
-"g": "Rhodes"
+"b": "contrabajo"
+}
+},
+{
+"id": "pn4",
+"n": "Humo y corbata",
+"est": "hiphop",
+"art": "buhardilla",
+"enc": "El piano abre los acordes nota a nota, elegante y oscuro.",
+"apr": [
+[
+"Pete Rock monta la canción por capas: cortes, metales y bajo encima de la batería.",
+"https://create.routenote.com/blog/producer-profile-pete-rock/",
+"Su método"
+],
+[
+"Frank Dukes no busca samples: los compone y los toca con músicos, y luego los corta.",
+"https://www.thefader.com/2016/02/04/frank-dukes-producer-interview",
+"Entrevista en The Fader"
+]
+],
+"pasos": [
+[
+"Los acordes",
+"Primera parte: Fm9, Dbmaj7, Bbm9, C7. Segunda: Dbmaj7, Eb7sus, Abmaj7, C7. De ahí leen todos, así que el bajo y el fondo nunca tocan una nota que no esté en el acorde."
+],
+[
+"Las manos",
+"La mano abre el acorde en corcheas y todo queda sonando hasta el siguiente. Cada acorde se coloca lo más cerca posible del anterior, y un revisor comprueba que no suenen a la vez dos teclas pegadas."
+],
+[
+"La melodía",
+"Una nota larga por compás, por encima. No hace falta más."
+],
+[
+"El piano",
+"Es un Steinway de cola, grabado tecla a tecla con varias fuerzas y afinado al centésimo antes de tocar."
+]
+],
+"rit": "Bombo en el uno y caja en el dos y el cuatro, como en los discos de los noventa. El balanceo es el mismo para todos los músicos, así que nadie llega tarde.",
+"nm": {
+"p": "Piano",
+"b": "Contrabajo",
+"o": "Rhodes de fondo",
+"d": "Caja y platos"
+},
+"nc": {
+"p": "piano",
+"o": "Rhodes",
+"b": "contrabajo"
 }
 },
 {
@@ -520,11 +478,60 @@
 }
 },
 {
-"id": "pi2",
+"id": "pn9",
+"n": "Agua negra",
+"est": "deep",
+"art": "azotea",
+"enc": "Deep house de noche: pocos acordes, puestos entre los golpes del bombo.",
+"apr": [
+[
+"Larry Heard hace que las máquinas suenen a grupo tocando junto.",
+"https://www.dazeddigital.com/music/article/45158/1/larry-heard-chicago-deep-house-music-interview",
+"Entrevista en Dazed"
+],
+[
+"Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
+"https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
+"iZotope"
+]
+],
+"pasos": [
+[
+"Los acordes",
+"Primera parte: Gm9, Ebmaj9, Cm9, Dm7. Segunda: Ebmaj9, F13, Gm9, Dm7. De ahí leen todos, así que el bajo y el fondo nunca tocan una nota que no esté en el acorde."
+],
+[
+"Las manos",
+"Tres golpes en un compás y dos en el siguiente, y mucho hueco. Cada acorde se coloca lo más cerca posible del anterior, y un revisor comprueba que no suenen a la vez dos teclas pegadas."
+],
+[
+"La melodía",
+"Primero una nota por compás; luego se abre a dos."
+],
+[
+"El piano",
+"Es un Steinway de cola, grabado tecla a tecla con varias fuerzas y afinado al centésimo antes de tocar."
+]
+],
+"rit": "Bombo a negras, palma en el dos y el cuatro, charles abierto en medio y congas. La batería se calla solo donde la canción lo pide.",
+"nm": {
+"p": "Piano",
+"b": "Bajo con dedos",
+"o": "Rhodes de fondo",
+"d": "Platos, palmas y congas"
+},
+"nc": {
+"p": "piano",
+"o": "Rhodes",
+"b": "bajo"
+}
+},
+{
+"id": "pn2",
 "n": "Catorce escalones",
 "est": "hiphop",
-"art": "carta",
-"enc": "Piano con chulería: frases cortas, sincopadas, y un final que sube.",
+"art": "escalera",
+"enc": "Piano con chulería: un riff corto que se repite y se tuerce al final.",
 "apr": [
 [
 "Pete Rock monta la canción por capas: cortes, metales y bajo encima de la batería.",
@@ -539,16 +546,20 @@
 ],
 "pasos": [
 [
+"Los acordes",
+"Primera parte: Gm9, Ebmaj7, Cm9, D7. Segunda: Cm9, F13, Bbmaj7, D7. De ahí leen todos, así que el bajo y el fondo nunca tocan una nota que no esté en el acorde."
+],
+[
+"Las manos",
+"El segundo golpe se adelanta un poco: es lo que hace mover la cabeza. Cada acorde se coloca lo más cerca posible del anterior, y un revisor comprueba que no suenen a la vez dos teclas pegadas."
+],
+[
 "La melodía",
-"Está escrita nota a nota: una frase que pregunta, otra que contesta, y la segunda vez cambia el final."
+"Tres notas por compás, siempre con el mismo ritmo. Cambia solo la última, y por eso se queda."
 ],
 [
 "El piano",
-"La toca un piano de pared Yamaha, con la fuerza de cada nota: flojo suena oscuro y fuerte suena abierto. Se apaga del todo antes de que se oiga el soplido de la grabación."
-],
-[
-"El resto del grupo",
-"Un contrabajo, un Wurlitzer al fondo, y una guitarra y otro piano que contestan en los huecos."
+"Es un Yamaha de cola, grabado tecla a tecla con varias fuerzas y afinado al centésimo antes de tocar."
 ]
 ],
 "rit": "Bombo en el uno y caja en el dos y el cuatro, como en los discos de los noventa. El balanceo es el mismo para todos los músicos, así que nadie llega tarde.",
@@ -556,64 +567,12 @@
 "p": "Piano",
 "b": "Contrabajo",
 "o": "Wurlitzer de fondo",
-"s": "Piano de cola, contestando y guitarra",
 "d": "Caja y platos"
 },
 "nc": {
 "p": "piano",
 "o": "Wurlitzer",
-"s": "segundo piano",
-"b": "contrabajo",
-"g": "Rhodes"
-}
-},
-{
-"id": "pi5",
-"n": "Suelo de madera",
-"est": "house",
-"art": "jersey",
-"enc": "House de piano de los noventa, pero en serio: acordes cortos y la melodía en la nota de arriba.",
-"apr": [
-[
-"Kerri Chandler trata cada elemento como una capa que se rehace en el momento.",
-"https://xlr8r.com/features/interview-kerri-chandler/",
-"Entrevista en XLR8R"
-],
-[
-"Las capas que casi no se notan son las que hacen crecer un estribillo.",
-"https://www.soundonsound.com/techniques/mix-rescue-strong-arrangements",
-"Sound on Sound"
-]
-],
-"pasos": [
-[
-"La melodía",
-"Está escrita nota a nota: la mano derecha son golpes de acorde, y la melodía es la nota más alta de cada golpe."
-],
-[
-"El piano",
-"La toca un Yamaha de cola, grabado tecla a tecla, con la fuerza de cada nota: flojo suena oscuro y fuerte suena abierto. Se apaga del todo antes de que se oiga el soplido de la grabación."
-],
-[
-"El resto del grupo",
-"Un bajo tocado con los dedos que responde al bombo, un fondo que casi no se nota y un segundo piano que contesta."
-]
-],
-"rit": "Bombo a negras, palma en el dos y el cuatro, charles abierto en medio y congas. La batería se calla solo donde la canción lo pide.",
-"nm": {
-"p": "Piano",
-"b": "Bajo con dedos",
-"o": "Órgano de fondo",
-"s": "Piano de pared, contestando",
-"d": "Platos, palmas y congas",
-"g": "Rhodes, la melodía de arriba"
-},
-"nc": {
-"p": "piano",
-"o": "órgano",
-"s": "segundo piano",
-"b": "bajo",
-"g": "Rhodes"
+"b": "contrabajo"
 }
 },
 {
@@ -660,6 +619,55 @@
 "o": "riff",
 "s": "segunda voz",
 "r": "sala"
+}
+},
+{
+"id": "pn7",
+"n": "El último tranvía",
+"est": "lofi",
+"art": "cascos",
+"enc": "Lofi de madrugada: el piano va abriendo acordes y la melodía flota.",
+"apr": [
+[
+"Nujabes juntaba hip hop con soul y jazz: de ahí sale casi todo el lofi.",
+"https://en.wikipedia.org/wiki/Nujabes",
+"Su historia"
+],
+[
+"Mndsgn aparta el bajo cuando entra el bombo, para que no se pisen.",
+"https://daily.redbullmusicacademy.com/2018/06/modern-approaches-hip-hop-mixing",
+"Red Bull Music Academy"
+]
+],
+"pasos": [
+[
+"Los acordes",
+"Primera parte: Bm9, Gmaj7, Em9, F#7. Segunda: Gmaj7, A7sus, F#m7, Bm9. De ahí leen todos, así que el bajo y el fondo nunca tocan una nota que no esté en el acorde."
+],
+[
+"Las manos",
+"La mano abre el acorde en corcheas, muy flojo. Cada acorde se coloca lo más cerca posible del anterior, y un revisor comprueba que no suenen a la vez dos teclas pegadas."
+],
+[
+"La melodía",
+"Notas largas, una o dos por compás."
+],
+[
+"El piano",
+"Es un piano vertical de estudio, suave, grabado tecla a tecla con varias fuerzas y afinado al centésimo antes de tocar."
+]
+],
+"rit": "Bombo en el uno y caja en el dos y el cuatro, como en los discos de los noventa. El balanceo es el mismo para todos los músicos, así que nadie llega tarde.",
+"nm": {
+"p": "Piano",
+"b": "Contrabajo",
+"o": "Rhodes de fondo",
+"d": "Caja y platos"
+},
+"nc": {
+"p": "piano",
+"o": "Rhodes",
+"b": "contrabajo"
 }
 },
 {
