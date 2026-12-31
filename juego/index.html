@@ -12,16 +12,30 @@ html,body{margin:0;height:100%;overflow:hidden;background:#241a17;color:var(--hu
 canvas{display:block}
 #vista{position:fixed;inset:0;width:100%;height:100%}
 h1,h2,.placa,button,.cifra{font-family:"Barlow Condensed","Arial Narrow",sans-serif}
-.pantalla{position:fixed;inset:0;display:flex;flex-direction:column;padding:clamp(18px,4vw,56px);overflow-y:auto;touch-action:pan-y;z-index:5;background:linear-gradient(75deg,rgba(30,18,14,.86),rgba(30,18,14,.42) 46%,rgba(30,18,14,0) 74%)}
-.pantalla>div{max-width:470px;margin-top:auto}
-h1{font-weight:800;font-size:clamp(40px,min(8vw,13vh),84px);line-height:.9;margin:0 0 14px;text-wrap:balance}
+.pantalla{position:fixed;inset:0;display:flex;flex-direction:column;gap:clamp(12px,3vh,30px);padding:clamp(18px,3.4vw,52px);overflow-y:auto;touch-action:pan-y;z-index:5;background:linear-gradient(80deg,rgba(24,14,11,.88),rgba(24,14,11,.5) 38%,rgba(24,14,11,0) 66%)}
+.cab{max-width:560px}#pausa .cab,#fin .cab{margin-top:auto}#pausa .col{margin-bottom:auto}#fin .cab{margin-bottom:auto}
+h1{font-weight:800;font-size:clamp(38px,min(7vw,12vh),82px);line-height:.88;margin:0 0 12px;text-wrap:balance}
 h2{font-weight:700;font-size:40px;line-height:1;margin:0 0 10px}
+.cuerpo{margin-top:auto;display:grid;gap:18px;max-width:560px}
+#modos{display:grid;justify-items:start}#modos button{background:none;color:var(--hueso);opacity:.62;font-size:clamp(27px,min(4vw,6.4vh),46px);line-height:1;min-height:0;padding:5px 0;transition:transform .16s,opacity .16s}
+#modos button[aria-pressed=true]{opacity:1;transform:translateX(18px);color:#fff}#modos button[aria-pressed=true]:before{content:"";position:absolute;left:-18px;top:12%;bottom:12%;width:7px;background:var(--teja)}#modos button{position:relative}
+#ficha{max-width:460px}#fichaT{min-height:4.4em;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.tira{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.tira button{font-size:18px;min-height:44px;padding:4px 14px;background:rgba(243,234,217,.14);color:var(--hueso)}.tira button[aria-pressed=true]{background:var(--hueso);color:#23120b}.tira i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-1px;box-shadow:0 0 0 1px rgba(255,255,255,.5)}
+.pie{display:flex;flex-wrap:wrap;gap:4px 26px}.lin{background:none;color:var(--hueso);padding:0;font-size:20px;min-height:44px;opacity:.85}.lin:hover{text-decoration:underline;text-underline-offset:5px}
+.col{display:grid;gap:9px;width:min(300px,100%)}.col button{text-align:left}
+.hoja{position:fixed;inset:0;z-index:7;background:#241a17;overflow-y:auto;touch-action:pan-y;padding:clamp(16px,3.4vw,48px)}.hoja header{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1180px;margin:0 auto 18px}.hoja header h2{margin:0}
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:26px 56px;max-width:1180px;margin:auto}.creditos p{margin:0}
+fieldset{border:0;margin:0;padding:0}legend{font:700 25px "Barlow Condensed",sans-serif;padding:0;margin-bottom:6px;color:#f0a27f}
+.op{display:grid;grid-template-columns:1fr minmax(130px,46%);align-items:center;gap:4px 14px;min-height:48px;border-bottom:1px solid rgba(243,234,217,.14);position:relative}.op output{position:absolute;right:calc(46% + 14px);font-weight:600;opacity:.8}
+select{font:600 16px Barlow,sans-serif;color:var(--hueso);background:#3a2b26;border:0;border-radius:4px;min-height:44px;padding:0 10px;width:100%}input[type=range]{accent-color:var(--teja);width:100%;min-height:44px}input[type=checkbox]{accent-color:var(--teja);width:24px;height:24px;justify-self:end}
+#poderes{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:7px;pointer-events:auto}#poderes button{width:58px;min-height:58px;padding:5px 0 0;background:rgba(20,12,10,.55);color:var(--hueso);font-size:14px;line-height:1.1;display:grid;justify-items:center;border-radius:5px}#poderes svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#poderes button[aria-pressed=true]{background:var(--teja);color:#23120b}
+#fotoB{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 22px;padding:8px 16px;background:rgba(24,14,11,.72)}#fotoB label{display:flex;align-items:center;gap:10px;font-weight:600}#fotoB select{width:auto}
 p{margin:0 0 14px}
 button{font-weight:700;font-size:21px;min-height:50px;padding:6px 24px;border:0;border-radius:4px;background:var(--teja);color:#23120b;cursor:pointer;touch-action:manipulation}
 button.sec{background:rgba(243,234,217,.16);color:var(--hueso)}
 button:hover{filter:brightness(1.12)}button:focus-visible{outline:3px solid var(--hueso);outline-offset:2px}
 .fila{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
-.teclas{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:15px;margin:0 0 14px}.teclas dt{font-weight:600}.teclas dd{margin:0;opacity:.86}
+.teclas{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:15px;margin:0 0 14px}.teclas dt{font-weight:600}.teclas .tit{grid-column:1/-1;font:700 25px 'Barlow Condensed',sans-serif;color:#f0a27f}.teclas .tit+dd{display:none}.teclas dd{margin:0;opacity:.86}
 .nota{font-size:13px;opacity:.78;margin:0}
 .barra{height:6px;background:rgba(243,234,217,.2);border-radius:3px;margin-bottom:14px}.barra i{display:block;height:100%;width:0;background:var(--teja);border-radius:3px}
 #hud{position:fixed;inset:0;pointer-events:none;z-index:2;text-shadow:0 1px 3px rgba(0,0,0,.75)}
@@ -49,6 +63,10 @@ button:hover{filter:brightness(1.12)}button:focus-visible{outline:3px solid var(
 @media(pointer:coarse){#mini{width:112px;height:112px}#hora{top:130px;width:112px;font-size:16px}#arma{bottom:8px}#arma .cifra{font-size:34px}#mision{font-size:14px}.placa{font-size:17px}#radio{font-size:15px;bottom:4%;width:50vw}.pc{display:none!important}}
 @media(pointer:coarse){#aviso{font-size:18px}}
 @media(pointer:coarse) and (max-height:520px){#tactil #tP,#tactil #tM{top:12px;width:52px;height:52px}#tM{right:142px}#tP{right:204px}#tE{bottom:200px}#radio{width:38vw;font-size:14px}#estado{width:26vw}#boti{font-size:16px}#mision{max-width:40vw}}
+@media(prefers-reduced-motion:reduce){#modos button{transition:none}}
+@media(pointer:coarse){#poderes{bottom:auto;top:12px;gap:4px}#poderes button{width:46px;min-height:46px;font-size:0;padding-top:9px}}
+#tV{right:18px;bottom:246px}#tT{right:190px;bottom:204px}
+@media(max-height:560px){.cuerpo{grid-template-columns:auto 1fr;gap:34px;max-width:860px}#modos button{font-size:25px}h1{font-size:36px}#fichaT{min-height:0}#intro{display:none}}
 @media(max-width:700px){.pantalla{background:linear-gradient(0deg,rgba(30,18,14,.92) 45%,rgba(30,18,14,.12))}#radio{bottom:36%;width:88vw}#aviso{bottom:46%}}
 </style></head><body>
 <canvas id="vista"></canvas>
@@ -57,30 +75,45 @@ button:hover{filter:brightness(1.12)}button:focus-visible{outline:3px solid var(
   <canvas id="mini" width="340" height="340"></canvas><div id="hora"></div>
   <div id="mira"><i></i><i></i><i></i><i></i></div><div id="punto"></div>
   <div id="estado"><span id="boti"></span><div class="v"><i id="bv"></i></div><div class="v a"><i id="ba"></i></div></div>
-  <div id="arma"><span id="an"></span><div class="cifra" id="am"></div></div><div id="aviso"></div><div id="radio" hidden></div>
+  <div id="poderes" hidden></div><div id="arma"><span id="an"></span><div class="cifra" id="am"></div></div><div id="aviso"></div><div id="radio" hidden></div>
 </div>
 <div id="velo"></div><div id="ascensor" hidden></div>
-<div id="tactil" hidden><div id="palo"><i></i></div><button id="tF">Fuego</button><button id="tR">Cargar</button><button id="tE">Usar</button><button id="tC">Arma</button><button id="tH">Curar</button><button id="tL">Luz</button><button id="tM">Mapa</button><button id="tP">Pausa</button></div>
+<div id="tactil" hidden><div id="palo"><i></i></div><button id="tF">Fuego</button><button id="tR">Cargar</button><button id="tE">Usar</button><button id="tC">Arma</button><button id="tH">Curar</button><button id="tL">Luz</button><button id="tM">Mapa</button><button id="tP">Pausa</button><button id="tV" hidden>Subir</button><button id="tT" hidden>Turbo</button></div>
 <div id="mapa" hidden><canvas></canvas><button id="cierraMapa">Cerrar mapa</button></div>
-<section class="pantalla" id="menu"><div>
-  <h1>Cuatro Torres, día 12</h1>
-  <p id="intro">Madrid ha caído. Quedas tú, cuatro torres abiertas con un helicóptero en cada azotea y una radio que quizá todavía funcione.</p>
-  <div class="barra" id="carga"><i></i></div>
-  <div class="fila" id="botones" hidden><button id="jugar">Jugar</button><button id="seguir" class="sec" hidden>Continuar partida</button><button id="libre" class="sec">Supervivencia sin misiones</button></div>
-  <dl class="teclas pc"><dt>WASD, Mayús, Espacio</dt><dd>moverte, correr, saltar</dd><dt>Ratón</dt><dd>apuntar, disparar, zoom con el derecho</dd><dt>1 a 4, R</dt><dd>cambiar de arma, recargar</dd><dt>E, Q, F</dt><dd>usar o conducir, curarte, linterna</dd><dt>Helicóptero</dt><dd>Espacio sube, C baja, WASD y ratón</dd><dt>C, M, P</dt><dd>agacharte, mapa, pausa</dd></dl>
-  <p class="nota">Calles, edificios y árboles: © colaboradores de OpenStreetMap y Overture Maps Foundation. Parte de las alturas son estimadas; los interiores y la historia son inventados. Personas: MakeHuman (CC0), animadas con captura de mocap.cs.cmu.edu. Muebles: Poly Haven (CC0). Sonidos: Kenney, OpenGameArt y Freesound (CC0).</p>
-</div></section>
-<section class="pantalla" id="pausa" hidden><div><h2>En pausa</h2><p>La partida se guarda al completar cada misión.</p><div class="fila"><button id="volver">Seguir jugando</button><button id="mudo" class="sec">Quitar sonido</button><button id="calidad" class="sec">Gráficos: automáticos</button><button id="salir" class="sec">Salir al menú</button></div></div></section>
-<section class="pantalla" id="fin" hidden><div><h2 id="ft"></h2><p id="fx"></p><div class="fila"><button id="otra">Volver a intentarlo</button><button id="alMenu" class="sec">Menú</button></div></div></section>
+<section class="pantalla" id="menu">
+  <div class="cab"><h1>Cuatro Torres, día 12</h1><p id="intro">Madrid ha caído. La ciudad entera sigue ahí fuera.</p><div class="barra" id="carga"><i></i></div></div>
+  <div class="cuerpo" id="botones" hidden>
+    <nav id="modos" aria-label="Modos de juego"></nav>
+    <div id="ficha"><p id="fichaT"></p><div id="armario" hidden><div class="tira" id="quien" role="group" aria-label="Protagonista"></div><div class="tira" id="trajes" role="group" aria-label="Traje"></div></div><div class="fila"><button id="jugar">Jugar</button><button id="seguir" class="sec" hidden>Continuar partida</button></div></div>
+  </div>
+  <div class="pie"><button class="lin" data-hoja="hOpciones">Opciones</button><button class="lin" data-hoja="hControles">Controles</button><button class="lin" data-hoja="hCreditos">Créditos</button></div>
+</section>
+<section class="hoja" id="hOpciones" hidden><header><h2>Opciones</h2><button class="sec cierra">Cerrar</button></header><div class="ops" id="ops"></div></section>
+<section class="hoja" id="hControles" hidden><header><h2>Controles</h2><button class="sec cierra">Cerrar</button></header><div class="ops">
+  <dl class="teclas"><dt class="tit">A pie</dt><dd></dd><dt>WASD, Mayús, Espacio</dt><dd>moverte, correr, saltar</dd><dt>Ratón</dt><dd>apuntar y disparar, zoom con el derecho</dd><dt>1 a 4, R</dt><dd>cambiar de arma, recargar</dd><dt>E, Q, F, C</dt><dd>usar, curarte, linterna, agacharte</dd><dt>M, O, P</dt><dd>mapa, modo foto, pausa</dd></dl>
+  <dl class="teclas"><dt class="tit">Superhéroe</dt><dd></dd><dt>Espacio</dt><dd>salta; otra vez en el aire, vuela</dd><dt>WASD y ratón</dt><dd>vuelas hacia donde miras</dd><dt>Mayús</dt><dd>supervelocidad, hasta romper la barrera del sonido</dd><dt>C, X</dt><dd>bajar, caer en picado</dd><dt>1 a 6 o rueda</dt><dd>elegir poder; botón izquierdo para usarlo</dd><dt>Q, F, G</dt><dd>tiempo lento, visión térmica, volar o posarte</dd></dl>
+  <dl class="teclas"><dt class="tit">Coche y helicóptero</dt><dd></dd><dt>WASD, Espacio</dt><dd>conducir, freno de mano</dd><dt>V</dt><dd>verlo desde dentro o desde fuera</dd><dt>F, H</dt><dd>luces, claxon</dd><dt>Helicóptero</dt><dd>Espacio sube, C baja, WASD y ratón</dd></dl></div></section>
+<section class="hoja" id="hCreditos" hidden><header><h2>Créditos</h2><button class="sec cierra">Cerrar</button></header><div class="ops creditos">
+  <p>Calles, edificios y árboles: © colaboradores de OpenStreetMap y Overture Maps Foundation. Unos 45.000 edificios de Madrid están en su sitio real, pero muchas alturas son estimadas y sus fachadas, los interiores y la historia son inventados.</p>
+  <p>Sierra: relieve de Terrain Tiles en AWS (Mapzen, con datos de SRTM, GMTED y otros). Texturas, cielo y muebles: Poly Haven y ambientCG (CC0).</p>
+  <p>Árboles, setos y hierba: LOLIPOP (@lolipop_1707 en Sketchfab), «Oak trees pack», «Pine trees pack», «Bush models pack» y «Grass pack», con licencia CC BY 4.0, convertidos y reducidos.</p>
+  <p>Personas: MakeHuman (CC0), animadas con captura de mocap.cs.cmu.edu. Sonidos: Kenney, OpenGameArt y Freesound (CC0).</p></div></section>
+<section class="pantalla" id="pausa" hidden><div class="cab"><h2>En pausa</h2><p id="pausaT">La historia se guarda al completar cada misión.</p></div><div class="col"><button id="volver">Seguir jugando</button><button id="aFoto" class="sec">Modo foto</button><button data-hoja="hOpciones" class="sec">Opciones</button><button data-hoja="hControles" class="sec">Controles</button><button id="mudo" class="sec">Quitar sonido</button><button id="salir" class="sec">Salir al menú</button></div></section>
+<section class="pantalla" id="fin" hidden><div class="cab"><h2 id="ft"></h2><p id="fx"></p><div class="fila"><button id="otra">Volver a intentarlo</button><button id="alMenu" class="sec">Menú</button></div></div></section>
+<div id="fotoB" hidden><span class="pc">WASD, Espacio y C mueven la cámara; la rueda, el zoom</span><label for="fHora">Hora <input type="range" id="fHora" min="0" max="23.9" step=".1"></label><label for="fTiempo">Tiempo <select id="fTiempo"></select></label><button id="fSal" class="sec">Salir</button></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script src="js/mundo.js"></script>
 <script src="js/luz.js"></script>
 <script src="js/fotos.js"></script>
 <script src="js/texturas.js"></script>
 <script src="js/detalle.js"></script>
+<script src="js/calle.js"></script>
 <script src="js/torres.js"></script>
 <script src="js/modelos.js"></script>
 <script src="js/sonido.js"></script>
 <script src="js/zombis.js"></script>
+<script src="js/efectos.js"></script>
+<script src="js/heroe.js"></script>
+<script src="js/opciones.js"></script>
 <script src="js/juego.js"></script>
 </body></html>

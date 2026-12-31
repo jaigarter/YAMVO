@@ -241,8 +241,97 @@ def animaciones():
     for c in C:
         n = len(c['q']); b += np.concatenate([np.round(c['q'] * 32767).reshape(n, -1), np.round(c['p'] * 8000)], 1).astype('<i2').tobytes(); meta.append(dict(n=c['n'], i=k, f=n, v=round(c['v'], 3), b=c['bucle'])); k += n
     open(f'{SAL}/animaciones.bin', 'wb').write(b); return meta
+
+# ---------- superheroes: cuerpo atletico, traje pintado en el juego y posturas propias ----------
+HE = {'heroe': dict(sexo='male', piel='skin_young_caucasian_male.jpg', pelo='short02', ceja='eyebrow001', zap='shoes04', alto=.7), 'heroina': dict(sexo='female', piel='skin_young_caucasian_female.jpg', pelo='ponytail01', ceja='eyebrow006', zap='shoes05', alto=.6)}
+def heroe(nom, c):
+    P = P0.copy(); s = c['sexo']; objetivo(P, f'macrodetails/caucasian-{s}-young', 1); u = f'{s}-young-maxmuscle-averageweight'; objetivo(P, 'macrodetails/universal-' + u, .85); objetivo(P, 'macrodetails/universal-' + u.replace('maxmuscle', 'averagemuscle'), .15); objetivo(P, f'macrodetails/height/{u}-maxheight', c['alto'] * .55)
+    if s == 'male':
+        for t, w in (('torso/torso-vshape-incr', .6), ('torso/torso-muscle-pectoral-incr', .35), ('chin/chin-width-incr', .35), ('chin/chin-prominent-incr', .3)): objetivo(P, t, w)
+    F_ = B['faceVerts'].reshape(-1, 4); ve = np.zeros_like(P); nv = np.zeros(len(P))  # endereza vertices sueltos de los objetivos
+    for i in range(4):
+        for k in (1, 3): np.add.at(ve, F_[:, i], P[F_[:, (i + k) % 4]]); np.add.at(nv, F_[:, i], 1)
+    ve /= np.maximum(nv, 1)[:, None]; malos = (nv > 0) & (np.linalg.norm(P - ve, axis=1) > .9); P[malos] = ve[malos]; print(nom, 'vertices corregidos', malos.sum())
+    J = articulaciones(P); suelo = P[:13380, 1].min(); esc = .1; at = Image.new('RGBA', A, (128, 128, 128, 255)); capas = []
+    def pega(im, reg): x, y, w, h = REG[reg]; at.paste(im.resize((w, h), Image.LANCZOS), (x, y))
+    quita = np.zeros(len(P), bool)
+    def parte(pos, peso, caras, tam, cuv, uv, reg, masc, q0=None):
+        x, y, w, h = REG[reg]; clave = {}; vs = []; tr = []; k = 0
+        for n in [int(z) for z in tam]:
+            q = caras[k:k + n]; t = cuv[k:k + n]; k += n
+            if q0 is not None and q0[q].all(): continue
+            ids = []
+            for a, b in zip(q, t):
+                if (a, b) not in clave: clave[(a, b)] = len(vs); vs.append((a, b))
+                ids.append(clave[(a, b)])
+            for i in range(1, n - 1): tr.append((ids[0], ids[i], ids[i + 1]))
+        vs = np.array(vs); tr = np.array(tr); g = vs[tr][..., 0]; nn = np.zeros((len(pos), 3)); f = np.cross(pos[g[:, 1]] - pos[g[:, 0]], pos[g[:, 2]] - pos[g[:, 0]])
+        for i in range(3): np.add.at(nn, g[:, i], f)
+        nn /= np.maximum(np.linalg.norm(nn, axis=1, keepdims=True), 1e-9); t = uv[vs[:, 1]] % 1.00001; capas.append(dict(p=pos[vs[:, 0]], n=nn[vs[:, 0]], uv=np.stack([(x + 2 + t[:, 0] * (w - 4)) / A[0], (y + 2 + (1 - t[:, 1]) * (h - 4)) / A[1]], 1), w=peso[vs[:, 0]], m=np.full(len(vs), masc), t=tr + sum(len(q['p']) for q in capas)))
+    def prenda(f, im, reg, masc):
+        M, D = pack(f); re = D['refs'].reshape(-1, 3); w = D['weights'].reshape(-1, 3); sc = np.array([abs(P[a, i] - P[b, i]) / d for i, (a, b, d) in enumerate(M['scale'])]); pos = (P[re] * w[..., None]).sum(1) + D['offsets'].reshape(-1, 3).astype(float) * sc; pw = (PESO[re] * np.abs(w)[..., None]).sum(1) / np.maximum(np.abs(w).sum(1)[:, None], 1e-6)
+        if 'deleteVerts' in D: quita[D['deleteVerts']] = True
+        pega(im, reg); parte(pos, pw, D['faceVerts'], D['faceSizes'], D['faceUVs'], D['uvs'].reshape(-1, 2), reg, masc)
+    q = fila('shoes', c['zap']); z = img(q['material']['diffuse'], 512); z.putalpha(255); prenda(q['file'], z, 'zapato', 128)
+    q = fila('hair', c['pelo']); a = np.asarray(img(q['material']['diffuse'], 512)).astype(float); a[..., :3] *= .55; prenda(q['file'], Image.fromarray(a.astype('u1'), 'RGBA'), 'pelo', 0)
+    q = fila('eyebrows', c['ceja']) or CAT['eyebrows'][0]; prenda(q['file'], img(q['material']['diffuse'], 512), 'extra', 0); prenda(CAT['teeth'][0]['file'], img(CAT['teeth'][0]['material']['diffuse'], 256), 'diente', 0)
+    ojo = img('eyes_brown.png', 256); ojo.putalpha(255); prenda(CAT['eyeMesh'].replace('high-poly', 'low-poly'), ojo, 'ojo', 0)
+    piel = img(c['piel'], 1024); piel.putalpha(255); pega(piel, 'piel'); parte(P, PESO, B['faceVerts'], np.full(BM['faceCount'], 4), B['faceUVs'], B['uvs'].reshape(-1, 2), 'piel', 255, quita)
+    p, n, uv, w, m, t = [np.concatenate([q[k] for q in capas]) for k in ('p', 'n', 'uv', 'w', 'm', 't')]; p = (p - [0, suelo, 0]) * esc; J = (J - [0, suelo, 0]) * esc
+    i4 = np.argsort(-w, 1)[:, :4]; w4 = np.take_along_axis(w, i4, 1); w4 = np.round(w4 / w4.sum(1, keepdims=True) * 255).astype(int); w4[:, 0] += 255 - w4.sum(1); tmp = f'{SAL}/{nom}.tmp'
+    open(tmp, 'wb').write(struct.pack('<II', len(p), len(t)) + p.astype('<f4').tobytes() + n.astype('<f4').tobytes() + uv.astype('<f4').tobytes() + t.astype('<u4').tobytes()); out = json.loads(subprocess.run(['node', SIMP, tmp, tmp + '2', '17000', '6000', '2000'], capture_output=True, text=True, check=True).stdout); ix = np.fromfile(tmp + '2', '<u4'); os.remove(tmp); os.remove(tmp + '2')
+    us, inv = np.unique(ix, return_inverse=True); p, n, uv, i4, w4, m = p[us], n[us], uv[us], i4[us], w4[us], m[us]
+    with open(f'{SAL}/{nom}.bin', 'wb') as f:
+        f.write(np.round(p * 8000).astype('<i2').tobytes()); f.write(np.zeros(len(p) * 6 % 4, 'u1').tobytes()); f.write(np.round(uv * 65535).astype('<u2').tobytes()); f.write(np.column_stack([np.round(n * 127), np.zeros(len(n))]).astype('i1').tobytes()); f.write(i4.astype('u1').tobytes()); f.write(w4.astype('u1').tobytes()); f.write(np.column_stack([m] * 4).astype('u1').tobytes()); f.write(inv.astype('<u2').tobytes())
+    at.save(f'{SAL}/{nom}.webp', quality=88, alpha_quality=80); cej = P[quita == 0]; print(nom, len(p), out, 'alto', round(float(p[:, 1].max()), 3), flush=True); return dict(n=len(p), lod=out, j=np.round(J, 4).tolist())
+
+G3 = lambda x, y, z: Rot.from_euler('xyz', [x, y, z], degrees=True)
+def monta(nom, n, fn, bucle):  # fn(t) -> direcciones de cada miembro (x hacia fuera, y arriba, z al frente)
+    q = np.zeros((n, len(N), 4)); p = np.zeros((n, 3))
+    for i in range(n):
+        d = fn(i / (n if bucle else n - 1)); C = G3(*d.get('c', (0, 0, 0))); T_ = C * G3(*d.get('t', (0, 0, 0))); M_ = C * G3(*(np.array(d.get('t', (0, 0, 0))) * .5)); K = T_ * G3(*d.get('k', (0, 0, 0))); R = {k: C for k in N}; R.update(cadera=C, lumbar=M_, pecho=T_, cuello=T_ * G3(*(np.array(d.get('k', (0, 0, 0))) * .5)), cabeza=K, mandibula=K)
+        for l, s in (('L', 1), ('R', -1)):
+            R['clavicula' + l] = T_ * G3(0, 0, s * d.get('h', 0))
+            for h, hijo, k, F in (('brazo', 'antebrazo', 'b', T_), ('antebrazo', 'mano', 'a', T_), ('muslo', 'pierna', 'm', C), ('pierna', 'pie', 'p', C), ('pie', 'punta', 'f', C)):
+                R[h + l] = F * alinea(JR[IX[hijo + l]] - JR[IX[h + l]], np.array(d[k + l], float) * [s, 1, 1])
+            R['mano' + l] = R['antebrazo' + l]; R['dedos' + l] = R['mano' + l] * Rot.from_rotvec([0, 0, -s * math.radians(d.get('d', 70))]); R['punta' + l] = R['pie' + l]
+        for h, k in enumerate(N): q[i, h] = R[k].as_quat()
+        p[i] = d.get('o', (0, 0, 0))
+    return dict(n=nom, q=q, p=p, v=0, bucle=bucle)
+def mezcla(L):  # interpola posturas clave [(t, dict)...]
+    def f(t):
+        for (a, A_), (b, B_) in zip(L, L[1:]):
+            if t <= b: k = (t - a) / (b - a); k = k * k * (3 - 2 * k); return {q: (np.array(A_[q], float) * (1 - k) + np.array(B_[q], float) * k) for q in A_ if q in B_}
+        return L[-1][1]
+    return f
+def dos(b, a, m, p, f=(.1, -.25, 1), **k): return dict(bL=b, bR=b, aL=a, aR=a, mL=m, mR=m, pL=p, pR=p, fL=f, fR=f, **{**dict(c=(0, 0, 0), t=(0, 0, 0), k=(0, 0, 0), h=0, d=70, o=(0, 0, 0)), **k})
+def clipsheroe():
+    S2 = lambda t, f=1, o=0: math.sin(6.2832 * (t * f + o)); base = dos((.42, -1, -.08), (.2, -1, .28), (.13, -1, .01), (.05, -1, -.05), t=(-5, 0, 0), k=(3, 0, 0)); G_ = lambda d, /, **k: {**d, **k}
+    quieto = lambda t: G_(base, t=(-5 + 1.3 * S2(t), 1.5 * S2(t, 1, .3), 0), h=1.5 * S2(t), k=(3 - S2(t), 4 * S2(t, 1, .1), 0))
+    def flota(t): w = S2(t) * .05; return dict(bL=(.75, -.85, -.12 + w), aL=(.42, -.8, .4), bR=(.7, -.9, -.05 - w), aR=(.35, -.85, .42), mL=(.12, -1, .1 + w), pL=(.02, -1, -.22), mR=(.1, -.95, .42 - w), pR=(0, -.85, -.62 + w), fL=(.05, -1, .5), fR=(.05, -1, .25), c=(0, 0, 0), t=(-6 + 2 * S2(t), 0, 0), k=(4, 0, 0), h=2, d=45, o=(0, 0, 0))
+    def vuela(t): w = S2(t) * .02; return dict(bL=(.42, -.95, -.05), aL=(.12, -1, .12 + w), bR=(.16, 1, .12), aR=(-.05, 1, .06 + w), mL=(.07, -1, -.05 + w), pL=(0, -1, -.1), mR=(.05, -1, .06 - w), pR=(0, -1, -.24), fL=(0, -1, -.1), fR=(0, -1, -.15), c=(0, 0, 0), t=(-13, 0, 0), k=(-52, 0, 0), h=5, d=84, o=(0, 0, 0))
+    def rapido(t): w = S2(t, 2) * .012; return dict(bL=(.14, 1, .14), aL=(-.1, 1, .06 + w), bR=(.14, 1, .14), aR=(-.1, 1, .06 - w), mL=(.05, -1, -.03 + w), pL=(0, -1, -.08), mR=(.05, -1, -.03 - w), pR=(0, -1, -.08), fL=(0, -1, -.1), fR=(0, -1, -.1), c=(0, 0, 0), t=(-10, 0, 0), k=(-50, 0, 0), h=8, d=84, o=(0, 0, 0))
+    gu = G_(base, bL=(.35, -.75, .55), aL=(-.25, .55, .8), bR=(.4, -.8, .35), aR=(-.15, .5, .85), mL=(.15, -1, .3), pL=(.02, -1, -.1), mR=(.2, -1, -.25), pR=(.05, -1, -.2), t=(6, 0, 0), d=84, o=(0, -.03, 0))
+    pu = G_(gu, bR=(-.05, -.08, 1), aR=(-.2, .05, 1), t=(10, 34, 0), k=(-6, -28, 0), o=(0, -.05, .12)); ca = G_(gu, bR=(.6, -.55, -.6), aR=(-.1, .1, 1), t=(4, -30, 0), k=(-2, 26, 0))
+    esp = lambda d: {**{k[:-1] + ('R' if k[-1] == 'L' else 'L') if k[-1] in 'LR' else k: v for k, v in d.items()}, 't': (d['t'][0], -d['t'][1], 0), 'k': (d['k'][0], -d['k'][1], 0)}
+    ro = dict(bL=(.95, .15, -.45), aL=(.8, .5, -.2), bR=(.12, -1, .3), aR=(-.12, -1, .1), mL=(.35, -.25, .9), pL=(.02, -1, -.18), mR=(.28, -.75, .35), pR=(.05, -.25, -1), fL=(.1, -.1, 1), fR=(.05, -.9, -.4), c=(16, 0, 0), t=(34, -10, 0), k=(-40, 0, 0), h=0, d=84, o=(0, -.5, 0))
+    ab = G_(base, bL=(1, .05, -.35), aL=(.9, .1, .4), bR=(1, .05, -.35), aR=(.9, .1, .4), t=(-14, 0, 0), d=5, mL=(.2, -1, .2), mR=(.2, -1, -.1)); ce = G_(ab, bL=(.3, -.15, 1), aL=(-.42, 0, 1), bR=(.3, -.15, 1), aR=(-.42, 0, 1), t=(14, 0, 0), k=(-8, 0, 0))
+    al = G_(base, bL=(.42, 1, .05), aL=(.1, 1, .1), bR=(.42, 1, .05), aR=(.1, 1, .1), t=(-8, 0, 0), h=16, d=12, mL=(.22, -1, .12), mR=(.22, -1, -.12), pL=(.03, -1, -.12), pR=(.03, -1, -.12)); at = G_(al, bL=(.3, .75, -.6), bR=(.3, .75, -.6), t=(-24, 0, 0)); la = G_(al, bL=(.25, .1, 1), aL=(0, -.05, 1), bR=(.25, .1, 1), aR=(0, -.05, 1), t=(26, 0, 0), k=(-14, 0, 0))
+    ci = G_(base, bR=(.3, 1, .1), aR=(.05, 1, .05), t=(-10, 0, 0), k=(-14, 0, 0), d=20); se = G_(base, bR=(.1, .05, 1), aR=(-.05, 0, 1), t=(8, 16, 0), k=(-4, -12, 0), d=20); so = lambda t: G_(base, bL=(.6, -.8, -.45), bR=(.6, -.8, -.45), aL=(.4, -.8, -.1), aR=(.4, -.8, -.1), t=(12 + S2(t, 2), 0, 0), k=(-6, 0, 0), mL=(.16, -1, .25), mR=(.16, -1, -.2), d=84)
+    an = ciclo('h_anda', '02_01', 0, 340, 24, 44); co = ciclo('h_corre', '09_01', 0, 148, 16, 26)
+    for c in (an, co):
+        for l, s in (('L', 1), ('R', -1)): c['q'][:, IX['dedos' + l]] = (Rot.from_quat(c['q'][:, IX['mano' + l]]) * Rot.from_rotvec([0, 0, -s * 1.2])).as_quat()
+        c['q'][:, IX['mandibula']] = c['q'][:, IX['cabeza']]
+    L = [monta('h_quieto', 60, quieto, 1), an, co, monta('h_flota', 60, flota, 1), monta('h_vuela', 40, vuela, 1), monta('h_rapido', 40, rapido, 1), monta('h_guardia', 2, lambda t: gu, 1), monta('h_puno1', 13, mezcla([(0, gu), (.22, ca), (.46, pu), (.6, pu), (1, gu)]), 0), monta('h_puno2', 13, mezcla([(0, gu), (.22, esp(ca)), (.46, esp(pu)), (.6, esp(pu)), (1, gu)]), 0),
+         monta('h_suelo', 34, mezcla([(0, ro), (.45, ro), (1, base)]), 0), monta('h_onda', 24, mezcla([(0, base), (.3, ab), (.48, ce), (.68, ce), (1, base)]), 0), monta('h_alza', 30, lambda t: G_(al, t=(-8 + S2(t), 0, 0)), 1), monta('h_lanza', 20, mezcla([(0, al), (.28, at), (.55, la), (.75, la), (1, base)]), 0), monta('h_rayo', 30, mezcla([(0, base), (.3, ci), (.5, ci), (.64, se), (.8, se), (1, base)]), 0), monta('h_sopla', 20, so, 1)]
+    b = b''; meta = []; k = 0
+    for c in L: n = len(c['q']); b += np.concatenate([np.round(c['q'] * 32767).reshape(n, -1), np.round(c['p'] * 8000)], 1).astype('<i2').tobytes(); meta.append(dict(n=c['n'], i=k, f=n, v=round(c['v'], 3), b=c['bucle'])); k += n
+    open(f'{SAL}/animaciones_h.bin', 'wb').write(b); return meta
+
 fich = f'{SAL}/personajes.json'; J_ = json.load(open(fich)) if os.path.exists(fich) else {}
 if not SOLO or 'animaciones' in SOLO: J_['clips'] = animaciones(); J_['padres'] = PAD; J_['huesos'] = N
+if not SOLO or 'clipsheroe' in SOLO: J_['clipsh'] = clipsheroe()
+HER = {n: heroe(n, c) for n, c in HE.items() if not SOLO or n in SOLO}; J_.setdefault('heroes', {}).update(HER)
 mallas = {n: construye(n, c) for n, c in CH.items() if (not SOLO or n in SOLO)}
 if mallas and SOLO: json.dump(mallas, open(f'{SAL}/_{SOLO[0]}.json', 'w'))
 else: J_.setdefault('mallas', {}).update(mallas); 
