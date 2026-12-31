@@ -19,16 +19,25 @@ y abrir http://localhost:8000 (hace falta internet la primera vez para cargar th
 - `herramientas/descargar_datos.py` y `construir_ciudad.py`: regeneran los datos. Para otra zona se cambian los límites en ambos.
 - `herramientas/planos_torres.py`: planos de las cuatro torres a partir de los edificios. `personajes.py`, `une_personajes.py`, `simplifica.mjs` y `manos.py`:
   personajes, animaciones y manos. `muebles.mjs`: muebles.
-- `herramientas/prueba.js`: prueba automática en cuatro partes (tiros, calle, historia, torres). Necesita Playwright y el servidor en marcha.
+- `juego/js/` también: `calle.js` (losetas, señales, semáforos, rótulos y placas), `detalle.js` (balcones, árboles, Madrid lejano), `ibiza.js` (SEAT Ibiza TDI con interior),
+  `heroe.js` (superhéroe), `efectos.js`, `opciones.js`, `fotos.js` (materiales escaneados).
+- `herramientas/lejos.py`, `sierra.py`, `satelite.py`, `comercios.py`: Madrid alrededor, sierra, color real de suelo y tejados, y nombres de comercios.
+  Orden: `lejos.py monta`, después `satelite.py`; `construir_ciudad.py`, después `comercios.py`.
+- `herramientas/prueba.js`: prueba automática en seis partes (tiros, calle, historia, torres, ibiza, heroe). Necesita Playwright y el servidor en marcha.
+
+## Modos y teclas
+
+Historia, Superhéroe, Supervivencia y Explorar. En coche: V cambia entre dentro y fuera, F luces, H claxon. Héroe: Espacio dos veces para volar,
+Mayús supervelocidad, 1 a 6 poderes, Q tiempo lento, F visión térmica. O abre el modo foto.
 
 ## Qué es real y qué no
 
-- Reales: calles, plantas de edificios, altura de las torres, parques, paradas, semáforos y unos 1.600 árboles.
+- Reales: nombres de calles y de unos 290 comercios, color de suelo y tejados (satélite Sentinel-2, 10 m por píxel), relieve de la sierra, calles, plantas de edificios, altura de las torres, parques, paradas, semáforos y unos 1.600 árboles.
 - Estimadas: la altura de la mitad de los edificios (1.432 de 2.875), según sus vecinos.
 - Aproximadas: las cuatro torres. Su contorno y altura son reales; el dibujo del cristal imita su aspecto, no lo copia de fotos.
-- Inventados: interiores de las torres, helipuertos, fachadas, coches, árboles de relleno, la ciudad más allá del muro y la historia. El terreno es plano.
+- Inventados: interiores de las torres, helipuertos, fachadas, coches, árboles de relleno, la historia. El terreno es plano. Los zombis solo salen en la zona detallada. El Ibiza está modelado a mano con fotos de referencia, no con planos de fábrica.
 
-Datos: © colaboradores de OpenStreetMap (ODbL) y Overture Maps Foundation, versión 2026-12-16.0.
+Datos: © colaboradores de OpenStreetMap (ODbL) y Overture Maps Foundation, versión 2026-12-16.0. Contiene datos modificados de Copernicus Sentinel (2026).
 
 ## Gráficos
 
