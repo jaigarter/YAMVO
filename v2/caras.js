@@ -1,2 +1,2 @@
 /* Generado con tools/v2/portadas.py */
-window.Y = window.Y || {}; Y.CARAS = {"lf3-1": "#6b421f", "tp1": "#6b4825", "tp2": "#6b1d22", "tp3": "#6b6862", "tp4": "#1d636b", "tp5": "#616b1d", "tp6": "#6b231d", "hn1": "#6b251e", "hn2": "#243f6b", "hn3": "#1d406b", "hn4": "#6b4b36", "hp1": "#6b6537", "hp2": "#6b261d", "lf5": "#6b5f4e"};
+window.Y = window.Y || {}; Y.CARAS = {"lf3-1": "#6b421f", "tp5": "#616b1d", "sn1": "#6b311d", "sn2": "#6b421f", "st1": "#6b2c1d", "sp1": "#6b451d", "sp2": "#472b6b", "sy1": "#6b5c29", "sy2": "#1d6b46", "sg1": "#6b301d", "sg2": "#6b2f1f", "sk1": "#6b4d2a", "sk2": "#215a6b", "ss1": "#6b5d4a", "ss2": "#6b6764", "su1": "#6b3a1d"};

@@ -1,439 +1,386 @@
 [
 {
-"id": "hn1",
-"n": "Perfil bajo",
-"est": "house",
-"art": "jersey",
-"enc": "House con cantante: el piano contesta en los huecos que deja ella.",
-"apr": [
-[
-"Kerri Chandler trata cada elemento como una capa que se rehace en el momento.",
-"https://xlr8r.com/features/interview-kerri-chandler/",
-"Entrevista en XLR8R"
-],
-[
-"Las capas que casi no se notan son las que hacen crecer un estribillo.",
-"https://www.soundonsound.com/techniques/mix-rescue-strong-arrangements",
-"Sound on Sound"
-],
-[
-"La voz es de Dusty Zonda. Sale de «Hang Low», publicada con licencia CC BY 3.0.",
-"https://ccmixter.org/files/DustyZonda/60053",
-"Escúchala en ccMixter"
-]
-],
-"pasos": [
-[
-"La voz",
-"Dos estrofas, dos subidas y dos estribillos. Se afinó nota a nota y se ajustó al compás."
-],
-[
-"El piano",
-"En la estrofa toca tres veces por compás y a contrapié. En el estribillo, seis: ahí es donde empuja."
-],
-[
-"El bajo",
-"Un órgano que salta a la octava, con un grave limpio debajo."
-],
-[
-"El solo",
-"A dos minutos el piano se queda solo y la voz vuelve encima."
-]
-],
-"rit": "Bombo a negras con dos manos de conga. Las palmas solo están en los estribillos.",
-"nm": {
-"d": "Palmas, platos y manos",
-"r": "Sala y ecos",
-"s": "Niebla",
-"v": "Voz",
-"p": "Piano",
-"b": "Bajo de órgano",
-"o": "Contestación"
-},
-"nc": {
-"c": "Palmas"
-}
-},
-{
-"id": "tp2",
-"n": "Más cerca",
-"est": "niebla",
-"art": "niebla",
-"enc": "Bombo duro y una chica cantando muy cerca, con los acordes saliendo de lo que canta ella.",
-"apr": [
-[
-"Las capas que casi no se notan son las que hacen crecer un estribillo.",
-"https://www.soundonsound.com/techniques/mix-rescue-strong-arrangements",
-"Sound on Sound"
-],
-[
-"Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
-"https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
-"iZotope"
-],
-[
-"La voz es de Rhiannon, de Ascension. Sale de «Holding Tighter», publicada con licencia CC BY 3.0.",
-"https://ccmixter.org/files/ascension/62096",
-"Escúchala en ccMixter"
-]
-],
-"pasos": [
-[
-"Primero, la voz",
-"Se sacaron sus notas una a una y se eligieron los acordes que las sostienen. Por eso cambian cuando ella cambia."
-],
-[
-"El arpegio",
-"Tres notas en grupos de tres sobre un compás de cuatro. Está tapado casi siempre y se abre en la caída."
-],
-[
-"El hueco",
-"Dos veces se va el bombo y se queda ella sola. La segunda dura un poco menos de lo que esperas."
-],
-[
-"Sin voz",
-"La melodía la lleva también un sinte por debajo, así que la canción está entera de las dos maneras."
-]
-],
-"rit": "Bombo a negras y charles a contratiempo. La caja entra solo en el último estribillo.",
-"nm": {
-"d": "Platos y percusión",
-"r": "Sala y ecos",
-"s": "Niebla",
-"v": "Voz",
-"p": "Arpegio",
-"b": "Grave que rueda",
-"o": "Melodía"
-},
-"nc": {
-"c": "Caja"
-}
-},
-{
-"id": "hp1",
-"n": "El alquiler",
+"id": "sp1",
+"n": "Los de la esquina",
 "est": "hiphop",
-"art": "tienda",
-"enc": "Rap sobre lo que cuesta quedarse en el barrio, con una base que le deja sitio.",
+"art": "pirata",
+"enc": "Los metales son el estribillo; en la estrofa el disco va tapado. En la línea de Pete Rock.",
 "apr": [
+[
+"Pete Rock samplea metales, les pasa el filtro y les pone el bajo aparte.",
+"https://en.wikipedia.org/wiki/Pete_Rock",
+"Su historia"
+],
 [
 "Pete Rock monta la canción por capas: cortes, metales y bajo encima de la batería.",
 "https://create.routenote.com/blog/producer-profile-pete-rock/",
 "Su método"
-],
-[
-"Mndsgn aparta el bajo cuando entra el bombo, para que no se pisen.",
-"https://daily.redbullmusicacademy.com/2018/06/modern-approaches-hip-hop-mixing",
-"Red Bull Music Academy"
-],
-[
-"La voz es de Donnie Ozone. Sale de «City Life», publicada con licencia CC BY 3.0.",
-"https://ccmixter.org/files/donnieozone/46692",
-"Escúchala en ccMixter"
 ]
 ],
 "pasos": [
 [
-"El rap",
-"Dura lo que dura la canción. Se colocó palabra a palabra sobre el compás, sin tocarle el tono."
+"El disco",
+"Una sección de metales tocando a la vez una frase orgullosa."
 ],
 [
-"Los acordes",
-"Dos en la estrofa y cuatro en el estribillo, con un Rhodes que calla cuando él aprieta."
+"Tapado",
+"En la estrofa se cierra el filtro: queda el bajo y una sombra de los metales."
 ],
 [
-"El piano",
-"Dos notas al final de cada vuelta. En el estribillo hace la frase entera."
+"Doblado",
+"Al estribillo se le suma un corte de la misma frase dos compases después, como si contestara."
 ],
 [
-"El respiro",
-"Ocho compases sin palabras, donde canta un sinte tapado."
+"La otra canción",
+"Cuando ya se ha acabado, medio minuto de otro disco distinto: un fiscorno y otra batería."
 ]
 ],
-"rit": "Bombo que se adelanta, caja en el dos y el cuatro, y charles tocado con dos fuerzas.",
+"rit": "Bombo con polvo que empuja antes del tres. La caja cambia en el estribillo.",
 "nm": {
-"d": "Caja y platos",
+"d": "Platos y rotura",
 "r": "Sala y ecos",
-"s": "Niebla",
-"v": "Voz",
-"p": "Rhodes",
-"g": "Piano",
-"b": "Contrabajo",
-"o": "Melodía"
+"b": "Bajo del disco",
+"g": "Metales sampleados",
+"s": "Corte que contesta",
+"p": "La otra canción"
 },
 "nc": {
 "c": "Caja"
 }
 },
 {
-"id": "tp3",
-"n": "Hormigón",
-"est": "duro",
-"art": "fundicion",
-"enc": "Lo más duro de la tanda: 146, y el bombo toca la melodía.",
+"id": "ss1",
+"n": "Planta baja",
+"est": "house",
+"art": "marea",
+"enc": "Un bajo de goma, acordes cortos que se van con el eco y una batería hecha de trocitos. En la línea de Chris Stussy.",
 "apr": [
 [
-"Abrir el filtro poco a poco y rematar cada dos compases mantiene la tensión.",
-"https://www.attackmagazine.com/technique/deconstructed/jamie-xx-girl/",
-"Attack Magazine"
-],
-[
-"Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
-"https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
-"iZotope"
+"El sonido de Chris Stussy: unos 130, todo con el mismo baile, acordes poco comunes y un bajo que hace de melodía.",
+"https://theproducerschool.com/blogs/featured-blogs/how-to-make-minimal-house-like-chris-stussy-up-the-stuss-tutorial",
+"The Producer School"
 ]
 ],
 "pasos": [
 [
-"El bombo canta",
-"En los remates cada golpe va a otra altura: sube, baja y vuelve. No hace falta nada más."
+"El bajo",
+"Es el protagonista. Se mueve por ocho compases sin quedarse en una nota."
 ],
+[
+"El eco",
+"Los acordes duran nada; lo que alarga es un eco de tres semicorcheas."
+],
+[
+"Ascensor",
+"Ocho compases sin bombo, solo platos y acordes."
+],
+[
+"Azotea",
+"Veinticuatro compases con todo, y aun así cambia algo cada ocho."
+]
+],
+"rit": "Bombo hondo, chasquido, aro y conga. Por arriba, los platos de una batería tocada.",
+"nm": {
+"d": "Platos y rotura",
+"r": "Sala y ecos",
+"b": "Bajo del disco",
+"p": "Acordes sampleados"
+},
+"nc": {
+"c": "Chasquido"
+}
+},
+{
+"id": "st1",
+"n": "La vuelta larga",
+"est": "hiphop",
+"art": "lofi",
+"enc": "Un bucle de tres compases contra una batería de cuatro. En la línea de A Tribe Called Quest.",
+"apr": [
+[
+"Q-Tip le ponía un bucle de tres compases a una batería de cuatro, y apilaba dos o tres bombos.",
+"https://www.redbullmusicacademy.com/lectures/q-tip",
+"Su charla en Red Bull Music Academy"
+],
+[
+"En The Low End Theory se limpió cada sample uno a uno; en Midnight Marauders se dejaron más sucios.",
+"https://daily.redbullmusicacademy.com/2014/07/bob-power-interview",
+"Bob Power lo cuenta"
+]
+],
+"pasos": [
 [
 "Tres contra cuatro",
-"El hierro cae cada tres casillas y el bombo cada cuatro. Tardan tres compases en volver a encontrarse."
+"El Rhodes da la vuelta cada tres compases y la batería cada cuatro. Tardan doce en volver a encontrarse."
 ],
 [
-"El motor",
-"Un rugido grave que resbala entre cuatro notas en vez de saltar de una a otra."
+"El contrabajo",
+"Es el del propio disco: se separa por abajo, se le quita todo lo demás y se le dobla con un grave limpio."
 ],
 [
-"La parada",
-"Ocho compases sin bombo con un acorde ancho que se tensa y no se resuelve hasta que cae todo."
+"Entra tarde",
+"La batería no aparece hasta que ya te has aprendido el Rhodes."
+],
+[
+"Otro sitio",
+"Cuatro compases de otra parte del disco, y de vuelta al bucle."
 ]
 ],
-"rit": "Bombo a negras, siempre, menos en los remates. La caja va un pelo detrás y solo al final.",
+"rit": "Bombo tapado, caja seca y mucho aire entre golpes.",
 "nm": {
-"d": "Platos y percusión",
+"d": "Platos y rotura",
 "r": "Sala y ecos",
-"s": "Acorde de la parada",
-"v": "Voz",
-"b": "Motor",
-"o": "Hierro"
+"b": "Bajo del disco",
+"p": "Rhodes sampleado",
+"g": "Rhodes, otra parte"
 },
 "nc": {
 "c": "Caja"
 }
 },
 {
-"id": "hn2",
-"n": "Cúbreme",
-"est": "deep",
-"art": "ventana",
-"enc": "Deep house oscuro alrededor de una voz: Rhodes, un bajo que respira y nada de palmas.",
+"id": "sk1",
+"n": "Ventanas abajo",
+"est": "house",
+"art": "rimini",
+"enc": "Un disco de baile de 1979 que nunca salió, y una mano en el filtro. En la línea de Klaus Veen.",
 "apr": [
 [
-"Larry Heard hace que las máquinas suenen a grupo tocando junto.",
-"https://www.dazeddigital.com/music/article/45158/1/larry-heard-chicago-deep-house-music-interview",
-"Entrevista en Dazed"
-],
-[
-"Kerri Chandler trata cada elemento como una capa que se rehace en el momento.",
-"https://xlr8r.com/features/interview-kerri-chandler/",
-"Entrevista en XLR8R"
-],
-[
-"La voz es de Rhiannon, de Ascension. Sale de «Cover Me», publicada con licencia CC BY 3.0.",
-"https://ccmixter.org/files/ascension/28374",
-"Escúchala en ccMixter"
+"En la SP-1200 el disco se grababa a más vueltas y luego se bajaba de tono. De ahí ese grano.",
+"https://www.wikipedia.org/wiki/SP-1200",
+"La máquina"
 ]
 ],
 "pasos": [
 [
-"Los acordes",
-"Se escribieron para ella: en cada compás se quitó la nota que iba a cantar, para no estorbarla."
+"Tapado",
+"Empieza con dos compases del disco sin agudos ni graves."
 ],
 [
-"El Rhodes",
-"Largo y corto, y al compás siguiente llega antes. Nunca hace dos compases iguales seguidos."
+"Se abre",
+"Dieciséis compases para abrir el filtro. Sin prisa."
 ],
 [
-"La melodía",
-"Cuando ella calla, contesta un sinte con una frase de ocho compases."
-],
-[
-"Sin aire",
-"Cuatro compases sin bombo, justo después del primer estribillo."
-]
-],
-"rit": "Bombo redondo a negras, un aro en vez de palmas y un sacudidor suave.",
-"nm": {
-"d": "Aro, platos y manos",
-"r": "Sala y ecos",
-"s": "Niebla",
-"v": "Voz",
-"p": "Rhodes",
-"g": "Piano",
-"b": "Bajo",
-"o": "Contestación"
-},
-"nc": {
-"c": "Aro"
-}
-},
-{
-"id": "tp5",
-"n": "Corriente",
-"est": "duro",
-"art": "pirata",
-"enc": "Un solo instrumento que se va poniendo nervioso.",
-"apr": [
-[
-"Abrir el filtro poco a poco y rematar cada dos compases mantiene la tensión.",
-"https://www.attackmagazine.com/technique/deconstructed/jamie-xx-girl/",
-"Attack Magazine"
-],
-[
-"Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
-"https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
-"iZotope"
-]
-],
-"pasos": [
-[
-"Los dibujos",
-"Cuatro dibujos de ácido distintos, de menos a más notas. Unas van con acento y otras resbalan hasta la siguiente."
-],
-[
-"El cambio",
-"A la mitad sube tres semitonos de golpe y luego vuelve a casa."
-],
-[
-"El filtro",
-"Es una mano girando un mando durante cuatro minutos: a oscuras al principio, al rojo al final."
-],
-[
-"El acorde",
-"Solo dos o tres notas largas por debajo, que cuentan por dónde va la armonía."
-]
-],
-"rit": "Bombo a negras y un aro de 808 que baila por encima. Los timbales rematan cada cuatro compases.",
-"nm": {
-"d": "Aro, timbales y platos",
-"r": "Sala y ecos",
-"s": "Acorde",
-"v": "Voz",
-"b": "Grave",
-"o": "Ácido"
-},
-"nc": {
-"c": "Caja"
-}
-},
-{
-"id": "hn3",
-"n": "Doble llave",
-"est": "garage",
-"art": "bloque",
-"enc": "Garage de Londres: el bombo se salta el tercer golpe y el bajo pregunta.",
-"apr": [
-[
-"Kerri Chandler trata cada elemento como una capa que se rehace en el momento.",
-"https://xlr8r.com/features/interview-kerri-chandler/",
-"Entrevista en XLR8R"
-],
-[
-"Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
-"https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
-"iZotope"
-]
-],
-"pasos": [
-[
-"El ritmo",
-"El bombo no va a negras: cae en el uno y vuelve tarde. El hueco es lo que te hace moverte."
+"De un compás",
+"A mitad el bucle se queda en un solo compás, que es lo que da la obsesión."
 ],
 [
 "El bajo",
-"Un órgano que pregunta con dos notas cortas y se contesta más abajo."
-],
-[
-"El acorde",
-"Teclas cortas que caen donde no hay bombo ni caja."
-],
-[
-"La melodía",
-"Un piano con frases de dos compases. Cada una empieza donde acabó la otra."
+"Lo toca una persona: se nota en que ninguna vuelta es idéntica."
 ]
 ],
-"rit": "Caja en el dos y el cuatro, aros por en medio y el bombo saltando. Es lo que se llama dos pasos.",
+"rit": "Bombo a negras, chasquido en dos y cuatro y el plato abierto entre medias.",
 "nm": {
-"d": "Caja, aros y platos",
+"d": "Platos y rotura",
 "r": "Sala y ecos",
-"s": "Niebla",
-"v": "Voz",
-"p": "Teclas",
-"g": "Piano",
-"b": "Bajo de órgano"
+"b": "Bajo del disco",
+"g": "Banda sampleada"
 },
 "nc": {
-"c": "Caja"
+"c": "Chasquido"
 }
 },
 {
-"id": "tp1",
-"n": "La tercera planta",
-"est": "duro",
-"art": "sheffield",
-"enc": "Techno de hotel vacío: unos nudillos en la puerta, un bombo que contesta y alguien que cuenta lo que vio.",
+"id": "sn1",
+"n": "Portal 41",
+"est": "hiphop",
+"art": "carta",
+"enc": "Piano oscuro, bombo gordo y nada que sobre. En la línea de Nas.",
 "apr": [
 [
-"Abrir el filtro poco a poco y rematar cada dos compases mantiene la tensión.",
-"https://www.attackmagazine.com/technique/deconstructed/jamie-xx-girl/",
-"Attack Magazine"
+"En la SP-1200 el disco se grababa a más vueltas y luego se bajaba de tono. De ahí ese grano.",
+"https://www.wikipedia.org/wiki/SP-1200",
+"La máquina"
 ],
 [
-"Las capas que casi no se notan son las que hacen crecer un estribillo.",
-"https://www.soundonsound.com/techniques/mix-rescue-strong-arrangements",
-"Sound on Sound"
-],
-[
-"La voz es de SackJo22. Sale de «The Haunted Hotel», publicada con licencia CC BY 3.0.",
-"https://ccmixter.org/files/SackJo22/41323",
-"Escúchala en ccMixter"
+"Pete Rock monta la canción por capas: cortes, metales y bajo encima de la batería.",
+"https://create.routenote.com/blog/producer-profile-pete-rock/",
+"Su método"
 ]
 ],
 "pasos": [
 [
-"Los nudillos",
-"El estribillo no es una melodía: son tres golpes de madera y un silencio. Vuelven cada vez en otro sitio."
+"El disco",
+"Un trío de piano con contrabajo, en menor, girado dos semitonos más rápido."
 ],
 [
-"El grave",
-"Tres notas pegadas, Fa, Sol bemol y La bemol. Ese medio tono de más es lo que da mal cuerpo."
+"Los cortes",
+"En los estribillos la misma frase se corta en trozos de negra y media y se vuelve a tocar en otro orden."
 ],
 [
-"El metal",
-"Un hierro cada cinco casillas. Como el compás tiene dieciséis, nunca cae dos veces igual."
+"La mano en el filtro",
+"La estrofa empieza tapada y se va abriendo sin que te des cuenta."
 ],
 [
-"La historia",
-"La cuenta una voz hablada. A mitad se va la luz: se queda sola con un acorde y el bombo vuelve justo cuando llaman."
+"El hueco",
+"Cuatro compases sin batería a mitad, con el filtro cerrado. Vuelve con un redoble de caja."
 ]
 ],
-"rit": "Bombo a negras. La caja solo asoma en la última vuelta, y no hay ni una palma.",
+"rit": "Dos bombos apilados y una caja de tres capas. Por debajo, una batería tocada por una persona.",
 "nm": {
-"d": "Nudillos y platos",
+"d": "Platos y rotura",
 "r": "Sala y ecos",
-"s": "Sirena y suelo",
-"v": "Voz",
-"b": "Grave",
-"o": "Metal"
+"b": "Bajo del disco",
+"p": "Piano sampleado"
 },
 "nc": {
 "c": "Caja"
 }
 },
 {
-"id": "hp2",
-"n": "Dos caras",
-"est": "hiphop",
-"art": "carta",
-"enc": "Dos bases en una: a la mitad la cinta se para y sale otra debajo.",
+"id": "sg1",
+"n": "Avenida B",
+"est": "house",
+"art": "filtro",
+"enc": "Órgano que bota y piano a contratiempo. En la línea de Grant Nelson.",
 "apr": [
 [
-"Frank Dukes no busca samples: los compone y los toca con músicos, y luego los corta.",
-"https://www.thefader.com/2016/02/04/frank-dukes-producer-interview",
-"Entrevista en The Fader"
+"Grant Nelson bebe de Masters at Work, MK y Eddie Perez: el garage de Nueva York hecho en Londres.",
+"https://en.wikipedia.org/wiki/Grant_Nelson_(DJ)",
+"Su historia"
+]
+],
+"pasos": [
+[
+"El órgano",
+"Primero solo él, con el filtro casi cerrado."
+],
+[
+"El piano",
+"No aparece hasta la mitad, sin bombo, y entonces se queda."
+],
+[
+"Cortes",
+"Cuatro compases con el piano partido en trozos que se atropellan."
+],
+[
+"El puente",
+"La misma progresión se va a otro sitio y vuelve. Suena dos veces, la segunda con todo."
+]
+],
+"rit": "Bombo a negras, caja con capa de 909 y semicorcheas muy bailadas. Dos congas.",
+"nm": {
+"d": "Platos y rotura",
+"r": "Sala y ecos",
+"b": "Bajo del disco",
+"p": "Piano sampleado",
+"o": "Órgano sampleado"
+},
+"nc": {
+"c": "Caja"
+}
+},
+{
+"id": "sy1",
+"n": "Tres esquinas",
+"est": "hiphop",
+"art": "pirata",
+"enc": "Guitarra de jazz barajada y una batería que va un pelo por detrás. En la línea de The Pharcyde.",
+"apr": [
+[
+"En el primer disco de The Pharcyde, J-Swift tocaba el Rhodes, el piano y el bajo encima de los samples.",
+"https://en.wikipedia.org/wiki/Bizarre_Ride_II_the_Pharcyde",
+"El disco"
+],
+[
+"Q-Tip le ponía un bucle de tres compases a una batería de cuatro, y apilaba dos o tres bombos.",
+"https://www.redbullmusicacademy.com/lectures/q-tip",
+"Su charla en Red Bull Music Academy"
+]
+],
+"pasos": [
+[
+"Doce compases",
+"La primera parte deja sonar la guitarra doce compases sin repetir nada."
+],
+[
+"Barajada",
+"En el estribillo las negras cambian de sitio: el final va antes que el principio."
+],
+[
+"A tres",
+"A mitad el bucle pasa a tres compases y el aro sustituye a la caja."
+],
+[
+"Se ríe",
+"Todo baila más de la cuenta. Es alegre por fuera y triste por dentro."
+]
+],
+"rit": "Mucho swing, notas de caja muy flojas entre golpe y golpe y un bombo que tropieza a propósito.",
+"nm": {
+"d": "Platos y rotura",
+"r": "Sala y ecos",
+"b": "Bajo del disco",
+"g": "Guitarra sampleada"
+},
+"nc": {
+"c": "Caja"
+}
+},
+{
+"id": "su1",
+"n": "La reunión",
+"est": "house",
+"art": "filtro",
+"enc": "Un poco de los siete en una sola canción: empieza en hip hop y acaba en house.",
+"apr": [
+[
+"Q-Tip le ponía un bucle de tres compases a una batería de cuatro, y apilaba dos o tres bombos.",
+"https://www.redbullmusicacademy.com/lectures/q-tip",
+"Su charla en Red Bull Music Academy"
+],
+[
+"Pete Rock samplea metales, les pasa el filtro y les pone el bajo aparte.",
+"https://en.wikipedia.org/wiki/Pete_Rock",
+"Su historia"
+],
+[
+"El sonido de Chris Stussy: unos 130, todo con el mismo baile, acordes poco comunes y un bajo que hace de melodía.",
+"https://theproducerschool.com/blogs/featured-blogs/how-to-make-minimal-house-like-chris-stussy-up-the-stuss-tutorial",
+"The Producer School"
+]
+],
+"pasos": [
+[
+"Dos discos",
+"Un trío de Rhodes y un fiscorno, los dos en Do menor. A más vueltas pasan a Fa sostenido y encajan."
+],
+[
+"Partido",
+"Primero el ritmo es de hip hop, con bombo suelto."
+],
+[
+"Se endereza",
+"Con el mismo sample, el bombo pasa a negras y ya es otra cosa."
+],
+[
+"De tres en tres",
+"El Rhodes da la vuelta cada tres compases, como hacía Q-Tip."
+]
+],
+"rit": "Ritmo partido al principio y al final; en medio, bombo a negras con la misma caja.",
+"nm": {
+"d": "Platos y rotura",
+"r": "Sala y ecos",
+"b": "Bajo del disco",
+"p": "Rhodes sampleado",
+"g": "Fiscorno sampleado"
+},
+"nc": {
+"c": "Caja"
+}
+},
+{
+"id": "sp2",
+"n": "Hasta luego, barrio",
+"est": "hiphop",
+"art": "farola",
+"enc": "Un saxo tenor que se despide. En la línea de Pete Rock.",
+"apr": [
+[
+"Pete Rock samplea metales, les pasa el filtro y les pone el bajo aparte.",
+"https://en.wikipedia.org/wiki/Pete_Rock",
+"Su historia"
 ],
 [
 "Bob Power hizo del bajo el centro del sonido de aquellos discos.",
@@ -443,234 +390,248 @@
 ],
 "pasos": [
 [
-"La cara A",
-"Una guitarra que baja de acorde en acorde con las mismas cinco notas de mano, y un sub que apenas se mueve."
+"Sin saxo",
+"Al principio solo se oye el fondo del disco: contrabajo y teclas."
 ],
 [
-"La cinta",
-"Se frena durante dos compases, cada vez más lenta y más grave, hasta pararse."
+"Aparece",
+"El tenor entra en el segundo tercio, doce compases seguidos sin repetirse."
 ],
 [
-"La cara B",
-"Otro tono, otra batería y un Wurlitzer que pica. El bajo pasa a tocarse con los dedos."
+"Se para",
+"Cuatro compases sin batería, con el saxo solo delante."
 ],
 [
-"La melodía",
-"Aparece solo cuando cada cara ya está llena."
+"Se va",
+"El filtro se cierra poco a poco, como cuando arranca el tren."
 ]
 ],
-"rit": "La cara A lleva el bombo suelto. La B lo dobla y mete el charles en todas.",
+"rit": "Bombo seco con empujón al final del compás. La caja gorda llega con el saxo.",
 "nm": {
-"d": "Caja y platos",
+"d": "Platos y rotura",
 "r": "Sala y ecos",
-"s": "Niebla",
-"v": "Voz",
-"p": "Wurlitzer",
-"g": "Guitarra",
-"b": "Sub y bajo",
-"o": "Melodía"
+"b": "Bajo del disco",
+"g": "Saxo y teclas sampleados"
 },
 "nc": {
 "c": "Caja"
 }
 },
 {
-"id": "tp4",
-"n": "Humo de máquina",
-"est": "niebla",
-"art": "detroit",
-"enc": "Techno profundo para conducir de noche: un acorde que respira y una melodía larga.",
+"id": "ss2",
+"n": "Arena negra",
+"est": "house",
+"art": "marea",
+"enc": "Acordes raros que no se repiten hasta que ya se te han olvidado. En la línea de Chris Stussy.",
 "apr": [
 [
-"Larry Heard hace que las máquinas suenen a grupo tocando junto.",
-"https://www.dazeddigital.com/music/article/45158/1/larry-heard-chicago-deep-house-music-interview",
-"Entrevista en Dazed"
-],
-[
-"Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
-"https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
-"iZotope"
+"El sonido de Chris Stussy: unos 130, todo con el mismo baile, acordes poco comunes y un bajo que hace de melodía.",
+"https://theproducerschool.com/blogs/featured-blogs/how-to-make-minimal-house-like-chris-stussy-up-the-stuss-tutorial",
+"The Producer School"
 ]
 ],
 "pasos": [
 [
-"El acorde",
-"El mismo golpe de acorde, corto, con un eco a negras que lo alarga. Lo que cambia es cuánto se abre."
+"Los ocho",
+"La progresión dura ocho compases y pasa por sitios que no esperas."
 ],
 [
-"La melodía",
-"Dura dieciséis compases: pregunta, repite un escalón más arriba, sube al Do y vuelve a casa por el La."
+"Medio",
+"Antes solo has oído la primera mitad, así que la segunda sorprende."
 ],
 [
-"La respuesta",
-"Tras el parón, otra frase contesta a la primera desde arriba."
+"Se hunde",
+"El filtro baja hasta que solo queda el golpe."
 ],
 [
-"El suelo",
-"Un Re muy grave que está desde el primer segundo, aunque no te des cuenta hasta que falta."
+"Todo",
+"La última vez empieza a mitad de la vuelta."
 ]
 ],
-"rit": "Bombo redondo a negras, charles suave y dos manos de conga. Sin caja y sin palmas.",
+"rit": "A 130. Bombo hondo, platos rápidos y dos percusiones que se contestan.",
 "nm": {
-"d": "Charles y manos",
+"d": "Platos y rotura",
 "r": "Sala y ecos",
-"s": "Niebla",
-"v": "Voz",
-"p": "Acorde",
-"b": "Grave",
-"o": "Melodía"
+"b": "Bajo del disco",
+"o": "Teclas y colchón sampleados"
 },
 "nc": {
 "c": "Caja"
 }
 },
 {
-"id": "hn4",
-"n": "Suela de goma",
-"est": "deep",
-"art": "azotea",
-"enc": "House de sótano sin palmas: Rhodes, bajo tocado con los dedos y una melodía que entra tarde y se queda.",
+"id": "sn2",
+"n": "El mundo es de otro",
+"est": "hiphop",
+"art": "escalera",
+"enc": "Un piano que da esperanza y una batería que no se la cree. Entre Nas y Pete Rock.",
 "apr": [
 [
-"Larry Heard hace que las máquinas suenen a grupo tocando junto.",
-"https://www.dazeddigital.com/music/article/45158/1/larry-heard-chicago-deep-house-music-interview",
-"Entrevista en Dazed"
+"Pete Rock monta la canción por capas: cortes, metales y bajo encima de la batería.",
+"https://create.routenote.com/blog/producer-profile-pete-rock/",
+"Su método"
 ],
 [
-"Las capas que casi no se notan son las que hacen crecer un estribillo.",
-"https://www.soundonsound.com/techniques/mix-rescue-strong-arrangements",
-"Sound on Sound"
+"En la SP-1200 el disco se grababa a más vueltas y luego se bajaba de tono. De ahí ese grano.",
+"https://www.wikipedia.org/wiki/SP-1200",
+"La máquina"
 ]
 ],
 "pasos": [
+[
+"El disco",
+"Un trío de piano: ocho compases con acordes que bajan y vuelven."
+],
+[
+"La estrofa",
+"Solo los dos primeros compases, dando vueltas."
+],
+[
+"El giro",
+"El estribillo es otra parte del mismo disco, la que sube a Si bemol. Por eso parece que se abre una ventana."
+],
+[
+"Se sostiene",
+"Antes de la última estrofa se quita el bajo y el piano se queda en el aire."
+]
+],
+"rit": "Bombo que duda antes del tres y caja de madera en dos y cuatro.",
+"nm": {
+"d": "Platos y rotura",
+"r": "Sala y ecos",
+"b": "Bajo del disco",
+"p": "Piano sampleado"
+},
+"nc": {
+"c": "Caja"
+}
+},
+{
+"id": "sk2",
+"n": "Costa de noche",
+"est": "house",
+"art": "rimini",
+"enc": "Boogie picado golpe a golpe hasta que anda recto. En la línea de Klaus Veen.",
+"apr": [
+[
+"En la SP-1200 el disco se grababa a más vueltas y luego se bajaba de tono. De ahí ese grano.",
+"https://www.wikipedia.org/wiki/SP-1200",
+"La máquina"
+]
+],
+"pasos": [
+[
+"El disco",
+"Iba con aire de tresillo. En vez de forzarlo, se cogió solo el arranque de cada negra."
+],
+[
+"Picar",
+"Cada golpe del disco se vuelve a tocar donde hace falta: uno, luego dos, luego muchos."
+],
+[
+"El bajo contesta",
+"Como va dentro del mismo corte, baja y sube con los acordes."
+],
+[
+"Marea baja",
+"Cuatro compases con el filtro cerrado antes de que entre todo."
+]
+],
+"rit": "Bombo a negras y palma. Es la única de la tanda con palma de verdad.",
+"nm": {
+"d": "Platos y rotura",
+"r": "Sala y ecos",
+"b": "Bajo del disco",
+"g": "Acordes picados"
+},
+"nc": {
+"c": "Palma"
+}
+},
+{
+"id": "sy2",
+"n": "Llueve en el toldo",
+"est": "hiphop",
+"art": "ventana",
+"enc": "Soul lento girado tres semitonos más rápido. En la línea de The Pharcyde.",
+"apr": [
+[
+"En el primer disco de The Pharcyde, J-Swift tocaba el Rhodes, el piano y el bajo encima de los samples.",
+"https://en.wikipedia.org/wiki/Bizarre_Ride_II_the_Pharcyde",
+"El disco"
+],
+[
+"En la SP-1200 el disco se grababa a más vueltas y luego se bajaba de tono. De ahí ese grano.",
+"https://www.wikipedia.org/wiki/SP-1200",
+"La máquina"
+]
+],
+"pasos": [
+[
+"Más vueltas",
+"El disco era una balada. A más velocidad la guitarra con trémolo se vuelve dulce."
+],
+[
+"La estrofa",
+"Cuatro compases con Wurlitzer y bajo."
+],
+[
+"La guitarra",
+"El estribillo es otra parte, la que sube a Mi bemol."
+],
+[
+"Goteras",
+"Dos veces se pica el acorde en trocitos, como gotas."
+]
+],
+"rit": "Bombo doble en el tres y caja con un pellizco. En las goteras, solo aro.",
+"nm": {
+"d": "Platos y rotura",
+"r": "Sala y ecos",
+"b": "Bajo del disco",
+"p": "Guitarra y Wurlitzer sampleados"
+},
+"nc": {
+"c": "Caja"
+}
+},
+{
+"id": "sg2",
+"n": "Domingo entero",
+"est": "house",
+"art": "filtro",
+"enc": "Órgano y Rhodes a 129, para cuando ya es de día. En la línea de Grant Nelson.",
+"apr": [
+[
+"Grant Nelson bebe de Masters at Work, MK y Eddie Perez: el garage de Nueva York hecho en Londres.",
+"https://en.wikipedia.org/wiki/Grant_Nelson_(DJ)",
+"Su historia"
+]
+],
+"pasos": [
+[
+"Se despierta",
+"Ocho compases de órgano sin bombo, casi sin agudos."
+],
 [
 "El bajo",
-"Es el que manda. Anda por la escala y deja un golpe seco antes de cada cambio."
+"Es el del disco, redondo y con balanceo. Aguanta solo dieciséis compases."
 ],
 [
-"El Rhodes",
-"Dos toques cortos y dos más al final del compás. En la parte de en medio se estira y cambia la luz."
+"Medio vacío",
+"Se queda un bucle de dos compases y percusión."
 ],
 [
-"La guitarra",
-"Notas sueltas tapadas con la mano, casi percusión."
-],
-[
-"La melodía",
-"No aparece hasta el compás 48. Ocho compases, y al volver ya la estás cantando."
+"Dos veces todo",
+"La segunda no es igual: empieza por otra parte del disco."
 ]
 ],
-"rit": "Bombo suave a negras, caja con escobilla de estudio y manos. Ni una palma.",
+"rit": "Bombo a negras, caja con notas fantasma, dos agitadores y bongos.",
 "nm": {
-"d": "Caja, platos y manos",
+"d": "Platos y rotura",
 "r": "Sala y ecos",
-"s": "Niebla",
-"v": "Voz",
-"p": "Rhodes",
-"g": "Guitarra",
-"b": "Bajo",
-"o": "Melodía"
-},
-"nc": {
-"c": "Caja"
-}
-},
-{
-"id": "tp6",
-"n": "Última bala",
-"est": "duro",
-"art": "sheffield",
-"enc": "Bombo duro y piano: la melodía cuenta algo y el bombo no la deja terminar.",
-"apr": [
-[
-"Las capas que casi no se notan son las que hacen crecer un estribillo.",
-"https://www.soundonsound.com/techniques/mix-rescue-strong-arrangements",
-"Sound on Sound"
-],
-[
-"Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
-"https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
-"iZotope"
-]
-],
-"pasos": [
-[
-"La melodía",
-"Ocho compases con principio y final: baja, vuelve a intentarlo más arriba y llega al Fa sostenido antes de caer."
-],
-[
-"La mano izquierda",
-"Tres y tres y dos, el empuje del house de los noventa, muy bajito por debajo."
-],
-[
-"Dos versiones",
-"Primero la oyes con la mitad de las notas. Cuando por fin llega entera, ya la conoces."
-],
-[
-"El final",
-"Se va el bombo y queda el piano, como empezó."
-]
-],
-"rit": "Bombo a negras de principio a fin y platos a contratiempo. La caja, solo en la última.",
-"nm": {
-"d": "Platos y percusión",
-"r": "Sala y ecos",
-"s": "Niebla",
-"v": "Voz",
-"p": "Piano",
-"b": "Grave que rueda",
-"o": "Melodía doblada"
-},
-"nc": {
-"c": "Caja"
-}
-},
-{
-"id": "lf5",
-"n": "Última ronda",
-"est": "lofi",
-"art": "lofi",
-"enc": "Lofi de cierre de bar: Wurlitzer, contrabajo y una guitarra que habla poco.",
-"apr": [
-[
-"Nujabes juntaba hip hop con soul y jazz: de ahí sale casi todo el lofi.",
-"https://en.wikipedia.org/wiki/Nujabes",
-"Su historia"
-],
-[
-"Dos bombos en capa, la palma un pelo tarde y la música agachándose cuando pegan bombo y caja.",
-"https://splice.com/blog/lo-fi-beat-origin-sound/",
-"Origin Sound en Splice"
-]
-],
-"pasos": [
-[
-"El Wurlitzer",
-"Dos toques por compás, el segundo más largo. Nada de abanicos: los acordes suenan de una vez."
-],
-[
-"La guitarra",
-"Una frase de ocho compases que sube hasta el Do sostenido y baja sola."
-],
-[
-"Otra mesa",
-"La parte de en medio cambia los acordes y calla la guitarra: canta un sinte muy grave."
-],
-[
-"El final",
-"Se va la batería y se queda el Wurlitzer recogiendo."
-]
-],
-"rit": "Bombo y caja con poco volumen y el charles apenas rozado.",
-"nm": {
-"d": "Caja y platos",
-"r": "Sala y ecos",
-"s": "Niebla",
-"v": "Voz",
-"p": "Wurlitzer",
-"g": "Guitarra",
-"b": "Contrabajo",
-"o": "Melodía"
+"b": "Bajo del disco",
+"o": "Órgano y Rhodes sampleados"
 },
 "nc": {
 "c": "Caja"

@@ -261,8 +261,9 @@ def tg(): # Trío de guardia: tres lámparas sobre la mesa
     for a,b,c in P: # el haz, en pantalla
         e=(6.6-c)*k;sx=.5+(a/e)/2;sy=.5-((b-.08-.55*(1-e/k/6.6)+.12*(1-0*e))/e)/2+.012;dy=(Y-sy);an=np.abs(X-sx)/np.clip(dy*.95+.105,1e-3,9);H+=ss(1.12,.35,an)*np.exp(-np.clip(dy,0,9)*3.0)*ss(-.002,.006,dy)*.34*(Y<.612)
     A=np.where(hi[...,None],A,0)+np.array([.010,.020,.022])*(1.4-Y)[...,None];A+=H[...,None]*np.array([1.,.76,.42]);A=A/(1+.3*A);return grano(halo(A,.72,20,.6),.034)
-E={'lf3-1':tg,**{k:globals()[k] for k in 'tp1 tp2 tp3 tp4 tp5 tp6 hn1 hn2 hn3 hn4 hp1 hp2 lf5'.split()}}
+E={'lf3-1':tg,'tp5':tp5}
 if __name__=='__main__':
+    from caras3 import C3;E.update(C3)
     for i in [] if sys.argv[1:]==['colores'] else sys.argv[1:] or E:
         try:A=np.clip(E[i](),0,1)
         except Exception as x:
