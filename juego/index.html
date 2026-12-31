@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Cuatro Torres, día 12</title>
+<meta name="claude:search" content="Juego de supervivencia zombi en primera persona, en 3D, ambientado en el norte de Madrid: Cuatro Torres, La Paz, Chamartín y Plaza de Castilla, levantado con el mapa real. El jugador explora, dispara, conduce, busca suministros y cumple misiones hasta la evacuación. Atardecer y noche, fachadas de ladrillo, minimapa. Shooter, apocalipsis, mundo abierto, FPS.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--placa:#1d4f91;--hueso:#f3ead9;--teja:#e2673a;--sombra:#241a17}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#241a17;color:var(--hueso);font:16px/1.45 Barlow,"Segoe UI",sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:none}
+[hidden]{display:none!important}
+canvas{display:block}
+#vista{position:fixed;inset:0;width:100%;height:100%}
+h1,h2,.placa,button,.cifra{font-family:"Barlow Condensed","Arial Narrow",sans-serif}
+.pantalla{position:fixed;inset:0;display:flex;flex-direction:column;padding:clamp(18px,4vw,56px);overflow-y:auto;touch-action:pan-y;z-index:5;background:linear-gradient(75deg,rgba(30,18,14,.86),rgba(30,18,14,.42) 46%,rgba(30,18,14,0) 74%)}
+.pantalla>div{max-width:470px;margin-top:auto}
+h1{font-weight:800;font-size:clamp(40px,min(8vw,13vh),84px);line-height:.9;margin:0 0 14px;text-wrap:balance}
+h2{font-weight:700;font-size:40px;line-height:1;margin:0 0 10px}
+p{margin:0 0 14px}
+button{font-weight:700;font-size:21px;min-height:50px;padding:6px 24px;border:0;border-radius:4px;background:var(--teja);color:#23120b;cursor:pointer;touch-action:manipulation}
+button.sec{background:rgba(243,234,217,.16);color:var(--hueso)}
+button:hover{filter:brightness(1.12)}button:focus-visible{outline:3px solid var(--hueso);outline-offset:2px}
+.fila{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.teclas{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:15px;margin:0 0 14px}.teclas dt{font-weight:600}.teclas dd{margin:0;opacity:.86}
+.nota{font-size:13px;opacity:.78;margin:0}
+.barra{height:6px;background:rgba(243,234,217,.2);border-radius:3px;margin-bottom:14px}.barra i{display:block;height:100%;width:0;background:var(--teja);border-radius:3px}
+#hud{position:fixed;inset:0;pointer-events:none;z-index:2;text-shadow:0 1px 3px rgba(0,0,0,.75)}
+.placa{position:absolute;left:18px;top:16px;background:var(--placa);border:2px solid #e9eef5;outline:2px solid var(--placa);border-radius:3px;padding:3px 13px 5px;font-weight:600;font-size:21px;text-shadow:none;color:#fff;max-width:52vw}
+#mision{position:absolute;left:18px;top:66px;max-width:min(320px,52vw);font-size:16px}#mision b{display:block;font:700 23px/1.1 "Barlow Condensed",sans-serif}
+#mini{position:absolute;right:16px;top:16px;width:170px;height:170px;border-radius:50%;box-shadow:0 0 0 3px rgba(243,234,217,.75)}
+#hora{position:absolute;right:16px;top:192px;width:170px;text-align:center;font:600 19px "Barlow Condensed",sans-serif}
+#mira{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;--g:7px}
+#mira i{position:absolute;background:#fff;box-shadow:0 0 2px #000}#mira i:nth-child(1),#mira i:nth-child(2){width:2px;height:7px;left:12px}#mira i:nth-child(1){top:calc(6px - var(--g))}#mira i:nth-child(2){bottom:calc(6px - var(--g))}#mira i:nth-child(3),#mira i:nth-child(4){height:2px;width:7px;top:12px}#mira i:nth-child(3){left:calc(6px - var(--g))}#mira i:nth-child(4){right:calc(6px - var(--g))}
+#mira.da i{background:#ff5a3a}
+#estado{position:absolute;left:18px;bottom:16px;width:min(230px,40vw)}
+#estado .v{height:15px;background:rgba(20,12,10,.6);border-radius:3px;overflow:hidden;margin-top:6px}#estado .v i{display:block;height:100%;background:#d9412c;width:100%}#estado .v.a{height:7px}#estado .v.a i{background:var(--hueso)}
+#boti{font:600 19px "Barlow Condensed",sans-serif}
+#arma{position:absolute;right:18px;bottom:14px;text-align:right}#arma .cifra{font-weight:700;font-size:46px;line-height:1}#arma .cifra small{font-size:25px;opacity:.75}
+#aviso{position:absolute;left:50%;bottom:25%;transform:translateX(-50%);font:600 22px "Barlow Condensed",sans-serif;text-align:center;width:min(560px,86vw)}
+#radio{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);width:min(620px,42vw);text-align:center;font-size:17px;background:rgba(25,16,13,.66);border-radius:4px;padding:8px 14px}
+#punto{position:absolute;white-space:nowrap;transform:translate(-50%,-100%);text-align:center;font:700 18px/1 "Barlow Condensed",sans-serif}#punto:after{content:"";display:block;width:12px;height:12px;background:var(--teja);transform:rotate(45deg);margin:7px auto 0;box-shadow:0 0 0 2px #23120b}
+#dano{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse,rgba(120,10,0,0) 45%,rgba(130,12,2,.82))}
+#mapa{position:fixed;inset:0;z-index:4;background:#d9cfbb;display:grid;place-items:center}#mapa canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#mapa button{position:absolute;right:16px;top:16px}
+#tactil{position:fixed;inset:0;z-index:3;touch-action:none}#tactil button{position:absolute;width:62px;height:62px;min-height:0;padding:0;border-radius:50%;background:rgba(243,234,217,.2);color:#fff;font-size:15px;line-height:1;border:2px solid rgba(243,234,217,.5)}
+#palo{position:absolute;width:112px;height:112px;border-radius:50%;border:2px solid rgba(243,234,217,.4);left:26px;bottom:78px}#palo i{position:absolute;left:33px;top:33px;width:44px;height:44px;border-radius:50%;background:rgba(243,234,217,.45)}
+#tactil #tF{right:96px;bottom:104px;width:84px;height:84px;background:rgba(226,103,58,.55);font-size:18px}#tR{right:18px;bottom:172px}#tE{right:100px;bottom:200px}#tC{right:18px;bottom:98px}#tH{right:186px;bottom:128px}#tL{right:190px;bottom:52px}#tM{right:16px;top:150px}#tP{right:84px;top:150px}
+@media(pointer:coarse){#mini{width:112px;height:112px}#hora{top:130px;width:112px;font-size:16px}#arma{bottom:8px}#arma .cifra{font-size:34px}#mision{font-size:14px}.placa{font-size:17px}#radio{font-size:15px;bottom:4%;width:50vw}.pc{display:none!important}}
+@media(pointer:coarse){#aviso{font-size:18px}}
+@media(pointer:coarse) and (max-height:520px){#tactil #tP,#tactil #tM{top:12px;width:52px;height:52px}#tM{right:142px}#tP{right:204px}#tE{bottom:200px}#radio{width:38vw;font-size:14px}#estado{width:26vw}#boti{font-size:16px}#mision{max-width:40vw}}
+@media(max-width:700px){.pantalla{background:linear-gradient(0deg,rgba(30,18,14,.92) 45%,rgba(30,18,14,.12))}#radio{bottom:36%;width:88vw}#aviso{bottom:46%}}
+</style></head><body>
+<canvas id="vista"></canvas>
+<div id="hud" hidden>
+  <div id="dano"></div><div class="placa" id="calle">Madrid</div><div id="mision"><b></b><span></span></div>
+  <canvas id="mini" width="340" height="340"></canvas><div id="hora"></div>
+  <div id="mira"><i></i><i></i><i></i><i></i></div><div id="punto"></div>
+  <div id="estado"><span id="boti"></span><div class="v"><i id="bv"></i></div><div class="v a"><i id="ba"></i></div></div>
+  <div id="arma"><span id="an"></span><div class="cifra" id="am"></div></div><div id="aviso"></div><div id="radio" hidden></div>
+</div>
+<div id="tactil" hidden><div id="palo"><i></i></div><button id="tF">Fuego</button><button id="tR">Cargar</button><button id="tE">Usar</button><button id="tC">Arma</button><button id="tH">Curar</button><button id="tL">Luz</button><button id="tM">Mapa</button><button id="tP">Pausa</button></div>
+<div id="mapa" hidden><canvas></canvas><button id="cierraMapa">Cerrar mapa</button></div>
+<section class="pantalla" id="menu"><div>
+  <h1>Cuatro Torres, día 12</h1>
+  <p id="intro">Madrid ha caído. Quedas tú, cinco rascacielos vacíos y una radio que quizá todavía funcione.</p>
+  <div class="barra" id="carga"><i></i></div>
+  <div class="fila" id="botones" hidden><button id="jugar">Jugar</button><button id="seguir" class="sec" hidden>Continuar partida</button><button id="libre" class="sec">Supervivencia sin misiones</button></div>
+  <dl class="teclas pc"><dt>WASD, Mayús, Espacio</dt><dd>moverte, correr, saltar</dd><dt>Ratón</dt><dd>apuntar, disparar, zoom con el derecho</dd><dt>1 a 4, R</dt><dd>cambiar de arma, recargar</dd><dt>E, Q, F</dt><dd>usar o conducir, curarte, linterna</dd><dt>C, M, P</dt><dd>agacharte, mapa, pausa</dd></dl>
+  <p class="nota">Calles, edificios y árboles: © colaboradores de OpenStreetMap y Overture Maps Foundation. Parte de las alturas son estimadas. Historia ficticia.</p>
+</div></section>
+<section class="pantalla" id="pausa" hidden><div><h2>En pausa</h2><p>La partida se guarda al completar cada misión.</p><div class="fila"><button id="volver">Seguir jugando</button><button id="mudo" class="sec">Quitar sonido</button><button id="calidad" class="sec">Gráficos: auto</button><button id="salir" class="sec">Salir al menú</button></div></div></section>
+<section class="pantalla" id="fin" hidden><div><h2 id="ft"></h2><p id="fx"></p><div class="fila"><button id="otra">Volver a intentarlo</button><button id="alMenu" class="sec">Menú</button></div></div></section>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="js/mundo.js"></script><script src="js/sonido.js"></script><script src="js/zombis.js"></script><script src="js/juego.js"></script>
+</body></html>
