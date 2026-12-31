@@ -4,7 +4,7 @@
 from taller import *
 from disco_ import abre,bucles,uno as cual_uno,DIS,CA
 import json as _j
-PED={j['id']:j for f in('d1','d2','d3','d4') if os.path.exists(f'{S}/v47/{f}.json') for j in _j.load(open(f'{S}/v47/{f}.json'))}
+PED={j['id']:j for f in('d1','d2','d3','d4','d5') if os.path.exists(f'{S}/v47/{f}.json') for j in _j.load(open(f'{S}/v47/{f}.json'))}
 def lp4(x,f):return sosfiltfilt(bw(f,'lowpass',2),x,axis=0)
 class Disco:
     def __init__(s,i,st=0,u=None,a=None):

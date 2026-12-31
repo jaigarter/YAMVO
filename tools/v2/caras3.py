@@ -115,4 +115,12 @@ def sn2(): # El mundo es de otro: la bola del mundo encendida, y la casa a oscur
     w=.020+.030*np.exp(-((Y-.815)/.016)**2)+.018*np.exp(-((Y-.86)/.010)**2);pa=ss(1.,.93,np.abs(X-cx)/w)*(Y>.79)*(Y<.885);ci=np.sqrt(np.clip(1-((X-cx)/w)**2,0,1));A=mez(A,(np.array([.58,.38,.15])*(.25+.55*ci+.8*np.exp(-(((X-cx)/w+.45)/.16)**2))[...,None]),pa)
     b=np.hypot((X-cx)/.150,(Y-.893)/.026);A*=(1-.55*np.exp(-(np.hypot((X-cx)/.23,(Y-.915)/.034))**2))[...,None];A=mez(A,np.array([.40,.25,.10])*(.45+.75*np.exp(-(((X-cx)/.15+.4)/.25)**2)+.5*np.exp(-((b-.9)/.05)**2)*(Y<.893))[...,None],ss(1.01,.98,b))
     A+=(np.exp(-(np.hypot((X-cx)/.30,(Y-.93)/.045))**2)*.16*(Y>.80))[...,None]*np.array([1.,.55,.22]);return grano(halo(A,.80,20,.45),.034)
-C3={k.strip('_'):globals()[k] for k in 'sn1 sn2 st1 sp1 sp2 sy1 sy2 sg1 sg2 sk1 sk2 ss1_ ss2_ su1'.split()}
+def en1(): # Cuatro y cuarto: el reloj de la estación, solo, con todo apagado
+    cx,cy,R_=.55,.46,.265;x,y=X-cx,Y-cy;r=np.hypot(x,y);an=np.arctan2(x,-y);hu=nube(X*2.2,Y*2.2,17,5);A=tinta(np.clip(Y*.9+.25*(hu-.5),0,1),[(0,'#060d18'),(.5,'#0c1c2c'),(1,'#04080f')]);A+=(np.exp(-(np.maximum(r-R_,0)/.17)**.9)*.34*(.55+.9*hu))[...,None]*np.array([1.,.72,.36])
+    A=mez(A,np.ones((T,T,3),'f4')*np.array([.012,.014,.018]),ss(.012,.009,np.abs(X-cx))*(Y<cy-R_));A=mez(A,np.array([.05,.052,.058])*(1.+1.6*np.clip(np.cos(an+.7),0,1)**6)[...,None],ss(R_*1.115,R_*1.105,r));ca=np.array([1.12,.93,.66])*(1.03-.42*(r/R_)**2.2)[...,None]*(.95+.10*nube(X*5,Y*5,8,4))[...,None];A=mez(A,ca,ss(R_*1.002,R_*.995,r))
+    ng=np.array([.055,.045,.045]);k=np.round(an/(math.pi/6));da=np.abs(an-k*math.pi/6)*r;qu=(np.round(k)%3)==0;A=mez(A,np.ones((T,T,3),'f4')*ng,ss(.0085,.0070,np.where(qu,da*.62,da*1.25))*ss(R_*.70,R_*.71,r)*ss(R_*.92,R_*.91,r));k=np.round(an/(math.pi/30));da=np.abs(an-k*math.pi/30)*r;A=mez(A,np.ones((T,T,3),'f4')*ng,ss(.0024,.0014,da)*ss(R_*.86,R_*.87,r)*ss(R_*.92,R_*.91,r))
+    for a,l,w in((4.25*math.pi/6,.50,.0135),(math.pi/2,.80,.0095)):
+        for dx,dy,co,f in((.008,.011,ca*.62,.6),(0,0,np.ones((T,T,3),'f4')*ng,1.)):
+            u=(x-dx)*math.sin(a)-(y-dy)*math.cos(a);v=(x-dx)*math.cos(a)+(y-dy)*math.sin(a);A=mez(A,co,f*ss(w+.0012,w-.0002,np.abs(v)*(1+.25*u/R_))*(u>-R_*.17)*(u<R_*l))
+    A=mez(A,np.ones((T,T,3),'f4')*np.array([.55,.10,.06]),ss(.0165,.0150,r));br=np.exp(-((x*.8+y*1.1+.17)/.030)**2)*(r<R_*.985)*.13;A+=br[...,None];ll=nube(X*70+Y*9,Y*2.2,23,3);A+=(ss(.70,.80,ll)*.055*np.exp(-(r/.62)**2))[...,None]*np.array([1.,.85,.65]);return grano(halo(A,.80,24,.55),.034)
+C3={k.strip('_'):globals()[k] for k in 'sn1 sn2 st1 sp1 sp2 sy1 sy2 sg1 sg2 sk1 sk2 ss1_ ss2_ su1 en1'.split()}

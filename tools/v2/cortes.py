@@ -13,14 +13,14 @@ def golpes(t,q,bo,ka,cj,kc,ch,kh,no=(),vh=.6,pan=.2,ab=None,dur=230,sv=1.15):
     s_=[(c,None) for c in no];K=cuerpo(capas(BO[bo]),grave_de(t.key),dur,sv);t.bombo(K,ka,q,no=s_);C=caja_(cj);t.pega('c',C,kc,q,.9,no=no,lista=t.LC,hum=.03);t.pega('h',seco(ch[0],ch[1],3500,None,ch[2]),kh,q,vh,pan,no=no,lista=t.LH,hum=.07)
     if ab:t.pega('h',seco(ab[0],ab[1],3000,None,ab[2]),ab[3],q,vh*.8,pan,no=no,hum=.05)
 def redob(t,c,cj='crujido',pat='............5.79'):t.pega('c',caja_(cj,200),pat,[c],.8,lista=t.LC)
-def fin(t,s=0,x=0,b=0,AG=None,SA=None,ec=None,**kw):
+def fin(t,s=0,x=0,b=0,AG=None,SA=None,ec=None,aire=8,**kw):
     """El volumen de cada cosa, el de los discos medidos: batería delante, bajo pegado a ella y el sample detrás. s, x, b: retoques en dB."""
     P=lambda v:20*np.log10(np.percentile(np.abs(v).max(1),99.93)+1e-9);t.T['k']=doma(t.T['k'],6. if t.est=='house' else 7.5);tk=P(t.T['k'])-niv2(t.T['k']);O=dict(b=-4.5+b,p=-10.+s,g=-11.+s,o=-11.+s,s=-13.+s);D_=dict(c=0.,h=-15.5,x=-10.+x);D_.update({k:kw.pop(k) for k in 'chx' if k in kw});O.update(kw)
     for k in t.T:   # la primera nota entra en 3 ms: el corte del disco puede empezar a media onda
         if k not in 'kd' and len(t.T[k])>140:q=np.linspace(0,1,132);t.T[k][:132]*=q if t.T[k].ndim==1 else q[:,None]
     for k in 'pgo':   # un sample oscuro se abre un poco arriba (nunca más de 8 dB) para que se oiga claro detrás de la batería
         if k in t.T and np.abs(t.T[k]).max()>1e-6:
-            e=lambda a,b:10*np.log10(np.mean(corta(t.T[k],a,b)**2)+1e-12);r=e(1000,4000)-e(250,1000);q=float(np.clip(-7.5-r,0,8))
+            e=lambda a,b:10*np.log10(np.mean(corta(t.T[k],a,b)**2)+1e-12);r=e(1000,4000)-e(250,1000);q=float(np.clip(-7.5-r,0,aire))
             if q>.5:t.T[k]=estante(t.T[k],1700,q)
     for k,m in(('b',8.),('p',11.),('g',11.),('o',11.),('s',12.)):
         if k in t.T:t.T[k]=doma(t.T[k],m)
@@ -161,6 +161,28 @@ def su1():
     t.filtra('p',[(0,500),(5.9,2200),(6,2600),(14,3500),(29.9,9000),(38,3000),(49.9,12000),(58,13000),(74,6000),(82,3000),(87.6,300)]);t.filtra('g',[(30,4000),(37.9,9000),(50,700),(57.8,9000),(58,10000)])
     golpes(t,'1 7','gordo','9.....9...9.....','crujido','....9..2....9..3',('vin','Charles 1',55),'8.5.7.5.8.5.7.56');casa(t,'2 3',bo='casa',cj='crujido',cl='....9.......9..3',no=[29,37]);casa(t,'4 6',bo='casa',cj='crujido',cl='....9..2....9..3',sh=('sha','Shaker 02','4.6.4.6.4.6.4.67'));casa(t,'5',k=None,cajas=0,ab=None);t.rotura(b,'1 2 4 6 7',.9,l=4);redob(t,13,'crujido','9...9...9.9.9999');redob(t,57,'crujido','7...7...7.7.7999')
     t.pega('x',seco('man','Conga 02',150,8000,200),'..5..4....5..46.','4 6',.55,.35);t.calla([(13,8,8),(29,12,4),(49,12,4),(57,14,2)],['p','g','b']);return fin(t,s=1.,AG=AGH,c=-1.5,h=-17.,x=-11.,SA=dict(p=(.06,1.),g=(.12,1.5),c=(.09,.5)),ec=dict(g=(.10,3,.45)))
-CORTES_='sn1 sn2 st1 sp1 sp2 sy1 sy2 sg1 sg2 sk1 sk2 ss1 ss2 su1'.split()
+def _cuarto(t,d,b,q,q2):
+    """La batería de «Cuatro y cuarto»: a 140 pero a medio tiempo, con la caja en el tres."""
+    t.key,t.men=7,1   # el disco va por Do, Fa y Sol: es Sol menor
+    if q:golpes(t,q,'tapado','9.........6..... 9..........67...','seca','........9.....2. ......2.9.......',('so2','Charles 1',60),'7...5...7...5.4. 7...5...7.4.5...',dur=210,vh=.5)
+    golpes(t,q2,'tapado','9.........6..... 9.....5....67... 9.........6...4. 9..5.......67...','madera','........9.....2. ......2.9....2..',('so2','Charles 1',60),'7...5...7...5.4. 7...5.4.7...545.',ab=('so2','Abierto',200,'............5... ................'),dur=210,vh=.5)
+def en1():
+    """Cuatro y cuarto. Encargo: Frank Dukes, John Coltrane, 140, lofi, Grammy. Un tenor grave que busca, acordes que se van de sitio por terceras y vuelven solos, y la batería a la mitad."""
+    d=Disco('fd5x',0,a=140.);t=Cinta('en1','hiphop',d,[(8,'El disco'),(8,'Entra el bombo'),(16,'El tenor'),(8,'Medio vacío'),(16,'Todo'),(8,'A solas')],sw=.53,L=-12.)
+    t.gira('p',d,0,8,24,8,bajo=False);t.gira('p',d,8,8,0,8);t.gira('p',d,16,16,16,16);t.gira('p',d,32,8,8,8);t.gira('p',d,40,16,16,16);t.gira('p',d,56,8,24,8);t.bajo(real=.9,sub=1.)
+    t.filtra('p',[(0,600),(7.8,3500),(8,2500),(15.9,5000),(16,9500),(32,4000),(39.8,7000),(40,9500),(56,6000),(63.6,500)],.75)
+    _cuarto(t,d,None,'1 3','2 4');redob(t,15,'seca','............5.79');redob(t,39,'madera','........7...7.99');t.pega('x',seco('man','Conga 02',140,7000,220),'...........5..6. ......5.........','2 4',.45,.35);t.calla([(39,12,4)],['b'])
+    return fin(t,s=3.5,b=-1.,aire=0,h=-19.,x=-14.,SA=dict(p=(.09,1.7),c=(.08,.7),x=(.08,.8)))
+def en1m():
+    """Lo mismo, pero la sala es solo la del disco: de aquí sale el loop sin batería."""
+    return en1l('en1m',0)
+def en1l(i='en1l',bat=1):
+    """El loop solo, tres vueltas seguidas: la de en medio se corta y cierra sin costura."""
+    d=Disco('fd5x',0,a=140.);t=Cinta(i,'hiphop',d,[(16,'Uno'),(16,'Dos'),(16,'Tres')],sw=.53,L=-12.)
+    for a in(0,16,32):t.gira('p',d,a,16,16,16)
+    t.bajo(real=.9,sub=1.);t.filtra('p',[(0,9500),(48,9500)],.75)
+    _cuarto(t,d,None,'','0 1 2');t.pega('x',seco('man','Conga 02',140,7000,220),'...........5..6. ......5.........','0 1 2',.45,.35)
+    return fin(t,s=3.5,b=-1.,aire=0,h=-19.,x=-14.,**(dict(SA=dict(p=(.09,1.7),c=(.08,.7),x=(.08,.8))) if bat else dict(SA=dict(p=(.09,1.7)),AG=dict(b=(0.,.1)))))
+CORTES_='sn1 sn2 st1 sp1 sp2 sy1 sy2 sg1 sg2 sk1 sk2 ss1 ss2 su1 en1'.split()
 if __name__=='__main__':
     for i in sys.argv[1:] or CORTES_:globals()[i]()

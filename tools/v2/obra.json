@@ -1,5 +1,47 @@
 [
 {
+"id": "en1",
+"n": "Cuatro y cuarto",
+"est": "lofi",
+"art": "escalera",
+"enc": "Tu encargo: Frank Dukes, John Coltrane, 140, lofi, Grammy.",
+"apr": [
+[
+"Frank Dukes no busca samples: los compone y los toca con músicos, y luego los corta.",
+"https://www.thefader.com/2016/02/04/frank-dukes-producer-interview",
+"Entrevista en The Fader"
+]
+],
+"pasos": [
+[
+"El disco",
+"Como Frank Dukes: el sample no sale de ningún vinilo, se compone y se graba para cortarlo. Tenor, Rhodes y contrabajo."
+],
+[
+"Los acordes",
+"Saltan por terceras, la idea que Coltrane puso de moda, y a los dieciséis compases vuelven solos al principio."
+],
+[
+"A la mitad",
+"Va a 140, pero la caja cae una vez por compás: se siente como 70 y sobra sitio para rapear."
+],
+[
+"Medio vacío",
+"A mitad se queda casi todo en el Rhodes. Cuando vuelve el tenor, pesa el doble."
+]
+],
+"rit": "A 140 y a medio tiempo. Bombo tapado, caja seca en el tres y platos que casi no se oyen.",
+"nm": {
+"d": "Platos y rotura",
+"r": "Sala y ecos",
+"b": "Bajo del disco",
+"p": "Tenor y Rhodes sampleados"
+},
+"nc": {
+"c": "Caja seca"
+}
+},
+{
 "id": "sp1",
 "n": "Los de la esquina",
 "est": "hiphop",
