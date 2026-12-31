@@ -1,61 +1,176 @@
 [
 {
-"id": "ch1",
-"n": "Dos teclas",
+"id": "hn1",
+"n": "Perfil bajo",
 "est": "house",
 "art": "jersey",
-"enc": "Piano house sin más: dos acordes, tres golpes cada uno, y a bailar.",
+"enc": "House con cantante: el piano contesta en los huecos que deja ella.",
 "apr": [
-[
-"Dos manos: la derecha pica el acorde y la izquierda deja caer el grave debajo.",
-"https://www.musicradar.com/how-to/make-chicago-house-chords",
-"MusicRadar, acordes de Chicago house"
-],
 [
 "Kerri Chandler trata cada elemento como una capa que se rehace en el momento.",
 "https://xlr8r.com/features/interview-kerri-chandler/",
 "Entrevista en XLR8R"
+],
+[
+"Las capas que casi no se notan son las que hacen crecer un estribillo.",
+"https://www.soundonsound.com/techniques/mix-rescue-strong-arrangements",
+"Sound on Sound"
+],
+[
+"La voz es de Dusty Zonda. Sale de «Hang Low», publicada con licencia CC BY 3.0.",
+"https://ccmixter.org/files/DustyZonda/60053",
+"Escúchala en ccMixter"
 ]
 ],
 "pasos": [
 [
-"El golpe",
-"Tres golpes con un acorde y tres con el otro: 0, 3 y 6, y otra vez. Es un golpe muy de piano house."
+"La voz",
+"Dos estrofas, dos subidas y dos estribillos. Se afinó nota a nota y se ajustó al compás."
 ],
 [
-"Lo que cambia",
-"Empieza tapado y se va abriendo. Cada ocho compases el último acorde se queda sonando, y luego llega la otra vuelta."
+"El piano",
+"En la estrofa toca tres veces por compás y a contrapié. En el estribillo, seis: ahí es donde empuja."
 ],
 [
-"El sonido",
-"Es un piano de house al estilo de los noventa, brillante, hecho con teclados Kurzweil y Roland y pasado por compresores, grabado tecla a tecla. La profundidad la ponen una placa y un eco sin graves, que se agachan con cada bombo."
+"El bajo",
+"Un órgano que salta a la octava, con un grave limpio debajo."
 ],
 [
-"El sitio",
-"El piano entra, engancha y se va. Hay partes enteras sin él, y por eso se nota cuando vuelve."
+"El solo",
+"A dos minutos el piano se queda solo y la voz vuelve encima."
 ]
 ],
-"rit": "Bombo a negras, palma en el dos y el cuatro, charles abierto en medio y congas. La batería se calla solo donde la canción lo pide.",
+"rit": "Bombo a negras con dos manos de conga. Las palmas solo están en los estribillos.",
 "nm": {
+"d": "Palmas, platos y manos",
+"r": "Sala y ecos",
+"s": "Niebla",
+"v": "Voz",
 "p": "Piano",
 "b": "Bajo de órgano",
-"o": "Gancho",
-"s": "Niebla",
-"d": "Palmas, platos y manos"
+"o": "Contestación"
 },
 "nc": {
-"p": "piano",
-"o": "gancho",
-"s": "niebla",
-"b": "bajo"
+"c": "Palmas"
 }
 },
 {
-"id": "pu1",
-"n": "Brasa",
+"id": "tp2",
+"n": "Más cerca",
+"est": "niebla",
+"art": "niebla",
+"enc": "Bombo duro y una chica cantando muy cerca, con los acordes saliendo de lo que canta ella.",
+"apr": [
+[
+"Las capas que casi no se notan son las que hacen crecer un estribillo.",
+"https://www.soundonsound.com/techniques/mix-rescue-strong-arrangements",
+"Sound on Sound"
+],
+[
+"Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
+"https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
+"iZotope"
+],
+[
+"La voz es de Rhiannon, de Ascension. Sale de «Holding Tighter», publicada con licencia CC BY 3.0.",
+"https://ccmixter.org/files/ascension/62096",
+"Escúchala en ccMixter"
+]
+],
+"pasos": [
+[
+"Primero, la voz",
+"Se sacaron sus notas una a una y se eligieron los acordes que las sostienen. Por eso cambian cuando ella cambia."
+],
+[
+"El arpegio",
+"Tres notas en grupos de tres sobre un compás de cuatro. Está tapado casi siempre y se abre en la caída."
+],
+[
+"El hueco",
+"Dos veces se va el bombo y se queda ella sola. La segunda dura un poco menos de lo que esperas."
+],
+[
+"Sin voz",
+"La melodía la lleva también un sinte por debajo, así que la canción está entera de las dos maneras."
+]
+],
+"rit": "Bombo a negras y charles a contratiempo. La caja entra solo en el último estribillo.",
+"nm": {
+"d": "Platos y percusión",
+"r": "Sala y ecos",
+"s": "Niebla",
+"v": "Voz",
+"p": "Arpegio",
+"b": "Grave que rueda",
+"o": "Melodía"
+},
+"nc": {
+"c": "Caja"
+}
+},
+{
+"id": "hp1",
+"n": "El alquiler",
+"est": "hiphop",
+"art": "tienda",
+"enc": "Rap sobre lo que cuesta quedarse en el barrio, con una base que le deja sitio.",
+"apr": [
+[
+"Pete Rock monta la canción por capas: cortes, metales y bajo encima de la batería.",
+"https://create.routenote.com/blog/producer-profile-pete-rock/",
+"Su método"
+],
+[
+"Mndsgn aparta el bajo cuando entra el bombo, para que no se pisen.",
+"https://daily.redbullmusicacademy.com/2018/06/modern-approaches-hip-hop-mixing",
+"Red Bull Music Academy"
+],
+[
+"La voz es de Donnie Ozone. Sale de «City Life», publicada con licencia CC BY 3.0.",
+"https://ccmixter.org/files/donnieozone/46692",
+"Escúchala en ccMixter"
+]
+],
+"pasos": [
+[
+"El rap",
+"Dura lo que dura la canción. Se colocó palabra a palabra sobre el compás, sin tocarle el tono."
+],
+[
+"Los acordes",
+"Dos en la estrofa y cuatro en el estribillo, con un Rhodes que calla cuando él aprieta."
+],
+[
+"El piano",
+"Dos notas al final de cada vuelta. En el estribillo hace la frase entera."
+],
+[
+"El respiro",
+"Ocho compases sin palabras, donde canta un sinte tapado."
+]
+],
+"rit": "Bombo que se adelanta, caja en el dos y el cuatro, y charles tocado con dos fuerzas.",
+"nm": {
+"d": "Caja y platos",
+"r": "Sala y ecos",
+"s": "Niebla",
+"v": "Voz",
+"p": "Rhodes",
+"g": "Piano",
+"b": "Contrabajo",
+"o": "Melodía"
+},
+"nc": {
+"c": "Caja"
+}
+},
+{
+"id": "tp3",
+"n": "Hormigón",
 "est": "duro",
 "art": "fundicion",
-"enc": "Bombo, bombo y bombo. Un riff de una nota y una niebla que asoma por detrás.",
+"enc": "Lo más duro de la tanda: 146, y el bombo toca la melodía.",
 "apr": [
 [
 "Abrir el filtro poco a poco y rematar cada dos compases mantiene la tensión.",
@@ -70,94 +185,250 @@
 ],
 "pasos": [
 [
-"El bombo",
-"Está desde el primer compás y manda siempre. Son tres capas del mismo golpe: el ataque de un 909 grabado, un grave limpio que lleva el peso y otro saturado que le da voz, para que el PUM se oiga también en un móvil. Detrás rueda su propio eco, solo en lo grave."
+"El bombo canta",
+"En los remates cada golpe va a otra altura: sube, baja y vuelve. No hace falta nada más."
 ],
 [
-"El hueco",
-"Se midió compás a compás en Inferno: con cada golpe todo lo demás baja y vuelve a contratiempo. Así el bombo nunca compite con nadie."
+"Tres contra cuatro",
+"El hierro cae cada tres casillas y el bombo cada cuatro. Tardan tres compases en volver a encontrarse."
 ],
 [
-"El riff",
-"Una nota y su octava, dieciséis casillas. No cambia de notas: cambia cuánto se abre el filtro, y eso es lo que engancha."
+"El motor",
+"Un rugido grave que resbala entre cuatro notas en vez de saltar de una a otra."
 ],
 [
-"Lo de encima",
-"Cuatro acordes muy abiertos y una melodía de cinco notas sin nada de brillo. En la parte más fuerte van el doble de deprisa."
+"La parada",
+"Ocho compases sin bombo con un acorde ancho que se tensa y no se resuelve hasta que cae todo."
 ]
 ],
-"rit": "Bombo en las cuatro negras, siempre. Charles abierto justo en medio, palma en el dos y el cuatro, y timbales graves rodando por debajo.",
+"rit": "Bombo a negras, siempre, menos en los remates. La caja va un pelo detrás y solo al final.",
 "nm": {
-"d": "Platos, palmas y timbales",
-"o": "Riff",
-"s": "Niebla",
+"d": "Platos y percusión",
 "r": "Sala y ecos",
-"p": "Piano"
+"s": "Acorde de la parada",
+"v": "Voz",
+"b": "Motor",
+"o": "Hierro"
 },
 "nc": {
-"o": "riff",
-"s": "niebla",
-"r": "sala",
-"p": "piano"
+"c": "Caja"
 }
 },
 {
-"id": "de1",
-"n": "Cuatro de la mañana",
+"id": "hn2",
+"n": "Cúbreme",
 "est": "deep",
-"art": "detroit",
-"enc": "Detroit a las cuatro: un acorde menor que sube y baja entero.",
+"art": "ventana",
+"enc": "Deep house oscuro alrededor de una voz: Rhodes, un bajo que respira y nada de palmas.",
 "apr": [
-[
-"En Detroit guardaban un acorde en una sola tecla y movían la mano entera.",
-"https://www.musicradar.com/how-to/how-to-create-detroit-techno-style-fixed-interval-chords",
-"MusicRadar, acordes de Detroit"
-],
 [
 "Larry Heard hace que las máquinas suenen a grupo tocando junto.",
 "https://www.dazeddigital.com/music/article/45158/1/larry-heard-chicago-deep-house-music-interview",
 "Entrevista en Dazed"
+],
+[
+"Kerri Chandler trata cada elemento como una capa que se rehace en el momento.",
+"https://xlr8r.com/features/interview-kerri-chandler/",
+"Entrevista en XLR8R"
+],
+[
+"La voz es de Rhiannon, de Ascension. Sale de «Cover Me», publicada con licencia CC BY 3.0.",
+"https://ccmixter.org/files/ascension/28374",
+"Escúchala en ccMixter"
 ]
 ],
 "pasos": [
 [
-"El golpe",
-"Una sola forma de mano, movida por el teclado. Tres golpes, y el eco hace el resto."
+"Los acordes",
+"Se escribieron para ella: en cada compás se quitó la nota que iba a cantar, para no estorbarla."
 ],
 [
-"Lo que cambia",
-"Se oye primero a lo lejos y se va acercando. Los acordes tardan ocho compases en cambiar de verdad."
+"El Rhodes",
+"Largo y corto, y al compás siguiente llega antes. Nunca hace dos compases iguales seguidos."
 ],
 [
-"El sonido",
-"Es un piano al estilo de los noventa, más oscuro y ancho, hecho con teclados Kurzweil y Roland, grabado tecla a tecla. La profundidad la ponen una placa y un eco sin graves, que se agachan con cada bombo."
+"La melodía",
+"Cuando ella calla, contesta un sinte con una frase de ocho compases."
 ],
 [
-"El sitio",
-"El piano entra, engancha y se va. Hay partes enteras sin él, y por eso se nota cuando vuelve."
+"Sin aire",
+"Cuatro compases sin bombo, justo después del primer estribillo."
 ]
 ],
-"rit": "Bombo a negras, palma en el dos y el cuatro, charles abierto en medio y congas. La batería se calla solo donde la canción lo pide.",
+"rit": "Bombo redondo a negras, un aro en vez de palmas y un sacudidor suave.",
 "nm": {
-"p": "Piano",
-"b": "Bajo",
-"o": "Gancho",
+"d": "Aro, platos y manos",
+"r": "Sala y ecos",
 "s": "Niebla",
-"d": "Palmas, platos y manos"
+"v": "Voz",
+"p": "Rhodes",
+"g": "Piano",
+"b": "Bajo",
+"o": "Contestación"
 },
 "nc": {
-"p": "piano",
-"o": "gancho",
-"s": "niebla",
-"b": "bajo"
+"c": "Aro"
 }
 },
 {
-"id": "hh1",
-"n": "Sin cobertura",
+"id": "tp5",
+"n": "Corriente",
+"est": "duro",
+"art": "pirata",
+"enc": "Un solo instrumento que se va poniendo nervioso.",
+"apr": [
+[
+"Abrir el filtro poco a poco y rematar cada dos compases mantiene la tensión.",
+"https://www.attackmagazine.com/technique/deconstructed/jamie-xx-girl/",
+"Attack Magazine"
+],
+[
+"Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
+"https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
+"iZotope"
+]
+],
+"pasos": [
+[
+"Los dibujos",
+"Cuatro dibujos de ácido distintos, de menos a más notas. Unas van con acento y otras resbalan hasta la siguiente."
+],
+[
+"El cambio",
+"A la mitad sube tres semitonos de golpe y luego vuelve a casa."
+],
+[
+"El filtro",
+"Es una mano girando un mando durante cuatro minutos: a oscuras al principio, al rojo al final."
+],
+[
+"El acorde",
+"Solo dos o tres notas largas por debajo, que cuentan por dónde va la armonía."
+]
+],
+"rit": "Bombo a negras y un aro de 808 que baila por encima. Los timbales rematan cada cuatro compases.",
+"nm": {
+"d": "Aro, timbales y platos",
+"r": "Sala y ecos",
+"s": "Acorde",
+"v": "Voz",
+"b": "Grave",
+"o": "Ácido"
+},
+"nc": {
+"c": "Caja"
+}
+},
+{
+"id": "hn3",
+"n": "Doble llave",
+"est": "garage",
+"art": "bloque",
+"enc": "Garage de Londres: el bombo se salta el tercer golpe y el bajo pregunta.",
+"apr": [
+[
+"Kerri Chandler trata cada elemento como una capa que se rehace en el momento.",
+"https://xlr8r.com/features/interview-kerri-chandler/",
+"Entrevista en XLR8R"
+],
+[
+"Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
+"https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
+"iZotope"
+]
+],
+"pasos": [
+[
+"El ritmo",
+"El bombo no va a negras: cae en el uno y vuelve tarde. El hueco es lo que te hace moverte."
+],
+[
+"El bajo",
+"Un órgano que pregunta con dos notas cortas y se contesta más abajo."
+],
+[
+"El acorde",
+"Teclas cortas que caen donde no hay bombo ni caja."
+],
+[
+"La melodía",
+"Un piano con frases de dos compases. Cada una empieza donde acabó la otra."
+]
+],
+"rit": "Caja en el dos y el cuatro, aros por en medio y el bombo saltando. Es lo que se llama dos pasos.",
+"nm": {
+"d": "Caja, aros y platos",
+"r": "Sala y ecos",
+"s": "Niebla",
+"v": "Voz",
+"p": "Teclas",
+"g": "Piano",
+"b": "Bajo de órgano"
+},
+"nc": {
+"c": "Caja"
+}
+},
+{
+"id": "tp1",
+"n": "La tercera planta",
+"est": "duro",
+"art": "sheffield",
+"enc": "Techno de hotel vacío: unos nudillos en la puerta, un bombo que contesta y alguien que cuenta lo que vio.",
+"apr": [
+[
+"Abrir el filtro poco a poco y rematar cada dos compases mantiene la tensión.",
+"https://www.attackmagazine.com/technique/deconstructed/jamie-xx-girl/",
+"Attack Magazine"
+],
+[
+"Las capas que casi no se notan son las que hacen crecer un estribillo.",
+"https://www.soundonsound.com/techniques/mix-rescue-strong-arrangements",
+"Sound on Sound"
+],
+[
+"La voz es de SackJo22. Sale de «The Haunted Hotel», publicada con licencia CC BY 3.0.",
+"https://ccmixter.org/files/SackJo22/41323",
+"Escúchala en ccMixter"
+]
+],
+"pasos": [
+[
+"Los nudillos",
+"El estribillo no es una melodía: son tres golpes de madera y un silencio. Vuelven cada vez en otro sitio."
+],
+[
+"El grave",
+"Tres notas pegadas, Fa, Sol bemol y La bemol. Ese medio tono de más es lo que da mal cuerpo."
+],
+[
+"El metal",
+"Un hierro cada cinco casillas. Como el compás tiene dieciséis, nunca cae dos veces igual."
+],
+[
+"La historia",
+"La cuenta una voz hablada. A mitad se va la luz: se queda sola con un acorde y el bombo vuelve justo cuando llaman."
+]
+],
+"rit": "Bombo a negras. La caja solo asoma en la última vuelta, y no hay ni una palma.",
+"nm": {
+"d": "Nudillos y platos",
+"r": "Sala y ecos",
+"s": "Sirena y suelo",
+"v": "Voz",
+"b": "Grave",
+"o": "Metal"
+},
+"nc": {
+"c": "Caja"
+}
+},
+{
+"id": "hp2",
+"n": "Dos caras",
 "est": "hiphop",
-"art": "tienda",
-"enc": "Hip hop de ahora con piano de los noventa: dos acordes y mucho grave.",
+"art": "carta",
+"enc": "Dos bases en una: a la mitad la cinta se para y sale otra debajo.",
 "apr": [
 [
 "Frank Dukes no busca samples: los compone y los toca con músicos, y luego los corta.",
@@ -165,106 +436,55 @@
 "Entrevista en The Fader"
 ],
 [
-"Mndsgn aparta el bajo cuando entra el bombo, para que no se pisen.",
-"https://daily.redbullmusicacademy.com/2018/06/modern-approaches-hip-hop-mixing",
-"Red Bull Music Academy"
+"Bob Power hizo del bajo el centro del sonido de aquellos discos.",
+"https://www.theroot.com/10-essential-tracks-engineered-by-bob-power-the-white-2000092697",
+"Sus mezclas"
 ]
 ],
 "pasos": [
 [
-"El golpe",
-"Un acorde que se queda, un toque corto y el cambio."
+"La cara A",
+"Una guitarra que baja de acorde en acorde con las mismas cinco notas de mano, y un sub que apenas se mueve."
 ],
 [
-"Lo que cambia",
-"A mitad el piano se va del todo y quedan la niebla y el gancho."
+"La cinta",
+"Se frena durante dos compases, cada vez más lenta y más grave, hasta pararse."
 ],
 [
-"El sonido",
-"Es un piano al estilo de los noventa, más oscuro y ancho, hecho con teclados Kurzweil y Roland, grabado tecla a tecla. La profundidad la ponen una placa y un eco sin graves, que se agachan con cada bombo."
+"La cara B",
+"Otro tono, otra batería y un Wurlitzer que pica. El bajo pasa a tocarse con los dedos."
 ],
 [
-"El sitio",
-"El piano entra, engancha y se va. Hay partes enteras sin él, y por eso se nota cuando vuelve."
+"La melodía",
+"Aparece solo cuando cada cara ya está llena."
 ]
 ],
-"rit": "Bombo en el uno y caja en el dos y el cuatro, como en los discos de los noventa. El balanceo es el mismo para todos los músicos, así que nadie llega tarde.",
+"rit": "La cara A lleva el bombo suelto. La B lo dobla y mete el charles en todas.",
 "nm": {
-"p": "Piano",
-"b": "Bajo",
-"o": "Gancho",
-"s": "Niebla",
-"d": "Caja y platos"
-},
-"nc": {
-"p": "piano",
-"o": "gancho",
-"s": "niebla",
-"b": "bajo"
-}
-},
-{
-"id": "pu8",
-"n": "Dos y dos",
-"est": "duro",
-"art": "pirata",
-"enc": "Techno con golpes de piano de house: dos acordes que contestan al bombo.",
-"apr": [
-[
-"Abrir el filtro poco a poco y rematar cada dos compases mantiene la tensión.",
-"https://www.attackmagazine.com/technique/deconstructed/jamie-xx-girl/",
-"Attack Magazine"
-],
-[
-"Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
-"https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
-"iZotope"
-]
-],
-"pasos": [
-[
-"El bombo",
-"Está desde el primer compás y manda siempre. Son tres capas del mismo golpe: el ataque de un 909 grabado, un grave limpio que lleva el peso y otro saturado que le da voz, para que el PUM se oiga también en un móvil. Detrás rueda su propio eco, solo en lo grave."
-],
-[
-"El hueco",
-"Se midió compás a compás en Inferno: con cada golpe todo lo demás baja y vuelve a contratiempo. Así el bombo nunca compite con nadie."
-],
-[
-"El riff",
-"Una nota a contrapié, siempre detrás del bombo."
-],
-[
-"Lo de encima",
-"El piano pica en 0, 3 y 6, y otra vez. Asoma antes del corte, se queda solo y vuelve en lo más fuerte."
-]
-],
-"rit": "Bombo en las cuatro negras, siempre. Charles abierto justo en medio, palma en el dos y el cuatro, y timbales graves rodando por debajo.",
-"nm": {
-"d": "Platos, palmas y timbales",
-"o": "Riff",
-"s": "Niebla",
+"d": "Caja y platos",
 "r": "Sala y ecos",
-"p": "Piano"
+"s": "Niebla",
+"v": "Voz",
+"p": "Wurlitzer",
+"g": "Guitarra",
+"b": "Sub y bajo",
+"o": "Melodía"
 },
 "nc": {
-"o": "riff",
-"s": "niebla",
-"r": "sala",
-"p": "piano"
+"c": "Caja"
 }
 },
 {
-"id": "ch2",
-"n": "Ventanas tintadas",
-"est": "house",
-"art": "azotea",
-"enc": "House de ahora, oscuro: dos y dos y dos teclas, y un silencio.",
+"id": "tp4",
+"n": "Humo de máquina",
+"est": "niebla",
+"art": "detroit",
+"enc": "Techno profundo para conducir de noche: un acorde que respira y una melodía larga.",
 "apr": [
 [
-"Dos manos: la derecha pica el acorde y la izquierda deja caer el grave debajo.",
-"https://www.musicradar.com/how-to/make-chicago-house-chords",
-"MusicRadar, acordes de Chicago house"
+"Larry Heard hace que las máquinas suenen a grupo tocando junto.",
+"https://www.dazeddigital.com/music/article/45158/1/larry-heard-chicago-deep-house-music-interview",
+"Entrevista en Dazed"
 ],
 [
 "Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
@@ -274,43 +494,143 @@
 ],
 "pasos": [
 [
-"El golpe",
-"Van de dos en dos, y el hueco de después pesa tanto como el golpe."
+"El acorde",
+"El mismo golpe de acorde, corto, con un eco a negras que lo alarga. Lo que cambia es cuánto se abre."
 ],
 [
-"Lo que cambia",
-"El piano no aparece hasta el compás 32. Antes mandan el bombo y el bajo."
+"La melodía",
+"Dura dieciséis compases: pregunta, repite un escalón más arriba, sube al Do y vuelve a casa por el La."
 ],
 [
-"El sonido",
-"Es un piano de house al estilo de los noventa, brillante, hecho con teclados Kurzweil y Roland y pasado por compresores, grabado tecla a tecla. La profundidad la ponen una placa y un eco sin graves, que se agachan con cada bombo."
+"La respuesta",
+"Tras el parón, otra frase contesta a la primera desde arriba."
 ],
 [
-"El sitio",
-"El piano entra, engancha y se va. Hay partes enteras sin él, y por eso se nota cuando vuelve."
+"El suelo",
+"Un Re muy grave que está desde el primer segundo, aunque no te des cuenta hasta que falta."
 ]
 ],
-"rit": "Bombo a negras, palma en el dos y el cuatro, charles abierto en medio y congas. La batería se calla solo donde la canción lo pide.",
+"rit": "Bombo redondo a negras, charles suave y dos manos de conga. Sin caja y sin palmas.",
 "nm": {
-"p": "Piano",
-"b": "Bajo",
-"o": "Gancho",
+"d": "Charles y manos",
+"r": "Sala y ecos",
 "s": "Niebla",
-"d": "Palmas, platos y manos"
+"v": "Voz",
+"p": "Acorde",
+"b": "Grave",
+"o": "Melodía"
 },
 "nc": {
-"p": "piano",
-"o": "gancho",
-"s": "niebla",
-"b": "bajo"
+"c": "Caja"
 }
 },
 {
-"id": "lo1",
-"n": "Andén dos",
+"id": "hn4",
+"n": "Suela de goma",
+"est": "deep",
+"art": "azotea",
+"enc": "House de sótano sin palmas: Rhodes, bajo tocado con los dedos y una melodía que entra tarde y se queda.",
+"apr": [
+[
+"Larry Heard hace que las máquinas suenen a grupo tocando junto.",
+"https://www.dazeddigital.com/music/article/45158/1/larry-heard-chicago-deep-house-music-interview",
+"Entrevista en Dazed"
+],
+[
+"Las capas que casi no se notan son las que hacen crecer un estribillo.",
+"https://www.soundonsound.com/techniques/mix-rescue-strong-arrangements",
+"Sound on Sound"
+]
+],
+"pasos": [
+[
+"El bajo",
+"Es el que manda. Anda por la escala y deja un golpe seco antes de cada cambio."
+],
+[
+"El Rhodes",
+"Dos toques cortos y dos más al final del compás. En la parte de en medio se estira y cambia la luz."
+],
+[
+"La guitarra",
+"Notas sueltas tapadas con la mano, casi percusión."
+],
+[
+"La melodía",
+"No aparece hasta el compás 48. Ocho compases, y al volver ya la estás cantando."
+]
+],
+"rit": "Bombo suave a negras, caja con escobilla de estudio y manos. Ni una palma.",
+"nm": {
+"d": "Caja, platos y manos",
+"r": "Sala y ecos",
+"s": "Niebla",
+"v": "Voz",
+"p": "Rhodes",
+"g": "Guitarra",
+"b": "Bajo",
+"o": "Melodía"
+},
+"nc": {
+"c": "Caja"
+}
+},
+{
+"id": "tp6",
+"n": "Última bala",
+"est": "duro",
+"art": "sheffield",
+"enc": "Bombo duro y piano: la melodía cuenta algo y el bombo no la deja terminar.",
+"apr": [
+[
+"Las capas que casi no se notan son las que hacen crecer un estribillo.",
+"https://www.soundonsound.com/techniques/mix-rescue-strong-arrangements",
+"Sound on Sound"
+],
+[
+"Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
+"https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
+"iZotope"
+]
+],
+"pasos": [
+[
+"La melodía",
+"Ocho compases con principio y final: baja, vuelve a intentarlo más arriba y llega al Fa sostenido antes de caer."
+],
+[
+"La mano izquierda",
+"Tres y tres y dos, el empuje del house de los noventa, muy bajito por debajo."
+],
+[
+"Dos versiones",
+"Primero la oyes con la mitad de las notas. Cuando por fin llega entera, ya la conoces."
+],
+[
+"El final",
+"Se va el bombo y queda el piano, como empezó."
+]
+],
+"rit": "Bombo a negras de principio a fin y platos a contratiempo. La caja, solo en la última.",
+"nm": {
+"d": "Platos y percusión",
+"r": "Sala y ecos",
+"s": "Niebla",
+"v": "Voz",
+"p": "Piano",
+"b": "Grave que rueda",
+"o": "Melodía doblada"
+},
+"nc": {
+"c": "Caja"
+}
+},
+{
+"id": "lf5",
+"n": "Última ronda",
 "est": "lofi",
 "art": "lofi",
-"enc": "Lofi de andén vacío: dos acordes de Rhodes y poco más.",
+"enc": "Lofi de cierre de bar: Wurlitzer, contrabajo y una guitarra que habla poco.",
 "apr": [
 [
 "Nujabes juntaba hip hop con soul y jazz: de ahí sale casi todo el lofi.",
@@ -325,443 +645,35 @@
 ],
 "pasos": [
 [
-"El golpe",
-"Un acorde, uno más corto, y se deja sonar."
+"El Wurlitzer",
+"Dos toques por compás, el segundo más largo. Nada de abanicos: los acordes suenan de una vez."
 ],
 [
-"Lo que cambia",
-"La vuelta de en medio cambia los acordes y no el ritmo."
+"La guitarra",
+"Una frase de ocho compases que sube hasta el Do sostenido y baja sola."
 ],
 [
-"El sonido",
-"Es un Rhodes del 77, grabado tecla a tecla. Va seco y cerca, con una sala corta."
+"Otra mesa",
+"La parte de en medio cambia los acordes y calla la guitarra: canta un sinte muy grave."
 ],
 [
-"El sitio",
-"El piano entra, engancha y se va. Hay partes enteras sin él, y por eso se nota cuando vuelve."
+"El final",
+"Se va la batería y se queda el Wurlitzer recogiendo."
 ]
 ],
-"rit": "Bombo en el uno y caja en el dos y el cuatro, como en los discos de los noventa. El balanceo es el mismo para todos los músicos, así que nadie llega tarde.",
+"rit": "Bombo y caja con poco volumen y el charles apenas rozado.",
 "nm": {
-"p": "Rhodes",
+"d": "Caja y platos",
+"r": "Sala y ecos",
+"s": "Niebla",
+"v": "Voz",
+"p": "Wurlitzer",
+"g": "Guitarra",
 "b": "Contrabajo",
-"o": "Gancho",
-"s": "Niebla",
-"d": "Caja y platos"
+"o": "Melodía"
 },
 "nc": {
-"p": "Rhodes",
-"o": "gancho",
-"s": "niebla",
-"b": "contrabajo"
-}
-},
-{
-"id": "pu3",
-"n": "Ceniza",
-"est": "niebla",
-"art": "niebla",
-"enc": "El bombo más redondo de las seis, con una melodía nublosa por encima.",
-"apr": [
-[
-"Abrir el filtro poco a poco y rematar cada dos compases mantiene la tensión.",
-"https://www.attackmagazine.com/technique/deconstructed/jamie-xx-girl/",
-"Attack Magazine"
-],
-[
-"Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
-"https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
-"iZotope"
-]
-],
-"pasos": [
-[
-"El bombo",
-"Está desde el primer compás y manda siempre. Son tres capas del mismo golpe: el ataque de un 909 grabado, un grave limpio que lleva el peso y otro saturado que le da voz, para que el PUM se oiga también en un móvil. Detrás rueda su propio eco, solo en lo grave."
-],
-[
-"El hueco",
-"Se midió compás a compás en Inferno: con cada golpe todo lo demás baja y vuelve a contratiempo. Así el bombo nunca compite con nadie."
-],
-[
-"El riff",
-"Una nota con acentos que cambian de sitio, y una octava suelta al final."
-],
-[
-"Lo de encima",
-"Cuatro acordes menores y una melodía lenta que baja y vuelve a subir."
-]
-],
-"rit": "Bombo en las cuatro negras, siempre. Charles abierto justo en medio, palma en el dos y el cuatro, y timbales graves rodando por debajo.",
-"nm": {
-"d": "Platos, palmas y timbales",
-"o": "Riff",
-"s": "Niebla",
-"r": "Sala y ecos",
-"p": "Piano"
-},
-"nc": {
-"o": "riff",
-"s": "niebla",
-"r": "sala",
-"p": "piano"
-}
-},
-{
-"id": "ch3",
-"n": "Planta catorce",
-"est": "house",
-"art": "escalera",
-"enc": "Dos teclas de verdad: la mano derecha nunca toca más de dos notas a la vez.",
-"apr": [
-[
-"Dos manos: la derecha pica el acorde y la izquierda deja caer el grave debajo.",
-"https://www.musicradar.com/how-to/make-chicago-house-chords",
-"MusicRadar, acordes de Chicago house"
-],
-[
-"Las capas que casi no se notan son las que hacen crecer un estribillo.",
-"https://www.soundonsound.com/techniques/mix-rescue-strong-arrangements",
-"Sound on Sound"
-]
-],
-"pasos": [
-[
-"El golpe",
-"Solo dos notas por golpe. El bajo pone lo que falta para que suene a acorde."
-],
-[
-"Lo que cambia",
-"La segunda vuelta empieza por la mitad de la primera: suena a otra cosa con las mismas teclas."
-],
-[
-"El sonido",
-"Es un piano de house al estilo de los noventa, brillante, hecho con teclados Kurzweil y Roland y pasado por compresores, grabado tecla a tecla. La profundidad la ponen una placa y un eco sin graves, que se agachan con cada bombo."
-],
-[
-"El sitio",
-"El piano entra, engancha y se va. Hay partes enteras sin él, y por eso se nota cuando vuelve."
-]
-],
-"rit": "Bombo a negras, palma en el dos y el cuatro, charles abierto en medio y congas. La batería se calla solo donde la canción lo pide.",
-"nm": {
-"p": "Piano",
-"b": "Bajo de órgano",
-"o": "Gancho",
-"s": "Niebla",
-"d": "Palmas, platos y manos"
-},
-"nc": {
-"p": "piano",
-"o": "gancho",
-"s": "niebla",
-"b": "bajo"
-}
-},
-{
-"id": "pu7",
-"n": "Cemento",
-"est": "duro",
-"art": "sheffield",
-"enc": "Lo más duro de la tanda: 142, una sola nota y el bombo delante.",
-"apr": [
-[
-"Abrir el filtro poco a poco y rematar cada dos compases mantiene la tensión.",
-"https://www.attackmagazine.com/technique/deconstructed/jamie-xx-girl/",
-"Attack Magazine"
-],
-[
-"Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
-"https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
-"iZotope"
-]
-],
-"pasos": [
-[
-"El bombo",
-"Está desde el primer compás y manda siempre. Son tres capas del mismo golpe: el ataque de un 909 grabado, un grave limpio que lleva el peso y otro saturado que le da voz, para que el PUM se oiga también en un móvil. Detrás rueda su propio eco, solo en lo grave."
-],
-[
-"El hueco",
-"Se midió compás a compás en Inferno: con cada golpe todo lo demás baja y vuelve a contratiempo. Así el bombo nunca compite con nadie."
-],
-[
-"El riff",
-"Una nota clavada en semicorcheas. Los acentos se mueven, la nota no."
-],
-[
-"Lo de encima",
-"Cuatro acordes menores muy abiertos y una melodía lenta de cuatro notas."
-]
-],
-"rit": "Bombo en las cuatro negras, siempre. Charles abierto justo en medio, palma en el dos y el cuatro, y timbales graves rodando por debajo.",
-"nm": {
-"d": "Platos, palmas y timbales",
-"o": "Riff",
-"s": "Niebla",
-"r": "Sala y ecos",
-"p": "Piano"
-},
-"nc": {
-"o": "riff",
-"s": "niebla",
-"r": "sala",
-"p": "piano"
-}
-},
-{
-"id": "de2",
-"n": "Cristal",
-"est": "deep",
-"art": "ventana",
-"enc": "Deep house de cristales empañados: larga, corta y larga.",
-"apr": [
-[
-"Larry Heard hace que las máquinas suenen a grupo tocando junto.",
-"https://www.dazeddigital.com/music/article/45158/1/larry-heard-chicago-deep-house-music-interview",
-"Entrevista en Dazed"
-],
-[
-"Kerri Chandler trata cada elemento como una capa que se rehace en el momento.",
-"https://xlr8r.com/features/interview-kerri-chandler/",
-"Entrevista en XLR8R"
-]
-],
-"pasos": [
-[
-"El golpe",
-"Un acorde largo, uno corto y otro largo. Respira más que baila."
-],
-[
-"Lo que cambia",
-"El gancho llega tarde y contesta al piano en los huecos."
-],
-[
-"El sonido",
-"Es un piano al estilo de los noventa, largo y suave, hecho con teclados Kurzweil y Roland, grabado tecla a tecla. La profundidad la ponen una placa y un eco sin graves, que se agachan con cada bombo."
-],
-[
-"El sitio",
-"El piano entra, engancha y se va. Hay partes enteras sin él, y por eso se nota cuando vuelve."
-]
-],
-"rit": "Bombo a negras, palma en el dos y el cuatro, charles abierto en medio y congas. La batería se calla solo donde la canción lo pide.",
-"nm": {
-"p": "Piano",
-"b": "Bajo de órgano",
-"o": "Gancho",
-"s": "Niebla",
-"d": "Palmas, platos y manos"
-},
-"nc": {
-"p": "piano",
-"o": "gancho",
-"s": "niebla",
-"b": "bajo"
-}
-},
-{
-"id": "hh2",
-"n": "Precio justo",
-"est": "hiphop",
-"art": "carta",
-"enc": "Dos notas de piano, un contrabajo y una caja que cruje.",
-"apr": [
-[
-"Pete Rock monta la canción por capas: cortes, metales y bajo encima de la batería.",
-"https://create.routenote.com/blog/producer-profile-pete-rock/",
-"Su método"
-],
-[
-"Bob Power hizo del bajo el centro del sonido de aquellos discos.",
-"https://www.theroot.com/10-essential-tracks-engineered-by-bob-power-the-white-2000092697",
-"Sus mezclas"
-]
-],
-"pasos": [
-[
-"El golpe",
-"Dos teclas por golpe, con sitio para rapear encima."
-],
-[
-"Lo que cambia",
-"Cambia un acorde de cuatro, justo cuando ya te lo sabes."
-],
-[
-"El sonido",
-"Es un piano de house al estilo de los noventa, brillante, hecho con teclados Kurzweil y Roland y pasado por compresores, grabado tecla a tecla. La profundidad la ponen una placa y un eco sin graves, que se agachan con cada bombo."
-],
-[
-"El sitio",
-"El piano entra, engancha y se va. Hay partes enteras sin él, y por eso se nota cuando vuelve."
-]
-],
-"rit": "Bombo en el uno y caja en el dos y el cuatro, como en los discos de los noventa. El balanceo es el mismo para todos los músicos, así que nadie llega tarde.",
-"nm": {
-"p": "Piano",
-"b": "Contrabajo",
-"o": "Gancho",
-"s": "Niebla",
-"d": "Caja y platos"
-},
-"nc": {
-"p": "piano",
-"o": "gancho",
-"s": "niebla",
-"b": "contrabajo"
-}
-},
-{
-"id": "pu4",
-"n": "Puerta de atrás",
-"est": "niebla",
-"art": "detroit",
-"enc": "Techno de madrugada: grave, desnudo y con una melodía triste al fondo.",
-"apr": [
-[
-"Abrir el filtro poco a poco y rematar cada dos compases mantiene la tensión.",
-"https://www.attackmagazine.com/technique/deconstructed/jamie-xx-girl/",
-"Attack Magazine"
-],
-[
-"Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
-"https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
-"iZotope"
-]
-],
-"pasos": [
-[
-"El bombo",
-"Está desde el primer compás y manda siempre. Son tres capas del mismo golpe: el ataque de un 909 grabado, un grave limpio que lleva el peso y otro saturado que le da voz, para que el PUM se oiga también en un móvil. Detrás rueda su propio eco, solo en lo grave."
-],
-[
-"El hueco",
-"Se midió compás a compás en Inferno: con cada golpe todo lo demás baja y vuelve a contratiempo. Así el bombo nunca compite con nadie."
-],
-[
-"El riff",
-"Empieza a contrapié, justo después del bombo: por eso empuja."
-],
-[
-"Lo de encima",
-"Acordes que se funden unos con otros y una frase de dos notas que va cayendo."
-]
-],
-"rit": "Bombo en las cuatro negras, siempre. Charles abierto justo en medio, palma en el dos y el cuatro, y timbales graves rodando por debajo.",
-"nm": {
-"d": "Platos, palmas y timbales",
-"o": "Riff",
-"s": "Niebla",
-"r": "Sala y ecos",
-"p": "Piano"
-},
-"nc": {
-"o": "riff",
-"s": "niebla",
-"r": "sala",
-"p": "piano"
-}
-},
-{
-"id": "lo2",
-"n": "Luz de nevera",
-"est": "lofi",
-"art": "cascos",
-"enc": "Lofi de madrugada, más hip hop que siesta.",
-"apr": [
-[
-"Nujabes juntaba hip hop con soul y jazz: de ahí sale casi todo el lofi.",
-"https://en.wikipedia.org/wiki/Nujabes",
-"Su historia"
-],
-[
-"Mndsgn aparta el bajo cuando entra el bombo, para que no se pisen.",
-"https://daily.redbullmusicacademy.com/2018/06/modern-approaches-hip-hop-mixing",
-"Red Bull Music Academy"
-]
-],
-"pasos": [
-[
-"El golpe",
-"Uno largo, uno corto, y el cambio."
-],
-[
-"Lo que cambia",
-"El gancho son tres notas que vuelven cada dos compases."
-],
-[
-"El sonido",
-"Es un Rhodes Suitcase, grabado tecla a tecla. Va seco y cerca, con una sala corta."
-],
-[
-"El sitio",
-"El piano entra, engancha y se va. Hay partes enteras sin él, y por eso se nota cuando vuelve."
-]
-],
-"rit": "Bombo en el uno y caja en el dos y el cuatro, como en los discos de los noventa. El balanceo es el mismo para todos los músicos, así que nadie llega tarde.",
-"nm": {
-"p": "Rhodes",
-"b": "Contrabajo",
-"o": "Gancho",
-"s": "Niebla",
-"d": "Caja y platos"
-},
-"nc": {
-"p": "Rhodes",
-"o": "gancho",
-"s": "niebla",
-"b": "contrabajo"
-}
-},
-{
-"id": "pu6",
-"n": "Lluvia en el parking",
-"est": "niebla",
-"art": "marea",
-"enc": "Techno bonito para un edit: bombo duro y un piano triste, de pocas notas.",
-"apr": [
-[
-"Abrir el filtro poco a poco y rematar cada dos compases mantiene la tensión.",
-"https://www.attackmagazine.com/technique/deconstructed/jamie-xx-girl/",
-"Attack Magazine"
-],
-[
-"Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
-"https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
-"iZotope"
-]
-],
-"pasos": [
-[
-"El bombo",
-"Está desde el primer compás y manda siempre. Son tres capas del mismo golpe: el ataque de un 909 grabado, un grave limpio que lleva el peso y otro saturado que le da voz, para que el PUM se oiga también en un móvil. Detrás rueda su propio eco, solo en lo grave."
-],
-[
-"El hueco",
-"Se midió compás a compás en Inferno: con cada golpe todo lo demás baja y vuelve a contratiempo. Así el bombo nunca compite con nadie."
-],
-[
-"El riff",
-"Una nota y una octava suelta al final de la vuelta."
-],
-[
-"Lo de encima",
-"La melodía la toca un piano de los noventa con mucha sala, doblada por la niebla."
-]
-],
-"rit": "Bombo en las cuatro negras, siempre. Charles abierto justo en medio, palma en el dos y el cuatro, y timbales graves rodando por debajo.",
-"nm": {
-"d": "Platos, palmas y timbales",
-"o": "Riff",
-"s": "Niebla",
-"r": "Sala y ecos",
-"p": "Piano"
-},
-"nc": {
-"o": "riff",
-"s": "niebla",
-"r": "sala",
-"p": "piano"
+"c": "Caja"
 }
 }
 ]

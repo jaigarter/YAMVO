@@ -83,10 +83,13 @@ def centro(y,f=140):
 # ---- dejar la canción lista
 def croma(x):
     import librosa;c=librosa.feature.chroma_stft(y=x.mean(1).astype('f4'),sr=SR,n_fft=8192,hop_length=8192,tuning=0.).mean(1);return [int(9*q) for q in c/c.max()]
-def deja(i,bpm,key,men,com,par,T,L,K=(),C=(),H=(),cola=2.5):
-    """T: pistas en su volumen (la suma es la mezcla). Escribe pistas, máster y la ficha con la que trabaja monta.py."""
-    ba=240/bpm*SR;n=int(round(com*ba));N=n+int(cola*SR);T={k:np.pad(v[:N],((0,max(0,N-len(v))),(0,0))) for k,v in T.items()};fa=max(1.,max(np.abs(v).max() for v in T.values())/.97);T={k:v/fa for k,v in T.items()};bat=[k for k in 'chx' if k in T];T['d']=sum(T.pop(k) for k in bat);mez=sum(T.values());z,G,red=master(mez,L);os.makedirs(D+'/limpia',exist_ok=True);os.makedirs(D+'/master',exist_ok=True)
+def deja(i,bpm,key,men,com,par,T,L,K=(),C=(),H=(),cola=2.5,V=None):
+    """T: pistas en su volumen (la suma es la mezcla). Escribe pistas, máster y la ficha con la que trabaja monta.py.
+    V: la voz. El máster se hace sin ella; aparte queda «lo que falta» para que, sumado al máster, dé el máster con voz (la voz, el hueco que se le abre y el trabajo del limitador)."""
+    ba=240/bpm*SR;n=int(round(com*ba));N=n+int(cola*SR);T={k:np.pad(v[:N],((0,max(0,N-len(v))),(0,0))) for k,v in T.items()};fa=max(1.,max(np.abs(v).max() for v in T.values())/.97);T={k:v/fa for k,v in T.items()};V=None if V is None else np.pad(V[:N],((0,max(0,N-len(V))),(0,0)))/fa;bat=[k for k in 'chx' if k in T];T['d']=sum(T.pop(k) for k in bat);mez=sum(T.values());z,G,red=master(mez,L);os.makedirs(D+'/limpia',exist_ok=True);os.makedirs(D+'/master',exist_ok=True)
     rd=np.random.default_rng(3);z=z+(rd.random(z.shape)-rd.random(z.shape))/2**23;f=int(.02*SR);z[-f:]*=np.linspace(1,0,f)[:,None];sf.write(f'{D}/master/{i}.flac',z,SR,subtype='PCM_24')
+    if V is not None:
+        e=np.sqrt(uniform_filter1d((V**2).mean(1),int(.06*SR)).clip(0));e=uniform_filter1d(np.clip(e/(np.percentile(e[e>e.max()*.05],60)+1e-9),0,1),int(.12*SR))[:,None];me=sosfiltfilt(bw([350,4200],'bandpass',1),mez,axis=0);c=limita((mez-me*e*.26+V)*dB(G))[0];c[-f:]*=np.linspace(1,0,f)[:,None];sf.write(f'{D}/master/{i}.v.flac',c-z,SR,subtype='PCM_24');T['v']=V;print(i,'con voz: %.1f LUFS, sin voz: %.1f'%(lufs(c),lufs(z)))
     en={k:[round(max(-90.,float(niv(v[int(c*ba):int((c+1)*ba)]))),1) for c in range(com)] for k,v in T.items()};loops=[];tot=np.array([10*np.log10(sum(10**(en[k][c]/10) for k in en)) for c in range(com)])
     en['d']=[round(max(-90.,x),1) for x in en['d']];full=T['k']+T['d'];enb=[round(max(-90.,float(niv(full[int(c*ba):int((c+1)*ba)]))),1) for c in range(com)]
     for k,v in T.items():

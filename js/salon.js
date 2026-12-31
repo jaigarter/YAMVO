@@ -15,11 +15,17 @@ $('filtra').addEventListener('click', (e) => { const b = e.target.closest('[data
 const barra = $('suena'), pinta = () => { const on = !!id && A.suena(); barra.classList.toggle('va', on); $('su-p').setAttribute('aria-label', on ? 'Parar' : 'Escuchar'); for (const b of document.querySelectorAll('[data-oye]')) { const yo = b.dataset.oye === id; b.setAttribute('aria-pressed', yo && on); b.closest('.tile').classList.toggle('suena', yo); } }; SA.pinta = pinta;
 const seg = (b) => { const s = Math.max(0, b) * 60 / P.bpm; return `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`; };
 const cabeza = () => { if (!id || !A.suena()) return pinta(); const p = A.pos(), f = N.fin(P); if (p !== null) { donde = p; barra.style.setProperty('--f', Math.min(1, p / f)); $('su-t').textContent = `${seg(p)} de ${seg(f)}`; if (p >= f - .1) { SA.salta(1); return; } } requestAnimationFrame(cabeza); };
+/** Con voz o sin voz, sin parar: solo sube o baja su pista. */
+const pistaVoz = () => P && P.tr.find((t) => t.id === 'v'), vb = $('su-v'), pintaVoz = () => { const v = pistaVoz(); if (vb) { vb.hidden = !v; barra.classList.toggle('con-voz', !!v); if (v) { vb.setAttribute('aria-pressed', !v.m); vb.lastElementChild.textContent = v.m ? 'Sin voz' : 'Con voz'; } } for (const b of document.querySelectorAll('[data-voz]')) b.setAttribute('aria-pressed', +b.dataset.v === (Y.obra.voz.va(b.dataset.voz) ? 1 : 0)); };
+SA.voz = (k, si) => { Y.obra.voz.pon(k, si); if (id === 'o-' + k && P) { const v = pistaVoz(); if (v) { v.m = !si; if (A.suena()) A.cambia(P); } } pintaVoz(); };
+if (vb) vb.onclick = () => { const v = pistaVoz(); if (v) SA.voz(id.slice(2), v.m); };
 SA.toca = async (cual, at = 0) => {
   const p = Y.app.canciones().get(cual); if (!p) return; const otra = cual !== id; id = cual; P = N.cp(p); P.cyc = { on: 0, a: 0, b: 16 }; donde = at; const yo = ++tk; barra.hidden = false; document.body.classList.add('con-barra');
-  if (otra) { $('su-a').innerHTML = Y.art.cover({ style: p.art || 'vacio', id: p.id }); $('su-n').textContent = p.name; $('su-e').textContent = `${nom(p.est)}, ${Math.round(p.bpm)} BPM${p.canta ? ', voz: ' + p.canta : ''}`; $('su-m').innerHTML = N.fin(P) ? Y.criba.mapa(P).map((m) => `<button data-at="${m.a}" style="flex-grow:${m.b - m.a};--h:${m.h}" title="${esc(m.n)}" aria-label="Ir a ${esc(m.n)}"></button>`).join('') : ''; barra.style.setProperty('--f', 0); }
+  if (otra) { $('su-a').innerHTML = Y.art.cover({ style: p.art || 'vacio', id: p.id }); barra.style.setProperty('--co', Y.art.color({ style: p.art, id: p.id })); $('su-n').textContent = p.name; $('su-e').textContent = `${nom(p.est)}, ${Math.round(p.bpm)} BPM${p.canta ? ', voz: ' + p.canta : ''}`; $('su-m').innerHTML = N.fin(P) ? Y.criba.mapa(P).map((m) => `<button data-at="${m.a}" style="flex-grow:${m.b - m.a};--h:${m.h}" title="${esc(m.n)}" aria-label="Ir a ${esc(m.n)}"></button>`).join('') : ''; barra.style.setProperty('--f', 0); }
+  pintaVoz();
   barra.classList.add('carga'); let ok = false; try { ok = N.fin(P) > 0 && await A.toca(P, at); if (!N.fin(P)) Y.app.toast('Esa canción está vacía.'); } catch (e) { console.warn(e); Y.app.toast('No llega el sonido. Mira tu conexión.'); } if (yo !== tk) return; barra.classList.remove('carga'); if (ok) requestAnimationFrame(cabeza); pinta();
 };
+SA.cual = () => id;
 SA.para = () => { tk++; if (id && A.suena()) A.para(); barra.classList.remove('carga'); pinta(); };
 SA.cierra = () => { SA.para(); id = null; barra.hidden = true; document.body.classList.remove('con-barra'); pinta(); };
 SA.salta = (d) => { const L = orden.length ? orden : [id], i = L.indexOf(id), q = L[i + d]; if (q) SA.toca(q); else SA.para(); };

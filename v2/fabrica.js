@@ -38,7 +38,7 @@ const pisa = (ST) => `<div class="pis"><button class="gran" id="fa-p" aria-label
 /** Las canciones limpias: cómo se montó cada una, y su ritmo dibujado. */
 const limpia = (o, ST, golpe) => `${o.pasos.map(([t, d]) => `<li><h4>${esc(t)}</h4><p>${esc(d)}</p></li>`).join('')}
   <li><h4>Instrumento a instrumento</h4><p>Cada pista está sola desde el principio: no hay nada que despegar ni restos de las demás. Quita y pon mientras suena.</p>${pisa(ST)}</li>
-  <li><h4>El ritmo</h4><p>${esc(o.rit)}</p><div class="rej" aria-hidden="true">${[['Bombo', golpe(o.K)], [o.est === 'hiphop' || o.est === 'lofi' ? 'Caja' : 'Palmas', golpe(o.C)], ['Platos', golpe(o.H)]].map(([n, v]) => `<span>${n}</span><div>${v.map((q) => `<i style="--v:${q}"></i>`).join('')}</div>`).join('')}</div></li>
+  <li><h4>El ritmo</h4><p>${esc(o.rit)}</p><div class="rej" aria-hidden="true">${[['Bombo', golpe(o.K)], [(o.nc && o.nc.c) || (o.est === 'hiphop' || o.est === 'lofi' ? 'Caja' : 'Palmas'), golpe(o.C)], ['Platos', golpe(o.H)]].map(([n, v]) => `<span>${n}</span><div>${v.map((q) => `<i style="--v:${q}"></i>`).join('')}</div>`).join('')}</div></li>
   <li><h4>La limpieza</h4><p>La suma de las pistas ya es la mezcla. Al final solo hay un limitador que se adelanta a los golpes más altos y los baja ${Math.abs(o.lim).toFixed(1).replace('.', ',')} dB un instante. Nada se recorta ni se satura para que suene más fuerte.</p></li>`;
 const vHecha = (id) => {
   const o = OB.es(id), el = $('fa'), P = OB.proyecto(id), K = P.tr.filter((t) => t.k === 'drum'), ST = P.tr.filter((t) => t.k === 'audio'), top = OB.disco(id).mk.map((m, i, L) => ({ a: m.at, f: m.f, b: L[i + 1] ? L[i + 1].at : o.com * 4 })).sort((a, b) => b.f - a.f)[0]; let va = false, raf = 0;

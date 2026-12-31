@@ -43,10 +43,12 @@ def hace(m):
         x=sf.read(f'{D}/{"limpia" if lim else m.get("dir","pule")}/{i}.{k}.flac',dtype='float32')[0];mm.append(x)
         if k in 'bk':x=x.mean(1,keepdims=True)
         g=.92/np.abs(x).max();e=x.mean(1) if k!='d' or not lim else (x+sf.read(f'{D}/limpia/{i}.k.flac',dtype='float32')[0]).mean(1);h=o['com']*8;n=60/o['bpm']/2*SR if lim else len(e)/h;v=np.array([np.sqrt(np.mean(e[int(q*n):int((q+1)*n)]**2)) for q in range(h)]);v=np.clip((20*np.log10(v/(np.percentile(v,97)+1e-9)+1e-6)+34)/34,0,1)
-        on[k]=''.join('0123456789abcdefghijklmnopqrstuvwxyz'[int(round(q*35))] for q in v);f=f'o-{i}-{k}.mp3';at=mp3(x*g,f,dict(k=7,d=6,b=6,p=4,g=5,o=7,s=7,r=9)[k] if lim else 4 if k=='b' else 3);d=round(len(x)/SR,4)
+        on[k]=''.join('0123456789abcdefghijklmnopqrstuvwxyz'[int(round(q*35))] for q in v);f=f'o-{i}-{k}.mp3';at=mp3(x*g,f,dict(k=7,d=6,b=6,p=4,g=5,o=7,s=7,r=9,v=5)[k] if lim else 4 if k=='b' else 3);d=round(len(x)/SR,4)
         mx[k]=round(float(-20*np.log10(g))+m.get('dv',{}).get(k,0),2);filas.append([f'o.{i}.{k}',f"{m['n']}: {k}",dict(d='bateria',b='bajo',p='piano',g='guitarra',o='sinte',v='voz',k='bombo',s='sinte',r='pad')[k],o['bpm'],0,-1 if k in 'dk' else o['key'],''.join(map(str,o['cr'].get(k,[]))),lu(x*g),f,at,d,'','',''])
     fm=f'{D}/master/{i}.flac'
     if os.path.exists(fm):x=sf.read(fm,dtype='float32')[0];at=mp3(x*min(1,.92/np.abs(x).max()),f'm-{i}.mp3',2);filas.append([f'm.{i}',m['n'],'textura',0,0,-1,'',lu(x),f'm-{i}.mp3',at,round(len(x)/SR,4),'','',''])
+    fv=f'{D}/master/{i}.v.flac'   # lo que le falta al máster para llevar voz: va aparte, al mismo volumen, y la app lo enciende o lo apaga
+    if os.path.exists(fv):y=sf.read(fv,dtype='float32')[0];at=mp3(y*min(1,.92/np.abs(x).max()),f'mv-{i}.mp3',3);filas.append([f'm.{i}.v',m['n']+', la voz','voz',0,0,-1,'',lu(x),f'mv-{i}.mp3',at,round(len(y)/SR,4),'','',''])
     for q,t in enumerate(m.get('tomas',[])):
         fp=f"{D}/tomas/{t['id']}.flac"
         if os.path.exists(fp):x=sf.read(fp,dtype='float32')[0];at=mp3(x,f't-{i}-{q}.mp3',5);filas.append([f't.{i}.{q}',f"{m['n']}, toma {q+1}",'textura',0,0,-1,'',lu(x),f't-{i}-{q}.mp3',at,round(len(x)/SR,4),'','',''])

@@ -48,7 +48,10 @@ window.Y = window.Y || {};
   ], FC = [['#1c2f3a', '#e9b44c'], ['#e4572e', '#17181c'], ['#d9d4c5', '#25303b'], ['#23402f', '#f0c9d4'], ['#5b2a4e', '#f2e3bc'], ['#f2c230', '#2a2140'], ['#12151a', '#c8ced2'], ['#7fb7be', '#3a1f1d']];
   const mask = (seed, s = 1, col) => { const r = Y.dsp.rng(seed * 7919 + 11), [bg, a] = col || FC[seed % FC.length]; return { bg, art: `<g transform="translate(${50 - 50 * s} ${50 - 50 * s}) scale(${s})">${FACES[Math.floor(seed / FC.length) % FACES.length](r, a, bg)}</g>` }; };
   const face = seed => { const m = mask(seed, 0.86); return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="100" fill="${m.bg}"/>${m.art}</svg>`; };
+  /** Las canciones de la fábrica llevan su propio cuadro (tools/v2/portadas.py). */
+  const cara = (P) => { const k = String(P.id || '').replace(/^o-/, ''), T = Y.CARAS || {}; return T[k] ? k : T[P.de] ? P.de : ''; };
   function cover(P) {
+    const f = cara(P); if (f) return `<img src="caras/${f}.webp" alt="" decoding="async" draggable="false" width="800" height="800">`;
     const st = P.style === 'vacio' && P.id ? ['filtro', 'sheffield', 'jersey', 'domingo', 'niebla', 'chicago'][[...P.id].reduce((h, c) => h + c.charCodeAt(0), 0) % 6] : C[P.style] ? P.style : 'vacio', [a, b] = C[st], r = Y.dsp.rng([...String(P.id || st)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7));
     return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="100" fill="${a}"/>${D[st](r, b, Object.values(P.tr || {}).find(t => t.k === 'kick' || t.pat?.K)?.pat?.K || [])}${P.face != null ? `<rect width="100" height="100" fill="${a}" opacity=".62"/>` + mask(P.face, 0.8, [a, b]).art : ''}</svg>`;
   }
@@ -64,5 +67,5 @@ window.Y = window.Y || {};
     vox: '<rect x="8.5" y="3" width="7" height="11" rx="3.5"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V21.5"/>',
     master: '<path d="M6 4v16M12 4v16M18 4v16"/><path class="f" d="M3.5 13h5v3h-5zM9.5 7h5v3h-5zM15.5 11h5v3h-5z"/>',
   };
-  Y.art = { face, cover, C, icon: k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>` };
+  Y.art = { face, cover, cara, color: (P) => (Y.CARAS || {})[cara(P)] || (C[P.style || P.art] || C.vacio)[0], C, icon: k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>` };
 })();
