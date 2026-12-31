@@ -1,10 +1,10 @@
 [
 {
-"id": "te1",
+"id": "pu1",
 "n": "Brasa",
 "est": "duro",
 "art": "fundicion",
-"enc": "Techno de bombo a negras, lo más cerca posible de Inferno: un riff de una nota y un salto de octava.",
+"enc": "Bombo, bombo y bombo. Un riff de una nota y una niebla que asoma por detrás.",
 "apr": [
 [
 "Abrir el filtro poco a poco y rematar cada dos compases mantiene la tensión.",
@@ -19,38 +19,43 @@
 ],
 "pasos": [
 [
-"El molde: Inferno",
-"Se midió compás a compás cómo está montada: bombo en cada negra, el grave que retumba detrás y se calla justo antes del siguiente golpe, un riff de casi una sola nota que asoma en ese hueco, y ocho compases sin nada de grave antes de la caída. Ese esqueleto es el mismo. El riff, los acordes y la melodía son nuestros."
+"El bombo",
+"Está desde el primer compás y manda siempre. Son tres capas del mismo golpe: el ataque de un 909 grabado, un grave limpio que lleva el peso y otro saturado que le da voz, para que el PUM se oiga también en un móvil. Detrás rueda su propio eco, solo en lo grave."
+],
+[
+"El hueco",
+"Se midió compás a compás en Inferno: con cada golpe todo lo demás baja y vuelve a contratiempo. Así el bombo nunca compite con nadie."
 ],
 [
 "El riff",
-"Una nota y su octava, dieciséis casillas. No cambia de notas: cambia cuánto se abre el filtro en cada una, y eso es lo que engancha."
+"Una nota y su octava, dieciséis casillas. No cambia de notas: cambia cuánto se abre el filtro, y eso es lo que engancha."
 ],
 [
 "Lo de encima",
-"Una campana grave, muy ancha, que contesta en la segunda mitad."
+"Cuatro acordes muy abiertos y una melodía de cinco notas sin nada de brillo. En la parte más fuerte van el doble de deprisa."
 ]
 ],
 "rit": "Bombo en las cuatro negras, siempre. Charles abierto justo en medio, palma en el dos y el cuatro, y timbales graves rodando por debajo.",
 "nm": {
 "d": "Platos, palmas y timbales",
-"b": "Bajo",
 "o": "Riff",
-"s": "Segunda voz",
-"r": "Sala y ecos"
+"s": "Niebla",
+"r": "Sala y ecos",
+"p": "Piano"
 },
 "nc": {
 "o": "riff",
-"s": "segunda voz",
-"r": "sala"
+"s": "niebla",
+"r": "sala",
+"p": "piano"
 }
 },
 {
-"id": "pn1",
-"n": "Traje negro",
+"id": "ma1",
+"n": "Escolta",
 "est": "hiphop",
 "art": "tienda",
-"enc": "Una melodía de piano seria y con clase sobre una batería de los noventa.",
+"enc": "Chopin con bombo y caja: un preludio solemne que ya sonaba a hip hop.",
 "apr": [
 [
 "Pete Rock monta la canción por capas: cortes, metales y bajo encima de la batería.",
@@ -65,27 +70,27 @@
 ],
 "pasos": [
 [
-"Los acordes",
-"Primera parte: Cm9, Abmaj7, Fm9, G7. Segunda: Abmaj7, Bb7sus, Cm9, Gm7. De ahí leen todos, así que el bajo y el fondo nunca tocan una nota que no esté en el acorde."
+"La partitura",
+"Es de Chopin: Preludio op. 28 n.º 20 (1839). Lleva más de un siglo siendo de todos, así que se puede usar y vender. Se toca con sus notas exactas; no se ha añadido ninguna."
 ],
 [
 "Las manos",
-"Dos golpes por compás, flojos, y el pedal los deja sonar. Cada acorde se coloca lo más cerca posible del anterior, y un revisor comprueba que no suenen a la vez dos teclas pegadas."
+"La melodía canta por encima y el acompañamiento va flojo. La frase crece y se recoge cada cuatro compases, y el pedal cambia cuando cambia el acorde."
 ],
 [
-"La melodía",
-"Tres notas que suben y se quedan. Al compás siguiente bajan, y a la cuarta frase se resuelve."
+"La banda",
+"El contrabajo lee la mano izquierda de la partitura, y la batería entra cuando el piano ya ha contado de qué va."
 ],
 [
 "El piano",
-"Es un Steinway de cola, grabado tecla a tecla con varias fuerzas y afinado al centésimo antes de tocar."
+"Es un Steinway de cola, grabado tecla a tecla con cuatro fuerzas y afinado al centésimo antes de tocar."
 ]
 ],
 "rit": "Bombo en el uno y caja en el dos y el cuatro, como en los discos de los noventa. El balanceo es el mismo para todos los músicos, así que nadie llega tarde.",
 "nm": {
 "p": "Piano",
 "b": "Contrabajo",
-"o": "Rhodes de fondo",
+"o": "Rhodes que dobla la melodía",
 "d": "Caja y platos"
 },
 "nc": {
@@ -95,11 +100,11 @@
 }
 },
 {
-"id": "pn5",
-"n": "Carta sin enviar",
+"id": "ma4",
+"n": "Luna de sodio",
 "est": "lofi",
 "art": "lofi",
-"enc": "Lofi con alma: una melodía que se queda en la cabeza y un piano viejo.",
+"enc": "El «Claro de luna» en lofi, para un vídeo de noche.",
 "apr": [
 [
 "Nujabes juntaba hip hop con soul y jazz: de ahí sale casi todo el lofi.",
@@ -114,27 +119,27 @@
 ],
 "pasos": [
 [
-"Los acordes",
-"Primera parte: C#m9, Amaj7, F#m9, B7sus. Segunda: Amaj7, B7sus, G#m7, C#m9. De ahí leen todos, así que el bajo y el fondo nunca tocan una nota que no esté en el acorde."
+"La partitura",
+"Es de Beethoven: Sonata «Claro de luna», primer movimiento (1801). Lleva más de un siglo siendo de todos, así que se puede usar y vender. Se toca con sus notas exactas; no se ha añadido ninguna."
 ],
 [
 "Las manos",
-"Un acorde por compás, abierto con los dedos de abajo arriba. Cada acorde se coloca lo más cerca posible del anterior, y un revisor comprueba que no suenen a la vez dos teclas pegadas."
+"La melodía canta por encima y el acompañamiento va flojo. La frase crece y se recoge cada cuatro compases, y el pedal cambia cuando cambia el acorde."
 ],
 [
-"La melodía",
-"Pregunta larga, respuesta corta, y el final se queda en el aire."
+"La banda",
+"El contrabajo lee la mano izquierda de la partitura, y la batería entra cuando el piano ya ha contado de qué va. El charles va a tresillos, como el piano."
 ],
 [
 "El piano",
-"Es un piano de pared antiguo, de sala pequeña, grabado tecla a tecla con varias fuerzas y afinado al centésimo antes de tocar."
+"Es un Steinway de cola, grabado tecla a tecla con cuatro fuerzas y afinado al centésimo antes de tocar."
 ]
 ],
 "rit": "Bombo en el uno y caja en el dos y el cuatro, como en los discos de los noventa. El balanceo es el mismo para todos los músicos, así que nadie llega tarde.",
 "nm": {
 "p": "Piano",
 "b": "Contrabajo",
-"o": "Rhodes de fondo",
+"o": "Rhodes que dobla la melodía",
 "d": "Caja y platos"
 },
 "nc": {
@@ -144,11 +149,11 @@
 }
 },
 {
-"id": "te3",
-"n": "Ceniza",
-"est": "niebla",
-"art": "niebla",
-"enc": "El mismo bombo duro con una melodía nublosa por encima.",
+"id": "pu2",
+"n": "Preludio negro",
+"est": "duro",
+"art": "sheffield",
+"enc": "Rachmaninov a 142: el grave en el golpe y los acordes en el hueco. Parece escrito para una nave.",
 "apr": [
 [
 "Abrir el filtro poco a poco y rematar cada dos compases mantiene la tensión.",
@@ -163,38 +168,43 @@
 ],
 "pasos": [
 [
-"El molde: Inferno",
-"Se midió compás a compás cómo está montada: bombo en cada negra, el grave que retumba detrás y se calla justo antes del siguiente golpe, un riff de casi una sola nota que asoma en ese hueco, y ocho compases sin nada de grave antes de la caída. Ese esqueleto es el mismo. El riff, los acordes y la melodía son nuestros."
+"El bombo",
+"Está desde el primer compás y manda siempre. Son tres capas del mismo golpe: el ataque de un 909 grabado, un grave limpio que lleva el peso y otro saturado que le da voz, para que el PUM se oiga también en un móvil. Detrás rueda su propio eco, solo en lo grave."
+],
+[
+"El hueco",
+"Se midió compás a compás en Inferno: con cada golpe todo lo demás baja y vuelve a contratiempo. Así el bombo nunca compite con nadie."
 ],
 [
 "El riff",
-"Más redondo y con menos filo, para dejar sitio a los acordes."
+"No repite una nota: sigue la mano izquierda del piano, la, sol sostenido y do sostenido."
 ],
 [
 "Lo de encima",
-"Cuatro acordes muy abiertos que duran dos compases cada uno, y una melodía lenta sin nada de brillo."
+"El piano es de Rachmaninov, Preludio op. 3 n.º 2 (1892), con sus notas exactas. En el corte se queda solo."
 ]
 ],
 "rit": "Bombo en las cuatro negras, siempre. Charles abierto justo en medio, palma en el dos y el cuatro, y timbales graves rodando por debajo.",
 "nm": {
 "d": "Platos, palmas y timbales",
-"b": "Bajo",
 "o": "Riff",
-"s": "Melodía con niebla",
-"r": "Sala y ecos"
+"s": "Niebla",
+"r": "Sala y ecos",
+"p": "Piano"
 },
 "nc": {
 "o": "riff",
-"s": "melodía",
-"r": "sala"
+"s": "niebla",
+"r": "sala",
+"p": "piano"
 }
 },
 {
-"id": "pn8",
-"n": "Suelo de madera",
+"id": "ma6",
+"n": "Cuatro paredes",
 "est": "house",
 "art": "jersey",
-"enc": "House de piano de los noventa, pero en serio.",
+"enc": "House de piano con el preludio más triste de Chopin.",
 "apr": [
 [
 "Kerri Chandler trata cada elemento como una capa que se rehace en el momento.",
@@ -209,41 +219,339 @@
 ],
 "pasos": [
 [
-"Los acordes",
-"Primera parte: Dm9, Bbmaj7, Gm9, A7. Segunda: Gm9, C13, Fmaj7, A7. De ahí leen todos, así que el bajo y el fondo nunca tocan una nota que no esté en el acorde."
+"La partitura",
+"Es de Chopin: Preludio op. 28 n.º 4 (1839). Lleva más de un siglo siendo de todos, así que se puede usar y vender. Se toca con sus notas exactas; no se ha añadido ninguna."
 ],
 [
 "Las manos",
-"Cinco golpes cortos por compás, siempre la misma figura: es la de los clásicos. Cada acorde se coloca lo más cerca posible del anterior, y un revisor comprueba que no suenen a la vez dos teclas pegadas."
+"La melodía canta por encima y el acompañamiento va flojo. La frase crece y se recoge cada cuatro compases, y el pedal cambia cuando cambia el acorde."
 ],
 [
-"La melodía",
-"Una sola nota larga por compás, por encima de los acordes."
+"La banda",
+"Los acordes del autor, tocados con la figura corta del house de los noventa. En el medio, el piano solo, tal como lo escribió."
 ],
 [
 "El piano",
-"Es un Yamaha de cola, grabado tecla a tecla con varias fuerzas y afinado al centésimo antes de tocar."
+"Es un Yamaha de cola, grabado tecla a tecla con cuatro fuerzas y afinado al centésimo antes de tocar."
 ]
 ],
 "rit": "Bombo a negras, palma en el dos y el cuatro, charles abierto en medio y congas. La batería se calla solo donde la canción lo pide.",
 "nm": {
 "p": "Piano",
 "b": "Bajo con dedos",
-"o": "Órgano de fondo",
+"o": "Rhodes que dobla la melodía",
 "d": "Platos, palmas y congas"
 },
 "nc": {
 "p": "piano",
-"o": "órgano",
+"o": "Rhodes",
 "b": "bajo"
 }
 },
 {
-"id": "pn3",
+"id": "ma2",
+"n": "Humo en la escalera",
+"est": "hiphop",
+"art": "escalera",
+"enc": "Satie en hip hop: una frase de seis notas que da vueltas y no te suelta.",
+"apr": [
+[
+"Pete Rock monta la canción por capas: cortes, metales y bajo encima de la batería.",
+"https://create.routenote.com/blog/producer-profile-pete-rock/",
+"Su método"
+],
+[
+"Mndsgn aparta el bajo cuando entra el bombo, para que no se pisen.",
+"https://daily.redbullmusicacademy.com/2018/06/modern-approaches-hip-hop-mixing",
+"Red Bull Music Academy"
+]
+],
+"pasos": [
+[
+"La partitura",
+"Es de Satie: Gnossienne n.º 3 (1890). Lleva más de un siglo siendo de todos, así que se puede usar y vender. Se toca con sus notas exactas; no se ha añadido ninguna."
+],
+[
+"Las manos",
+"La melodía canta por encima y el acompañamiento va flojo. La frase crece y se recoge cada cuatro compases, y el pedal cambia cuando cambia el acorde."
+],
+[
+"La banda",
+"El contrabajo lee la mano izquierda de la partitura, y la batería entra cuando el piano ya ha contado de qué va."
+],
+[
+"El piano",
+"Es un Yamaha de cola, grabado tecla a tecla con cuatro fuerzas y afinado al centésimo antes de tocar."
+]
+],
+"rit": "Bombo en el uno y caja en el dos y el cuatro, como en los discos de los noventa. El balanceo es el mismo para todos los músicos, así que nadie llega tarde.",
+"nm": {
+"p": "Piano",
+"b": "Contrabajo",
+"o": "Rhodes que dobla la melodía",
+"d": "Caja y platos"
+},
+"nc": {
+"p": "piano",
+"o": "Rhodes",
+"b": "contrabajo"
+}
+},
+{
+"id": "pu3",
+"n": "Ceniza",
+"est": "niebla",
+"art": "niebla",
+"enc": "El bombo más redondo de las seis, con una melodía nublosa por encima.",
+"apr": [
+[
+"Abrir el filtro poco a poco y rematar cada dos compases mantiene la tensión.",
+"https://www.attackmagazine.com/technique/deconstructed/jamie-xx-girl/",
+"Attack Magazine"
+],
+[
+"Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
+"https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
+"iZotope"
+]
+],
+"pasos": [
+[
+"El bombo",
+"Está desde el primer compás y manda siempre. Son tres capas del mismo golpe: el ataque de un 909 grabado, un grave limpio que lleva el peso y otro saturado que le da voz, para que el PUM se oiga también en un móvil. Detrás rueda su propio eco, solo en lo grave."
+],
+[
+"El hueco",
+"Se midió compás a compás en Inferno: con cada golpe todo lo demás baja y vuelve a contratiempo. Así el bombo nunca compite con nadie."
+],
+[
+"El riff",
+"Una nota con acentos que cambian de sitio, y una octava suelta al final."
+],
+[
+"Lo de encima",
+"Cuatro acordes menores y una melodía lenta que baja y vuelve a subir."
+]
+],
+"rit": "Bombo en las cuatro negras, siempre. Charles abierto justo en medio, palma en el dos y el cuatro, y timbales graves rodando por debajo.",
+"nm": {
+"d": "Platos, palmas y timbales",
+"o": "Riff",
+"s": "Niebla",
+"r": "Sala y ecos",
+"p": "Piano"
+},
+"nc": {
+"o": "riff",
+"s": "niebla",
+"r": "sala",
+"p": "piano"
+}
+},
+{
+"id": "ma5",
+"n": "Nocturno de periferia",
+"est": "lofi",
+"art": "ventana",
+"enc": "Un nocturno que Chopin escribió con diecisiete años, con batería floja.",
+"apr": [
+[
+"Nujabes juntaba hip hop con soul y jazz: de ahí sale casi todo el lofi.",
+"https://en.wikipedia.org/wiki/Nujabes",
+"Su historia"
+],
+[
+"Dos bombos en capa, la palma un pelo tarde y la música agachándose cuando pegan bombo y caja.",
+"https://splice.com/blog/lo-fi-beat-origin-sound/",
+"Origin Sound en Splice"
+]
+],
+"pasos": [
+[
+"La partitura",
+"Es de Chopin: Nocturno op. 72 n.º 1 (1827). Lleva más de un siglo siendo de todos, así que se puede usar y vender. Se toca con sus notas exactas; no se ha añadido ninguna."
+],
+[
+"Las manos",
+"La melodía canta por encima y el acompañamiento va flojo. La frase crece y se recoge cada cuatro compases, y el pedal cambia cuando cambia el acorde."
+],
+[
+"La banda",
+"El contrabajo lee la mano izquierda de la partitura, y la batería entra cuando el piano ya ha contado de qué va. El charles va a tresillos, como el piano."
+],
+[
+"El piano",
+"Es un Yamaha de cola, grabado tecla a tecla con cuatro fuerzas y afinado al centésimo antes de tocar."
+]
+],
+"rit": "Bombo en el uno y caja en el dos y el cuatro, como en los discos de los noventa. El balanceo es el mismo para todos los músicos, así que nadie llega tarde.",
+"nm": {
+"p": "Piano",
+"b": "Contrabajo",
+"o": "Rhodes que dobla la melodía",
+"d": "Caja y platos"
+},
+"nc": {
+"p": "piano",
+"o": "Rhodes",
+"b": "contrabajo"
+}
+},
+{
+"id": "ma3",
+"n": "Goteras",
+"est": "hiphop",
+"art": "buhardilla",
+"enc": "La parte oscura de «La gota de agua»: una nota que gotea y una melodía por debajo.",
+"apr": [
+[
+"Pete Rock monta la canción por capas: cortes, metales y bajo encima de la batería.",
+"https://create.routenote.com/blog/producer-profile-pete-rock/",
+"Su método"
+],
+[
+"Frank Dukes no busca samples: los compone y los toca con músicos, y luego los corta.",
+"https://www.thefader.com/2016/02/04/frank-dukes-producer-interview",
+"Entrevista en The Fader"
+]
+],
+"pasos": [
+[
+"La partitura",
+"Es de Chopin: Preludio op. 28 n.º 15, «La gota de agua» (1839). Lleva más de un siglo siendo de todos, así que se puede usar y vender. Se toca con sus notas exactas; no se ha añadido ninguna."
+],
+[
+"Las manos",
+"La melodía canta por encima y el acompañamiento va flojo. La frase crece y se recoge cada cuatro compases, y el pedal cambia cuando cambia el acorde."
+],
+[
+"La banda",
+"El contrabajo lee la mano izquierda de la partitura, y la batería entra cuando el piano ya ha contado de qué va."
+],
+[
+"El piano",
+"Es un Steinway de cola, grabado tecla a tecla con cuatro fuerzas y afinado al centésimo antes de tocar."
+]
+],
+"rit": "Bombo en el uno y caja en el dos y el cuatro, como en los discos de los noventa. El balanceo es el mismo para todos los músicos, así que nadie llega tarde.",
+"nm": {
+"p": "Piano",
+"b": "Contrabajo",
+"o": "Rhodes que dobla la melodía",
+"d": "Caja y platos"
+},
+"nc": {
+"p": "piano",
+"o": "Rhodes",
+"b": "contrabajo"
+}
+},
+{
+"id": "pu5",
+"n": "Contrapunto",
+"est": "duro",
+"art": "pirata",
+"enc": "Bach en una nave: su preludio en do menor, a toda velocidad, encima del bombo.",
+"apr": [
+[
+"Abrir el filtro poco a poco y rematar cada dos compases mantiene la tensión.",
+"https://www.attackmagazine.com/technique/deconstructed/jamie-xx-girl/",
+"Attack Magazine"
+],
+[
+"Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
+"https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
+"iZotope"
+]
+],
+"pasos": [
+[
+"El bombo",
+"Está desde el primer compás y manda siempre. Son tres capas del mismo golpe: el ataque de un 909 grabado, un grave limpio que lleva el peso y otro saturado que le da voz, para que el PUM se oiga también en un móvil. Detrás rueda su propio eco, solo en lo grave."
+],
+[
+"El hueco",
+"Se midió compás a compás en Inferno: con cada golpe todo lo demás baja y vuelve a contratiempo. Así el bombo nunca compite con nadie."
+],
+[
+"El riff",
+"Seis compases clavado en do y dos en si bemol, como el bajo de la partitura."
+],
+[
+"Lo de encima",
+"El piano es de Bach, el Preludio en do menor de El clave bien temperado (1722), con sus notas exactas."
+]
+],
+"rit": "Bombo en las cuatro negras, siempre. Charles abierto justo en medio, palma en el dos y el cuatro, y timbales graves rodando por debajo.",
+"nm": {
+"d": "Platos, palmas y timbales",
+"o": "Riff",
+"s": "Niebla",
+"r": "Sala y ecos",
+"p": "Piano"
+},
+"nc": {
+"o": "riff",
+"s": "niebla",
+"r": "sala",
+"p": "piano"
+}
+},
+{
+"id": "ma7",
+"n": "Fosa azul",
+"est": "deep",
+"art": "azotea",
+"enc": "Deep house con Satie: la melodía flota al doble de lento que el bombo.",
+"apr": [
+[
+"Larry Heard hace que las máquinas suenen a grupo tocando junto.",
+"https://www.dazeddigital.com/music/article/45158/1/larry-heard-chicago-deep-house-music-interview",
+"Entrevista en Dazed"
+],
+[
+"Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
+"https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
+"iZotope"
+]
+],
+"pasos": [
+[
+"La partitura",
+"Es de Satie: Gnossienne n.º 1 (1890). Lleva más de un siglo siendo de todos, así que se puede usar y vender. Se toca con sus notas exactas; no se ha añadido ninguna."
+],
+[
+"Las manos",
+"La melodía canta por encima y el acompañamiento va flojo. La frase crece y se recoge cada cuatro compases, y el pedal cambia cuando cambia el acorde."
+],
+[
+"La banda",
+"El bajo sigue la mano izquierda, y el piano entra a contratiempo."
+],
+[
+"El piano",
+"Es un Steinway de cola, grabado tecla a tecla con cuatro fuerzas y afinado al centésimo antes de tocar."
+]
+],
+"rit": "Bombo a negras, palma en el dos y el cuatro, charles abierto en medio y congas. La batería se calla solo donde la canción lo pide.",
+"nm": {
+"p": "Piano",
+"b": "Bajo con dedos",
+"o": "Rhodes que dobla la melodía",
+"d": "Platos, palmas y congas"
+},
+"nc": {
+"p": "piano",
+"o": "Rhodes",
+"b": "bajo"
+}
+},
+{
+"id": "jz1",
 "n": "Medio cigarro",
 "est": "hiphop",
 "art": "carta",
-"enc": "Hip hop con jazz: acordes grandes y una melodía que entra tarde.",
+"enc": "Hip hop con jazz: acordes grandes y una melodía de ocho compases que contesta al acorde.",
 "apr": [
 [
 "Frank Dukes no busca samples: los compone y los toca con músicos, y luego los corta.",
@@ -259,26 +567,26 @@
 "pasos": [
 [
 "Los acordes",
-"Primera parte: Dm9, G13, Bbmaj9, A7. Segunda: Gm9, C13, Fmaj7, A7. De ahí leen todos, así que el bajo y el fondo nunca tocan una nota que no esté en el acorde."
+"Escrita aquí con acordes de jazz, cada uno colocado lo más cerca posible del anterior. Un revisor comprueba que no suenen a la vez dos teclas pegadas."
 ],
 [
 "Las manos",
-"El acorde se repite con ritmo, como un sample cortado. Cada acorde se coloca lo más cerca posible del anterior, y un revisor comprueba que no suenen a la vez dos teclas pegadas."
+"La melodía canta por encima y el acompañamiento va flojo. La frase crece y se recoge cada cuatro compases, y el pedal cambia cuando cambia el acorde."
 ],
 [
-"La melodía",
-"Espera a que suene el acorde y contesta con tres notas que suben."
+"La banda",
+"Contrabajo y batería de los noventa, sin correr."
 ],
 [
 "El piano",
-"Es un Yamaha de cola, grabado tecla a tecla con varias fuerzas y afinado al centésimo antes de tocar."
+"Es un Yamaha de cola, grabado tecla a tecla con cuatro fuerzas y afinado al centésimo antes de tocar."
 ]
 ],
 "rit": "Bombo en el uno y caja en el dos y el cuatro, como en los discos de los noventa. El balanceo es el mismo para todos los músicos, así que nadie llega tarde.",
 "nm": {
 "p": "Piano",
 "b": "Contrabajo",
-"o": "Rhodes de fondo",
+"o": "Rhodes que dobla la melodía",
 "d": "Caja y platos"
 },
 "nc": {
@@ -288,151 +596,7 @@
 }
 },
 {
-"id": "te2",
-"n": "Turbina",
-"est": "duro",
-"art": "sheffield",
-"enc": "Más tensa y un punto más rápida: el riff se tuerce al final de cada cuatro compases.",
-"apr": [
-[
-"Abrir el filtro poco a poco y rematar cada dos compases mantiene la tensión.",
-"https://www.attackmagazine.com/technique/deconstructed/jamie-xx-girl/",
-"Attack Magazine"
-],
-[
-"Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
-"https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
-"iZotope"
-]
-],
-"pasos": [
-[
-"El molde: Inferno",
-"Se midió compás a compás cómo está montada: bombo en cada negra, el grave que retumba detrás y se calla justo antes del siguiente golpe, un riff de casi una sola nota que asoma en ese hueco, y ocho compases sin nada de grave antes de la caída. Ese esqueleto es el mismo. El riff, los acordes y la melodía son nuestros."
-],
-[
-"El riff",
-"El mismo dibujo tres veces, y a la cuarta baja un tono. Esa caída es lo que esperas."
-],
-[
-"Lo de encima",
-"Dos notas largas que se responden de un compás al siguiente."
-]
-],
-"rit": "Bombo en las cuatro negras, siempre. Charles abierto justo en medio, palma en el dos y el cuatro, y timbales graves rodando por debajo.",
-"nm": {
-"d": "Platos, palmas y timbales",
-"b": "Bajo",
-"o": "Riff",
-"s": "Segunda voz",
-"r": "Sala y ecos"
-},
-"nc": {
-"o": "riff",
-"s": "segunda voz",
-"r": "sala"
-}
-},
-{
-"id": "pn6",
-"n": "Cama de hotel",
-"est": "lofi",
-"art": "ventana",
-"enc": "Lofi muy lento y muy suave, para un vídeo de noche.",
-"apr": [
-[
-"Nujabes juntaba hip hop con soul y jazz: de ahí sale casi todo el lofi.",
-"https://en.wikipedia.org/wiki/Nujabes",
-"Su historia"
-],
-[
-"Dos bombos en capa, la palma un pelo tarde y la música agachándose cuando pegan bombo y caja.",
-"https://splice.com/blog/lo-fi-beat-origin-sound/",
-"Origin Sound en Splice"
-]
-],
-"pasos": [
-[
-"Los acordes",
-"Primera parte: Am9, Fmaj7, Dm9, Em7. Segunda: Dm9, G13, Cmaj7, E7. De ahí leen todos, así que el bajo y el fondo nunca tocan una nota que no esté en el acorde."
-],
-[
-"Las manos",
-"Casi no pisa: un acorde y silencio. Cada acorde se coloca lo más cerca posible del anterior, y un revisor comprueba que no suenen a la vez dos teclas pegadas."
-],
-[
-"La melodía",
-"La frase espera medio compás antes de entrar y siempre cae."
-],
-[
-"El piano",
-"Es un Steinway de cola, grabado tecla a tecla con varias fuerzas y afinado al centésimo antes de tocar."
-]
-],
-"rit": "Bombo en el uno y caja en el dos y el cuatro, como en los discos de los noventa. El balanceo es el mismo para todos los músicos, así que nadie llega tarde.",
-"nm": {
-"p": "Piano",
-"b": "Contrabajo",
-"o": "Wurlitzer de fondo",
-"d": "Caja y platos"
-},
-"nc": {
-"p": "piano",
-"o": "Wurlitzer",
-"b": "contrabajo"
-}
-},
-{
-"id": "pn4",
-"n": "Humo y corbata",
-"est": "hiphop",
-"art": "buhardilla",
-"enc": "El piano abre los acordes nota a nota, elegante y oscuro.",
-"apr": [
-[
-"Pete Rock monta la canción por capas: cortes, metales y bajo encima de la batería.",
-"https://create.routenote.com/blog/producer-profile-pete-rock/",
-"Su método"
-],
-[
-"Frank Dukes no busca samples: los compone y los toca con músicos, y luego los corta.",
-"https://www.thefader.com/2016/02/04/frank-dukes-producer-interview",
-"Entrevista en The Fader"
-]
-],
-"pasos": [
-[
-"Los acordes",
-"Primera parte: Fm9, Dbmaj7, Bbm9, C7. Segunda: Dbmaj7, Eb7sus, Abmaj7, C7. De ahí leen todos, así que el bajo y el fondo nunca tocan una nota que no esté en el acorde."
-],
-[
-"Las manos",
-"La mano abre el acorde en corcheas y todo queda sonando hasta el siguiente. Cada acorde se coloca lo más cerca posible del anterior, y un revisor comprueba que no suenen a la vez dos teclas pegadas."
-],
-[
-"La melodía",
-"Una nota larga por compás, por encima. No hace falta más."
-],
-[
-"El piano",
-"Es un Steinway de cola, grabado tecla a tecla con varias fuerzas y afinado al centésimo antes de tocar."
-]
-],
-"rit": "Bombo en el uno y caja en el dos y el cuatro, como en los discos de los noventa. El balanceo es el mismo para todos los músicos, así que nadie llega tarde.",
-"nm": {
-"p": "Piano",
-"b": "Contrabajo",
-"o": "Rhodes de fondo",
-"d": "Caja y platos"
-},
-"nc": {
-"p": "piano",
-"o": "Rhodes",
-"b": "contrabajo"
-}
-},
-{
-"id": "te4",
+"id": "pu4",
 "n": "Puerta de atrás",
 "est": "niebla",
 "art": "detroit",
@@ -451,8 +615,12 @@
 ],
 "pasos": [
 [
-"El molde: Inferno",
-"Se midió compás a compás cómo está montada: bombo en cada negra, el grave que retumba detrás y se calla justo antes del siguiente golpe, un riff de casi una sola nota que asoma en ese hueco, y ocho compases sin nada de grave antes de la caída. Ese esqueleto es el mismo. El riff, los acordes y la melodía son nuestros."
+"El bombo",
+"Está desde el primer compás y manda siempre. Son tres capas del mismo golpe: el ataque de un 909 grabado, un grave limpio que lleva el peso y otro saturado que le da voz, para que el PUM se oiga también en un móvil. Detrás rueda su propio eco, solo en lo grave."
+],
+[
+"El hueco",
+"Se midió compás a compás en Inferno: con cada golpe todo lo demás baja y vuelve a contratiempo. Así el bombo nunca compite con nadie."
 ],
 [
 "El riff",
@@ -460,169 +628,26 @@
 ],
 [
 "Lo de encima",
-"Acordes que se funden unos con otros y una frase de tres notas que va cayendo."
+"Acordes que se funden unos con otros y una frase de dos notas que va cayendo."
 ]
 ],
 "rit": "Bombo en las cuatro negras, siempre. Charles abierto justo en medio, palma en el dos y el cuatro, y timbales graves rodando por debajo.",
 "nm": {
 "d": "Platos, palmas y timbales",
-"b": "Bajo",
 "o": "Riff",
-"s": "Melodía con niebla",
-"r": "Sala y ecos"
+"s": "Niebla",
+"r": "Sala y ecos",
+"p": "Piano"
 },
 "nc": {
 "o": "riff",
-"s": "melodía",
-"r": "sala"
+"s": "niebla",
+"r": "sala",
+"p": "piano"
 }
 },
 {
-"id": "pn9",
-"n": "Agua negra",
-"est": "deep",
-"art": "azotea",
-"enc": "Deep house de noche: pocos acordes, puestos entre los golpes del bombo.",
-"apr": [
-[
-"Larry Heard hace que las máquinas suenen a grupo tocando junto.",
-"https://www.dazeddigital.com/music/article/45158/1/larry-heard-chicago-deep-house-music-interview",
-"Entrevista en Dazed"
-],
-[
-"Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
-"https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
-"iZotope"
-]
-],
-"pasos": [
-[
-"Los acordes",
-"Primera parte: Gm9, Ebmaj9, Cm9, Dm7. Segunda: Ebmaj9, F13, Gm9, Dm7. De ahí leen todos, así que el bajo y el fondo nunca tocan una nota que no esté en el acorde."
-],
-[
-"Las manos",
-"Tres golpes en un compás y dos en el siguiente, y mucho hueco. Cada acorde se coloca lo más cerca posible del anterior, y un revisor comprueba que no suenen a la vez dos teclas pegadas."
-],
-[
-"La melodía",
-"Primero una nota por compás; luego se abre a dos."
-],
-[
-"El piano",
-"Es un Steinway de cola, grabado tecla a tecla con varias fuerzas y afinado al centésimo antes de tocar."
-]
-],
-"rit": "Bombo a negras, palma en el dos y el cuatro, charles abierto en medio y congas. La batería se calla solo donde la canción lo pide.",
-"nm": {
-"p": "Piano",
-"b": "Bajo con dedos",
-"o": "Rhodes de fondo",
-"d": "Platos, palmas y congas"
-},
-"nc": {
-"p": "piano",
-"o": "Rhodes",
-"b": "bajo"
-}
-},
-{
-"id": "pn2",
-"n": "Catorce escalones",
-"est": "hiphop",
-"art": "escalera",
-"enc": "Piano con chulería: un riff corto que se repite y se tuerce al final.",
-"apr": [
-[
-"Pete Rock monta la canción por capas: cortes, metales y bajo encima de la batería.",
-"https://create.routenote.com/blog/producer-profile-pete-rock/",
-"Su método"
-],
-[
-"Mndsgn aparta el bajo cuando entra el bombo, para que no se pisen.",
-"https://daily.redbullmusicacademy.com/2018/06/modern-approaches-hip-hop-mixing",
-"Red Bull Music Academy"
-]
-],
-"pasos": [
-[
-"Los acordes",
-"Primera parte: Gm9, Ebmaj7, Cm9, D7. Segunda: Cm9, F13, Bbmaj7, D7. De ahí leen todos, así que el bajo y el fondo nunca tocan una nota que no esté en el acorde."
-],
-[
-"Las manos",
-"El segundo golpe se adelanta un poco: es lo que hace mover la cabeza. Cada acorde se coloca lo más cerca posible del anterior, y un revisor comprueba que no suenen a la vez dos teclas pegadas."
-],
-[
-"La melodía",
-"Tres notas por compás, siempre con el mismo ritmo. Cambia solo la última, y por eso se queda."
-],
-[
-"El piano",
-"Es un Yamaha de cola, grabado tecla a tecla con varias fuerzas y afinado al centésimo antes de tocar."
-]
-],
-"rit": "Bombo en el uno y caja en el dos y el cuatro, como en los discos de los noventa. El balanceo es el mismo para todos los músicos, así que nadie llega tarde.",
-"nm": {
-"p": "Piano",
-"b": "Contrabajo",
-"o": "Wurlitzer de fondo",
-"d": "Caja y platos"
-},
-"nc": {
-"p": "piano",
-"o": "Wurlitzer",
-"b": "contrabajo"
-}
-},
-{
-"id": "te5",
-"n": "Garaje vacío",
-"est": "duro",
-"art": "pirata",
-"enc": "Techno seco de nave: el riff casi no se mueve y los timbales empujan.",
-"apr": [
-[
-"Abrir el filtro poco a poco y rematar cada dos compases mantiene la tensión.",
-"https://www.attackmagazine.com/technique/deconstructed/jamie-xx-girl/",
-"Attack Magazine"
-],
-[
-"Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
-"https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
-"iZotope"
-]
-],
-"pasos": [
-[
-"El molde: Inferno",
-"Se midió compás a compás cómo está montada: bombo en cada negra, el grave que retumba detrás y se calla justo antes del siguiente golpe, un riff de casi una sola nota que asoma en ese hueco, y ocho compases sin nada de grave antes de la caída. Ese esqueleto es el mismo. El riff, los acordes y la melodía son nuestros."
-],
-[
-"El riff",
-"Una nota martilleando con acentos que van cambiando de sitio, y un giro hacia abajo cada cuatro vueltas."
-],
-[
-"Lo de encima",
-"Una voz grave que resbala medio tono y se va."
-]
-],
-"rit": "Bombo en las cuatro negras, siempre. Charles abierto justo en medio, palma en el dos y el cuatro, y timbales graves rodando por debajo.",
-"nm": {
-"d": "Platos, palmas y timbales",
-"b": "Bajo",
-"o": "Riff",
-"s": "Segunda voz",
-"r": "Sala y ecos"
-},
-"nc": {
-"o": "riff",
-"s": "segunda voz",
-"r": "sala"
-}
-},
-{
-"id": "pn7",
+"id": "jz2",
 "n": "El último tranvía",
 "est": "lofi",
 "art": "cascos",
@@ -642,26 +667,26 @@
 "pasos": [
 [
 "Los acordes",
-"Primera parte: Bm9, Gmaj7, Em9, F#7. Segunda: Gmaj7, A7sus, F#m7, Bm9. De ahí leen todos, así que el bajo y el fondo nunca tocan una nota que no esté en el acorde."
+"Escrita aquí con acordes de jazz, cada uno colocado lo más cerca posible del anterior. Un revisor comprueba que no suenen a la vez dos teclas pegadas."
 ],
 [
 "Las manos",
-"La mano abre el acorde en corcheas, muy flojo. Cada acorde se coloca lo más cerca posible del anterior, y un revisor comprueba que no suenen a la vez dos teclas pegadas."
+"La melodía canta por encima y el acompañamiento va flojo. La frase crece y se recoge cada cuatro compases, y el pedal cambia cuando cambia el acorde."
 ],
 [
-"La melodía",
-"Notas largas, una o dos por compás."
+"La banda",
+"La mano abre el acorde en corcheas, muy flojo, y el contrabajo apenas pisa."
 ],
 [
 "El piano",
-"Es un piano vertical de estudio, suave, grabado tecla a tecla con varias fuerzas y afinado al centésimo antes de tocar."
+"Es un Yamaha de cola, grabado tecla a tecla con cuatro fuerzas y afinado al centésimo antes de tocar."
 ]
 ],
 "rit": "Bombo en el uno y caja en el dos y el cuatro, como en los discos de los noventa. El balanceo es el mismo para todos los músicos, así que nadie llega tarde.",
 "nm": {
 "p": "Piano",
 "b": "Contrabajo",
-"o": "Rhodes de fondo",
+"o": "Rhodes que dobla la melodía",
 "d": "Caja y platos"
 },
 "nc": {
@@ -671,11 +696,11 @@
 }
 },
 {
-"id": "te6",
+"id": "pu6",
 "n": "Lluvia en el parking",
 "est": "niebla",
 "art": "marea",
-"enc": "Techno bonito para un edit: bombo duro y una melodía larga que da pena.",
+"enc": "Techno bonito para un edit: bombo duro y un piano que da pena.",
 "apr": [
 [
 "Abrir el filtro poco a poco y rematar cada dos compases mantiene la tensión.",
@@ -690,8 +715,12 @@
 ],
 "pasos": [
 [
-"El molde: Inferno",
-"Se midió compás a compás cómo está montada: bombo en cada negra, el grave que retumba detrás y se calla justo antes del siguiente golpe, un riff de casi una sola nota que asoma en ese hueco, y ocho compases sin nada de grave antes de la caída. Ese esqueleto es el mismo. El riff, los acordes y la melodía son nuestros."
+"El bombo",
+"Está desde el primer compás y manda siempre. Son tres capas del mismo golpe: el ataque de un 909 grabado, un grave limpio que lleva el peso y otro saturado que le da voz, para que el PUM se oiga también en un móvil. Detrás rueda su propio eco, solo en lo grave."
+],
+[
+"El hueco",
+"Se midió compás a compás en Inferno: con cada golpe todo lo demás baja y vuelve a contratiempo. Así el bombo nunca compite con nadie."
 ],
 [
 "El riff",
@@ -699,21 +728,22 @@
 ],
 [
 "Lo de encima",
-"La melodía más larga de las seis: ocho compases sin repetirse, sobre cuatro acordes menores."
+"La melodía la toca un Steinway con mucha sala, doblada por la niebla."
 ]
 ],
 "rit": "Bombo en las cuatro negras, siempre. Charles abierto justo en medio, palma en el dos y el cuatro, y timbales graves rodando por debajo.",
 "nm": {
 "d": "Platos, palmas y timbales",
-"b": "Bajo",
 "o": "Riff",
-"s": "Melodía con niebla",
-"r": "Sala y ecos"
+"s": "Niebla",
+"r": "Sala y ecos",
+"p": "Piano"
 },
 "nc": {
 "o": "riff",
-"s": "melodía",
-"r": "sala"
+"s": "niebla",
+"r": "sala",
+"p": "piano"
 }
 }
 ]

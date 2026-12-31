@@ -1,13 +1,15 @@
-"""techno.py id… : techno de bombo a negras, con el chasis que se midió en Inferno compás a compás (las melodías y los riffs son nuestros):
-   · bombo en las cuatro negras, siempre: golpe, cuerpo de 47 Hz que retumba hasta media corchea después, y silencio justo antes del siguiente
-   · un riff de sinte de una sola nota (y poco más) que asoma en ese hueco; no cambia de notas, cambia lo que se abre el filtro
-   · charles abierto a contratiempo, palma en el dos y el cuatro, y una segunda voz que contesta en la segunda mitad
-   · timbales y maderas que ruedan por debajo, sin salirse de su dibujo
-   · 16 compases de riff a oscuras, y luego cada 16 entra algo; en los cortes se va TODO el grave ocho compases y vuelve de golpe
+"""techno.py id… : techno donde manda el bombo.
+   Medido contra dos discos de referencia (pulso medio de un tiempo, banda a banda): el bombo va solo delante y todo lo demás vive en el hueco que deja.
+   · bombo desde el primer compás, en las cuatro negras: golpe, cuerpo con armónicos (se oye también en un móvil) y un retumbe que rueda hasta el siguiente
+   · el riff, los acordes y la sala se agachan de verdad con cada golpe, y vuelven a contratiempo
+   · charles y palmas por debajo del bombo, nunca por encima
+   · se cocina: cada ocho o dieciséis compases entra algo; en el corte se va el grave, avisa un redoble y cae
+   · en dos de ellas el piano es de Rachmaninov y de Bach (partituras.json), y el riff sigue su mano izquierda
    Todo se fabrica al doble de resolución, en estéreo, y se mezcla sin recortar."""
 import sys,numpy as np
 from numba import njit
 from limpio import *
+from scipy.signal import lfilter
 HR=2*SR
 @njit(cache=True)
 def acido(n,ini,dur,fre,ace,des,paso,fb,famt,tau,res,pul,atk,seno,drv,sr,abre,seed):
@@ -36,13 +38,18 @@ def acido(n,ini,dur,fre,ace,des,paso,fb,famt,tau,res,pul,atk,seno,drv,sr,abre,se
         y[i]=np.tanh((pul*v2+(1-pul)*v1*k_**.5)*drv)*amp
     return y
 baja=lambda y:resample_poly(y,1,2,axis=0)
-def bombo(f0=47.,larga=.0903,click=1.,cuerpo=.15):
-    """Un tono puro que cae, con cuerpo, y un clic corto. La curva es la que se midió; el tono, el de cada canción."""
-    N=int(.42*HR);t=np.arange(N)/HR;f=f0*(1.21-.21*(1-np.exp(-np.maximum(t-cuerpo,0)/.07)))+87.6*np.exp(-t/.0296)+112*np.exp(-t/.0184)+240*np.exp(-t/.0035);e=np.where(t<cuerpo,1,np.exp(-np.maximum(t-cuerpo,0)/larga));d=.45+1.15*np.exp(-t/.045);y=np.tanh(d*np.sin(2*np.pi*np.cumsum(f)/HR+2.81)*e)/np.tanh(d)
-    y[-1600:]*=np.linspace(1,0,1600);y[:16]*=np.linspace(0,1,16);y=baja(y);g=golpe('909','Bombo 1').mean(1);g=corta(g,1500,9000,1);g=g[:int(.03*SR)]*np.exp(-np.arange(min(len(g),int(.03*SR)))/SR/.006);c=np.zeros(len(y));c[:len(g)]=g/np.abs(g).max();y=y+.17*click*c;y=campana(y,420,-6,.7);return y/np.abs(y).max()*.9
-def voz2(f1,f2,ind,paso,seed=0):
-    """La segunda voz: campana grave de FM abierta a los lados, dos notas largas."""
-    n=int(sum(d for _,d in f1)*paso*2)+int(.4*HR);o=np.zeros((n,2));return o
+def bombo(f0=47.,sucio=1.,larga=.10,cuerpo=.15,click=1.):
+    """PUM. Dos capas del mismo tono: una limpia que lleva el peso y otra pasada por saturación, sin graves, que lleva la voz del golpe. Delante, el ataque de un 909 grabado."""
+    N=int(.43*HR);t=np.arange(N)/HR;f=f0*(1.21-.21*(1-np.exp(-np.maximum(t-cuerpo,0)/.07)))+92*np.exp(-t/.030)+130*np.exp(-t/.0175)+260*np.exp(-t/.0035);ph=2*np.pi*np.cumsum(f)/HR
+    e=np.where(t<cuerpo,1,np.exp(-np.maximum(t-cuerpo,0)/larga));d=.7+1.3*np.exp(-t/.05);y=np.tanh(d*np.sin(ph+2.81)*e)/np.tanh(d)
+    # la voz: el mismo tono saturado; una saturación un poco torcida da armónicos pares, que son los que dan redondez
+    g=np.exp(-t/.085);z=np.tanh((5.5*sucio+1.5)*(np.sin(ph+2.81)+.22)*g**.5)*g;z=sosfilt(butter(2,120,'highpass',fs=HR,output='sos'),z);z=sosfilt(butter(2,2600,'lowpass',fs=HR,output='sos'),z);y=y+.42*sucio*z
+    y[-1600:]*=np.linspace(1,0,1600);y[:12]*=np.linspace(0,1,12);y=baja(y);q=golpe('909','Bombo 1').mean(1);q=corta(q,900,9000,1);q=q[:int(.03*SR)]*np.exp(-np.arange(min(len(q),int(.03*SR)))/SR/.006);c=np.zeros(len(y));c[:len(q)]=q/np.abs(q).max();y=y+.24*click*c
+    y=campana(y,380,-3,.9);return y/np.abs(y).max()*.95
+def retumbe(K,GK,st,f0,n):
+    """El eco del bombo en una nave, solo lo grave: rueda entre golpe y golpe y se aparta cuando llega el siguiente."""
+    x=corta(K.mean(1),None,190);N=int(.9*SR);t=np.arange(N)/SR;ir=corta(np.random.default_rng(4).standard_normal(N)*np.exp(-t/.16),36,150);ir/=np.sqrt((ir**2).sum());w=oaconvolve(x,ir)[:n];d=int(2*st);w=w*.7+np.r_[np.zeros(d),w[:-d]]*.6
+    w=np.tanh(1.6*w/np.percentile(np.abs(w),99.5));w=campana(corta(w,38,210),f0*2,3,1.2);return np.stack([w,w],1)*aparta(n,GK,26,st*3.1/SR*1000)
 def lee(p):
     """'0 . 0 12' → cada casilla una semicorchea: grado en semitonos, '.' silencio, '-' liga, '^' delante = acento, '~' delante = resbala."""
     o=[];q=p.split()
@@ -52,109 +59,164 @@ def lee(p):
             continue
         ac=1. if '^' in c else .5 if '*' in c else .22;o.append([i,.95,int(c.strip('^~*')),ac,1 if '~' in c else 0])
     return o,len(q)
+# Las seis. riff: dieciséis casillas; ac y mel: la niebla de encima; obra y cc: partitura y compases; sucio: cuánta voz tiene el bombo; estab: golpes de acorde
 C=dict(
-# Brasa: la más cercana al molde. Una nota, un salto de octava, y el filtro lo cuenta todo
-te1=dict(per=[(3,0,.7,-.25),(6,1,.55,.25),(10,2,.4,.35),(11,0,.8,-.2),(14,1,.5,.2)],pers=[(13,0,.6,-.3),(15,0,.75,-.1)],n='Brasa',bpm=140,key=6,nota=42,ref=46.2,riff='0 *0 . 0 *0 . ^12 0 0 *0 ^12 *0 . 0 ^12 .',fb=430,famt=2.3,tau=.15,res=3.4,pul=.62,seno=.35,v2=[(9.5,3.2,63,61)],vo='fm',semi=1),
-# Turbina: más tenso, el riff baja medio tono al final de cada cuatro
-te2=dict(per=[(2,1,.6,.25),(3,0,.75,-.25),(7,2,.4,-.4),(10,1,.6,.25),(11,0,.75,-.25),(15,2,.45,.4)],pers=[(13,0,.6,0),(14,1,.7,.2)],n='Turbina',bpm=142,key=5,nota=41,ref=43.65,riff='^0 . 0 *0 . 0 ^0 . *0 0 . ^3 . 0 *0 -',riff2='^0 . 0 *0 . 0 ^0 . *0 0 . ^-2 . -2 *-2 -',cada=4,fb=430,famt=2.2,tau=.15,res=4.2,pul=.5,seno=.5,v2=[(3,2.4,65,65),(11,3.6,68,67)],vo='fm',semi=1),
-# Ceniza: el mismo bombo duro con una melodía nublosa de cuatro acordes por encima
-te3=dict(per=[(3,0,.65,-.25),(7,1,.5,.25),(9,2,.35,.4),(14,0,.7,-.2)],pers=[(11,1,.6,.2),(15,0,.7,-.2)],n='Ceniza',bpm=138,key=7,nota=43,ref=49.,riff='0 . *0 0 . *0 0 . ^0 . *0 0 . *7 ^12 .',fb=400,famt=2.0,tau=.15,res=2.6,pul=.7,seno=.45,vo='niebla',ac=[[55,62,67,70,74],[51,58,63,67,74],[50,58,65,69,72],[53,57,62,65,72]],mel=[(0,6,74),(6,2,72),(8,8,70),(16,6,70),(22,2,69),(24,8,67),(32,6,69),(38,2,70),(40,8,72),(48,10,69),(58,6,65)],semi=0),
-# Sótano 4: grave y desnudo, para poner una voz encima
-te4=dict(per=[(1,2,.35,.4),(3,1,.6,.25),(6,0,.75,-.25),(9,2,.35,-.4),(11,1,.6,.25),(14,0,.7,-.25)],pers=[(13,1,.6,.1),(15,0,.7,0)],n='Puerta de atrás',bpm=139,key=11,nota=35,ref=46.25,riff='. 0 *0 . ^0 0 . *0 . 0 ^0 . *0 ^-5 . 0',fb=420,famt=2.2,tau=.14,res=3.,pul=.58,seno=.4,vo='niebla',ac=[[59,66,69,74],[55,62,66,71],[57,64,67,73],[54,61,66,69]],mel=[(0,3,78),(3,3,76),(6,10,74),(16,3,74),(19,3,73),(22,10,71),(32,3,76),(35,3,74),(38,10,73),(48,14,69)],semi=1),
-# Garaje vacío: el riff casi no se mueve, todo lo cuenta el acento
-te5=dict(per=[(2,0,.6,-.2),(5,1,.5,.25),(7,2,.35,.4),(11,0,.75,-.2),(13,1,.45,.25)],pers=[(14,0,.7,-.1),(15,1,.6,.2)],n='Garaje vacío',bpm=141,key=2,nota=38,ref=48.99,riff='*0 0 . ^0 . 0 *0 . 0 ^0 . *0 0 . ^12 0',riff2='*0 0 . ^0 . 0 *0 . 0 ^0 . *0 ^-4 . -4 *-2',cada=4,fb=440,famt=2.3,tau=.14,res=3.8,pul=.45,seno=.45,v2=[(6,2.4,62,62),(12.,3.4,65,64)],vo='fm',semi=1),
-# Lluvia en el parking: niebla otra vez, más triste y con la melodía más larga
-te6=dict(per=[(3,1,.55,.25),(6,0,.7,-.25),(10,2,.35,.4),(11,1,.45,.25),(14,0,.7,-.2)],pers=[(13,1,.6,.2),(15,0,.7,-.1)],n='Lluvia en el parking',bpm=140,key=3,nota=39,ref=51.9,riff='0 *0 . 0 . ^0 0 . *0 0 . ^0 . *12 0 .',fb=420,famt=2.1,tau=.15,res=2.8,pul=.6,seno=.4,vo='niebla',ac=[[51,58,61,66,70],[47,54,58,61,66],[54,58,61,65,70],[49,56,59,63,68]],mel=[(0,8,70),(8,4,73),(12,4,70),(16,12,66),(28,4,68),(32,8,70),(40,4,65),(44,4,66),(48,14,63)],semi=0))
-# El mapa, en compases. Dura tres minutos: lo mismo que en el molde, en menos tiempo
-MAPA=dict(com=104,kick=[(12,56),(64,96)],hat=[(12,48),(64,92)],pal=[(28,56),(64,88)],ride=[(40,56),(72,88)],semi=[(40,56),(72,88)],voz=[(48,88)],par=[[0,'El riff, a oscuras'],[12,'Entra el bombo'],[28,'Entran las palmas'],[40,'Se abre el filtro'],[56,'Se va todo el grave'],[64,'Cae'],[88,'Se va cerrando'],[96,'Salida']])
+pu1=dict(per=[(3, 0, 0.7, -0.25), (6, 1, 0.55, 0.25), (10, 2, 0.4, 0.35), (11, 0, 0.8, -0.2), (14, 1, 0.5, 0.2)],pers=[(13, 0, 0.6, -0.3), (15, 0, 0.75, -0.1)],n='Brasa',bpm=140,key=6,nota=42,ref=46.2,riff='0 *0 . 0 *0 . ^12 0 0 *0 ^12 *0 . 0 ^12 .',fb=430,famt=2.3,tau=0.15,res=3.4,pul=0.62,seno=0.35,sucio=1.0,ac=[[54, 61, 66, 69, 73], [50, 57, 62, 66, 69], [47, 54, 59, 62, 66], [49, 56, 61, 64, 68]],mel=[(0, 10, 73), (12, 4, 71), (16, 14, 69), (32, 6, 66), (38, 2, 68), (40, 8, 69), (48, 14, 68)],estab=[(3, 0.8), (6, 0.6), (11, 0.9), (14, 0.5)]),
+pu2=dict(per=[(2, 1, 0.6, 0.25), (3, 0, 0.75, -0.25), (7, 2, 0.4, -0.4), (10, 1, 0.6, 0.25), (11, 0, 0.75, -0.25), (15, 2, 0.45, 0.4)],pers=[(13, 0, 0.6, 0), (14, 1, 0.7, 0.2)],n='Preludio negro',bpm=142,key=1,nota=37,ref=51.9,riff='0 0 *0 0 ^0 0 *0 0 0 0 *0 0 ^0 0 *0 0',fb=430,famt=2.2,tau=0.15,res=4.2,pul=0.5,seno=0.5,sucio=1.1,obra='rach',cc=[0, 0, 0, 1, 2, 3, 4, 5],estab=[]),
+pu3=dict(per=[(3, 0, 0.65, -0.25), (7, 1, 0.5, 0.25), (9, 2, 0.35, 0.4), (14, 0, 0.7, -0.2)],pers=[(11, 1, 0.6, 0.2), (15, 0, 0.7, -0.2)],n='Ceniza',bpm=138,key=7,nota=43,ref=49.0,riff='0 . *0 0 . *0 0 . ^0 . *0 0 . *7 ^12 .',fb=400,famt=2.0,tau=0.15,res=2.6,pul=0.7,seno=0.45,ac=[[55, 62, 67, 70, 74], [51, 58, 63, 67, 74], [50, 57, 65, 69, 72], [53, 57, 62, 65, 72]],mel=[(0, 6, 74), (6, 2, 72), (8, 8, 70), (16, 8, 70), (24, 8, 67), (32, 6, 69), (38, 2, 70), (40, 8, 72), (48, 10, 69), (58, 6, 65)],sucio=0.8,estab=[(6, 0.7), (14, 0.6)]),
+pu4=dict(L=-8.8,per=[(1, 2, 0.35, 0.4), (3, 1, 0.6, 0.25), (6, 0, 0.75, -0.25), (9, 2, 0.35, -0.4), (11, 1, 0.6, 0.25), (14, 0, 0.7, -0.25)],pers=[(13, 1, 0.6, 0.1), (15, 0, 0.7, 0)],n='Puerta de atrás',bpm=139,key=11,nota=35,ref=46.25,riff='. 0 *0 . ^0 0 . *0 . 0 ^0 . *0 ^-5 . 0',fb=420,famt=2.2,tau=0.14,res=3.0,pul=0.58,seno=0.4,ac=[[59, 66, 69, 74], [55, 62, 66, 71], [57, 64, 67, 73], [54, 61, 66, 69]],mel=[(0, 3, 78), (3, 3, 76), (6, 10, 74), (16, 6, 74), (22, 10, 71), (32, 6, 76), (38, 10, 73), (48, 14, 69)],sucio=0.95,estab=[(3, 0.6), (11, 0.8)]),
+pu5=dict(L=-8.8,per=[(2, 0, 0.6, -0.2), (5, 1, 0.5, 0.25), (7, 2, 0.35, 0.4), (11, 0, 0.75, -0.2), (13, 1, 0.45, 0.25)],pers=[(14, 0, 0.7, -0.1), (15, 1, 0.6, 0.2)],n='Contrapunto',bpm=140,key=0,nota=36,ref=49.0,riff='. 0 *0 0 . 0 ^0 0 . 0 *0 0 . ^0 *0 0',fb=440,famt=2.3,tau=0.14,res=3.8,pul=0.45,seno=0.45,sucio=1.05,obra='bach',cc=[0, 1, 2, 3, 4, 5, 6, 7],estab=[]),
+pu6=dict(per=[(3, 1, 0.55, 0.25), (6, 0, 0.7, -0.25), (10, 2, 0.35, 0.4), (11, 1, 0.45, 0.25), (14, 0, 0.7, -0.2)],pers=[(13, 1, 0.6, 0.2), (15, 0, 0.7, -0.1)],n='Lluvia en el parking',bpm=140,key=3,nota=39,ref=51.9,riff='0 *0 . 0 . ^0 0 . *0 0 . ^0 . *12 0 .',fb=420,famt=2.1,tau=0.15,res=2.8,pul=0.6,seno=0.4,ac=[[51, 58, 61, 66, 70], [47, 54, 58, 61, 66], [54, 58, 61, 66, 70], [49, 56, 59, 63, 68]],mel=[(0, 8, 70), (8, 4, 73), (12, 4, 70), (16, 12, 66), (28, 4, 68), (32, 8, 70), (40, 4, 68), (44, 4, 66), (48, 14, 63)],sucio=0.85,estab=[(6, 0.6), (14, 0.5)],piano=1))
+# El mapa, en compases. El bombo está desde el primer golpe; lo demás se va cocinando
+MAPA=dict(com=104,kick=[(0,48),(56,104)],hat=[(8,48),(56,96)],pal=[(16,48),(56,96)],ride=[(40,48),(72,96)],semi=[(32,48),(64,96)],per=[(12,48),(56,100)],voz=[(32,96)],par=[[0,'Solo el bombo'],[8,'Entra el riff'],[16,'Entran las palmas'],[32,'Asoma la melodía'],[48,'Se va el grave'],[56,'Cae'],[72,'Con todo'],[96,'Salida']])
+PAR=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/partituras.json'))
+def obra(P):
+    """La partitura en casillas: acordes y melodía para el piano, y la nota más grave que suena en cada casilla para el riff."""
+    N=PAR[P['obra']]['n'];o=[];G=np.zeros(len(P['cc'])*16,int)
+    for j,c in enumerate(P['cc']):
+        for _,s,d,m,t in(x for x in N if x[0]==c):o.append((j*16+s*4,d*4,m,t))
+    t2=max(x[3] for x in o)
+    for q in range(len(G)):
+        A=[x for x in o if x[3]==t2 and x[0]<=q+.01 and(x[2]<52 if P['obra']=='bach' else x[2]<46 and x[1]>=2)];
+        if A:u=max(x[0] for x in A);G[q]=min(x[2] for x in A if x[0]==u)%12
+        else:G[q]=G[q-1]
+    if P['obra']=='bach':G=np.repeat([min((x[0],x[2]) for x in o if x[3]==t2 and x[0]//16==j)[1]%12 for j in range(len(P['cc']))],16)   # un bajo por compás: la primera nota
+    return o,G
 en=lambda c,Z:any(a<=c<b for a,b in Z)
 hz=lambda m:440*2**((m-69)/12)
+def revisa_():
+    """Ninguna nota larga de la melodía (ni su octava de abajo) a un semitono de una nota del acorde que suena."""
+    for k,P in C.items():
+        for s_,d,m in P.get('mel',[]):
+            for a in P['ac'][int(s_//16)]:
+                if d>2 and(abs(m-a) in(1,13) or abs(m-12-a) in(1,13)):raise ValueError(f'{k}: la nota {m} de la casilla {s_} choca con {a}')
 def hace(i):
     P=C[i];M=MAPA;bpm=P['bpm'];st=60/bpm/4*SR;com=M['com'];n=int(com*16*st)+int(2.5*SR);r=np.random.default_rng(sum(map(ord,i)));at=lambda c,s:(c*16+s)*st
     # ---- bombo
-    kb=bombo(P['ref']);K=np.zeros((n,2));GK=[];LK=[]
+    kb=bombo(P['ref'],P['sucio']);km=corta(kb,None,300);kc=kb[:int(1.6*st)].copy();kc[-600:]*=np.linspace(1,0,600);K=np.zeros((n,2));GK=[];LK=[]
     for c in range(com):
         if not en(c,M['kick']):continue
         for q in range(4):
-            if c in(27,39,87) and q==3:continue   # un hueco antes de cada cambio: se nota que viene algo
+            if c in(31,71) and q==3:continue   # un hueco antes de cada cambio: se nota que viene algo
             pon(K,kb,at(c,q*4));GK.append(at(c,q*4));LK.append((c*4+q,1))
+        if c in(15,39,63,87):pon(K,kc,at(c,14),.8);GK.append(at(c,14))   # PUM PUM PUM PUM-PUM
+    GR=list(GK);RB=[]
+    for c,ss in((52,(0,4,8,12)),(53,(0,4,8,12)),(54,range(0,16,2)),(55,range(0,12))):   # el redoble que avisa: el mismo bombo detrás de una pared, cada vez más cerca
+        for s_ in ss:RB.append((c-52+s_/16,at(c,s_)))
+    for x,t_ in RB:pon(K,corta(kc,60+60*x,220+x**2*90),t_,.30+.12*x)
+    KR=retumbe(K,GK,st,P['ref'],n)
+    q=np.ones(n);q[int(at(48,0)):int(at(56,0))]=0;KR=KR*uniform_filter1d(q,800)[:,None]
     # ---- charles, palmas y plato, de cajas de ritmos grabadas
     H=np.zeros((n,2));A=corta(golpe('909','Abierto'),3500);A2=corta(golpe('tr8','Abierto') if any(p[0]=='Abierto' for p in next(k for k in _banco_()['D'] if k[0]=='tr8')[2]) else golpe('909','Abierto'),4500);CH=corta(golpe('909','Charles 2'),6000);RI=corta(golpe('909','Plato 2'),5000);PA=corta(golpe('909','Palmas'),420);W=np.zeros((n,2));LH=[];LC=[];env=lambda y,ms:y*np.exp(-np.arange(len(y))/SR/(ms/1000))[:,None]
     for c in range(com):
         for s in range(16):
             v=1+r.normal(0,.03)
             if s%4==2 and en(c,M['hat']):pon(H,env(A,170),at(c,s),.80*v,.06);pon(H,env(A2,150),at(c,s),.36*v,-.2);LH.append((c*4+s/4,.9))
-            if s%2==1 and en(c,M['semi']) and P['semi']:pon(H,env(CH,30),at(c,s),(.26 if s%4==3 else .15)*v*(1+.1*r.normal()),.35 if s%4==1 else -.35);LH.append((c*4+s/4,.35))
+            if s%2==1 and en(c,M['semi']):pon(H,env(CH,30),at(c,s),(.26 if s%4==3 else .15)*v*(1+.1*r.normal()),.35 if s%4==1 else -.35);LH.append((c*4+s/4,.35))
             if s%4==0 and en(c,M['ride']):pon(H,env(RI,120),at(c,s),.15*v,-.12)
             if s in(4,12) and en(c,M['pal']):pon(W,env(PA,120),at(c,s),1.15*v);LC.append((c*4+s/4,.9))
-    # las dos caídas llevan un plato que se apaga solo
-    for c in(12,64):pon(H,corta(golpe('909','Plato 1'),2500),at(c,0),.30,.1)
+    # las tres caídas llevan un plato que se apaga solo
+    for c in(16,56,72):pon(H,corta(golpe('909','Plato 1'),2500),at(c,0),.30,.1)
     W=W+moja(corta(W,500),sala(.55,77,.004,400,12000))*.16
     # ---- riff
-    n2=2*n;no,l=lee(P['riff']);n3,_=lee(P.get('riff2',P['riff']));E=[]
+    n2=2*n;no,l=lee(P['riff']);E=[];OB,GB=obra(P) if 'obra' in P else ([],None)
+    LG=lambda pc:P['nota']+((pc-P['nota']+6)%12)-6
     for c in range(com):
-        for s,d,g,a,z in(n3 if 'riff2' in P and c%P['cada']==P['cada']-1 else no):E.append(((c*16+s)*st*2,d*st*2,hz(P['nota']+g),np.clip(a*(1+r.normal(0,.08)),0,1.2),z))
+        for s,d,g,a,z in no:E.append(((c*16+s)*st*2,d*st*2,hz((P['nota'] if GB is None else LG(GB[((c%8)*16+s)%len(GB)]))+g),np.clip(a*(1+r.normal(0,.08)),0,1.2),z))
     # la mano en el filtro, en octavas, por compases: a oscuras, se asoma, se abre, se vacía en el corte y cae abierto
-    fx=np.interp(np.arange(n2)/2/st/16,[0,8,12,28,40,54,56,60,63.6,64,72,88,96,com],[-1.6,-.5,-.35,-.1,.45,.8,.3,.9,1.9,.7,.9,.5,-.5,-2.2])
+    fx=np.interp(np.arange(n2)/2/st/16,[0,8,16,32,40,47,48,52,55.6,56,72,88,96,com],[-2.,-1.2,-.4,.1,.5,.8,.2,.8,1.6,.6,.95,.6,-.4,-2.2])
     ini,du,fr,ac,ds=map(np.array,zip(*E));V=lambda det,sd,f=1.:acido(n2,ini.astype(float),du.astype(float),fr*(1+det)*f,ac.astype(float),ds.astype(np.int64),st*2,float(P['fb']),float(P['famt']),float(P['tau']),float(P['res']),float(P['pul']),.0018,float(P['seno']),1.15,float(HR),fx,float(sd))
     c_,l_,r_=[baja(V(*a)) for a in((0,1),(-.0013,2),(.0014,3))];lat=corta(np.stack([l_,r_],1),260);X=c_[:,None]*.8+lat*.42
     X=corta(X,34);X=campana(X,430,5,.7);X=campana(X,1500,-2.5,.8);X=estante(X,5000,-3);bj=sosfiltfilt(bw(180,'lowpass'),X.mean(1));X=X-sosfiltfilt(bw(180,'lowpass'),X,axis=0)+bj[:,None]
-    vol=np.interp(np.arange(n)/st/16,[0,10,12,56,57,63,64,96,com],[.16,.95,1.0,1.05,1.0,1.05,1.15,1.05,.0]);X=X/np.abs(X[int(at(66,0)):int(at(80,0))]).max()*vol[:,None]
+    vol=np.interp(np.arange(n)/st/16,[0,7.9,8,16,48,49,55,56,96,com],[0,0,.75,1.0,1.05,.7,.85,1.1,1.05,.0]);X=X/np.abs(X[int(at(58,0)):int(at(72,0))]).max()*vol[:,None]
     # en los cortes, el grave del riff se va también
     q=np.ones(n);f=int(.02*SR)
-    for a,b in((0,12),(56,64)):q[int(at(a,0)):int(at(b,0))]=0
+    for a,b in((48,56),):q[int(at(a,0)):int(at(b,0))]=0
     q=uniform_filter1d(q,f)[:,None];lo=sosfiltfilt(bw(190,'lowpass'),X,axis=0);X=X-lo*(1-q)
     # ---- percusión que rueda por debajo: timbales graves afinados a la canción y una caja de madera, siempre el mismo dibujo; en la cuarta vuelta contesta
     U=np.zeros((n,2));tk=[corta(golpe(k_,m_),b_,a_) for k_,m_,b_,a_ in(('909','Tom 1',150,3000),('808','Tom 1',150,2600),('jmx','Perc 1',320,5200),('ver','Perc 2',500,6000))];tk=[t*np.exp(-np.arange(len(t))/SR/q)[:,None] for t,q in zip(tk,(.11,.10,.05,.035))]
     for c in range(com):
-        if not en(c,[(20,56),(64,94)]):continue
+        if not en(c,M['per']):continue
         for s,j,v,pn in P['per']+(P['pers'] if c%4==3 else []):
-            if c<28 and j>1:continue
+            if c<24 and j>1:continue
             pon(U,tk[j],at(c,s),v*(1+r.normal(0,.05)),pn)
-        if en(c,[(48,56),(72,92)]):
+        if en(c,[(40,48),(72,96)]):
             for s in range(16):
                 if s%4:pon(U,tk[3],at(c,s),[0,.10,.05,.14][s%4]*(1+r.normal(0,.12)),.5 if s%2 else -.5)
     U=U*.55;U+=moja(U,sala(.9,41,.012,300,5000))*.35
-    # ---- la segunda voz
-    Z=np.zeros((n,2))
-    if P['vo']=='fm':
-        for s,d,m0,m1 in P['v2']:
-            N=int(d*st)+int(.5*SR);t=np.arange(N)/st;tt=np.arange(N)/SR;pi=np.interp(t,[0,.45*d,.55*d,d],[m0,m0,m1,m1]);am=np.interp(t,[0,.3,d*.85,d],[0,1,.8,0])*(1 if 1 else 0);y=np.zeros((N,2))
-            for c in(0,1):
-                ph=2*np.pi*np.cumsum(hz(pi+(.03 if c else -.03)))/SR;ix=np.interp(t,[0,.5,d],[1.7,1.15,.6]);y[:,c]=np.sin(ph+ix*np.sin(ph*.5+c*.9))+.35*np.sin(ph*.5)
-            y*=am[:,None]
-            for c in range(com):
-                if en(c,M['voz']) and c%2==(0 if s<8 else 1 if len(P['v2'])>1 else c%2):pon(Z,y,at(c,s),.15)
-        Z=corta(Z,320,5200)
-    else:
-        # niebla: acordes muy abiertos y lentos, sin brillo, con una melodía que respira por encima
-        T_=np.zeros((n,2));NB=len(P['ac']);z0=40
-        def pad(m,N,sd,br):
-            t=np.arange(N)/SR;y=np.zeros((N,2));rr=np.random.default_rng(sd)
-            for c in(0,1):
-                for dt in(-.07,.0,.08):
-                    f=hz(m+dt+(.02 if c else -.02));p0=rr.uniform(0,6.28)
-                    for h in range(1,9):
-                        if f*h<6000:y[:,c]+=np.sin(2*np.pi*f*h*t+p0*h+.25*np.sin(2*np.pi*(.17+.05*h)*t+p0))/h**br
-            return y/3
-        for a,b,g in((40,56,.5),(56,64,1.),(64,88,.8),(88,96,.55)):
-            for c in range(a,b,2):
-                A_=P['ac'][(c//2)%NB];N=int(32*st)+int(.9*SR);e=np.minimum(1,np.arange(N)/(.35*SR))*np.minimum(1,(N-np.arange(N))/(.9*SR))
-                for q,m in enumerate(A_):pon(T_,pad(m,N,m*7+c,2.1)*e[:,None],at(c,0),.05*g,[-.4,.35,-.2,.25,0][q%5])
-        for a,b,g in((48,56,.7),(56,64,1.),(64,88,.9)):
-            for c in range(a,b,8 if NB==4 else 4):
+    # ---- encima: niebla (acordes abiertos y una melodía sin brillo), golpes de acorde a contratiempo, y el piano
+    Z=np.zeros((n,2));PN=[]
+    def capa(m,N,sd,br):
+        """Una voz de la niebla: siete sierras blandas un pelín separadas, repartidas de lado a lado."""
+        t=np.arange(N)/SR;y=np.zeros((N,2));rr=np.random.default_rng(sd)
+        for dt,pn in((-.11,-.9),(-.06,.6),(-.02,-.3),(0,0),(.03,.35),(.07,-.65),(.11,.9)):
+            f=hz(m+dt);p0=rr.uniform(0,6.28);w=np.zeros(N)
+            for h in range(1,12):
+                if f*h<5000:w+=np.sin(2*np.pi*f*h*t+p0*h+.3*np.sin(2*np.pi*(.13+.04*h)*t+p0))/h**br
+            y+=w[:,None]*np.array([min(1,1-pn),min(1,1+pn)])
+        return y/4
+    if 'ac' in P:
+        T_=np.zeros((n,2));NB=len(P['ac'])
+        for a,b,g in((32,48,.6),(48,56,1.),(56,72,.75),(72,96,.9),(96,104,.5)):
+            lc=1 if a==72 else 2   # en la parte más fuerte los acordes van el doble de deprisa
+            for c in range(a,b,lc):
+                A_=P['ac'][(c//lc)%NB];N=int(16*lc*st)+int(.9*SR);e=np.minimum(1,np.arange(N)/(.25*SR))*np.minimum(1,(N-np.arange(N))/(.9*SR))
+                for q,m in enumerate(A_):pon(T_,capa(m,N,m*7+c,1.7)*e[:,None],at(c,0),.05*g,[-.3,.25,-.15,.2,0][q%5])
+        for a,b,g in((40,48,.7),(48,56,1.),(56,72,.9),(72,96,.95)):
+            lc=1 if a==72 else 2
+            for c in range(a,b,4*lc):
                 for s,d,m in P['mel']:
+                    s*=lc;d*=lc
                     if c*16+s>=b*16:continue
-                    N=int(d*st)+int(.6*SR);e=np.minimum(1,np.arange(N)/(.05*SR))*np.minimum(1,(N-np.arange(N))/(.55*SR));pon(Z,pad(m-12,N,m,1.6)*e[:,None],at(c,s),.13*g)
-        Z=corta(Z,220,3200)+corta(T_,200,1900,1)
+                    N=int(d*st)+int(.6*SR);e=np.minimum(1,np.arange(N)/(.03*SR))*np.minimum(1,(N-np.arange(N))/(.55*SR));pon(Z,capa(m-12,N,m,1.35)*e[:,None],at(c,s),.15*g)
+                    if P.get('piano'):PN+=[(at(c,s)/SR,d*st/SR,m,.55*(1 if a!=48 else .9)),(at(c,s)/SR,d*st/SR,m-12,.38)]
+        Q=np.zeros((n,2))   # golpes de acorde, oscuros
+        for c in range(72,96):
+            for s,v in P['estab']:
+                N=int(.5*SR);t=np.arange(N)/SR
+                for j,m in enumerate(P['ac'][c%NB][1:4]):pon(Q,capa(m,N,m*3,.9)*(np.exp(-t/.09)*np.minimum(1,t/.002))[:,None],at(c,s),.09*v,[-.4,0,.4][j])
+        Q=corta(Q,260,1900);Z=corta(Z,220,3600)+corta(T_,200,2300,1)+Q*.8
+    else:
+        # el piano: la obra entera en el corte y en la caída; antes solo asoma
+        for c0,l,v in((32,16,.44),(48,8,.60),(56,16,.56),(72,24,.60)):
+            for k in range(c0,c0+l,8):
+                for s,d,m,t_ in OB:
+                    grave=m<52
+                    if grave and c0!=48:continue
+                    if t_==1 and P['obra']=='rach' and m<56:continue   # la mano izquierda ya la tiene el riff
+                    hum=float(np.clip(r.normal(0,.002),-.004,.004));vv=v*(1.08 if s%4<.1 else .9 if s%2 else 1.)*r.uniform(.96,1.04)*(1.12 if m>=67 else 1)
+                    PN.append((at(k,s)/SR+hum,max(d*1.9 if P['obra']=='bach' else d*1.25,1.6)*st/SR,m,vv))
+        T_=np.zeros((n,2))   # una nota larga detrás, la del bajo: niebla sin acorde que estorbe
+        for a,b,g in((32,48,.6),(48,56,1.),(56,96,.8)):
+            for c in range(a,b):
+                for s in range(0,16,4):
+                    pc=GB[((c%8)*16+s)%len(GB)]
+                    if s and pc==GB[((c%8)*16+s-4)%len(GB)]:continue
+                    d=next((q for q in range(4,17-s,4) if s+q>=16 or GB[((c%8)*16+s+q)%len(GB)]!=pc),16-s);N=int(d*st)+int(.25*SR);e=np.minimum(1,np.arange(N)/(.06*SR))*np.minimum(1,(N-np.arange(N))/(.22*SR));pon(T_,capa(48+pc if pc<8 else 36+pc,N,pc+c,1.5)*e[:,None],at(c,s),.07*g)
+        Z=corta(T_,170,1500,1)
+    PI=None
+    if PN:
+        from teclas import Pianista
+        PI=Pianista('steinway').toca([(t,d,m,float(np.clip(v,.1,.8))) for t,d,m,v in sorted(PN) if t<(n/SR-1)],n,.08,1.);PI=corta(PI,150,7000);PI=campana(PI,300,-2.5,.8);PI=doma(PI,11)
+    # el viento que sube antes de cada caída, oscuro
+    t=np.arange(n)/st/16;W0=np.random.default_rng(7).standard_normal((n,2));sub=np.zeros(n)
+    for a,b in((28,32),(52,56),(68,72)):q=(t>=a)&(t<b);sub[q]=((t[q]-a)/(b-a))**2.2
+    VI=corta(W0,500,3800)*sub[:,None]*.05
+    # ---- cada cosa a su distancia del bombo, medida en la parte fuerte: el bombo es el cero
+    s0,s1=int(at(72,0)),int(at(88,0));ref=lambda x:10*np.log10((x[s0:s1]**2).mean()+1e-12);pone=lambda x,d:x*dB(ref(K)+d-ref(x)) if ref(x)>-110 else x
+    KR=pone(KR,-11);X=pone(X,-12.5);U=pone(U,-18.5);H=pone(H,-21);W=pone(W,-18);Z=pone(Z,-16.5 if PI is None else -20);PI=None if PI is None else pone(PI,-14)
     # ---- sala y ecos: solo de medios para arriba, y se agachan con el bombo
-    src=corta(X*.30+Z*.9,350);sal=moja(src,sala(2.4,5))*.30;e3=int(3*st);m_=corta((X*.3+Z*.7).mean(1),500,3400,1)
-    for q in range(1,5):sal[e3*q:,q%2]+=m_[:n-e3*q]*.26*.52**(q-1)
-    sal+=moja(H,sala(.6,9,.003,1500,12000))*.16
-    U=U*aparta(n,GK,5.,60/bpm*1000*.4);X=X*aparta(n,GK,7.,60/bpm*1000*.52);Z=Z*aparta(n,GK,4.5,60/bpm*1000*.5);sal=sal*aparta(n,GK,10,60/bpm*1000*.8)
-    T=dict(k=K,h=H*1.45,c=W,x=U,o=X,s=Z*1.5,r=sal*1.6);T={k:(centro(v) if k!='k' else v) for k,v in T.items()}
-    par=[[c,t] for c,t in M['par']]
-    return deja(i,bpm,P['key'],1,com,par,T,-10,LK,LC,LH)
+    pi_=0 if PI is None else PI;src=corta(X*.25+Z*.9+pi_*.8,350);sal=moja(src,sala(2.6,5))*.34;e3=int(3*st);m_=corta((X*.25+Z*.6+pi_*.4).mean(1),500,3400,1)
+    for q in range(1,5):sal[e3*q:,q%2]+=m_[:n-e3*q]*.24*.52**(q-1)
+    sal+=moja(H,sala(.6,9,.003,1500,12000))*.16+moja(W,sala(.8,77,.004,500,9000))*.2+VI*dB(ref(K)+14)
+    # ---- el hueco: cuando el bombo pega, lo demás se quita de en medio y vuelve a contratiempo
+    tm=60/bpm*1000;U=U*aparta(n,GK,6.,tm*.4);X=X*aparta(n,GK,15.,tm*.62);Z=Z*aparta(n,GK,10,tm*.75);sal=sal*aparta(n,GK,15,tm*.85);H=H*aparta(n,GK,3,tm*.3)
+    if PI is not None:PI=PI*aparta(n,GK,7,tm*.45)
+    T=dict(k=K+KR,h=H,c=W,x=U,o=X,s=Z,r=sal)
+    if PI is not None:T['p']=PI
+    T={k:(centro(v) if k!='k' else v) for k,v in T.items()}
+    return deja(i,bpm,P['key'],1,com,[[c,t] for c,t in M['par']],T,P.get('L',-8.2),LK,LC,LH)
 from limpio import _banco as _banco_
 if __name__=='__main__':
+    revisa_()
     for i in sys.argv[1:] or C:hace(i)
