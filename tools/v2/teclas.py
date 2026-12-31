@@ -6,6 +6,7 @@ from musicos import *
 from musicos import _fino,_midi
 import musicos as _m
 LB=S+'/v43/lib'
+CASA=dict(chicago=('hpC','HPS_PianoC_',.8),detroit=('hpA','HPS_PianoA_',.8),noche=('hpB','HPS_PianoB_',.8),organo=('es','M1 Style Organ ',.8),fm=('es','FM Bass ',.8))
 PC=dict(C=0,Db=1,D=2,Eb=3,E=4,F=5,Gb=6,G=7,Ab=8,A=9,Bb=10,B=11)
 PC.update({'C#':1,'D#':3,'F#':6,'G#':8,'A#':10})
 # de cada acorde, qué notas se pueden tocar (desde la fundamental), de la versión con más color a la más sencilla
@@ -41,12 +42,9 @@ def revisa(nombre,L,b16,tol=.6):
     return t
 def pianos(que):
     if que=='yamaha':return[(_midi(os.path.basename(g)),{'3':.26,'5':.4,'7':.55,'10':.78}[re.search(r'v(\d+)\.',g)[1]],g) for g in glob.glob(LIB+'/SalamanderGrandPiano/Samples/*.flac')]
-    if que=='steinway':
-        o=[]
-        for g in glob.glob(LB+'/spl/Samples/*.flac'):
-            z=re.match(r'(PP|MP|MF|FF) ([A-G]#?-?\d)\.flac',os.path.basename(g),re.I)
-            if z:o.append((_midi(z[2])+12,dict(PP=.3,MP=.46,MF=.64,FF=.95)[z[1].upper()],g))
-        return o
+    # los de house: Kurzweil K2600 y Roland XP30 pasados por compresores (MusicRadar, «Classic House Piano»), y el órgano al estilo del M1
+    if que in CASA:
+        d,p,v=CASA[que];return[(_midi(os.path.basename(g)[len(p):]),v,g) for g in sorted(glob.glob(f'{S}/v45/{d}/{p}*.wav'))]
     if que=='vertical':return[(_midi(os.path.basename(g)),.38 if 'vL' in g else .75,g) for g in glob.glob(LB+'/kw/**/*v[LH].flac',recursive=True)]
 class Pianista(Musico):
     """Cada grabación se afina al centésimo antes de tocarla."""

@@ -1,34 +1,33 @@
-"""fichas2.py : lo que cuenta la página de cada canción limpia (techno.py y pianos.py). Escribe obra.json, que es lo que lee monta.py."""
+"""fichas2.py : lo que cuenta la página de cada canción limpia (techno.py y casa.py). Escribe obra.json, que es lo que lee monta.py."""
 import json,os
-from pianos import P,PAR
+from casa import P
 from fichas import PR,FD,BP,KC,LH,IZ,SS,JX,NU,OS,MN
 BOMBO=('El bombo','Está desde el primer compás y manda siempre. Son tres capas del mismo golpe: el ataque de un 909 grabado, un grave limpio que lleva el peso y otro saturado que le da voz, para que el PUM se oiga también en un móvil. Detrás rueda su propio eco, solo en lo grave.')
 HUECO=('El hueco','Se midió compás a compás en Inferno: con cada golpe todo lo demás baja y vuelve a contratiempo. Así el bombo nunca compite con nadie.')
 def te(n,est,art,enc,riff,seg,**nm):return dict(n=n,est=est,art=art,enc=enc,apr=[JX,IZ],pasos=[BOMBO,HUECO,('El riff',riff),('Lo de encima',seg)],rit='Bombo en las cuatro negras, siempre. Charles abierto justo en medio, palma en el dos y el cuatro, y timbales graves rodando por debajo.',nm=dict(d='Platos, palmas y timbales',o='Riff',s='Niebla',r='Sala y ecos',p='Piano'),nc=dict(o='riff',s='niebla',r='sala',p='piano'))
-PI=dict(steinway='un Steinway de cola',yamaha='un Yamaha de cola',sala='un piano de pared antiguo, de sala pequeña',vertical='un piano vertical de estudio, suave');EC=dict(r77='Rhodes de fondo',wur='Wurlitzer de fondo',or2='Órgano de fondo')
+PI=dict(chicago='un piano de house al estilo de los noventa, brillante, hecho con teclados Kurzweil y Roland y pasado por compresores',detroit='un piano al estilo de los noventa, más oscuro y ancho, hecho con teclados Kurzweil y Roland',noche='un piano al estilo de los noventa, largo y suave, hecho con teclados Kurzweil y Roland',r77='un Rhodes del 77',sui='un Rhodes Suitcase')
+CH=['Dos manos: la derecha pica el acorde y la izquierda deja caer el grave debajo.','https://www.musicradar.com/how-to/make-chicago-house-chords','MusicRadar, acordes de Chicago house']
+DT=['En Detroit guardaban un acorde en una sola tecla y movían la mano entera.','https://www.musicradar.com/how-to/how-to-create-detroit-techno-style-fixed-interval-chords','MusicRadar, acordes de Detroit']
 HIP='Bombo en el uno y caja en el dos y el cuatro, como en los discos de los noventa. El balanceo es el mismo para todos los músicos, así que nadie llega tarde.'
 HOU='Bombo a negras, palma en el dos y el cuatro, charles abierto en medio y congas. La batería se calla solo donde la canción lo pide.'
-CIF=lambda t:', '.join(t.split())
-def ma(i,art,enc,banda,apr):
-    p=P[i];h=p['est'] in('house','deep');o=PAR[p['de']] if 'de' in p else None
-    ob=('La partitura',f"Es de {o['autor']}: {o['obra']}. Lleva más de un siglo siendo de todos, así que se puede usar y vender. Se toca con sus notas exactas; no se ha añadido ninguna.") if o else ('Los acordes','Escrita aquí con acordes de jazz, cada uno colocado lo más cerca posible del anterior. Un revisor comprueba que no suenen a la vez dos teclas pegadas.')
-    return dict(n=p['n'],est=p['est'],art=art,enc=enc,apr=apr,pasos=[ob,('Las manos','La melodía canta por encima y el acompañamiento va flojo. La frase crece y se recoge cada cuatro compases, y el pedal cambia cuando cambia el acorde.'),('La banda',banda),('El piano',f"Es {PI[p['piano']]}, grabado tecla a tecla con cuatro fuerzas y afinado al centésimo antes de tocar.")],rit=HOU if h else HIP,nm=dict(p='Piano',b='Bajo con dedos' if h else 'Contrabajo',o='Rhodes que dobla la melodía',d='Platos, palmas y congas' if h else 'Caja y platos'),nc=dict(p='piano',o='Rhodes',b='bajo' if h else 'contrabajo'))
-CB='El contrabajo lee la mano izquierda de la partitura, y la batería entra cuando el piano ya ha contado de qué va.'
+def pc(i,art,enc,golpe,varia,apr):
+    p=P[i];h=p['est'] in('house','deep');t=p['piano'] in('r77','sui')
+    return dict(n=p['n'],est=p['est'],art=art,enc=enc,apr=apr,pasos=[('El golpe',golpe),('Lo que cambia',varia),('El sonido',f"Es {PI[p['piano']]}, grabado tecla a tecla. "+('Va seco y cerca, con una sala corta.' if t else 'La profundidad la ponen una placa y un eco sin graves, que se agachan con cada bombo.')),('El sitio','El piano entra, engancha y se va. Hay partes enteras sin él, y por eso se nota cuando vuelve.')],rit=HOU if h else HIP,nm=dict(p='Rhodes' if t else 'Piano',b='Bajo de órgano' if p['bajo']=='organo' else 'Bajo' if p['bajo']!='con' else 'Contrabajo',o='Gancho',s='Niebla',d='Palmas, platos y manos' if h else 'Caja y platos'),nc=dict(p='Rhodes' if t else 'piano',o='gancho',s='niebla',b='contrabajo' if p['bajo']=='con' else 'bajo'))
 M=dict(
 pu1=te('Brasa','duro','fundicion','Bombo, bombo y bombo. Un riff de una nota y una niebla que asoma por detrás.','Una nota y su octava, dieciséis casillas. No cambia de notas: cambia cuánto se abre el filtro, y eso es lo que engancha.','Cuatro acordes muy abiertos y una melodía de cinco notas sin nada de brillo. En la parte más fuerte van el doble de deprisa.'),
-pu2=te('Preludio negro','duro','sheffield','Rachmaninov a 142: el grave en el golpe y los acordes en el hueco. Parece escrito para una nave.','No repite una nota: sigue la mano izquierda del piano, la, sol sostenido y do sostenido.','El piano es de Rachmaninov, Preludio op. 3 n.º 2 (1892), con sus notas exactas. En el corte se queda solo.'),
+pu7=te('Cemento','duro','sheffield','Lo más duro de la tanda: 142, una sola nota y el bombo delante.','Una nota clavada en semicorcheas. Los acentos se mueven, la nota no.','Cuatro acordes menores muy abiertos y una melodía lenta de cuatro notas.'),
 pu3=te('Ceniza','niebla','niebla','El bombo más redondo de las seis, con una melodía nublosa por encima.','Una nota con acentos que cambian de sitio, y una octava suelta al final.','Cuatro acordes menores y una melodía lenta que baja y vuelve a subir.'),
 pu4=te('Puerta de atrás','niebla','detroit','Techno de madrugada: grave, desnudo y con una melodía triste al fondo.','Empieza a contrapié, justo después del bombo: por eso empuja.','Acordes que se funden unos con otros y una frase de dos notas que va cayendo.'),
-pu5=te('Contrapunto','duro','pirata','Bach en una nave: su preludio en do menor, a toda velocidad, encima del bombo.','Seis compases clavado en do y dos en si bemol, como el bajo de la partitura.','El piano es de Bach, el Preludio en do menor de El clave bien temperado (1722), con sus notas exactas.'),
-pu6=te('Lluvia en el parking','niebla','marea','Techno bonito para un edit: bombo duro y un piano que da pena.','Una nota y una octava suelta al final de la vuelta.','La melodía la toca un Steinway con mucha sala, doblada por la niebla.'),
-ma1=ma('ma1','tienda','Chopin con bombo y caja: un preludio solemne que ya sonaba a hip hop.',CB,[PR,BP]),
-ma2=ma('ma2','escalera','Satie en hip hop: una frase de seis notas que da vueltas y no te suelta.',CB,[PR,MN]),
-ma3=ma('ma3','buhardilla','La parte oscura de «La gota de agua»: una nota que gotea y una melodía por debajo.',CB,[PR,FD]),
-ma4=ma('ma4','lofi','El «Claro de luna» en lofi, para un vídeo de noche.',CB+' El charles va a tresillos, como el piano.',[NU,OS]),
-ma5=ma('ma5','ventana','Un nocturno que Chopin escribió con diecisiete años, con batería floja.',CB+' El charles va a tresillos, como el piano.',[NU,OS]),
-ma6=ma('ma6','jersey','House de piano con el preludio más triste de Chopin.','Los acordes del autor, tocados con la figura corta del house de los noventa. En el medio, el piano solo, tal como lo escribió.',[KC,SS]),
-ma7=ma('ma7','azotea','Deep house con Satie: la melodía flota al doble de lento que el bombo.','El bajo sigue la mano izquierda, y el piano entra a contratiempo.',[LH,IZ]),
-jz1=ma('jz1','carta','Hip hop con jazz: acordes grandes y una melodía de ocho compases que contesta al acorde.','Contrabajo y batería de los noventa, sin correr.',[FD,BP]),
-jz2=ma('jz2','cascos','Lofi de madrugada: el piano va abriendo acordes y la melodía flota.','La mano abre el acorde en corcheas, muy flojo, y el contrabajo apenas pisa.',[NU,MN]))
-ORDEN='pu1 ma1 ma4 pu2 ma6 ma2 pu3 ma5 ma3 pu5 ma7 jz1 pu4 jz2 pu6'.split()
+pu8=te('Dos y dos','duro','pirata','Techno con golpes de piano de house: dos acordes que contestan al bombo.','Una nota a contrapié, siempre detrás del bombo.','El piano pica en 0, 3 y 6, y otra vez. Asoma antes del corte, se queda solo y vuelve en lo más fuerte.'),
+pu6=te('Lluvia en el parking','niebla','marea','Techno bonito para un edit: bombo duro y un piano triste, de pocas notas.','Una nota y una octava suelta al final de la vuelta.','La melodía la toca un piano de los noventa con mucha sala, doblada por la niebla.'),
+ch1=pc('ch1','jersey','Piano house sin más: dos acordes, tres golpes cada uno, y a bailar.','Tres golpes con un acorde y tres con el otro: 0, 3 y 6, y otra vez. Es un golpe muy de piano house.','Empieza tapado y se va abriendo. Cada ocho compases el último acorde se queda sonando, y luego llega la otra vuelta.',[CH,KC]),
+ch2=pc('ch2','azotea','House de ahora, oscuro: dos y dos y dos teclas, y un silencio.','Van de dos en dos, y el hueco de después pesa tanto como el golpe.','El piano no aparece hasta el compás 32. Antes mandan el bombo y el bajo.',[CH,IZ]),
+ch3=pc('ch3','escalera','Dos teclas de verdad: la mano derecha nunca toca más de dos notas a la vez.','Solo dos notas por golpe. El bajo pone lo que falta para que suene a acorde.','La segunda vuelta empieza por la mitad de la primera: suena a otra cosa con las mismas teclas.',[CH,SS]),
+de1=pc('de1','detroit','Detroit a las cuatro: un acorde menor que sube y baja entero.','Una sola forma de mano, movida por el teclado. Tres golpes, y el eco hace el resto.','Se oye primero a lo lejos y se va acercando. Los acordes tardan ocho compases en cambiar de verdad.',[DT,LH]),
+de2=pc('de2','ventana','Deep house de cristales empañados: larga, corta y larga.','Un acorde largo, uno corto y otro largo. Respira más que baila.','El gancho llega tarde y contesta al piano en los huecos.',[LH,KC]),
+hh1=pc('hh1','tienda','Hip hop de ahora con piano de los noventa: dos acordes y mucho grave.','Un acorde que se queda, un toque corto y el cambio.','A mitad el piano se va del todo y quedan la niebla y el gancho.',[FD,MN]),
+hh2=pc('hh2','carta','Dos notas de piano, un contrabajo y una caja que cruje.','Dos teclas por golpe, con sitio para rapear encima.','Cambia un acorde de cuatro, justo cuando ya te lo sabes.',[PR,BP]),
+lo1=pc('lo1','lofi','Lofi de andén vacío: dos acordes de Rhodes y poco más.','Un acorde, uno más corto, y se deja sonar.','La vuelta de en medio cambia los acordes y no el ritmo.',[NU,OS]),
+lo2=pc('lo2','cascos','Lofi de madrugada, más hip hop que siesta.','Uno largo, uno corto, y el cambio.','El gancho son tres notas que vuelven cada dos compases.',[NU,MN]))
+ORDEN='ch1 pu1 de1 hh1 pu8 ch2 lo1 pu3 ch3 pu7 de2 hh2 pu4 lo2 pu6'.split()
 json.dump([dict(id=i,**M[i]) for i in ORDEN],open(os.path.dirname(os.path.abspath(__file__))+'/obra.json','w'),ensure_ascii=False,indent=0)

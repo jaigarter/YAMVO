@@ -1,5 +1,56 @@
 [
 {
+"id": "ch1",
+"n": "Dos teclas",
+"est": "house",
+"art": "jersey",
+"enc": "Piano house sin más: dos acordes, tres golpes cada uno, y a bailar.",
+"apr": [
+[
+"Dos manos: la derecha pica el acorde y la izquierda deja caer el grave debajo.",
+"https://www.musicradar.com/how-to/make-chicago-house-chords",
+"MusicRadar, acordes de Chicago house"
+],
+[
+"Kerri Chandler trata cada elemento como una capa que se rehace en el momento.",
+"https://xlr8r.com/features/interview-kerri-chandler/",
+"Entrevista en XLR8R"
+]
+],
+"pasos": [
+[
+"El golpe",
+"Tres golpes con un acorde y tres con el otro: 0, 3 y 6, y otra vez. Es un golpe muy de piano house."
+],
+[
+"Lo que cambia",
+"Empieza tapado y se va abriendo. Cada ocho compases el último acorde se queda sonando, y luego llega la otra vuelta."
+],
+[
+"El sonido",
+"Es un piano de house al estilo de los noventa, brillante, hecho con teclados Kurzweil y Roland y pasado por compresores, grabado tecla a tecla. La profundidad la ponen una placa y un eco sin graves, que se agachan con cada bombo."
+],
+[
+"El sitio",
+"El piano entra, engancha y se va. Hay partes enteras sin él, y por eso se nota cuando vuelve."
+]
+],
+"rit": "Bombo a negras, palma en el dos y el cuatro, charles abierto en medio y congas. La batería se calla solo donde la canción lo pide.",
+"nm": {
+"p": "Piano",
+"b": "Bajo de órgano",
+"o": "Gancho",
+"s": "Niebla",
+"d": "Palmas, platos y manos"
+},
+"nc": {
+"p": "piano",
+"o": "gancho",
+"s": "niebla",
+"b": "bajo"
+}
+},
+{
 "id": "pu1",
 "n": "Brasa",
 "est": "duro",
@@ -51,109 +102,113 @@
 }
 },
 {
-"id": "ma1",
-"n": "Escolta",
+"id": "de1",
+"n": "Cuatro de la mañana",
+"est": "deep",
+"art": "detroit",
+"enc": "Detroit a las cuatro: un acorde menor que sube y baja entero.",
+"apr": [
+[
+"En Detroit guardaban un acorde en una sola tecla y movían la mano entera.",
+"https://www.musicradar.com/how-to/how-to-create-detroit-techno-style-fixed-interval-chords",
+"MusicRadar, acordes de Detroit"
+],
+[
+"Larry Heard hace que las máquinas suenen a grupo tocando junto.",
+"https://www.dazeddigital.com/music/article/45158/1/larry-heard-chicago-deep-house-music-interview",
+"Entrevista en Dazed"
+]
+],
+"pasos": [
+[
+"El golpe",
+"Una sola forma de mano, movida por el teclado. Tres golpes, y el eco hace el resto."
+],
+[
+"Lo que cambia",
+"Se oye primero a lo lejos y se va acercando. Los acordes tardan ocho compases en cambiar de verdad."
+],
+[
+"El sonido",
+"Es un piano al estilo de los noventa, más oscuro y ancho, hecho con teclados Kurzweil y Roland, grabado tecla a tecla. La profundidad la ponen una placa y un eco sin graves, que se agachan con cada bombo."
+],
+[
+"El sitio",
+"El piano entra, engancha y se va. Hay partes enteras sin él, y por eso se nota cuando vuelve."
+]
+],
+"rit": "Bombo a negras, palma en el dos y el cuatro, charles abierto en medio y congas. La batería se calla solo donde la canción lo pide.",
+"nm": {
+"p": "Piano",
+"b": "Bajo",
+"o": "Gancho",
+"s": "Niebla",
+"d": "Palmas, platos y manos"
+},
+"nc": {
+"p": "piano",
+"o": "gancho",
+"s": "niebla",
+"b": "bajo"
+}
+},
+{
+"id": "hh1",
+"n": "Sin cobertura",
 "est": "hiphop",
 "art": "tienda",
-"enc": "Chopin con bombo y caja: un preludio solemne que ya sonaba a hip hop.",
+"enc": "Hip hop de ahora con piano de los noventa: dos acordes y mucho grave.",
 "apr": [
 [
-"Pete Rock monta la canción por capas: cortes, metales y bajo encima de la batería.",
-"https://create.routenote.com/blog/producer-profile-pete-rock/",
-"Su método"
+"Frank Dukes no busca samples: los compone y los toca con músicos, y luego los corta.",
+"https://www.thefader.com/2016/02/04/frank-dukes-producer-interview",
+"Entrevista en The Fader"
 ],
 [
-"Bob Power hizo del bajo el centro del sonido de aquellos discos.",
-"https://www.theroot.com/10-essential-tracks-engineered-by-bob-power-the-white-2000092697",
-"Sus mezclas"
+"Mndsgn aparta el bajo cuando entra el bombo, para que no se pisen.",
+"https://daily.redbullmusicacademy.com/2018/06/modern-approaches-hip-hop-mixing",
+"Red Bull Music Academy"
 ]
 ],
 "pasos": [
 [
-"La partitura",
-"Es de Chopin: Preludio op. 28 n.º 20 (1839). Lleva más de un siglo siendo de todos, así que se puede usar y vender. Se toca con sus notas exactas; no se ha añadido ninguna."
+"El golpe",
+"Un acorde que se queda, un toque corto y el cambio."
 ],
 [
-"Las manos",
-"La melodía canta por encima y el acompañamiento va flojo. La frase crece y se recoge cada cuatro compases, y el pedal cambia cuando cambia el acorde."
+"Lo que cambia",
+"A mitad el piano se va del todo y quedan la niebla y el gancho."
 ],
 [
-"La banda",
-"El contrabajo lee la mano izquierda de la partitura, y la batería entra cuando el piano ya ha contado de qué va."
+"El sonido",
+"Es un piano al estilo de los noventa, más oscuro y ancho, hecho con teclados Kurzweil y Roland, grabado tecla a tecla. La profundidad la ponen una placa y un eco sin graves, que se agachan con cada bombo."
 ],
 [
-"El piano",
-"Es un Steinway de cola, grabado tecla a tecla con cuatro fuerzas y afinado al centésimo antes de tocar."
+"El sitio",
+"El piano entra, engancha y se va. Hay partes enteras sin él, y por eso se nota cuando vuelve."
 ]
 ],
 "rit": "Bombo en el uno y caja en el dos y el cuatro, como en los discos de los noventa. El balanceo es el mismo para todos los músicos, así que nadie llega tarde.",
 "nm": {
 "p": "Piano",
-"b": "Contrabajo",
-"o": "Rhodes que dobla la melodía",
+"b": "Bajo",
+"o": "Gancho",
+"s": "Niebla",
 "d": "Caja y platos"
 },
 "nc": {
 "p": "piano",
-"o": "Rhodes",
-"b": "contrabajo"
+"o": "gancho",
+"s": "niebla",
+"b": "bajo"
 }
 },
 {
-"id": "ma4",
-"n": "Luna de sodio",
-"est": "lofi",
-"art": "lofi",
-"enc": "El «Claro de luna» en lofi, para un vídeo de noche.",
-"apr": [
-[
-"Nujabes juntaba hip hop con soul y jazz: de ahí sale casi todo el lofi.",
-"https://en.wikipedia.org/wiki/Nujabes",
-"Su historia"
-],
-[
-"Dos bombos en capa, la palma un pelo tarde y la música agachándose cuando pegan bombo y caja.",
-"https://splice.com/blog/lo-fi-beat-origin-sound/",
-"Origin Sound en Splice"
-]
-],
-"pasos": [
-[
-"La partitura",
-"Es de Beethoven: Sonata «Claro de luna», primer movimiento (1801). Lleva más de un siglo siendo de todos, así que se puede usar y vender. Se toca con sus notas exactas; no se ha añadido ninguna."
-],
-[
-"Las manos",
-"La melodía canta por encima y el acompañamiento va flojo. La frase crece y se recoge cada cuatro compases, y el pedal cambia cuando cambia el acorde."
-],
-[
-"La banda",
-"El contrabajo lee la mano izquierda de la partitura, y la batería entra cuando el piano ya ha contado de qué va. El charles va a tresillos, como el piano."
-],
-[
-"El piano",
-"Es un Steinway de cola, grabado tecla a tecla con cuatro fuerzas y afinado al centésimo antes de tocar."
-]
-],
-"rit": "Bombo en el uno y caja en el dos y el cuatro, como en los discos de los noventa. El balanceo es el mismo para todos los músicos, así que nadie llega tarde.",
-"nm": {
-"p": "Piano",
-"b": "Contrabajo",
-"o": "Rhodes que dobla la melodía",
-"d": "Caja y platos"
-},
-"nc": {
-"p": "piano",
-"o": "Rhodes",
-"b": "contrabajo"
-}
-},
-{
-"id": "pu2",
-"n": "Preludio negro",
+"id": "pu8",
+"n": "Dos y dos",
 "est": "duro",
-"art": "sheffield",
-"enc": "Rachmaninov a 142: el grave en el golpe y los acordes en el hueco. Parece escrito para una nave.",
+"art": "pirata",
+"enc": "Techno con golpes de piano de house: dos acordes que contestan al bombo.",
 "apr": [
 [
 "Abrir el filtro poco a poco y rematar cada dos compases mantiene la tensión.",
@@ -177,11 +232,11 @@
 ],
 [
 "El riff",
-"No repite una nota: sigue la mano izquierda del piano, la, sol sostenido y do sostenido."
+"Una nota a contrapié, siempre detrás del bombo."
 ],
 [
 "Lo de encima",
-"El piano es de Rachmaninov, Preludio op. 3 n.º 2 (1892), con sus notas exactas. En el corte se queda solo."
+"El piano pica en 0, 3 y 6, y otra vez. Asoma antes del corte, se queda solo y vuelve en lo más fuerte."
 ]
 ],
 "rit": "Bombo en las cuatro negras, siempre. Charles abierto justo en medio, palma en el dos y el cuatro, y timbales graves rodando por debajo.",
@@ -200,100 +255,104 @@
 }
 },
 {
-"id": "ma6",
-"n": "Cuatro paredes",
+"id": "ch2",
+"n": "Ventanas tintadas",
 "est": "house",
-"art": "jersey",
-"enc": "House de piano con el preludio más triste de Chopin.",
+"art": "azotea",
+"enc": "House de ahora, oscuro: dos y dos y dos teclas, y un silencio.",
 "apr": [
 [
-"Kerri Chandler trata cada elemento como una capa que se rehace en el momento.",
-"https://xlr8r.com/features/interview-kerri-chandler/",
-"Entrevista en XLR8R"
+"Dos manos: la derecha pica el acorde y la izquierda deja caer el grave debajo.",
+"https://www.musicradar.com/how-to/make-chicago-house-chords",
+"MusicRadar, acordes de Chicago house"
 ],
 [
-"Las capas que casi no se notan son las que hacen crecer un estribillo.",
-"https://www.soundonsound.com/techniques/mix-rescue-strong-arrangements",
-"Sound on Sound"
+"Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
+"https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
+"iZotope"
 ]
 ],
 "pasos": [
 [
-"La partitura",
-"Es de Chopin: Preludio op. 28 n.º 4 (1839). Lleva más de un siglo siendo de todos, así que se puede usar y vender. Se toca con sus notas exactas; no se ha añadido ninguna."
+"El golpe",
+"Van de dos en dos, y el hueco de después pesa tanto como el golpe."
 ],
 [
-"Las manos",
-"La melodía canta por encima y el acompañamiento va flojo. La frase crece y se recoge cada cuatro compases, y el pedal cambia cuando cambia el acorde."
+"Lo que cambia",
+"El piano no aparece hasta el compás 32. Antes mandan el bombo y el bajo."
 ],
 [
-"La banda",
-"Los acordes del autor, tocados con la figura corta del house de los noventa. En el medio, el piano solo, tal como lo escribió."
+"El sonido",
+"Es un piano de house al estilo de los noventa, brillante, hecho con teclados Kurzweil y Roland y pasado por compresores, grabado tecla a tecla. La profundidad la ponen una placa y un eco sin graves, que se agachan con cada bombo."
 ],
 [
-"El piano",
-"Es un Yamaha de cola, grabado tecla a tecla con cuatro fuerzas y afinado al centésimo antes de tocar."
+"El sitio",
+"El piano entra, engancha y se va. Hay partes enteras sin él, y por eso se nota cuando vuelve."
 ]
 ],
 "rit": "Bombo a negras, palma en el dos y el cuatro, charles abierto en medio y congas. La batería se calla solo donde la canción lo pide.",
 "nm": {
 "p": "Piano",
-"b": "Bajo con dedos",
-"o": "Rhodes que dobla la melodía",
-"d": "Platos, palmas y congas"
+"b": "Bajo",
+"o": "Gancho",
+"s": "Niebla",
+"d": "Palmas, platos y manos"
 },
 "nc": {
 "p": "piano",
-"o": "Rhodes",
+"o": "gancho",
+"s": "niebla",
 "b": "bajo"
 }
 },
 {
-"id": "ma2",
-"n": "Humo en la escalera",
-"est": "hiphop",
-"art": "escalera",
-"enc": "Satie en hip hop: una frase de seis notas que da vueltas y no te suelta.",
+"id": "lo1",
+"n": "Andén dos",
+"est": "lofi",
+"art": "lofi",
+"enc": "Lofi de andén vacío: dos acordes de Rhodes y poco más.",
 "apr": [
 [
-"Pete Rock monta la canción por capas: cortes, metales y bajo encima de la batería.",
-"https://create.routenote.com/blog/producer-profile-pete-rock/",
-"Su método"
+"Nujabes juntaba hip hop con soul y jazz: de ahí sale casi todo el lofi.",
+"https://en.wikipedia.org/wiki/Nujabes",
+"Su historia"
 ],
 [
-"Mndsgn aparta el bajo cuando entra el bombo, para que no se pisen.",
-"https://daily.redbullmusicacademy.com/2018/06/modern-approaches-hip-hop-mixing",
-"Red Bull Music Academy"
+"Dos bombos en capa, la palma un pelo tarde y la música agachándose cuando pegan bombo y caja.",
+"https://splice.com/blog/lo-fi-beat-origin-sound/",
+"Origin Sound en Splice"
 ]
 ],
 "pasos": [
 [
-"La partitura",
-"Es de Satie: Gnossienne n.º 3 (1890). Lleva más de un siglo siendo de todos, así que se puede usar y vender. Se toca con sus notas exactas; no se ha añadido ninguna."
+"El golpe",
+"Un acorde, uno más corto, y se deja sonar."
 ],
 [
-"Las manos",
-"La melodía canta por encima y el acompañamiento va flojo. La frase crece y se recoge cada cuatro compases, y el pedal cambia cuando cambia el acorde."
+"Lo que cambia",
+"La vuelta de en medio cambia los acordes y no el ritmo."
 ],
 [
-"La banda",
-"El contrabajo lee la mano izquierda de la partitura, y la batería entra cuando el piano ya ha contado de qué va."
+"El sonido",
+"Es un Rhodes del 77, grabado tecla a tecla. Va seco y cerca, con una sala corta."
 ],
 [
-"El piano",
-"Es un Yamaha de cola, grabado tecla a tecla con cuatro fuerzas y afinado al centésimo antes de tocar."
+"El sitio",
+"El piano entra, engancha y se va. Hay partes enteras sin él, y por eso se nota cuando vuelve."
 ]
 ],
 "rit": "Bombo en el uno y caja en el dos y el cuatro, como en los discos de los noventa. El balanceo es el mismo para todos los músicos, así que nadie llega tarde.",
 "nm": {
-"p": "Piano",
+"p": "Rhodes",
 "b": "Contrabajo",
-"o": "Rhodes que dobla la melodía",
+"o": "Gancho",
+"s": "Niebla",
 "d": "Caja y platos"
 },
 "nc": {
-"p": "piano",
-"o": "Rhodes",
+"p": "Rhodes",
+"o": "gancho",
+"s": "niebla",
 "b": "contrabajo"
 }
 },
@@ -349,109 +408,62 @@
 }
 },
 {
-"id": "ma5",
-"n": "Nocturno de periferia",
-"est": "lofi",
-"art": "ventana",
-"enc": "Un nocturno que Chopin escribió con diecisiete años, con batería floja.",
+"id": "ch3",
+"n": "Planta catorce",
+"est": "house",
+"art": "escalera",
+"enc": "Dos teclas de verdad: la mano derecha nunca toca más de dos notas a la vez.",
 "apr": [
 [
-"Nujabes juntaba hip hop con soul y jazz: de ahí sale casi todo el lofi.",
-"https://en.wikipedia.org/wiki/Nujabes",
-"Su historia"
+"Dos manos: la derecha pica el acorde y la izquierda deja caer el grave debajo.",
+"https://www.musicradar.com/how-to/make-chicago-house-chords",
+"MusicRadar, acordes de Chicago house"
 ],
 [
-"Dos bombos en capa, la palma un pelo tarde y la música agachándose cuando pegan bombo y caja.",
-"https://splice.com/blog/lo-fi-beat-origin-sound/",
-"Origin Sound en Splice"
+"Las capas que casi no se notan son las que hacen crecer un estribillo.",
+"https://www.soundonsound.com/techniques/mix-rescue-strong-arrangements",
+"Sound on Sound"
 ]
 ],
 "pasos": [
 [
-"La partitura",
-"Es de Chopin: Nocturno op. 72 n.º 1 (1827). Lleva más de un siglo siendo de todos, así que se puede usar y vender. Se toca con sus notas exactas; no se ha añadido ninguna."
+"El golpe",
+"Solo dos notas por golpe. El bajo pone lo que falta para que suene a acorde."
 ],
 [
-"Las manos",
-"La melodía canta por encima y el acompañamiento va flojo. La frase crece y se recoge cada cuatro compases, y el pedal cambia cuando cambia el acorde."
+"Lo que cambia",
+"La segunda vuelta empieza por la mitad de la primera: suena a otra cosa con las mismas teclas."
 ],
 [
-"La banda",
-"El contrabajo lee la mano izquierda de la partitura, y la batería entra cuando el piano ya ha contado de qué va. El charles va a tresillos, como el piano."
+"El sonido",
+"Es un piano de house al estilo de los noventa, brillante, hecho con teclados Kurzweil y Roland y pasado por compresores, grabado tecla a tecla. La profundidad la ponen una placa y un eco sin graves, que se agachan con cada bombo."
 ],
 [
-"El piano",
-"Es un Yamaha de cola, grabado tecla a tecla con cuatro fuerzas y afinado al centésimo antes de tocar."
+"El sitio",
+"El piano entra, engancha y se va. Hay partes enteras sin él, y por eso se nota cuando vuelve."
 ]
 ],
-"rit": "Bombo en el uno y caja en el dos y el cuatro, como en los discos de los noventa. El balanceo es el mismo para todos los músicos, así que nadie llega tarde.",
+"rit": "Bombo a negras, palma en el dos y el cuatro, charles abierto en medio y congas. La batería se calla solo donde la canción lo pide.",
 "nm": {
 "p": "Piano",
-"b": "Contrabajo",
-"o": "Rhodes que dobla la melodía",
-"d": "Caja y platos"
+"b": "Bajo de órgano",
+"o": "Gancho",
+"s": "Niebla",
+"d": "Palmas, platos y manos"
 },
 "nc": {
 "p": "piano",
-"o": "Rhodes",
-"b": "contrabajo"
+"o": "gancho",
+"s": "niebla",
+"b": "bajo"
 }
 },
 {
-"id": "ma3",
-"n": "Goteras",
-"est": "hiphop",
-"art": "buhardilla",
-"enc": "La parte oscura de «La gota de agua»: una nota que gotea y una melodía por debajo.",
-"apr": [
-[
-"Pete Rock monta la canción por capas: cortes, metales y bajo encima de la batería.",
-"https://create.routenote.com/blog/producer-profile-pete-rock/",
-"Su método"
-],
-[
-"Frank Dukes no busca samples: los compone y los toca con músicos, y luego los corta.",
-"https://www.thefader.com/2016/02/04/frank-dukes-producer-interview",
-"Entrevista en The Fader"
-]
-],
-"pasos": [
-[
-"La partitura",
-"Es de Chopin: Preludio op. 28 n.º 15, «La gota de agua» (1839). Lleva más de un siglo siendo de todos, así que se puede usar y vender. Se toca con sus notas exactas; no se ha añadido ninguna."
-],
-[
-"Las manos",
-"La melodía canta por encima y el acompañamiento va flojo. La frase crece y se recoge cada cuatro compases, y el pedal cambia cuando cambia el acorde."
-],
-[
-"La banda",
-"El contrabajo lee la mano izquierda de la partitura, y la batería entra cuando el piano ya ha contado de qué va."
-],
-[
-"El piano",
-"Es un Steinway de cola, grabado tecla a tecla con cuatro fuerzas y afinado al centésimo antes de tocar."
-]
-],
-"rit": "Bombo en el uno y caja en el dos y el cuatro, como en los discos de los noventa. El balanceo es el mismo para todos los músicos, así que nadie llega tarde.",
-"nm": {
-"p": "Piano",
-"b": "Contrabajo",
-"o": "Rhodes que dobla la melodía",
-"d": "Caja y platos"
-},
-"nc": {
-"p": "piano",
-"o": "Rhodes",
-"b": "contrabajo"
-}
-},
-{
-"id": "pu5",
-"n": "Contrapunto",
+"id": "pu7",
+"n": "Cemento",
 "est": "duro",
-"art": "pirata",
-"enc": "Bach en una nave: su preludio en do menor, a toda velocidad, encima del bombo.",
+"art": "sheffield",
+"enc": "Lo más duro de la tanda: 142, una sola nota y el bombo delante.",
 "apr": [
 [
 "Abrir el filtro poco a poco y rematar cada dos compases mantiene la tensión.",
@@ -475,11 +487,11 @@
 ],
 [
 "El riff",
-"Seis compases clavado en do y dos en si bemol, como el bajo de la partitura."
+"Una nota clavada en semicorcheas. Los acentos se mueven, la nota no."
 ],
 [
 "Lo de encima",
-"El piano es de Bach, el Preludio en do menor de El clave bien temperado (1722), con sus notas exactas."
+"Cuatro acordes menores muy abiertos y una melodía lenta de cuatro notas."
 ]
 ],
 "rit": "Bombo en las cuatro negras, siempre. Charles abierto justo en medio, palma en el dos y el cuatro, y timbales graves rodando por debajo.",
@@ -498,11 +510,11 @@
 }
 },
 {
-"id": "ma7",
-"n": "Fosa azul",
+"id": "de2",
+"n": "Cristal",
 "est": "deep",
-"art": "azotea",
-"enc": "Deep house con Satie: la melodía flota al doble de lento que el bombo.",
+"art": "ventana",
+"enc": "Deep house de cristales empañados: larga, corta y larga.",
 "apr": [
 [
 "Larry Heard hace que las máquinas suenen a grupo tocando junto.",
@@ -510,53 +522,55 @@
 "Entrevista en Dazed"
 ],
 [
-"Para que algo repetido no canse, cada vuelta cambia una cosa pequeña.",
-"https://www.izotope.com/en/learn/how-to-keep-repetition-in-music-interesting",
-"iZotope"
+"Kerri Chandler trata cada elemento como una capa que se rehace en el momento.",
+"https://xlr8r.com/features/interview-kerri-chandler/",
+"Entrevista en XLR8R"
 ]
 ],
 "pasos": [
 [
-"La partitura",
-"Es de Satie: Gnossienne n.º 1 (1890). Lleva más de un siglo siendo de todos, así que se puede usar y vender. Se toca con sus notas exactas; no se ha añadido ninguna."
+"El golpe",
+"Un acorde largo, uno corto y otro largo. Respira más que baila."
 ],
 [
-"Las manos",
-"La melodía canta por encima y el acompañamiento va flojo. La frase crece y se recoge cada cuatro compases, y el pedal cambia cuando cambia el acorde."
+"Lo que cambia",
+"El gancho llega tarde y contesta al piano en los huecos."
 ],
 [
-"La banda",
-"El bajo sigue la mano izquierda, y el piano entra a contratiempo."
+"El sonido",
+"Es un piano al estilo de los noventa, largo y suave, hecho con teclados Kurzweil y Roland, grabado tecla a tecla. La profundidad la ponen una placa y un eco sin graves, que se agachan con cada bombo."
 ],
 [
-"El piano",
-"Es un Steinway de cola, grabado tecla a tecla con cuatro fuerzas y afinado al centésimo antes de tocar."
+"El sitio",
+"El piano entra, engancha y se va. Hay partes enteras sin él, y por eso se nota cuando vuelve."
 ]
 ],
 "rit": "Bombo a negras, palma en el dos y el cuatro, charles abierto en medio y congas. La batería se calla solo donde la canción lo pide.",
 "nm": {
 "p": "Piano",
-"b": "Bajo con dedos",
-"o": "Rhodes que dobla la melodía",
-"d": "Platos, palmas y congas"
+"b": "Bajo de órgano",
+"o": "Gancho",
+"s": "Niebla",
+"d": "Palmas, platos y manos"
 },
 "nc": {
 "p": "piano",
-"o": "Rhodes",
+"o": "gancho",
+"s": "niebla",
 "b": "bajo"
 }
 },
 {
-"id": "jz1",
-"n": "Medio cigarro",
+"id": "hh2",
+"n": "Precio justo",
 "est": "hiphop",
 "art": "carta",
-"enc": "Hip hop con jazz: acordes grandes y una melodía de ocho compases que contesta al acorde.",
+"enc": "Dos notas de piano, un contrabajo y una caja que cruje.",
 "apr": [
 [
-"Frank Dukes no busca samples: los compone y los toca con músicos, y luego los corta.",
-"https://www.thefader.com/2016/02/04/frank-dukes-producer-interview",
-"Entrevista en The Fader"
+"Pete Rock monta la canción por capas: cortes, metales y bajo encima de la batería.",
+"https://create.routenote.com/blog/producer-profile-pete-rock/",
+"Su método"
 ],
 [
 "Bob Power hizo del bajo el centro del sonido de aquellos discos.",
@@ -566,32 +580,34 @@
 ],
 "pasos": [
 [
-"Los acordes",
-"Escrita aquí con acordes de jazz, cada uno colocado lo más cerca posible del anterior. Un revisor comprueba que no suenen a la vez dos teclas pegadas."
+"El golpe",
+"Dos teclas por golpe, con sitio para rapear encima."
 ],
 [
-"Las manos",
-"La melodía canta por encima y el acompañamiento va flojo. La frase crece y se recoge cada cuatro compases, y el pedal cambia cuando cambia el acorde."
+"Lo que cambia",
+"Cambia un acorde de cuatro, justo cuando ya te lo sabes."
 ],
 [
-"La banda",
-"Contrabajo y batería de los noventa, sin correr."
+"El sonido",
+"Es un piano de house al estilo de los noventa, brillante, hecho con teclados Kurzweil y Roland y pasado por compresores, grabado tecla a tecla. La profundidad la ponen una placa y un eco sin graves, que se agachan con cada bombo."
 ],
 [
-"El piano",
-"Es un Yamaha de cola, grabado tecla a tecla con cuatro fuerzas y afinado al centésimo antes de tocar."
+"El sitio",
+"El piano entra, engancha y se va. Hay partes enteras sin él, y por eso se nota cuando vuelve."
 ]
 ],
 "rit": "Bombo en el uno y caja en el dos y el cuatro, como en los discos de los noventa. El balanceo es el mismo para todos los músicos, así que nadie llega tarde.",
 "nm": {
 "p": "Piano",
 "b": "Contrabajo",
-"o": "Rhodes que dobla la melodía",
+"o": "Gancho",
+"s": "Niebla",
 "d": "Caja y platos"
 },
 "nc": {
 "p": "piano",
-"o": "Rhodes",
+"o": "gancho",
+"s": "niebla",
 "b": "contrabajo"
 }
 },
@@ -647,11 +663,11 @@
 }
 },
 {
-"id": "jz2",
-"n": "El último tranvía",
+"id": "lo2",
+"n": "Luz de nevera",
 "est": "lofi",
 "art": "cascos",
-"enc": "Lofi de madrugada: el piano va abriendo acordes y la melodía flota.",
+"enc": "Lofi de madrugada, más hip hop que siesta.",
 "apr": [
 [
 "Nujabes juntaba hip hop con soul y jazz: de ahí sale casi todo el lofi.",
@@ -666,32 +682,34 @@
 ],
 "pasos": [
 [
-"Los acordes",
-"Escrita aquí con acordes de jazz, cada uno colocado lo más cerca posible del anterior. Un revisor comprueba que no suenen a la vez dos teclas pegadas."
+"El golpe",
+"Uno largo, uno corto, y el cambio."
 ],
 [
-"Las manos",
-"La melodía canta por encima y el acompañamiento va flojo. La frase crece y se recoge cada cuatro compases, y el pedal cambia cuando cambia el acorde."
+"Lo que cambia",
+"El gancho son tres notas que vuelven cada dos compases."
 ],
 [
-"La banda",
-"La mano abre el acorde en corcheas, muy flojo, y el contrabajo apenas pisa."
+"El sonido",
+"Es un Rhodes Suitcase, grabado tecla a tecla. Va seco y cerca, con una sala corta."
 ],
 [
-"El piano",
-"Es un Yamaha de cola, grabado tecla a tecla con cuatro fuerzas y afinado al centésimo antes de tocar."
+"El sitio",
+"El piano entra, engancha y se va. Hay partes enteras sin él, y por eso se nota cuando vuelve."
 ]
 ],
 "rit": "Bombo en el uno y caja en el dos y el cuatro, como en los discos de los noventa. El balanceo es el mismo para todos los músicos, así que nadie llega tarde.",
 "nm": {
-"p": "Piano",
+"p": "Rhodes",
 "b": "Contrabajo",
-"o": "Rhodes que dobla la melodía",
+"o": "Gancho",
+"s": "Niebla",
 "d": "Caja y platos"
 },
 "nc": {
-"p": "piano",
-"o": "Rhodes",
+"p": "Rhodes",
+"o": "gancho",
+"s": "niebla",
 "b": "contrabajo"
 }
 },
@@ -700,7 +718,7 @@
 "n": "Lluvia en el parking",
 "est": "niebla",
 "art": "marea",
-"enc": "Techno bonito para un edit: bombo duro y un piano que da pena.",
+"enc": "Techno bonito para un edit: bombo duro y un piano triste, de pocas notas.",
 "apr": [
 [
 "Abrir el filtro poco a poco y rematar cada dos compases mantiene la tensión.",
@@ -728,7 +746,7 @@
 ],
 [
 "Lo de encima",
-"La melodía la toca un Steinway con mucha sala, doblada por la niebla."
+"La melodía la toca un piano de los noventa con mucha sala, doblada por la niebla."
 ]
 ],
 "rit": "Bombo en las cuatro negras, siempre. Charles abierto justo en medio, palma en el dos y el cuatro, y timbales graves rodando por debajo.",
