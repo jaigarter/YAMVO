@@ -1,0 +1,14 @@
+// Materiales escaneados de superficies reales (Poly Haven y ambientCG, CC0), nubes fotografiadas y sierra con relieve real.
+{ const TL = new THREE.TextureLoader(), chico = matchMedia('(pointer:coarse)').matches; const esp = [];
+  // media: color medio lineal; m: metros que mide la foto; r: factor de rugosidad; k: fuerza del relieve
+  const F = { ladrillo: { media: [.392, .17, .127], m: 1.15, k: 1 }, claro: { media: [.725, .684, .657], m: 1.3, k: 1 }, revoco: { media: [.298, .277, .22], m: 3.1, k: .8 }, hormigon: { media: [.482, .482, .482], m: 2.6, k: .8 }, panel: { media: [.356, .356, .358], m: 3.6, k: .8 }, asfalto: { media: [.059, .062, .062], m: 1.9, k: 1.1 }, losa: { media: [.243, .202, .163], m: 2.4, k: 1 }, cesped: { media: [.292, .248, .12], m: 2.3, k: 1.3 }, tierra: { media: [.227, .174, .11], m: 2.6, k: 1.1 }, piedra: { media: [.184, .187, .175], m: 1.9, k: .8 }, gravilla: { media: [.299, .223, .151], m: 1.7, k: 1.4 }, chapa: { media: [.205, .248, .294], m: 2, k: .4 } };
+  const carga = (u, op = {}) => { const t = new THREE.Texture(); esp.push(new Promise((ok, no) => TL.load(u, i => { t.image = i.image; t.needsUpdate = true; ok(); }, undefined, () => no(Error('No se pudo leer ' + u))))); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = chico ? 3 : 8; if (op.srgb) t.colorSpace = THREE.SRGBColorSpace; if (op.fijo) { t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; } return t; };
+  Z.cargaTextura = carga; const v = {};
+  Z.foto = n => v[n] ||= { ...F[n], n, c: carga(`fotos/${n}.webp`, { srgb: true }), r: carga(`fotos/${n}_n.jpg`) };
+  Z.esperaFotos = () => Promise.all(esp.splice(0));
+  Z.U.uNubes.value = carga('fotos/nubes.webp'); Z.U.uNubes.value.wrapT = THREE.ClampToEdgeWrapping; Z.U.uSierra.value = carga('datos/sierra.png', { fijo: true }); Z.U.uSierra.value.anisotropy = 1;
+  // opciones para Z.viste. uv: expresion en metros; masc: donde se aplica; f: fuerza del color
+  Z.conFoto = (n, uv, { masc = '1.', f = 1, m, k, dos } = {}) => { const p = Z.foto(n), M = p.media.map(x => (1 / x).toFixed(3)).join(), e = (m || p.m).toFixed(3); return { un: { uFc: { value: p.c }, uFn: { value: p.r } }, id: n + e + masc + (dos || ''), pars: 'uniform sampler2D uFc,uFn;vec2 fU;float fM;vec3 fR;',
+    color: `fU=(${uv})/${e};fM=${masc};{vec3 q=texture2D(uFc,fU).rgb;fR=texture2D(uFn,fU).xyz;` + (dos ? `float mz=smoothstep(.35,.65,rz(fU*.23+3.7));vec2 u2=vec2(fU.y,-fU.x)*.71+.37;q=mix(q,texture2D(uFc,u2).rgb,mz);vec3 r2=texture2D(uFn,u2).xyz;r2.xy=vec2(1.-r2.y,r2.x);fR=mix(fR,r2,mz);` : '') + `diffuseColor.rgb*=mix(vec3(1.),q*vec3(${M}),fM*${f.toFixed(2)});}`,
+    norm: `mapN.xy+=(fR.xy*2.-1.)*fM*${(k || p.k).toFixed(2)};`, rug: 'roughnessFactor=mix(roughnessFactor,clamp(fR.z*1.05,.08,1.),fM);' }; };
+}
