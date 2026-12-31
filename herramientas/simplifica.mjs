@@ -1,0 +1,6 @@
+// Reduce mallas con meshoptimizer respetando UV y normales. Uso interno de personajes.py
+import fs from 'fs'; import { createRequire } from 'module'; const { MeshoptSimplifier: S } = createRequire(process.cwd() + '/')('meshoptimizer'); await S.ready; S.useExperimentalFeatures = true;
+const [, , e, s, ...obj] = process.argv, b = fs.readFileSync(e), a = b.buffer.slice(b.byteOffset, b.byteOffset + b.length), [n, t] = new Uint32Array(a, 0, 2); let o = 8; const P = new Float32Array(a, o, n * 3); o += n * 12; const N = new Float32Array(a, o, n * 3); o += n * 12; const U = new Float32Array(a, o, n * 2); o += n * 8; const I = new Uint32Array(a, o, t * 3);
+const A = new Float32Array(n * 5); for (let i = 0; i < n; i++) A.set([N[i * 3], N[i * 3 + 1], N[i * 3 + 2], U[i * 2], U[i * 2 + 1]], i * 5);
+const out = [], tam = []; let ant = I; for (const k of obj) { let [r] = S.simplifyWithAttributes(ant, P, 3, A, 5, [.5, .5, .5, 2, 2], null, Math.min(I.length, +k * 3), .05, []); if (r.length > +k * 3 * 1.35) [r] = S.simplifySloppy(ant, P, 3, null, +k * 3, .1); out.push(r); tam.push(r.length); ant = r; }
+fs.writeFileSync(s, Buffer.concat(out.map(r => Buffer.from(new Uint32Array(r).buffer)))); console.log(JSON.stringify(tam));
