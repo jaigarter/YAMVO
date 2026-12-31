@@ -3,7 +3,7 @@
 2) python3 herramientas/lejos.py monta <carpeta> juego/datos
 Salida: lejos.bin (edificios) y plano.webp (suelo, 4 m por pixel)."""
 import json, math, os, struct, sys
-VERSION = '2026-12-16.0'; W, E, SU, NO = -3.7300, -3.6450, 40.4150, 40.5300; LON0, LAT0 = -3.6875, 40.4760
+VERSION = '2026-12-16.0'; W, E, SU, NO = -3.7300, -3.6150, 40.4150, 40.5300; LON0, LAT0 = -3.6875, 40.4760
 KX, KY = 111320 * math.cos(math.radians(LAT0)), 111045; DIR = sys.argv[2]
 CAPAS = [('buildings', 'building', 'id,height,num_floors,subtype'), ('buildings', 'building_part', 'building_id,height,min_height,num_floors'), ('transportation', 'segment', 'class,subtype'), ('base', 'land_use', 'class,subtype'), ('base', 'water', 'class,subtype')]
 if sys.argv[1] == 'baja':

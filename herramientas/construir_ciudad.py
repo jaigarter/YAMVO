@@ -12,6 +12,7 @@ ENT, SAL = sys.argv[1], sys.argv[2]
 LON0, LAT0 = -3.6875, 40.4760
 KX, KY = 111320 * math.cos(math.radians(LAT0)), 111045
 MUNDO = box((-3.6992 - LON0) * KX, -(40.4853 - LAT0) * KY, (-3.6758 - LON0) * KX, -(40.4642 - LAT0) * KY)
+if len(sys.argv) > 3: MUNDO = box(*map(float, sys.argv[3].split(',')))      # otra zona: x0,z0,x1,z1 en metros
 rnd = random.Random(28046)
 carga = lambda n: json.load(open(f'{ENT}/{n}.json'))
 nombre = lambda r: (r.get('names') or {}).get('primary')
@@ -73,6 +74,7 @@ for i, r in enumerate(ed):
     for k, c in COLORES.items():
         if n and k in n and h > 100: col = c
     if not conocida[i]: estimadas += 1
+    if est == 1 and -155 < centros[i].x < 36 and 600 < centros[i].y < 760: est = 0   # bloques de la Castellana: son de ladrillo en las fotos
     if n and n.startswith('Puerta de Europa'):          # torres KIO: prisma inclinado 15 grados
         ps = sorted(por_ed[r['id']], key=lambda p: p['min_height'] or 0)
         b, t = [proy(p['geometry']).minimum_rotated_rectangle for p in (ps[0], ps[-1])]

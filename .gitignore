@@ -1,3 +1,6 @@
 datos_crudos/
 node_modules/
 __pycache__/
+# zona y casa particulares: solo en el juego privado, nunca en el repositorio publico
+juego/datos/barrio.json
+juego/datos/casa_*

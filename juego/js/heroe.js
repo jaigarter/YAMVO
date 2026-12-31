@@ -46,8 +46,8 @@
     H.entra = function () { const J = X.J; H.on = true; H.v.set(0, 0, 0); H.y = 0; H.a = J.yaw + Math.PI; H.inc = H.rol = 0; H.vuela = false; H.clip = 'h_quieto'; H.f = 0; H.mz = 1; H.acc = 0; H.turbo = 0; H.lento = H.vision = false; H.combo = H.puntos = H.hechas = 0; H.emer = null; H.emT = 7; H.visto.clear(); H.poder = 0; H.coche = null; for (const c of H.tirados) quitaTirado(c); H.tirados.length = 0; for (const a of Z.aparcados) if (a.ido) Z.poneAparcado(a); malla.visible = capa.me.visible = true; capa.reinicia(); pintaPoderes(); };
     H.sale = function () { H.on = false; H.lento = false; if (malla) malla.visible = capa.me.visible = false; Z.fx.estelas(a0, 0); laser[0].visible = laser[1].visible = false; rayosX.count = 0; rayosX.visible = false; Z.son.laser(false); Z.son.hielo(false); Z.son.viento(0); };
     // ---------- alturas y choques ----------
-    const alt = H.alt = (x, z) => { const L = Z.limites; return x > L[0] && x < L[2] && z > L[1] && z < L[3] ? X.altoEn(x, z) : Z.altoLejos(x, z); };
-    const dentro = (x, z) => { const L = Z.limites; return x > L[0] + 1 && x < L[2] - 1 && z > L[1] + 1 && z < L[3] - 1; };
+    const alt = H.alt = (x, z) => { const L = Z.sitioDe(x); return x > L[0] && x < L[2] && z > L[1] && z < L[3] ? X.altoEn(x, z) : Z.altoLejos(x, z); };
+    const dentro = (x, z) => { const L = Z.sitioDe(x); return x > L[0] + 1 && x < L[2] - 1 && z > L[1] + 1 && z < L[3] - 1; };
     // ---------- movimiento ----------
     H.mueve = function (dt, fx, fz) { const J = X.J, sube = tecla.Space || H.tSube, baja = tecla.KeyC || tecla.ControlLeft, turbo = (tecla.ShiftLeft || tecla.ShiftRight || H.tTurbo) && fz > .2; const s = Math.sin(J.yaw), c = Math.cos(J.yaw), l = Math.max(1, Math.hypot(fx, fz)); let hs = alt(J.x, J.z); if (hs > H.y + .8) hs = 0; H.sueloY = hs; const enS = H.y <= hs + .03 && !H.vuela;
       if (H.pic) { H.v.set(H.v.x * .9, Math.max(-150, H.v.y - 420 * dt), H.v.z * .9); H.vuela = false; }

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Cuatro Torres, día 12</title>
-<meta name="claude:search" content="Juego de supervivencia zombi en primera persona, en 3D, ambientado en el norte de Madrid: Cuatro Torres, La Paz, Chamartín y Plaza de Castilla, levantado con el mapa real. El jugador explora, dispara, conduce, entra en las cuatro torres, sube en ascensor a oficinas y azoteas, pilota helicópteros y cumple misiones hasta la evacuación. Modo superhéroe con vuelo y poderes, supervivencia y paseo libre, SEAT Ibiza TDI con interior, lluvia, noche, modo foto. Shooter, apocalipsis, mundo abierto, FPS.">
+<meta name="claude:search" content="Juego de supervivencia zombi en primera persona, en 3D, ambientado en el norte de Madrid: Cuatro Torres, La Paz, Chamartín y Plaza de Castilla, levantado con el mapa real. El jugador explora, dispara, conduce, entra en las cuatro torres, sube en ascensor a oficinas y azoteas, pilota helicópteros y cumple misiones hasta la evacuación. Modo superhéroe con vuelo y poderes, supervivencia y paseo libre, SEAT Ibiza TDI con interior, casa de tres plantas con campanadas y fuegos de Nochevieja, lluvia, noche, modo foto. Shooter, apocalipsis, mundo abierto, FPS.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap">
 <style>
@@ -94,12 +94,13 @@ button:hover{filter:brightness(1.12)}button:focus-visible{outline:3px solid var(
   <dl class="teclas"><dt class="tit">Superhéroe</dt><dd></dd><dt>Espacio</dt><dd>salta; otra vez en el aire, vuela</dd><dt>WASD y ratón</dt><dd>vuelas hacia donde miras</dd><dt>Mayús</dt><dd>supervelocidad, hasta romper la barrera del sonido</dd><dt>C, X</dt><dd>bajar, caer en picado</dd><dt>1 a 6 o rueda</dt><dd>elegir poder; botón izquierdo para usarlo</dd><dt>Q, F, G</dt><dd>tiempo lento, visión térmica, volar o posarte</dd></dl>
   <dl class="teclas"><dt class="tit">Coche y helicóptero</dt><dd></dd><dt>WASD, Espacio</dt><dd>conducir, freno de mano</dd><dt>V</dt><dd>verlo desde dentro o desde fuera</dd><dt>F, H</dt><dd>luces, claxon</dd><dt>Helicóptero</dt><dd>Espacio sube, C baja, WASD y ratón</dd></dl></div></section>
 <section class="hoja" id="hCreditos" hidden><header><h2>Créditos</h2><button class="sec cierra">Cerrar</button></header><div class="ops creditos">
-  <p>Calles, edificios y árboles: © colaboradores de OpenStreetMap y Overture Maps Foundation. Unos 45.000 edificios de Madrid están en su sitio real, pero muchas alturas son estimadas y sus fachadas, los interiores y la historia son inventados. Los nombres de calles y comercios son los reales; los locales no tienen relación con el juego.</p>
+  <p>Calles, edificios y árboles: © colaboradores de OpenStreetMap y Overture Maps Foundation. Unos 51.000 edificios de Madrid están en su sitio real, pero muchas alturas son estimadas y sus fachadas, los interiores y la historia son inventados. Los nombres de calles y comercios son los reales; los locales no tienen relación con el juego.</p>
   <p>Color del suelo y de los tejados: contiene datos modificados de Copernicus Sentinel (2026). El SEAT Ibiza está modelado a mano para este juego, sin relación con la marca.</p>
   <p>Sierra: relieve de Terrain Tiles en AWS (Mapzen, con datos de SRTM, GMTED y otros). Texturas, cielo y muebles: Poly Haven y ambientCG (CC0).</p>
   <p>Árboles, setos y hierba: LOLIPOP (@lolipop_1707 en Sketchfab), «Oak trees pack», «Pine trees pack», «Bush models pack» y «Grass pack», con licencia CC BY 4.0, convertidos y reducidos.</p>
+  <p>Persianas y ventanas: recortadas de tres fotos de <a href="https://commons.wikimedia.org/wiki/File:La_Ventilla_-_panoramio_-_Ricardo_Ricote_Rodr%C3%AD%E2%80%A6_(1).jpg">La Ventilla</a> y Almenara (<a href="https://commons.wikimedia.org/wiki/File:Almenara,_Madrid,_Spain_-_panoramio_(13).jpg">una</a> y <a href="https://commons.wikimedia.org/wiki/File:Almenara,_Madrid,_Spain_-_panoramio_(14).jpg">otra</a>), de Ricardo Ricote Rodríguez en Wikimedia Commons, con licencia <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, enderezadas y retocadas.</p>
   <p>Personas: MakeHuman (CC0), animadas con captura de mocap.cs.cmu.edu. Sonidos: Kenney, OpenGameArt y Freesound (CC0).</p></div></section>
-<section class="pantalla" id="pausa" hidden><div class="cab"><h2>En pausa</h2><p id="pausaT">La historia se guarda al completar cada misión.</p></div><div class="col"><button id="volver">Seguir jugando</button><button id="aFoto" class="sec">Modo foto</button><button data-hoja="hOpciones" class="sec">Opciones</button><button data-hoja="hControles" class="sec">Controles</button><button id="mudo" class="sec">Quitar sonido</button><button id="salir" class="sec">Salir al menú</button></div></section>
+<section class="pantalla" id="pausa" hidden><div class="cab"><h2>En pausa</h2><p id="pausaT">La historia se guarda al completar cada misión.</p></div><div class="col"><button id="volver">Seguir jugando</button><button id="aFoto" class="sec">Modo foto</button><button id="aCasa" class="sec" hidden>Ir a casa</button><button data-hoja="hOpciones" class="sec">Opciones</button><button data-hoja="hControles" class="sec">Controles</button><button id="mudo" class="sec">Quitar sonido</button><button id="salir" class="sec">Salir al menú</button></div></section>
 <section class="pantalla" id="fin" hidden><div class="cab"><h2 id="ft"></h2><p id="fx"></p><div class="fila"><button id="otra">Volver a intentarlo</button><button id="alMenu" class="sec">Menú</button></div></div></section>
 <div id="fotoB" hidden><span class="pc">WASD, Espacio y C mueven la cámara; la rueda, el zoom</span><label for="fHora">Hora <input type="range" id="fHora" min="0" max="23.9" step=".1"></label><label for="fTiempo">Tiempo <select id="fTiempo"></select></label><button id="fSal" class="sec">Salir</button></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
@@ -110,6 +111,8 @@ button:hover{filter:brightness(1.12)}button:focus-visible{outline:3px solid var(
 <script src="js/detalle.js"></script>
 <script src="js/calle.js"></script>
 <script src="js/torres.js"></script>
+<script src="js/obra.js"></script>
+<script src="js/casa.js"></script>
 <script src="js/modelos.js"></script>
 <script src="js/ibiza.js"></script>
 <script src="js/sonido.js"></script>

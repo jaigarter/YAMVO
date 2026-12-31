@@ -20,7 +20,10 @@ y abrir http://localhost:8000 (hace falta internet la primera vez para cargar th
 - `herramientas/planos_torres.py`: planos de las cuatro torres a partir de los edificios. `personajes.py`, `une_personajes.py`, `simplifica.mjs` y `manos.py`:
   personajes, animaciones y manos. `muebles.mjs`: muebles.
 - `juego/js/` también: `calle.js` (losetas, señales, semáforos, rótulos y placas), `detalle.js` (balcones, árboles, Madrid lejano), `ibiza.js` (SEAT Ibiza TDI con interior),
-  `heroe.js` (superhéroe), `efectos.js`, `opciones.js`, `fotos.js` (materiales escaneados).
+  `heroe.js` (superhéroe), `efectos.js`, `opciones.js`, `fotos.js` (materiales escaneados),
+  `obra.js` (planos de una casa de tres plantas) y `casa.js` (su material único, reflejos, pantallas, espejos y campanadas).
+- `herramientas/hornea_casa.js`, `hornea_casa.cpp` y `hornea_casa.py`: calculan la luz del interior por trazado de caminos y la guardan en `juego/datos/casa_*`.
+- `juego/datos/barrio.json` (opcional, no incluido): una segunda zona con esa casa. Se genera con `construir_ciudad.py` y sus límites en metros. Sin ese archivo el juego funciona igual, sin el modo de la casa.
 - `herramientas/lejos.py`, `sierra.py`, `satelite.py`, `comercios.py`: Madrid alrededor, sierra, color real de suelo y tejados, y nombres de comercios.
   Orden: `lejos.py monta`, después `satelite.py`; `construir_ciudad.py`, después `comercios.py`.
 - `herramientas/prueba.js`: prueba automática en seis partes (tiros, calle, historia, torres, ibiza, heroe). Necesita Playwright y el servidor en marcha.
@@ -34,7 +37,7 @@ Mayús supervelocidad, 1 a 6 poderes, Q tiempo lento, F visión térmica. O abre
 
 - Reales: nombres de calles y de unos 290 comercios, color de suelo y tejados (satélite Sentinel-2, 10 m por píxel), relieve de la sierra, calles, plantas de edificios, altura de las torres, parques, paradas, semáforos y unos 1.600 árboles.
 - Estimadas: la altura de la mitad de los edificios (1.432 de 2.875), según sus vecinos.
-- Aproximadas: las cuatro torres. Su contorno y altura son reales; el dibujo del cristal imita su aspecto, no lo copia de fotos.
+- Aproximadas: las cuatro torres. Su contorno y altura son reales; el dibujo del cristal es propio, con los tonos ajustados mirando fotos de Wikimedia Commons.
 - Inventados: interiores de las torres, helipuertos, fachadas, coches, árboles de relleno, la historia. El terreno es plano. Los zombis solo salen en la zona detallada. El Ibiza está modelado a mano con fotos de referencia, no con planos de fábrica.
 
 Datos: © colaboradores de OpenStreetMap (ODbL) y Overture Maps Foundation, versión 2026-12-16.0. Contiene datos modificados de Copernicus Sentinel (2026).
@@ -49,6 +52,8 @@ navegador no da acceso a él. Hay tres niveles (altos, medios, bajos) y uno auto
 - Personas y manos: MakeHuman (CC0), a través del paquete `ara3d-data`.
 - Animaciones: "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217."
 - Muebles y texturas interiores: Poly Haven (CC0), a través de `fitout-assets`.
+- Persianas y ventanas (`juego/fotos/ventanas.webp`): recortadas, enderezadas y retocadas a partir de tres fotos de Ricardo Ricote Rodríguez en Wikimedia Commons, CC BY 3.0:
+  [La Ventilla (1)](https://commons.wikimedia.org/wiki/File:La_Ventilla_-_panoramio_-_Ricardo_Ricote_Rodr%C3%AD%E2%80%A6_(1).jpg), [Almenara (13)](https://commons.wikimedia.org/wiki/File:Almenara,_Madrid,_Spain_-_panoramio_(13).jpg) y [Almenara (14)](https://commons.wikimedia.org/wiki/File:Almenara,_Madrid,_Spain_-_panoramio_(14).jpg).
 - Sonidos: Kenney, OpenGameArt y Freesound (CC0), a través de `game-sound-effects`.
 
 ## Siguientes capítulos (sin hacer)

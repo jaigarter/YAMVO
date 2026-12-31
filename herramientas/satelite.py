@@ -9,7 +9,7 @@ SAL, TMP = sys.argv[1:3]; os.makedirs(TMP, exist_ok=True)
 BASE = 'https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/30/T/'
 FECHAS = ['S2A_30T%s_20260626_1_L2A', 'S2B_30T%s_20260619_0_L2A', 'S2C_30T%s_20260621_0_L2A', 'S2A_30T%s_20260613_0_L2A']
 LON0, LAT0 = -3.6875, 40.4760; KX, KY = 111320 * math.cos(math.radians(LAT0)), 111045
-CAJA = [(-3.7300 - LON0) * KX, -(40.5300 - LAT0) * KY, (-3.6450 - LON0) * KX, -(40.4150 - LAT0) * KY]
+CAJA = [(-3.7300 - LON0) * KX, -(40.5300 - LAT0) * KY, (-3.6150 - LON0) * KX, -(40.4150 - LAT0) * KY]
 UTM = pyproj.Transformer.from_crs(4326, 32630, always_xy=True).transform
 class Remoto(io.RawIOBase):  # lee trozos de un fichero remoto
     def __init__(s, u): s.u, s.p, s.c = u, 0, {}; s.n = int(U.urlopen(U.Request(u, method='HEAD'), timeout=30).headers['Content-Length'])
