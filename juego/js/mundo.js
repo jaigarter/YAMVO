@@ -72,7 +72,7 @@ class Malla { constructor() { this.p = []; this.n = []; this.u = []; this.c = []
     const x = b[0] - a[0], y = b[1] - a[1], z = b[2] - a[2], u = c[0] - a[0], v = c[1] - a[1], w = c[2] - a[2]; if ((y * w - z * v) * n[0] + (z * u - x * w) * n[1] + (x * v - y * u) * n[2] < 0) { let t = b; b = c; c = t; t = ub; ub = uc; uc = t; }
     this.p.push(...a, ...b, ...c); this.n.push(...n, ...n, ...n); this.u.push(...ua, ...ub, ...uc); this.c.push(...k, ...k, ...k); }
   cuad(a, b, c, d, n, ua, ub, uc, ud, k) { this.tri(a, b, c, n, ua, ub, uc, k); this.tri(a, c, d, n, ua, uc, ud, k); }
-  geo() { const g = new THREE.BufferGeometry(), F = (n, v, k) => g.setAttribute(n, new THREE.Float32BufferAttribute(v, k)); F('position', this.p, 3); F('normal', this.n, 3); F('uv', this.u, 2); F('color', this.c, 3); g.computeBoundingSphere(); return g; } }
+  geo() { const g = new THREE.BufferGeometry(), F = (n, v, k) => g.setAttribute(n, new THREE.Float32BufferAttribute(v, k)); F('position', this.p, 3); F('normal', this.n, 3); F('uv', this.u, 2); F('color', this.c, 3); g.computeBoundingSphere(); this.p = []; this.n = []; this.u = []; this.c = []; return g; } }
 Z.Malla = Malla;
 Z.colorea = (g, hex) => { const c = new THREE.Color(hex), n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([c.r, c.g, c.b], i * 3); g.setAttribute('color', new THREE.BufferAttribute(a, 3)); return g; };
 Z.une = function (gs) { const m = new Malla(), o = {}; for (let g of gs) { if (g.index) g = g.toNonIndexed(); for (const [k, a] of [['p', 'position'], ['n', 'normal'], ['u', 'uv'], ['c', 'color']]) { const v = g.attributes[a].array; for (let i = 0; i < v.length; i++) m[k].push(v[i]); } } return m.geo(); };
@@ -210,7 +210,7 @@ Z.cielo = function (escena) {
     vertexShader: 'varying vec3 d;void main(){d=position;vec4 p=projectionMatrix*mat4(mat3(modelViewMatrix))*vec4(position,1.);gl_Position=p.xyww;}',
     fragmentShader: 'varying vec3 d;uniform float uDisco;' + Z.GLSL + 'void main(){gl_FragColor=vec4(cielo(normalize(d),uDisco),1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}' }));
   m.renderOrder = 10; m.frustumCulled = false; escena.add(m); Z.domo = m;
-  Z.sol = new THREE.DirectionalLight('#fff', 3); Z.sol.castShadow = true; const s = Z.sol.shadow; s.mapSize.set(Z.chico ? 2048 : 4096, Z.chico ? 2048 : 4096); Object.assign(s.camera, { left: -85, right: 85, top: 85, bottom: -85, near: 1, far: 900 }); s.bias = -.0004; s.normalBias = .05; escena.add(Z.sol, Z.sol.target);
+  Z.sol = new THREE.DirectionalLight('#fff', 3); Z.sol.castShadow = true; const s = Z.sol.shadow; s.mapSize.set(Z.chico ? 1024 : 4096, Z.chico ? 1024 : 4096); Object.assign(s.camera, { left: -85, right: 85, top: 85, bottom: -85, near: 1, far: 900 }); s.bias = -.0004; s.normalBias = .05; escena.add(Z.sol, Z.sol.target);
   Z.ambiente = new THREE.HemisphereLight('#fff', '#665', 1); escena.add(Z.ambiente); 
 };
 { const K = h => new THREE.Color(h), E = [ // altura del sol, cenit, horizonte, color sol, fuerza sol, noche

@@ -29,6 +29,7 @@ y abrir http://localhost:8000 (hace falta internet la primera vez para cargar th
 - Foto aérea real (`juego/datos/orto/`, `juego/js/orto.js`): `foto_aerea.py` la descarga, `suelo_real.py` le quita sombras y coches y saca líneas y árboles,
   `arboles_reales.py` planta esos árboles en `cosas.json` (después de `construir_ciudad.py`) y `lejos_real.py` hace los alrededores (después de `satelite.py`).
   Zona jugable: `foto_aerea.py <carpeta> -1024 -1040 1024 1520 512 2048`. Alrededores: `foto_aerea.py <carpeta> -3598.8 -5996.4 6139.2 6773.7 2560 1024`.
+- `herramientas/movil.py` y `juego/js/movil.js`: versión ligera para teléfonos (texturas pequeñas en `juego/movil/` y memoria liberada al subir a la gráfica).
 - `herramientas/prueba.js`: prueba automática por partes (tiros, calle, historia, torres, ibiza, heroe, casa, viaje). Necesita Playwright y el servidor en marcha.
 
 ## Modos y teclas

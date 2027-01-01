@@ -73,7 +73,7 @@
 
   // ---------- mapa de alturas y sombra larga del sol ----------
   let sA, sB, mS, solS = new V3(9, 9, 9);
-  Z.horneaAlturas = function (R, geo) { const n = Math.min(2048, R.capabilities.maxTextureSize), rt = new RT(n, n, { type: HF, format: THREE.RGBAFormat, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: true });
+  Z.horneaAlturas = function (R, geo) { const n = Math.min(Z.chico ? 1024 : 2048, R.capabilities.maxTextureSize), rt = new RT(n, n, { type: HF, format: THREE.RGBAFormat, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: true });
     const m = new THREE.Mesh(geo, new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: { uCaja: U.uCaja }, vertexShader: 'attribute vec3 color;varying vec4 c;uniform vec4 uCaja;void main(){vec2 u=(position.xz-uCaja.xy)/uCaja.zw;c=vec4(color,position.y);gl_Position=vec4(u*2.-1.,1.-position.y/150.,1.);}', fragmentShader: 'varying vec4 c;void main(){gl_FragColor=c;}' })); m.frustumCulled = false; const e = new THREE.Scene(); e.add(m);
     R.setRenderTarget(rt); R.setClearColor(0, 0); R.clear(); R.render(e, camO); R.setRenderTarget(null); geo.dispose(); U.uAlto.value = rt.texture;
     const o = { type: HF, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false }; sA = new RT(1024, 1024, o); sB = new RT(1024, 1024, o);
