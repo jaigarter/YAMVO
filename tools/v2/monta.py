@@ -4,14 +4,15 @@ import sys,os,json,re,subprocess,shutil,numpy as np,soundfile as sf
 from concurrent.futures import ThreadPoolExecutor
 SR=44100;S='/tmp/claude-0/s/762393244951/scratchpad';D=os.environ.get('D',S+'/v40/obra');R=os.path.abspath(os.path.dirname(__file__)+'/../..');SAL=sys.argv[1] if len(sys.argv)>1 else R+'/v2/sal';BK=SAL+'/bank';os.makedirs(BK,exist_ok=True)
 META=json.load(open(os.environ.get('M',R+'/tools/v2/obra.json')))
-KITS='808 909 tr8 jmx jak rho nga dha dhb dhc main h90 ess odx dmx dus bit urb dig ver moo bal jaz jre sou so2 rra rrb rrd s90'.split()
-INST='pi3 par r77 ep1 ep3 sui wur sno rlk or1 or2 or5 con cb2 ba1 ba3 obs s09 sub mbs gru mb9 fai cmo mo1 mo3 tb1 tb2 jsu cs5 sns fad mst s1a s1f pdl rus thr ody gu1 gu3 ten tpt fba cba'.split()
+KITS='spu sph 909 808 jre mic abi so2 sou dus bit h90 ess cng rra rrb rrd dha dhb dhc jmx jak rho nga tr8 odx dmx urb dig main'.split()   # las fichas las deja baterias.py (sin botones mudos ni golpes cortados)
+INST='pi3 stb cp8 r77 ep1 sui rlk wur pnt chi det kni par org or5 jzb ngr azu cjz con ba1 ba3 cb2 mbs mo3 tb1 cs5 emi vbl wsx trm ten tpt fba cba ody s1a pdl rus'.split()   # fuera el 1 de enero de 2027, por desafinados, ruidosos o pobres al medirlos: s09 fai or2 thr fad gru obs sub cmo mb9 mo1 sns tb2 jsu ep3 or1 sno s1f gu1 gu3 mst
 def lu(x):
     m=x.mean(1);w=SR//2;q=np.array([np.mean(m[i:i+w]**2) for i in range(0,len(m)-w,w)]);q=q[q>q.max()*.01];return round(float(10*np.log10(q.mean()+1e-9)),1)
 def mp3(x,f,q):
     c=np.zeros((int(.27*SR),x.shape[1]),'f4');n0=int(.05*SR);c[n0]=.99;y=np.concatenate([c,x,np.zeros((int(.08*SR),x.shape[1]),'f4')]) # el clic va delante, y la música empieza fuera de los 200 ms donde la app lo busca: si no, un bombo en el uno se confunde con él
-    if os.environ.get('YA') and os.path.exists(f'{BK}/{f}'):return .22   # YA=1: lo que ya está convertido no se repite
-    subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac',str(x.shape[1]),'-i','-','-c:a','libmp3lame','-q:a',str(q),'-compression_level','1',f'{BK}/{f}'],input=y.astype('f4').tobytes(),check=True);return .22
+    import hashlib;h=hashlib.sha256(y.astype('f4').tobytes()+str(q).encode()).hexdigest();s=f'{D}/hechos/{f}.txt';os.makedirs(f'{D}/hechos',exist_ok=True)
+    if os.environ.get('YA') and os.path.exists(f'{BK}/{f}') and os.path.exists(s) and open(s).read()==h:return .22   # YA=1: lo que no ha cambiado no se convierte otra vez (se compara el sonido, no el nombre)
+    subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac',str(x.shape[1]),'-i','-','-c:a','libmp3lame','-q:a',str(q),'-compression_level','1',f'{BK}/{f}'],input=y.astype('f4').tobytes(),check=True);open(s,'w').write(h);return .22
 def partes(o,m):
     """Cada parte se llama por lo que cambia al llegar: qué entra, qué se va, si sube o si baja."""
     C=[p[0] for p in o['par']]+[o['com']];D_={k:np.array(v) for k,v in o['en'].items()};X=dict(d='batería',b='bajo',p='piano',g='guitarra',o='melodía',v='voz');X.update(m.get('nc') or {});X={k:('las ' if v.endswith('as') or v=='voces' else 'los ' if v.endswith('os') else 'la ' if v.endswith('a') or v=='voz' else 'el ')+v for k,v in X.items()};T_=lambda a,b:10*np.log10(sum(np.mean(10**(np.maximum(-60,v[a:b])/10)) for v in D_.values()));me=lambda k,a,b:max(float(np.mean(D_[k][a:b])),float(np.percentile(D_[k],85))-30)
@@ -66,9 +67,10 @@ for g in json.load(open(R+'/tools/v2/guardadas.json')) if not os.environ.get('M'
     L.extend(g['filas']);OBRA.insert(g['sitio'],g['obra'])
 open(BK+'/obra.js','w').write('/* Generado con tools/v2/monta.py */\nwindow.Y = window.Y || {}; Y.OBRA = '+json.dumps(OBRA,ensure_ascii=False,separators=(',',':'))+';\nY.CREDITOS = '+json.dumps(json.load(open(R+'/tools/v2/creditos.json')),ensure_ascii=False)+';\n')
 js=open(R+'/bank/banco.js').read();B=json.loads(subprocess.run(['node','-e',"global.window=global;eval(require('fs').readFileSync(process.argv[1],'utf8'));console.log(JSON.stringify(Y.BANCO))",R+'/bank/banco.js'],capture_output=True,text=True,check=True).stdout)
-I=[x for x in B['I'] if x[0] in INST];K=[x for x in B['D'] if x[0] in KITS];F={z[1] for x in I for z in x[4]}|{p[2] for x in K for p in x[2]}
+NV=json.load(open(R+'/tools/v2/nuevos.json'));I=sorted([x for x in [x for x in B['I'] if x[0] not in {q[0] for q in NV}]+NV if x[0] in INST],key=lambda x:INST.index(x[0]));K=sorted([x for x in json.load(open(R+'/tools/v2/baterias.json')) if x[0] in KITS],key=lambda x:KITS.index(x[0]));assert len(I)==len(INST) and len(K)==len(KITS);F={z[1] for x in I for z in x[4]}|{p[2] for x in K for p in x[2]}
+NF={z[1] for x in NV for z in x[4]}|{p[2] for x in K for p in x[2]}
 for f in F|{'separa.bin'}:
-    if not os.path.exists(f'{BK}/{f}'):shutil.copy(f'{R}/bank/{f}',f'{BK}/{f}')
+    if not os.path.exists(f'{BK}/{f}') or os.path.getsize(f'{BK}/{f}')!=os.path.getsize(f'{R}/bank/{f}') or f in NF:shutil.copy(f'{R}/bank/{f}',f'{BK}/{f}')
 open(BK+'/banco.js','w').write('window.Y = window.Y || {}; Y.BANCO = '+json.dumps(dict(packs=[['o','Pistas',''],['m','Discos',''],['t','Tomas','']],L=L,I=I,D=K,V={},T=[]),ensure_ascii=False,separators=(',',':'))+';\n')
 hay={r[8] for r in L}|F|{'separa.bin','obra.js','banco.js'}
 for f in os.listdir(BK):

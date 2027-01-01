@@ -124,4 +124,7 @@ def remata(t,fam,rel,AG=None,SA=None,ec=None,peso=None,tope=3.,sala_=1.):
         G={g:sum(v for k,v in T.items() if GR(k)==g) for g in 'dbm'};
         for k in T:T[k]=T[k]*dB(-14+P[GR(k)]-act(G[GR(k)]))
     g=np.clip(_ref(fam)-bandas(sum(T.values())),-tope,tope);g[0]=min(g[0],1.5);g=np.convolve(np.pad(g,1,'edge'),[.2,.6,.2],'valid');T={k:curva_eq(v,g) for k,v in T.items()};b=bandas(sum(T.values()));print(t.i,'eq',g.round(1).tolist(),'| bandas',b.round(1).tolist(),flush=True)
-    return deja(t.i,t.bpm,t.key,t.men,t.com,t.par,T,t.L,t.LK,t.LC,t.LH)
+    V=None
+    if getattr(t,'V_',None):   # la voz, medida contra la base solo donde canta
+        V,gv=t.V_;M=sum(T.values());n=len(V)//4410*4410;b=lambda x:(corta(x,150)[:n].reshape(-1,4410,2)**2).mean((1,2));e=b(V);q=e>np.percentile(e,99)*.03;V=V*dB(10*np.log10(b(M)[q].mean()/e[q].mean())+gv)
+    return deja(t.i,t.bpm,t.key,t.men,t.com,t.par,T,t.L,t.LK,t.LC,t.LH,V=V)
