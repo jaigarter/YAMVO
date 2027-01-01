@@ -1,111 +1,249 @@
 [
 {
-"id": "ys1",
-"n": "Gente seria",
+"id": "si4",
+"n": "Doble seis",
 "est": "hiphop",
-"art": "pirata",
-"enc": "Yamvo Soul: un saxo barítono con cara de pocos amigos, contrabajo y una batería que no se repite.",
+"art": "farola",
+"enc": "El bajo corre escaleras arriba y el resto lo mira. La que más se acerca a los discos de Nas y de Tribe.",
 "apr": [
 [
-"Pete Rock samplea metales, les pasa el filtro y les pone el bajo aparte.",
-"https://en.wikipedia.org/wiki/Pete_Rock",
-"Su historia"
+"DJ Premier montó N.Y. State of Mind desde cero con Nas delante, a partir de un piano de Joe Chambers.",
+"https://en.wikipedia.org/wiki/N.Y._State_of_Mind",
+"La canción"
 ],
 [
-"Q-Tip le ponía un bucle de tres compases a una batería de cuatro, y apilaba dos o tres bombos.",
-"https://www.redbullmusicacademy.com/lectures/q-tip",
-"Su charla en Red Bull Music Academy"
+"Q-Tip sacaba la batería de la SP-1200 y los bucles del Akai S950. Detrás de la batería del disco escondían golpes más duros.",
+"https://daily.redbullmusicacademy.com/2014/07/bob-power-interview/",
+"Bob Power, que mezcló sus discos"
 ]
 ],
 "pasos": [
 [
-"Pregunta",
-"El riff se parte. Medio compás suena y medio compás es silencio: lo completa tu cabeza."
+"El disco",
+"«Flight Of Stairs», de Cosmic Analog Ensemble: una sola persona, Charif Megarbane, tocándolo todo. Licencia CC BY 4.0."
 ],
 [
-"Respuesta",
-"La otra mitad tarda medio minuto en llegar, y por eso pesa."
+"Dos acordes",
+"Re menor y Sol, girados medio tono abajo. Con dos acordes sobra si el bajo no para."
 ],
 [
-"Nadie",
-"Dos compases casi sin nada antes de que entren todos."
+"Aparece",
+"Las teclas de arriba esperan al compás catorce."
 ],
 [
-"Tres por cuatro",
-"Cinco compases en los que el saxo cuenta tres mientras la batería cuenta cuatro. Vuelven a juntarse en el último golpe."
+"Cortes",
+"Seis compases repitiendo el arranque del bajo, como si se hubiera atascado la aguja."
 ]
 ],
-"rit": "Cuatro compases de batería distintos, escritos uno a uno, con golpes de caja muy flojos entre los fuertes.",
+"rit": "Bombo con tropiezo, caja seca y golpes flojos entre medias, siguiendo al batería del disco.",
 "nm": {
 "d": "Platos y rotura",
 "r": "Sala y ecos",
 "b": "Bajo del disco",
-"p": "Barítono y Rhodes sampleados"
+"p": "Teclas del disco",
+"o": "Cortes"
 },
 "nc": {
 "c": "Caja"
 },
-"mo": "soul",
-"cri": {
-"a": {
-"q": {
-"ritmo": 9.4,
-"bajo": 7.5,
-"batería": 5.1,
-"desarrollo": 5.2,
-"previsible": 7.6,
-"creíble": 4.5,
-"identidad": 1.4
-},
-"media": 5.8
-},
-"b": {
-"q": {
-"ritmo": 9.4,
-"bajo": 8.0,
-"batería": 7.3,
-"desarrollo": 9.6,
-"previsible": 9.5,
-"creíble": 4.7,
-"identidad": 2.9
-},
-"media": 7.3
-},
-"f": [
-[
-"batería",
-"La batería repite el mismo compás.",
-"Cuatro compases escritos uno a uno, con golpes flojos de caja, y un remate distinto cada vez."
-],
-[
-"desarrollo",
-"Los cambios son tan suaves que no se notan.",
-"El riff se parte en pregunta y respuesta, hay dos compases casi vacíos y un pasaje a tres."
-],
-[
-"creíble",
-"No suena a disco de verdad.",
-"Esto no está resuelto. Mezclarla de otra forma no lo arregló, así que no es cosa de efectos. Es lo siguiente a trabajar."
-],
-[
-"identidad",
-"Se parece demasiado a «Los de la esquina».",
-"El barítono manda solo. Todavía se acerca a «Los de la esquina»: comparten tempo y oficio."
-]
-]
-}
+"mo": "soul"
 },
 {
-"id": "yg1",
-"n": "Sótano dos",
+"id": "si7",
+"n": "Última estación",
 "est": "house",
 "art": "marea",
-"enc": "Yamvo Groove: un órgano que camina por debajo, un saxo que tarda en hablar y 126 para bajar las escaleras.",
+"enc": "El bajo cuenta siete, el bombo cuenta cuatro, y nunca se cruzan en el mismo sitio.",
 "apr": [
 [
-"El sonido de Chris Stussy: unos 130, todo con el mismo baile, acordes poco comunes y un bajo que hace de melodía.",
-"https://theproducerschool.com/blogs/featured-blogs/how-to-make-minimal-house-like-chris-stussy-up-the-stuss-tutorial",
-"The Producer School"
+"Chris Stussy trabaja solo con el ordenador. Empieza por un bombo limpio y se guía por el menos es más.",
+"https://samplemarket.co.uk/blog/artist-interview-chris-stussy",
+"Su entrevista"
+]
+],
+"pasos": [
+[
+"El disco",
+"«Effects of Elevation», de Revolution Void, jazz grabado con músicos. Licencia CC BY 3.0. El remezclado es de Citizen Prime."
+],
+[
+"Siete contra cuatro",
+"La frase del bajo dura siete semicorcheas. Cada vuelta cae un poco antes y por eso hipnotiza."
+],
+[
+"Túnel",
+"Siete compases sin batería, solo el acorde abierto."
+],
+[
+"Lo que se tiró",
+"El disco tenía un teclado que chocaba con el bajo. Se ha dejado fuera."
+]
+],
+"rit": "Bombo de 909 a negras, caja floja y los platos del disco.",
+"nm": {
+"d": "Platos y rotura",
+"r": "Sala y ecos",
+"b": "Bajo del disco",
+"p": "Acordes del disco",
+"o": "Cortes"
+},
+"nc": {
+"c": "Caja y palma"
+},
+"mo": "groove"
+},
+{
+"id": "si1",
+"n": "Bajar andando",
+"est": "hiphop",
+"art": "escalera",
+"enc": "Teclas de otra época, un bajo que baja los escalones de uno en uno y una batería tocada de verdad.",
+"apr": [
+[
+"DJ Premier montó N.Y. State of Mind desde cero con Nas delante, a partir de un piano de Joe Chambers.",
+"https://en.wikipedia.org/wiki/N.Y._State_of_Mind",
+"La canción"
+],
+[
+"Q-Tip sacaba la batería de la SP-1200 y los bucles del Akai S950. Detrás de la batería del disco escondían golpes más duros.",
+"https://daily.redbullmusicacademy.com/2014/07/bob-power-interview/",
+"Bob Power, que mezcló sus discos"
+]
+],
+"pasos": [
+[
+"El disco",
+"«Some Things Happen», de Cosmic Analog Ensemble: una sola persona, Charif Megarbane, tocándolo todo. Licencia CC BY 4.0."
+],
+[
+"La batería",
+"Manda la del disco. Mi bombo y mi caja van detrás, cinco y siete decibelios más bajos, para que pegue."
+],
+[
+"La melodía",
+"No sale en la estrofa. Se guarda para el estribillo."
+],
+[
+"A trozos",
+"Cuatro compases con las negras cambiadas de sitio, y vuelta."
+]
+],
+"rit": "El batería del disco, con sus retrasos. Los golpes nuevos caen donde caen los suyos.",
+"nm": {
+"d": "Platos y rotura",
+"r": "Sala y ecos",
+"b": "Bajo del disco",
+"p": "Teclas del disco"
+},
+"nc": {
+"c": "Caja"
+},
+"mo": "soul"
+},
+{
+"id": "si6",
+"n": "Taxi libre",
+"est": "house",
+"art": "filtro",
+"enc": "Guitarra a contratiempo, el bajo tocado con los dedos y 122 por la avenida.",
+"apr": [
+[
+"Grant Nelson bebe de Masters at Work, MK y Eddie Perez: el garage de Nueva York hecho en Londres.",
+"https://en.wikipedia.org/wiki/Grant_Nelson_(DJ)",
+"Su historia"
+],
+[
+"Chris Stussy trabaja solo con el ordenador. Empieza por un bombo limpio y se guía por el menos es más.",
+"https://samplemarket.co.uk/blog/artist-interview-chris-stussy",
+"Su entrevista"
+]
+],
+"pasos": [
+[
+"El disco",
+"«Time Flux», de Revolution Void, jazz grabado con músicos. Licencia CC BY 3.0."
+],
+[
+"Los acordes",
+"Dos compases de Mi menor, uno partido y uno que baja a La. El bajo se escribió mirando esas notas."
+],
+[
+"Otra calle",
+"Cuatro compases sin guitarra, con las teclas del disco y el bombo descolocado."
+],
+[
+"La batería",
+"Por abajo, una 909. Por arriba, el batería del disco, que no repite."
+]
+],
+"rit": "Bombo a negras, caja seca y los platos de una persona. Palmas, ninguna.",
+"nm": {
+"d": "Platos y rotura",
+"r": "Sala y ecos",
+"b": "Bajo del disco",
+"p": "Guitarra del disco",
+"o": "Teclas del disco"
+},
+"nc": {
+"c": "Caja"
+},
+"mo": "groove"
+},
+{
+"id": "si5",
+"n": "Onda media",
+"est": "lofi",
+"art": "ventana",
+"enc": "Dos compases que no cambian nunca y una canción que sí.",
+"apr": [
+[
+"Q-Tip sacaba la batería de la SP-1200 y los bucles del Akai S950. Detrás de la batería del disco escondían golpes más duros.",
+"https://daily.redbullmusicacademy.com/2014/07/bob-power-interview/",
+"Bob Power, que mezcló sus discos"
+]
+],
+"pasos": [
+[
+"El disco",
+"«Somehows And Somewhats», de Cosmic Analog Ensemble: una sola persona, Charif Megarbane, tocándolo todo. Licencia CC BY 4.0."
+],
+[
+"Dial",
+"Empieza como sale de una radio pequeña, y de golpe se abre."
+],
+[
+"Otra puerta",
+"A la mitad, las mismas negras en otro orden: suena a estribillo sin cambiar de disco."
+],
+[
+"Se apaga",
+"El filtro se cierra hasta que solo queda el bajo de las teclas."
+]
+],
+"rit": "Casi todo son escobillas y semillas del disco. El bombo va tapado y la caja, pequeña.",
+"nm": {
+"d": "Platos y rotura",
+"r": "Sala y ecos",
+"b": "Bajo del disco",
+"p": "Teclas y vientos del disco",
+"o": "Cortes"
+},
+"nc": {
+"c": "Caja"
+},
+"mo": "textures"
+},
+{
+"id": "si8",
+"n": "Farmacia de guardia",
+"est": "house",
+"art": "filtro",
+"enc": "Un bajo sin trastes dice cuatro notas y deja que los demás entren de uno en uno.",
+"apr": [
+[
+"Chris Stussy trabaja solo con el ordenador. Empieza por un bombo limpio y se guía por el menos es más.",
+"https://samplemarket.co.uk/blog/artist-interview-chris-stussy",
+"Su entrevista"
 ],
 [
 "Grant Nelson bebe de Masters at Work, MK y Eddie Perez: el garage de Nueva York hecho en Londres.",
@@ -115,182 +253,123 @@
 ],
 "pasos": [
 [
-"El órgano",
-"El bajo es la melodía. Camina cuatro compases y casi ninguna vuelta es igual."
+"El disco",
+"«Telluric Undercurrent», de Revolution Void, jazz grabado con músicos. Licencia CC BY 3.0."
 ],
 [
-"Se para",
-"Dos compases sin graves. El bombo se queda solo con la percusión."
+"El gancho",
+"Mi, La bemol, Re bemol, La. Dos compases. Se quedan en la cabeza desde el principio."
 ],
 [
-"El saxo",
-"Dice dos frases con las mismas cuatro notas cambiadas de sitio."
+"Piano, sin nadie",
+"Ocho compases de piano tocado, sin batería ni repetición."
 ],
 [
-"A trozos",
-"Seis compases en los que el órgano se pica y el bombo se descoloca."
+"Cada uno en su sitio",
+"Guitarra primero, piano después, y solo al final los dos."
 ]
 ],
-"rit": "Bombo a negras con 60 de balanceo. Se salta un golpe cuando no lo esperas, y la caja nunca cae igual dos veces seguidas.",
+"rit": "Bombo a negras y un batería de verdad por arriba. Ni una palma.",
 "nm": {
 "d": "Platos y rotura",
 "r": "Sala y ecos",
 "b": "Bajo del disco",
-"p": "Órgano y saxo sampleados"
+"p": "Guitarra y piano del disco"
 },
 "nc": {
 "c": "Caja"
 },
-"mo": "groove",
-"cri": {
-"a": {
-"q": {
-"ritmo": 3.4,
-"bajo": 7.2,
-"batería": 3.0,
-"desarrollo": 2.9,
-"previsible": 6.9,
-"creíble": 4.0,
-"identidad": 1.9
-},
-"media": 4.2
-},
-"b": {
-"q": {
-"ritmo": 9.4,
-"bajo": 8.3,
-"batería": 9.8,
-"desarrollo": 8.2,
-"previsible": 7.4,
-"creíble": 4.4,
-"identidad": 3.0
-},
-"media": 7.2
-},
-"f": [
-[
-"ritmo",
-"La batería va cuadrada.",
-"Más balanceo, golpes flojos de caja y un bombo que a veces falta. En la segunda prueba me pasé cortando y hubo que devolverle el pulso."
-],
-[
-"batería",
-"La batería repite el mismo compás.",
-"El dibujo cambia cada dos compases, con remates distintos, y conga y platos se contestan."
-],
-[
-"desarrollo",
-"Pasa 20 compases sin que cambie nada.",
-"Partes de 4, 6, 8, 12 y 14 compases, y tres que se vacían de verdad."
-],
-[
-"creíble",
-"No suena a disco de verdad.",
-"Esto no está resuelto. Mezclarla de otra forma no lo arregló, así que no es cosa de efectos. Es lo siguiente a trabajar."
-],
-[
-"identidad",
-"Se parece demasiado a «Planta baja».",
-"Se cambió el disco entero: fuera el bajo de goma, que era el de «Planta baja». Se parecen menos, aunque siguen siendo primas."
-]
-]
-}
+"mo": "groove"
 },
 {
-"id": "yt1",
-"n": "Patio interior",
-"est": "lofi",
-"art": "ventana",
-"enc": "Yamvo Textures: una trompeta lejos, un armonio y el mismo carrete a media velocidad.",
+"id": "si3",
+"n": "Ceniza",
+"est": "hiphop",
+"art": "pirata",
+"enc": "Un bajo que pregunta y se contesta solo. Encima, una guitarra que llega tarde a propósito.",
 "apr": [
 [
-"Madlib hizo Shades of Blue con cintas del archivo de Blue Note: cortar lo tocado y volver a escribirlo.",
-"https://en.wikipedia.org/wiki/Shades_of_Blue_(Madlib_album)",
-"El disco"
+"Pete Rock ponía el disco a 45, lo grababa en la SP-1200 y lo frenaba al tocarlo. Así cabía más y cogía ese grano.",
+"https://www.mpc-forums.com/viewtopic.php?p=135152",
+"Lo cuenta él"
+],
+[
+"Q-Tip sacaba la batería de la SP-1200 y los bucles del Akai S950. Detrás de la batería del disco escondían golpes más duros.",
+"https://daily.redbullmusicacademy.com/2014/07/bob-power-interview/",
+"Bob Power, que mezcló sus discos"
 ]
 ],
 "pasos": [
 [
-"El carrete",
-"Dos compases del disco tapado, sin batería."
+"El disco",
+"«Mapping Emptiness», de Cosmic Analog Ensemble: una sola persona, Charif Megarbane, tocándolo todo. Licencia CC BY 4.0."
 ],
 [
-"La trompeta",
-"Nueve compases, no ocho: el cambio llega cuando ya no lo esperas."
+"Solo el bajo",
+"Cuatro compases para que te lo aprendas. Es la canción entera."
 ],
 [
-"Media velocidad",
-"La misma grabación a la mitad. La trompeta se vuelve un animal grande."
+"Se enciende",
+"En el estribillo se abre el filtro y aparecen cortes del disco que se adelantan."
 ],
 [
-"La cinta se frena",
-"Los cambios no los anuncia un redoble: los da la cinta al pararse."
+"Ceniza",
+"Seis compases con un solo golpe de bombo al principio de cada uno."
 ]
 ],
-"rit": "Nada de batería de lofi. Un tambor de piel, un cajón y un manojo de semillas, tocados a medio gas.",
+"rit": "La batería del disco, seca, con un bombo de dos capas que cambia cada dos compases.",
 "nm": {
 "d": "Platos y rotura",
 "r": "Sala y ecos",
 "b": "Bajo del disco",
-"p": "Trompeta y armonio sampleados",
-"g": "El carrete a media velocidad"
+"p": "Teclas y guitarra del disco",
+"o": "Cortes"
 },
 "nc": {
-"c": "Cajón"
+"c": "Caja"
 },
-"mo": "textures",
-"cri": {
-"a": {
-"q": {
-"ritmo": 4.3,
-"bajo": 9.4,
-"batería": 0.3,
-"desarrollo": 2.8,
-"previsible": 6.8,
-"creíble": 2.7,
-"identidad": 3.0
+"mo": "soul"
 },
-"media": 4.2
-},
-"b": {
-"q": {
-"ritmo": 8.7,
-"bajo": 7.3,
-"batería": 10.0,
-"desarrollo": 10.0,
-"previsible": 8.5,
-"creíble": 3.6,
-"identidad": 4.2
-},
-"media": 7.5
-},
-"f": [
+{
+"id": "ss1",
+"n": "Planta baja",
+"est": "house",
+"art": "marea",
+"enc": "Un bajo de goma, acordes cortos que se van con el eco y una batería hecha de trocitos. En la línea de Chris Stussy.",
+"apr": [
 [
-"ritmo",
-"La batería va cuadrada.",
-"Más balanceo y golpes flojos entre los fuertes."
-],
-[
-"batería",
-"La batería repite el mismo compás.",
-"Fuera el kit de lofi de siempre: piel, cajón y semillas, con el dibujo cambiando cada dos compases."
-],
-[
-"desarrollo",
-"Pasa 20 compases sin que cambie nada.",
-"El mismo carrete a media velocidad hace de estribillo, y el patio se queda solo siete compases."
-],
-[
-"creíble",
-"No suena a disco de verdad.",
-"Esto no está resuelto. Mezclarla de otra forma no lo arregló, así que no es cosa de efectos. Es lo siguiente a trabajar."
-],
-[
-"identidad",
-"Se parece demasiado a «Cuatro y cuarto».",
-"Instrumentos que no tiene ninguna otra. Ya no es prima de «Cuatro y cuarto», aunque le queda aire de familia con otra de la casa."
+"El sonido de Chris Stussy: unos 130, todo con el mismo baile, acordes poco comunes y un bajo que hace de melodía.",
+"https://theproducerschool.com/blogs/featured-blogs/how-to-make-minimal-house-like-chris-stussy-up-the-stuss-tutorial",
+"The Producer School"
 ]
+],
+"pasos": [
+[
+"El bajo",
+"Es el protagonista. Se mueve por ocho compases sin quedarse en una nota."
+],
+[
+"El eco",
+"Los acordes duran nada; lo que alarga es un eco de tres semicorcheas."
+],
+[
+"Ascensor",
+"Ocho compases sin bombo, solo platos y acordes."
+],
+[
+"Azotea",
+"Veinticuatro compases con todo, y aun así cambia algo cada ocho."
 ]
+],
+"rit": "Bombo hondo, chasquido, aro y conga. Por arriba, los platos de una batería tocada.",
+"nm": {
+"d": "Platos y rotura",
+"r": "Sala y ecos",
+"b": "Bajo del disco",
+"p": "Acordes sampleados"
+},
+"nc": {
+"c": "Chasquido"
 }
 },
 {
@@ -425,469 +504,5 @@
 },
 "mo": "textures",
 "ped": "e7vmcb3i"
-},
-{
-"id": "sp1",
-"n": "Los de la esquina",
-"est": "hiphop",
-"art": "pirata",
-"enc": "Los metales son el estribillo; en la estrofa el disco va tapado. En la línea de Pete Rock.",
-"apr": [
-[
-"Pete Rock samplea metales, les pasa el filtro y les pone el bajo aparte.",
-"https://en.wikipedia.org/wiki/Pete_Rock",
-"Su historia"
-],
-[
-"Pete Rock monta la canción por capas: cortes, metales y bajo encima de la batería.",
-"https://create.routenote.com/blog/producer-profile-pete-rock/",
-"Su método"
-]
-],
-"pasos": [
-[
-"El disco",
-"Una sección de metales tocando a la vez una frase orgullosa."
-],
-[
-"Tapado",
-"En la estrofa se cierra el filtro: queda el bajo y una sombra de los metales."
-],
-[
-"Doblado",
-"Al estribillo se le suma un corte de la misma frase dos compases después, como si contestara."
-],
-[
-"La otra canción",
-"Cuando ya se ha acabado, medio minuto de otro disco distinto: un fiscorno y otra batería."
-]
-],
-"rit": "Bombo con polvo que empuja antes del tres. La caja cambia en el estribillo.",
-"nm": {
-"d": "Platos y rotura",
-"r": "Sala y ecos",
-"b": "Bajo del disco",
-"g": "Metales sampleados",
-"s": "Corte que contesta",
-"p": "La otra canción"
-},
-"nc": {
-"c": "Caja"
-}
-},
-{
-"id": "ss1",
-"n": "Planta baja",
-"est": "house",
-"art": "marea",
-"enc": "Un bajo de goma, acordes cortos que se van con el eco y una batería hecha de trocitos. En la línea de Chris Stussy.",
-"apr": [
-[
-"El sonido de Chris Stussy: unos 130, todo con el mismo baile, acordes poco comunes y un bajo que hace de melodía.",
-"https://theproducerschool.com/blogs/featured-blogs/how-to-make-minimal-house-like-chris-stussy-up-the-stuss-tutorial",
-"The Producer School"
-]
-],
-"pasos": [
-[
-"El bajo",
-"Es el protagonista. Se mueve por ocho compases sin quedarse en una nota."
-],
-[
-"El eco",
-"Los acordes duran nada; lo que alarga es un eco de tres semicorcheas."
-],
-[
-"Ascensor",
-"Ocho compases sin bombo, solo platos y acordes."
-],
-[
-"Azotea",
-"Veinticuatro compases con todo, y aun así cambia algo cada ocho."
-]
-],
-"rit": "Bombo hondo, chasquido, aro y conga. Por arriba, los platos de una batería tocada.",
-"nm": {
-"d": "Platos y rotura",
-"r": "Sala y ecos",
-"b": "Bajo del disco",
-"p": "Acordes sampleados"
-},
-"nc": {
-"c": "Chasquido"
-}
-},
-{
-"id": "st1",
-"n": "La vuelta larga",
-"est": "hiphop",
-"art": "lofi",
-"enc": "Un bucle de tres compases contra una batería de cuatro. En la línea de A Tribe Called Quest.",
-"apr": [
-[
-"Q-Tip le ponía un bucle de tres compases a una batería de cuatro, y apilaba dos o tres bombos.",
-"https://www.redbullmusicacademy.com/lectures/q-tip",
-"Su charla en Red Bull Music Academy"
-],
-[
-"En The Low End Theory se limpió cada sample uno a uno; en Midnight Marauders se dejaron más sucios.",
-"https://daily.redbullmusicacademy.com/2014/07/bob-power-interview",
-"Bob Power lo cuenta"
-]
-],
-"pasos": [
-[
-"Tres contra cuatro",
-"El Rhodes da la vuelta cada tres compases y la batería cada cuatro. Tardan doce en volver a encontrarse."
-],
-[
-"El contrabajo",
-"Es el del propio disco: se separa por abajo, se le quita todo lo demás y se le dobla con un grave limpio."
-],
-[
-"Entra tarde",
-"La batería no aparece hasta que ya te has aprendido el Rhodes."
-],
-[
-"Otro sitio",
-"Cuatro compases de otra parte del disco, y de vuelta al bucle."
-]
-],
-"rit": "Bombo tapado, caja seca y mucho aire entre golpes.",
-"nm": {
-"d": "Platos y rotura",
-"r": "Sala y ecos",
-"b": "Bajo del disco",
-"p": "Rhodes sampleado",
-"g": "Rhodes, otra parte"
-},
-"nc": {
-"c": "Caja"
-}
-},
-{
-"id": "sn1",
-"n": "Portal 41",
-"est": "hiphop",
-"art": "carta",
-"enc": "Piano oscuro, bombo gordo y nada que sobre. En la línea de Nas.",
-"apr": [
-[
-"En la SP-1200 el disco se grababa a más vueltas y luego se bajaba de tono. De ahí ese grano.",
-"https://www.wikipedia.org/wiki/SP-1200",
-"La máquina"
-],
-[
-"Pete Rock monta la canción por capas: cortes, metales y bajo encima de la batería.",
-"https://create.routenote.com/blog/producer-profile-pete-rock/",
-"Su método"
-]
-],
-"pasos": [
-[
-"El disco",
-"Un trío de piano con contrabajo, en menor, girado dos semitonos más rápido."
-],
-[
-"Los cortes",
-"En los estribillos la misma frase se corta en trozos de negra y media y se vuelve a tocar en otro orden."
-],
-[
-"La mano en el filtro",
-"La estrofa empieza tapada y se va abriendo sin que te des cuenta."
-],
-[
-"El hueco",
-"Cuatro compases sin batería a mitad, con el filtro cerrado. Vuelve con un redoble de caja."
-]
-],
-"rit": "Dos bombos apilados y una caja de tres capas. Por debajo, una batería tocada por una persona.",
-"nm": {
-"d": "Platos y rotura",
-"r": "Sala y ecos",
-"b": "Bajo del disco",
-"p": "Piano sampleado"
-},
-"nc": {
-"c": "Caja"
-}
-},
-{
-"id": "su1",
-"n": "La reunión",
-"est": "house",
-"art": "filtro",
-"enc": "Un poco de los siete en una sola canción: empieza en hip hop y acaba en house.",
-"apr": [
-[
-"Q-Tip le ponía un bucle de tres compases a una batería de cuatro, y apilaba dos o tres bombos.",
-"https://www.redbullmusicacademy.com/lectures/q-tip",
-"Su charla en Red Bull Music Academy"
-],
-[
-"Pete Rock samplea metales, les pasa el filtro y les pone el bajo aparte.",
-"https://en.wikipedia.org/wiki/Pete_Rock",
-"Su historia"
-],
-[
-"El sonido de Chris Stussy: unos 130, todo con el mismo baile, acordes poco comunes y un bajo que hace de melodía.",
-"https://theproducerschool.com/blogs/featured-blogs/how-to-make-minimal-house-like-chris-stussy-up-the-stuss-tutorial",
-"The Producer School"
-]
-],
-"pasos": [
-[
-"Dos discos",
-"Un trío de Rhodes y un fiscorno, los dos en Do menor. A más vueltas pasan a Fa sostenido y encajan."
-],
-[
-"Partido",
-"Primero el ritmo es de hip hop, con bombo suelto."
-],
-[
-"Se endereza",
-"Con el mismo sample, el bombo pasa a negras y ya es otra cosa."
-],
-[
-"De tres en tres",
-"El Rhodes da la vuelta cada tres compases, como hacía Q-Tip."
-]
-],
-"rit": "Ritmo partido al principio y al final; en medio, bombo a negras con la misma caja.",
-"nm": {
-"d": "Platos y rotura",
-"r": "Sala y ecos",
-"b": "Bajo del disco",
-"p": "Rhodes sampleado",
-"g": "Fiscorno sampleado"
-},
-"nc": {
-"c": "Caja"
-}
-},
-{
-"id": "sp2",
-"n": "Hasta luego, barrio",
-"est": "hiphop",
-"art": "farola",
-"enc": "Un saxo tenor que se despide. En la línea de Pete Rock.",
-"apr": [
-[
-"Pete Rock samplea metales, les pasa el filtro y les pone el bajo aparte.",
-"https://en.wikipedia.org/wiki/Pete_Rock",
-"Su historia"
-],
-[
-"Bob Power hizo del bajo el centro del sonido de aquellos discos.",
-"https://www.theroot.com/10-essential-tracks-engineered-by-bob-power-the-white-2000092697",
-"Sus mezclas"
-]
-],
-"pasos": [
-[
-"Sin saxo",
-"Al principio solo se oye el fondo del disco: contrabajo y teclas."
-],
-[
-"Aparece",
-"El tenor entra en el segundo tercio, doce compases seguidos sin repetirse."
-],
-[
-"Se para",
-"Cuatro compases sin batería, con el saxo solo delante."
-],
-[
-"Se va",
-"El filtro se cierra poco a poco, como cuando arranca el tren."
-]
-],
-"rit": "Bombo seco con empujón al final del compás. La caja gorda llega con el saxo.",
-"nm": {
-"d": "Platos y rotura",
-"r": "Sala y ecos",
-"b": "Bajo del disco",
-"g": "Saxo y teclas sampleados"
-},
-"nc": {
-"c": "Caja"
-}
-},
-{
-"id": "ss2",
-"n": "Arena negra",
-"est": "house",
-"art": "marea",
-"enc": "Acordes raros que no se repiten hasta que ya se te han olvidado. En la línea de Chris Stussy.",
-"apr": [
-[
-"El sonido de Chris Stussy: unos 130, todo con el mismo baile, acordes poco comunes y un bajo que hace de melodía.",
-"https://theproducerschool.com/blogs/featured-blogs/how-to-make-minimal-house-like-chris-stussy-up-the-stuss-tutorial",
-"The Producer School"
-]
-],
-"pasos": [
-[
-"Los ocho",
-"La progresión dura ocho compases y pasa por sitios que no esperas."
-],
-[
-"Medio",
-"Antes solo has oído la primera mitad, así que la segunda sorprende."
-],
-[
-"Se hunde",
-"El filtro baja hasta que solo queda el golpe."
-],
-[
-"Todo",
-"La última vez empieza a mitad de la vuelta."
-]
-],
-"rit": "A 130. Bombo hondo, platos rápidos y dos percusiones que se contestan.",
-"nm": {
-"d": "Platos y rotura",
-"r": "Sala y ecos",
-"b": "Bajo del disco",
-"o": "Teclas y colchón sampleados"
-},
-"nc": {
-"c": "Caja"
-}
-},
-{
-"id": "sn2",
-"n": "El mundo es de otro",
-"est": "hiphop",
-"art": "escalera",
-"enc": "Un piano que da esperanza y una batería que no se la cree. Entre Nas y Pete Rock.",
-"apr": [
-[
-"Pete Rock monta la canción por capas: cortes, metales y bajo encima de la batería.",
-"https://create.routenote.com/blog/producer-profile-pete-rock/",
-"Su método"
-],
-[
-"En la SP-1200 el disco se grababa a más vueltas y luego se bajaba de tono. De ahí ese grano.",
-"https://www.wikipedia.org/wiki/SP-1200",
-"La máquina"
-]
-],
-"pasos": [
-[
-"El disco",
-"Un trío de piano: ocho compases con acordes que bajan y vuelven."
-],
-[
-"La estrofa",
-"Solo los dos primeros compases, dando vueltas."
-],
-[
-"El giro",
-"El estribillo es otra parte del mismo disco, la que sube a Si bemol. Por eso parece que se abre una ventana."
-],
-[
-"Se sostiene",
-"Antes de la última estrofa se quita el bajo y el piano se queda en el aire."
-]
-],
-"rit": "Bombo que duda antes del tres y caja de madera en dos y cuatro.",
-"nm": {
-"d": "Platos y rotura",
-"r": "Sala y ecos",
-"b": "Bajo del disco",
-"p": "Piano sampleado"
-},
-"nc": {
-"c": "Caja"
-}
-},
-{
-"id": "sy2",
-"n": "Llueve en el toldo",
-"est": "hiphop",
-"art": "ventana",
-"enc": "Soul lento girado tres semitonos más rápido. En la línea de The Pharcyde.",
-"apr": [
-[
-"En el primer disco de The Pharcyde, J-Swift tocaba el Rhodes, el piano y el bajo encima de los samples.",
-"https://en.wikipedia.org/wiki/Bizarre_Ride_II_the_Pharcyde",
-"El disco"
-],
-[
-"En la SP-1200 el disco se grababa a más vueltas y luego se bajaba de tono. De ahí ese grano.",
-"https://www.wikipedia.org/wiki/SP-1200",
-"La máquina"
-]
-],
-"pasos": [
-[
-"Más vueltas",
-"El disco era una balada. A más velocidad la guitarra con trémolo se vuelve dulce."
-],
-[
-"La estrofa",
-"Cuatro compases con Wurlitzer y bajo."
-],
-[
-"La guitarra",
-"El estribillo es otra parte, la que sube a Mi bemol."
-],
-[
-"Goteras",
-"Dos veces se pica el acorde en trocitos, como gotas."
-]
-],
-"rit": "Bombo doble en el tres y caja con un pellizco. En las goteras, solo aro.",
-"nm": {
-"d": "Platos y rotura",
-"r": "Sala y ecos",
-"b": "Bajo del disco",
-"p": "Guitarra y Wurlitzer sampleados"
-},
-"nc": {
-"c": "Caja"
-}
-},
-{
-"id": "sg2",
-"n": "Domingo entero",
-"est": "house",
-"art": "filtro",
-"enc": "Órgano y Rhodes a 129, para cuando ya es de día. En la línea de Grant Nelson.",
-"apr": [
-[
-"Grant Nelson bebe de Masters at Work, MK y Eddie Perez: el garage de Nueva York hecho en Londres.",
-"https://en.wikipedia.org/wiki/Grant_Nelson_(DJ)",
-"Su historia"
-]
-],
-"pasos": [
-[
-"Se despierta",
-"Ocho compases de órgano sin bombo, casi sin agudos."
-],
-[
-"El bajo",
-"Es el del disco, redondo y con balanceo. Aguanta solo dieciséis compases."
-],
-[
-"Medio vacío",
-"Se queda un bucle de dos compases y percusión."
-],
-[
-"Dos veces todo",
-"La segunda no es igual: empieza por otra parte del disco."
-]
-],
-"rit": "Bombo a negras, caja con notas fantasma, dos agitadores y bongos.",
-"nm": {
-"d": "Platos y rotura",
-"r": "Sala y ecos",
-"b": "Bajo del disco",
-"o": "Órgano y Rhodes sampleados"
-},
-"nc": {
-"c": "Caja"
-}
 }
 ]
