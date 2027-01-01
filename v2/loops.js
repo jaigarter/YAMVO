@@ -13,7 +13,7 @@ const crud = (r) => LB.id(LB.nuevo(r.o, r.p, r.c, r.l)); LB.igual = (r) => LB.id
 const parte = (o, c) => { let n = ''; for (const [a, m] of o.par) if (c >= a) n = m; return n; };
 const CORTO = { d: 'batería', b: 'bajo', p: 'teclas', g: 'guitarra', o: 'melodía', v: 'voces', k: 'bombo', s: 'segunda voz', r: 'sala' }; LB.corto = (o, k) => (o.nc && o.nc[k]) || CORTO[k];
 const es = new Map();
-LB.es = (id) => { let x = es.get(id); if (x) return x; const r = LB.lee(id); if (!r) return null; const o = OB.es(r.o), f = B.es(`o.${r.o}.${r.p}`); if (!f) return null; const k = r.v ? Math.pow(2, r.s / 12) : 1, bpm = o.bpm * k, sm = ((r.s % 12) + 12) % 12, cr = o.cr[r.p], M = Y.montador.est(o.est); x = { id, n: `${o.n}: ${LB.corto(o, r.p)}${r.c ? ', compás ' + (r.c + 1) : ''}${LB.igual(r) ? '' : ' (tocado)'}`, r: OB.PISTA[r.p][1], bpm, b: r.l * 4, root: r.p === 'd' ? -1 : (o.key + sm) % 12, cr: cr && r.p !== 'd' ? cr.map((_, i) => cr[(i - sm + 12) % 12]).join('') : '', lu: f.lu, d: r.l * 240 / bpm, k: '', w: '', h: '', f: '', p: { id: 'lb', n: 'La Fábrica', g: M.n }, o: r.o }; es.set(id, x); return x; };
+LB.es = (id) => { let x = es.get(id); if (x) return x; const r = LB.lee(id); if (!r) return null; const o = OB.es(r.o), f = B.es(`o.${r.o}.${r.p}`); if (!f) return null; const k = r.v ? Math.pow(2, r.s / 12) : 1, bpm = o.bpm * k, sm = ((r.s % 12) + 12) % 12, cr = o.cr[r.p], M = Y.montador.motor(o) || Y.montador.est(o.est); x = { id, n: `${o.n}: ${LB.corto(o, r.p)}${r.c ? ', compás ' + (r.c + 1) : ''}${LB.igual(r) ? '' : ' (tocado)'}`, r: OB.PISTA[r.p][1], bpm, b: r.l * 4, root: r.p === 'd' ? -1 : (o.key + sm) % 12, cr: cr && r.p !== 'd' ? cr.map((_, i) => cr[(i - sm + 12) % 12]).join('') : '', lu: f.lu, d: r.l * 240 / bpm, k: '', w: '', h: '', f: '', p: { id: 'lb', n: 'La Fábrica', g: M.n }, o: r.o }; es.set(id, x); return x; };
 let todos = null; LB.lista = () => todos || (todos = OB.lista.flatMap((o) => o.loops.map((q) => LB.es(LB.id(LB.nuevo(o.id, q.p, q.c, q.l)))).filter(Boolean)));
 LB.deCancion = (id) => LB.lista().filter((x) => x.o === id);
 
@@ -51,5 +51,20 @@ LB.MANERAS = [
   { id: 'nie', n: 'Con niebla', d: 'Trozos al revés, sala grande y sin brillo. Suena lejos.', f: (r) => ({ t: mezcla(AB.slice(0, LB.trozos(Object.assign({}, r, { t: '' })).length), (L, n) => L.map((c, i) => (i % 4 === 3 || i === n - 2 ? c.toUpperCase() : c))), s: 0, v: 0, ci: 4, fi: -3, sa: 8 }) },
   { id: 'aire', n: 'Sin graves', d: 'Fuera lo de abajo: el bajo y el bombo mandan ahí. Así no se pelean.', f: () => ({ t: '', s: 0, v: 0, ci: 1, fi: 4, sa: 3 }) },
 ];
+
+/** El crítico de los loops: mide el que has hecho, dice qué le falla y propone la segunda versión. Cambia decisiones; no pone nada encima. */
+LB.critica = async (r) => {
+  const o = OB.es(r.o), m = Y.montador.motor(o), T = LB.trozos(r), n = T.length, F = [], q = Object.assign({}, r), b = await LB.audio(LB.id(r)), x = A.canales(b)[0], pa = Math.floor(x.length / n), niv = Array.from({ length: n }, (_, i) => { let e = 0; for (let j = i * pa; j < (i + 1) * pa; j += 3) e += x[j] * x[j]; return 10 * Math.log10(e / pa * 3 + 1e-9); }), mx = Math.max(...niv), h = n >> 1;
+  let hi = 0, to = 0, a = 0; const k = 1 - Math.exp(-2 * Math.PI * 5000 / SR); for (let j = 0; j < x.length; j++) { a += k * (x[j] - a); hi += (x[j] - a) ** 2; to += x[j] * x[j]; } const br = 10 * Math.log10(hi / (to + 1e-9) + 1e-9), bpm = LB.es(LB.id(r)).bpm, mov = [...T].filter((c, i) => c !== AB[i]).length, [lo, al] = m ? m.bpm : [60, 180];
+  const esp = (i) => { const v = []; for (let j = 0; j < 12; j++) { let e = 0; for (let z = i * pa + Math.floor(j * pa / 12); z < i * pa + Math.floor((j + 1) * pa / 12); z += 2) e += x[z] * x[z]; v.push(Math.sqrt(e)); } return v; }, par = (u, v) => { let s = 0, c = 0, d = 0; for (let i = 0; i < u.length; i++) { s += u[i] * v[i]; c += u[i] ** 2; d += v[i] ** 2; } return s / Math.sqrt(c * d + 1e-12); }; let igual = 0; for (let i = 0; i < h; i++) igual += par(esp(i), esp(i + h)) / h; 
+  if (r.v && (bpm < lo * .94 || bpm > al * 1.06)) { q.v = 0; F.push(['Se sale de tempo', `Va a ${Math.round(bpm)} y ${m.n} vive entre ${lo} y ${al}.`, 'Cambia el tono, pero no la velocidad.']); }
+  const remata = (t) => { const L = [...t]; L[n - 1] = L[h - 1] === '_' ? L[1] : L[h - 1]; L[n - 2] = L[0]; if (r.p !== 'd') L[n - 1] = L[n - 1].toUpperCase(); return L.join(''); }, doble = (t) => [...t].slice(0, h).join('') === [...t].slice(h).join('');
+  if (!mov) { q.t = LB.gira(Object.assign({}, r, { t: '' })); if (igual > .985 || doble(LB.trozos(q))) q.t = remata(LB.trozos(q)); F.push(['Es el compás tal cual', 'Lo que salió del disco, sin una decisión tuya.', 'Trozos en otro orden, con el primero en su sitio.']); } else if (doble(T) || (r.p !== 'd' && igual > .985)) { q.t = remata(T); F.push(['La segunda mitad repite la primera', 'A la tercera vuelta ya te lo sabes.', 'El final contesta en vez de repetir.']); }
+  const N2 = [...(q.t || T)].map((c) => { const i = T.toLowerCase().indexOf(c.toLowerCase()); return i < 0 ? mx : niv[i]; }); if (!'bd'.includes(r.p) && N2.every((v) => v > mx - 20) && n >= 8 && !(q.t || T).includes('_')) { const L = [...(q.t || T)], w = niv.indexOf(Math.min(...niv.slice(1, n - 1)), 1); L[w > 0 && w < n ? w : h - 1] = '_'; q.t = L.join(''); F.push(['No respira', 'Suena algo todo el rato y el oído no descansa.', 'Un hueco donde menos pasaba.']); }
+  if (r.p !== 'b' && br > -15 && r.ci < 3 && m && m.id !== 'groove') { q.ci = 5; F.push(['Demasiado limpio', 'Le sobra brillo para ser de este universo.', 'Cinta, metida dentro del sonido.']); }
+  if (r.p !== 'b' && br < -38 && r.fi < -2) { q.fi = -2; F.push(['Demasiado tapado', 'Casi no queda nada por arriba.', 'El filtro se abre un poco.']); }
+  if (r.sa > 6 && r.p === 'd') { q.sa = 3; F.push(['La batería se ahoga', 'Tanta sala le quita el golpe.', 'Sala más pequeña.']); }
+  return { F, r: q };
+};
 void LETRA; void clamp;
 })();

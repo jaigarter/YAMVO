@@ -1,5 +1,388 @@
 [
 {
+"id": "ys1",
+"n": "Gente seria",
+"est": "hiphop",
+"art": "pirata",
+"enc": "Yamvo Soul: un saxo barítono con cara de pocos amigos, contrabajo y una batería que no se repite.",
+"apr": [
+[
+"Pete Rock samplea metales, les pasa el filtro y les pone el bajo aparte.",
+"https://en.wikipedia.org/wiki/Pete_Rock",
+"Su historia"
+],
+[
+"Q-Tip le ponía un bucle de tres compases a una batería de cuatro, y apilaba dos o tres bombos.",
+"https://www.redbullmusicacademy.com/lectures/q-tip",
+"Su charla en Red Bull Music Academy"
+]
+],
+"pasos": [
+[
+"Pregunta",
+"El riff se parte. Medio compás suena y medio compás es silencio: lo completa tu cabeza."
+],
+[
+"Respuesta",
+"La otra mitad tarda medio minuto en llegar, y por eso pesa."
+],
+[
+"Nadie",
+"Dos compases casi sin nada antes de que entren todos."
+],
+[
+"Tres por cuatro",
+"Cinco compases en los que el saxo cuenta tres mientras la batería cuenta cuatro. Vuelven a juntarse en el último golpe."
+]
+],
+"rit": "Cuatro compases de batería distintos, escritos uno a uno, con golpes de caja muy flojos entre los fuertes.",
+"nm": {
+"d": "Platos y rotura",
+"r": "Sala y ecos",
+"b": "Bajo del disco",
+"p": "Barítono y Rhodes sampleados"
+},
+"nc": {
+"c": "Caja"
+},
+"mo": "soul",
+"cri": {
+"a": {
+"q": {
+"ritmo": 9.4,
+"bajo": 7.5,
+"batería": 5.1,
+"desarrollo": 5.2,
+"previsible": 7.6,
+"creíble": 4.5,
+"identidad": 1.4
+},
+"media": 5.8
+},
+"b": {
+"q": {
+"ritmo": 9.4,
+"bajo": 8.0,
+"batería": 7.3,
+"desarrollo": 9.6,
+"previsible": 9.5,
+"creíble": 4.7,
+"identidad": 2.9
+},
+"media": 7.3
+},
+"f": [
+[
+"batería",
+"La batería repite el mismo compás.",
+"Cuatro compases escritos uno a uno, con golpes flojos de caja, y un remate distinto cada vez."
+],
+[
+"desarrollo",
+"Los cambios son tan suaves que no se notan.",
+"El riff se parte en pregunta y respuesta, hay dos compases casi vacíos y un pasaje a tres."
+],
+[
+"creíble",
+"No suena a disco de verdad.",
+"Esto no está resuelto. Mezclarla de otra forma no lo arregló, así que no es cosa de efectos. Es lo siguiente a trabajar."
+],
+[
+"identidad",
+"Se parece demasiado a «Los de la esquina».",
+"El barítono manda solo. Todavía se acerca a «Los de la esquina»: comparten tempo y oficio."
+]
+]
+}
+},
+{
+"id": "yg1",
+"n": "Sótano dos",
+"est": "house",
+"art": "marea",
+"enc": "Yamvo Groove: un órgano que camina por debajo, un saxo que tarda en hablar y 126 para bajar las escaleras.",
+"apr": [
+[
+"El sonido de Chris Stussy: unos 130, todo con el mismo baile, acordes poco comunes y un bajo que hace de melodía.",
+"https://theproducerschool.com/blogs/featured-blogs/how-to-make-minimal-house-like-chris-stussy-up-the-stuss-tutorial",
+"The Producer School"
+],
+[
+"Grant Nelson bebe de Masters at Work, MK y Eddie Perez: el garage de Nueva York hecho en Londres.",
+"https://en.wikipedia.org/wiki/Grant_Nelson_(DJ)",
+"Su historia"
+]
+],
+"pasos": [
+[
+"El órgano",
+"El bajo es la melodía. Camina cuatro compases y casi ninguna vuelta es igual."
+],
+[
+"Se para",
+"Dos compases sin graves. El bombo se queda solo con la percusión."
+],
+[
+"El saxo",
+"Dice dos frases con las mismas cuatro notas cambiadas de sitio."
+],
+[
+"A trozos",
+"Seis compases en los que el órgano se pica y el bombo se descoloca."
+]
+],
+"rit": "Bombo a negras con 60 de balanceo. Se salta un golpe cuando no lo esperas, y la caja nunca cae igual dos veces seguidas.",
+"nm": {
+"d": "Platos y rotura",
+"r": "Sala y ecos",
+"b": "Bajo del disco",
+"p": "Órgano y saxo sampleados"
+},
+"nc": {
+"c": "Caja"
+},
+"mo": "groove",
+"cri": {
+"a": {
+"q": {
+"ritmo": 3.4,
+"bajo": 7.2,
+"batería": 3.0,
+"desarrollo": 2.9,
+"previsible": 6.9,
+"creíble": 4.0,
+"identidad": 1.9
+},
+"media": 4.2
+},
+"b": {
+"q": {
+"ritmo": 9.4,
+"bajo": 8.3,
+"batería": 9.8,
+"desarrollo": 8.2,
+"previsible": 7.4,
+"creíble": 4.4,
+"identidad": 3.0
+},
+"media": 7.2
+},
+"f": [
+[
+"ritmo",
+"La batería va cuadrada.",
+"Más balanceo, golpes flojos de caja y un bombo que a veces falta. En la segunda prueba me pasé cortando y hubo que devolverle el pulso."
+],
+[
+"batería",
+"La batería repite el mismo compás.",
+"El dibujo cambia cada dos compases, con remates distintos, y conga y platos se contestan."
+],
+[
+"desarrollo",
+"Pasa 20 compases sin que cambie nada.",
+"Partes de 4, 6, 8, 12 y 14 compases, y tres que se vacían de verdad."
+],
+[
+"creíble",
+"No suena a disco de verdad.",
+"Esto no está resuelto. Mezclarla de otra forma no lo arregló, así que no es cosa de efectos. Es lo siguiente a trabajar."
+],
+[
+"identidad",
+"Se parece demasiado a «Planta baja».",
+"Se cambió el disco entero: fuera el bajo de goma, que era el de «Planta baja». Se parecen menos, aunque siguen siendo primas."
+]
+]
+}
+},
+{
+"id": "yt1",
+"n": "Patio interior",
+"est": "lofi",
+"art": "ventana",
+"enc": "Yamvo Textures: una trompeta lejos, un armonio y el mismo carrete a media velocidad.",
+"apr": [
+[
+"Madlib hizo Shades of Blue con cintas del archivo de Blue Note: cortar lo tocado y volver a escribirlo.",
+"https://en.wikipedia.org/wiki/Shades_of_Blue_(Madlib_album)",
+"El disco"
+]
+],
+"pasos": [
+[
+"El carrete",
+"Dos compases del disco tapado, sin batería."
+],
+[
+"La trompeta",
+"Nueve compases, no ocho: el cambio llega cuando ya no lo esperas."
+],
+[
+"Media velocidad",
+"La misma grabación a la mitad. La trompeta se vuelve un animal grande."
+],
+[
+"La cinta se frena",
+"Los cambios no los anuncia un redoble: los da la cinta al pararse."
+]
+],
+"rit": "Nada de batería de lofi. Un tambor de piel, un cajón y un manojo de semillas, tocados a medio gas.",
+"nm": {
+"d": "Platos y rotura",
+"r": "Sala y ecos",
+"b": "Bajo del disco",
+"p": "Trompeta y armonio sampleados",
+"g": "El carrete a media velocidad"
+},
+"nc": {
+"c": "Cajón"
+},
+"mo": "textures",
+"cri": {
+"a": {
+"q": {
+"ritmo": 4.3,
+"bajo": 9.4,
+"batería": 0.3,
+"desarrollo": 2.8,
+"previsible": 6.8,
+"creíble": 2.7,
+"identidad": 3.0
+},
+"media": 4.2
+},
+"b": {
+"q": {
+"ritmo": 8.7,
+"bajo": 7.3,
+"batería": 10.0,
+"desarrollo": 10.0,
+"previsible": 8.5,
+"creíble": 3.6,
+"identidad": 4.2
+},
+"media": 7.5
+},
+"f": [
+[
+"ritmo",
+"La batería va cuadrada.",
+"Más balanceo y golpes flojos entre los fuertes."
+],
+[
+"batería",
+"La batería repite el mismo compás.",
+"Fuera el kit de lofi de siempre: piel, cajón y semillas, con el dibujo cambiando cada dos compases."
+],
+[
+"desarrollo",
+"Pasa 20 compases sin que cambie nada.",
+"El mismo carrete a media velocidad hace de estribillo, y el patio se queda solo siete compases."
+],
+[
+"creíble",
+"No suena a disco de verdad.",
+"Esto no está resuelto. Mezclarla de otra forma no lo arregló, así que no es cosa de efectos. Es lo siguiente a trabajar."
+],
+[
+"identidad",
+"Se parece demasiado a «Cuatro y cuarto».",
+"Instrumentos que no tiene ninguna otra. Ya no es prima de «Cuatro y cuarto», aunque le queda aire de familia con otra de la casa."
+]
+]
+}
+},
+{
+"id": "yi1",
+"n": "Turno de noche",
+"est": "duro",
+"art": "rimini",
+"enc": "Yamvo Industrial: 140, una máquina, tres notas torcidas y nadie más en la nave.",
+"pasos": [
+[
+"El bombo",
+"Diez compases de golpe y poco más. Que se entienda quién manda."
+],
+[
+"El motor",
+"El bajo solo habla cuando el bombo calla. Mi, sol, si bemol: la última es la que incomoda."
+],
+[
+"Corte",
+"Cuatro compases sin suelo."
+],
+[
+"Más arriba",
+"Sube tres semitonos y la máquina empieza a tartamudear."
+]
+],
+"rit": "Bombo a negras, chapa en vez de platos y cero palmas. Cada ocho compases falta un golpe.",
+"nm": {
+"d": "Platos y rotura",
+"r": "Sala y ecos",
+"b": "Bajo del disco",
+"p": "Máquina sampleada"
+},
+"nc": {
+"c": "Chapa"
+},
+"mo": "industrial",
+"cri": {
+"a": {
+"q": {
+"ritmo": 4.8,
+"bajo": 5.7,
+"batería": 4.8,
+"desarrollo": 2.2,
+"previsible": 10.0,
+"creíble": 2.8,
+"identidad": 10.0
+},
+"media": 5.8
+},
+"b": {
+"q": {
+"ritmo": 10.0,
+"bajo": 7.9,
+"batería": 9.9,
+"desarrollo": 8.8,
+"previsible": 10.0,
+"creíble": 2.8,
+"identidad": 10.0
+},
+"media": 8.5
+},
+"f": [
+[
+"ritmo",
+"La batería va cuadrada.",
+"Golpes flojos entre los fuertes y acentos que cambian de sitio."
+],
+[
+"bajo",
+"El bajo no para y no deja una frase que se quede.",
+"Se reescribió entero. El del disco solo se oía en altavoces grandes; este tiene voz en los medios y deja huecos."
+],
+[
+"batería",
+"La batería repite el mismo compás.",
+"El dibujo de metal cambia cada dos compases y el remate nunca es el mismo."
+],
+[
+"desarrollo",
+"Pasa 20 compases sin que cambie nada.",
+"Corte a los 28, seis compases sin suelo y una subida de tres semitonos."
+],
+[
+"creíble",
+"No suena a disco de verdad.",
+"Esto no está resuelto. Mezclarla de otra forma no lo arregló, así que no es cosa de efectos. Es lo siguiente a trabajar."
+]
+]
+}
+},
+{
 "id": "en1",
 "n": "Cuatro y cuarto",
 "est": "lofi",
@@ -39,7 +422,9 @@
 },
 "nc": {
 "c": "Caja seca"
-}
+},
+"mo": "textures",
+"ped": "e7vmcb3i"
 },
 {
 "id": "sp1",
@@ -181,48 +566,6 @@
 }
 },
 {
-"id": "sk1",
-"n": "Ventanas abajo",
-"est": "house",
-"art": "rimini",
-"enc": "Un disco de baile de 1979 que nunca salió, y una mano en el filtro. En la línea de Klaus Veen.",
-"apr": [
-[
-"En la SP-1200 el disco se grababa a más vueltas y luego se bajaba de tono. De ahí ese grano.",
-"https://www.wikipedia.org/wiki/SP-1200",
-"La máquina"
-]
-],
-"pasos": [
-[
-"Tapado",
-"Empieza con dos compases del disco sin agudos ni graves."
-],
-[
-"Se abre",
-"Dieciséis compases para abrir el filtro. Sin prisa."
-],
-[
-"De un compás",
-"A mitad el bucle se queda en un solo compás, que es lo que da la obsesión."
-],
-[
-"El bajo",
-"Lo toca una persona: se nota en que ninguna vuelta es idéntica."
-]
-],
-"rit": "Bombo a negras, chasquido en dos y cuatro y el plato abierto entre medias.",
-"nm": {
-"d": "Platos y rotura",
-"r": "Sala y ecos",
-"b": "Bajo del disco",
-"g": "Banda sampleada"
-},
-"nc": {
-"c": "Chasquido"
-}
-},
-{
 "id": "sn1",
 "n": "Portal 41",
 "est": "hiphop",
@@ -264,96 +607,6 @@
 "r": "Sala y ecos",
 "b": "Bajo del disco",
 "p": "Piano sampleado"
-},
-"nc": {
-"c": "Caja"
-}
-},
-{
-"id": "sg1",
-"n": "Avenida B",
-"est": "house",
-"art": "filtro",
-"enc": "Órgano que bota y piano a contratiempo. En la línea de Grant Nelson.",
-"apr": [
-[
-"Grant Nelson bebe de Masters at Work, MK y Eddie Perez: el garage de Nueva York hecho en Londres.",
-"https://en.wikipedia.org/wiki/Grant_Nelson_(DJ)",
-"Su historia"
-]
-],
-"pasos": [
-[
-"El órgano",
-"Primero solo él, con el filtro casi cerrado."
-],
-[
-"El piano",
-"No aparece hasta la mitad, sin bombo, y entonces se queda."
-],
-[
-"Cortes",
-"Cuatro compases con el piano partido en trozos que se atropellan."
-],
-[
-"El puente",
-"La misma progresión se va a otro sitio y vuelve. Suena dos veces, la segunda con todo."
-]
-],
-"rit": "Bombo a negras, caja con capa de 909 y semicorcheas muy bailadas. Dos congas.",
-"nm": {
-"d": "Platos y rotura",
-"r": "Sala y ecos",
-"b": "Bajo del disco",
-"p": "Piano sampleado",
-"o": "Órgano sampleado"
-},
-"nc": {
-"c": "Caja"
-}
-},
-{
-"id": "sy1",
-"n": "Tres esquinas",
-"est": "hiphop",
-"art": "pirata",
-"enc": "Guitarra de jazz barajada y una batería que va un pelo por detrás. En la línea de The Pharcyde.",
-"apr": [
-[
-"En el primer disco de The Pharcyde, J-Swift tocaba el Rhodes, el piano y el bajo encima de los samples.",
-"https://en.wikipedia.org/wiki/Bizarre_Ride_II_the_Pharcyde",
-"El disco"
-],
-[
-"Q-Tip le ponía un bucle de tres compases a una batería de cuatro, y apilaba dos o tres bombos.",
-"https://www.redbullmusicacademy.com/lectures/q-tip",
-"Su charla en Red Bull Music Academy"
-]
-],
-"pasos": [
-[
-"Doce compases",
-"La primera parte deja sonar la guitarra doce compases sin repetir nada."
-],
-[
-"Barajada",
-"En el estribillo las negras cambian de sitio: el final va antes que el principio."
-],
-[
-"A tres",
-"A mitad el bucle pasa a tres compases y el aro sustituye a la caja."
-],
-[
-"Se ríe",
-"Todo baila más de la cuenta. Es alegre por fuera y triste por dentro."
-]
-],
-"rit": "Mucho swing, notas de caja muy flojas entre golpe y golpe y un bombo que tropieza a propósito.",
-"nm": {
-"d": "Platos y rotura",
-"r": "Sala y ecos",
-"b": "Bajo del disco",
-"g": "Guitarra sampleada"
 },
 "nc": {
 "c": "Caja"
@@ -546,48 +799,6 @@
 },
 "nc": {
 "c": "Caja"
-}
-},
-{
-"id": "sk2",
-"n": "Costa de noche",
-"est": "house",
-"art": "rimini",
-"enc": "Boogie picado golpe a golpe hasta que anda recto. En la línea de Klaus Veen.",
-"apr": [
-[
-"En la SP-1200 el disco se grababa a más vueltas y luego se bajaba de tono. De ahí ese grano.",
-"https://www.wikipedia.org/wiki/SP-1200",
-"La máquina"
-]
-],
-"pasos": [
-[
-"El disco",
-"Iba con aire de tresillo. En vez de forzarlo, se cogió solo el arranque de cada negra."
-],
-[
-"Picar",
-"Cada golpe del disco se vuelve a tocar donde hace falta: uno, luego dos, luego muchos."
-],
-[
-"El bajo contesta",
-"Como va dentro del mismo corte, baja y sube con los acordes."
-],
-[
-"Marea baja",
-"Cuatro compases con el filtro cerrado antes de que entre todo."
-]
-],
-"rit": "Bombo a negras y palma. Es la única de la tanda con palma de verdad.",
-"nm": {
-"d": "Platos y rotura",
-"r": "Sala y ecos",
-"b": "Bajo del disco",
-"g": "Acordes picados"
-},
-"nc": {
-"c": "Palma"
 }
 },
 {

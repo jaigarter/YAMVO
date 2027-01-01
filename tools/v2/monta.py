@@ -47,6 +47,8 @@ def hace(m):
         mx[k]=round(float(-20*np.log10(g))+m.get('dv',{}).get(k,0),2);filas.append([f'o.{i}.{k}',f"{m['n']}: {k}",dict(d='bateria',b='bajo',p='piano',g='guitarra',o='sinte',v='voz',k='bombo',s='sinte',r='pad')[k],o['bpm'],0,-1 if k in 'dk' else o['key'],''.join(map(str,o['cr'].get(k,[]))),lu(x*g),f,at,d,'','',''])
     fm=f'{D}/master/{i}.flac'
     if os.path.exists(fm):x=sf.read(fm,dtype='float32')[0];at=mp3(x*min(1,.92/np.abs(x).max()),f'm-{i}.mp3',2);filas.append([f'm.{i}',m['n'],'textura',0,0,-1,'',lu(x),f'm-{i}.mp3',at,round(len(x)/SR,4),'','',''])
+    f1=f'{D}/master/{i}_1.flac'   # la primera versión, la que no se aceptó: se guarda para oír la diferencia
+    if m.get('cri') and os.path.exists(f1):x1=sf.read(f1,dtype='float32')[0];at=mp3(x1*min(1,.92/np.abs(x1).max()),f'm-{i}-1.mp3',5);filas.append([f'm.{i}.1',m['n']+', la primera','textura',0,0,-1,'',lu(x1),f'm-{i}-1.mp3',at,round(len(x1)/SR,4),'','',''])
     fv=f'{D}/master/{i}.v.flac'   # lo que le falta al máster para llevar voz: va aparte, al mismo volumen, y la app lo enciende o lo apaga
     if os.path.exists(fv):y=sf.read(fv,dtype='float32')[0];at=mp3(y*min(1,.92/np.abs(x).max()),f'mv-{i}.mp3',3);filas.append([f'm.{i}.v',m['n']+', la voz','voz',0,0,-1,'',lu(x),f'mv-{i}.mp3',at,round(len(y)/SR,4),'','',''])
     for q,t in enumerate(m.get('tomas',[])):
@@ -55,7 +57,7 @@ def hace(m):
     kit,PA=(None,o['par']) if lim else negras(o,m,m.get('par') or partes(o,m));m=dict(m,kit=kit)
     if fun:PA=[p for p in PA if p[0]<o['com']-fun]+[[o['com']-fun,'Se apaga']]
     if kit and kit.get('cuatro'):mx.setdefault('K',-5);mx['b']=round(mx.get('b',0)-2,2)   # bombo delante, bajo un paso atrás
-    L.extend(filas);O={k:m[k] for k in('n','est','art','enc','apr','nm','nc','kit','fx','mez','out','pasos','rit') if k in m};O.update(id=i,bpm=o['bpm'],key=o['key'],men=o['men'],com=o['com'],fun=fun,par=PA,en=o['en'],on=on,cr=o['cr'],loops=o['loops'],mx=mx,tomas=[dict(d=t['d'],q=t['q'],**({'si':1} if t.get('si') else {})) for t in m.get('tomas',[])]);mz=f'{D}/{i}.mz.json'
+    L.extend(filas);O={k:m[k] for k in('n','est','art','enc','apr','nm','nc','kit','fx','mez','out','pasos','rit','mo','ped','cri') if k in m};O.update(id=i,bpm=o['bpm'],key=o['key'],men=o['men'],com=o['com'],fun=fun,par=PA,en=o['en'],on=on,cr=o['cr'],loops=o['loops'],mx=mx,tomas=[dict(d=t['d'],q=t['q'],**({'si':1} if t.get('si') else {})) for t in m.get('tomas',[])]);mz=f'{D}/{i}.mz.json'
     if os.path.exists(mz):O['mz']=json.load(open(mz))
     O.update(dict(limpia=1,lim=o['lim'],out=o['out']) if lim else {});O.update({k:o[k] for k in 'KCH'} if m.get('kit') or lim else dict(K=[],C=[],H=[]));return O
 with ThreadPoolExecutor(3) as ex:OBRA=list(ex.map(hace,META))

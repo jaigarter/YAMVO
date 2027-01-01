@@ -6,6 +6,9 @@ window.Y = window.Y || {};
 'use strict';
 const N = Y.nucleo, B = Y.banco, clamp = N.clamp, M = (Y.montador = {});
 M.ESTILOS = [['hiphop', 'Hip hop', 'buhardilla'], ['lofi', 'Lofi hip hop', 'lofi'], ['house', 'House', 'jersey'], ['deep', 'Deep house', 'azotea'], ['garage', 'UK garage', 'bloque'], ['niebla', 'Techno con niebla', 'niebla'], ['duro', 'Hard techno', 'fundicion']].map(([id, n, art]) => ({ id, n, art }));
+/** Los cuatro universos. No se mezclan: cada canción es de uno, y de él salen su tempo, sus sonidos y su manera de sonar. */
+M.MOTORES = [['soul', 'Soul', 'Hip hop, jazz rap y soul sampleado. Baterías con polvo.', [88, 100], ['hiphop']], ['groove', 'Groove', 'Deep house y garage. Bajos con goma y mucho baile.', [122, 130], ['house', 'deep', 'garage']], ['textures', 'Textures', 'Lofi y experimento. Cinta gastada y samples raros.', [70, 100], ['lofi']], ['industrial', 'Industrial', 'Techno house duro. Metal, grave e hipnosis.', [130, 145], ['niebla', 'duro']]].map(([id, n, d, bpm, est]) => ({ id, c: n, n: 'Yamvo ' + n, d, bpm, est, art: 'vacio' }));
+M.motor = (o) => M.MOTORES.find((m) => m.id === o || m.id === (o && o.mo) || m.est.includes(o && o.est !== undefined ? o.est : o)) || null; M.deMotor = (o) => (M.motor(o) || M.est(o.est)).n;
 M.est = (id) => M.ESTILOS.find((e) => e.id === id) || { id: '', n: 'A tu aire', art: 'vacio' };
 const SITIO = M.SITIO = { bateria: -18, tops: -27, bombo: -17, caja: -21, perc: -28, relleno: -19, bajo: -19.5, piano: -23, rhodes: -23, organo: -24, guitarra: -24.5, cuerdas: -26.5, metal: -24, arpa: -26, pad: -28, sinte: -23.5, acorde: -24, voz: -20.5, beatbox: -22, textura: -30, efecto: -27 };
 M.nivel = (x, P) => Math.round(clamp((SITIO[x.r] === undefined ? -24 : SITIO[x.r]) + 4 - x.lu + (P ? M.baja(P) : 0), -30, 6) * 10) / 10;
@@ -40,6 +43,8 @@ const nuestros = (o, c) => o.en.d[c] < -34 && (o.kit.neg || []).find(([a, b]) =>
 const negras = (o) => { const L2 = []; for (let c = 0; c < o.com; c++) { const i = o.par.findIndex(([a], q) => c >= a && c < (o.par[q + 1] ? o.par[q + 1][0] : o.com)); if (i < 0 || o.par[i][1] === 'Respiro' || (o.en.d[c] < -34 && !nuestros(o, c))) continue; L2.push([c, o.par[i + 1] && o.par[i + 1][0] === c + 1]); } return L2; };
 /** Un kit, como pista: qué golpe suena y dónde. */
 OB.kit = (o, k) => { const R = o.kit, id = R.id, no = (L2, f) => L2.map(f).filter((x) => x && x.p); if (R.cuatro && k === 'K') return negras(o).flatMap(([c, fin]) => [0, 1, 2, 3].filter((q) => !(fin && q === 3)).map((q) => ({ p: golpe(id, 'Bombo', R.k || 0), s: c * 4 + q, l: .25, v: .97 }))).filter((x) => x.p); const pone = (f) => { const S1 = []; for (let c = 0; c < o.com; c++) { const g = R.neg && nuestros(o, c); if (g) S1.push(...f(c, g)); } return S1.filter((x) => x.p); }; if (k === 'K') return no(o.K, ([b, v]) => v < .34 ? null : { p: golpe(id, 'Bombo', R.k || 0), s: b, l: .25, v: Math.min(1, .62 + v * .36) }); if (k === 'C') return pone((c, g) => (g[2] && c >= g[2] ? [1, 3] : []).map((q) => ({ p: golpe(id, 'Palmas', 0), s: c * 4 + q, l: .25, v: .85 }))).concat(no(o.C, ([b, v]) => v < .5 ? null : { p: golpe(id, R.pal ? 'Palmas' : 'Caja', R.c || 0) || golpe(id, 'Caja', 0), s: b, l: .25, v: .55 + v * .4 })); return pone((c, g) => (c >= g[0] + 8 ? [0, 1, 2, 3] : []).flatMap((q) => [{ p: golpe(id, 'Abierto', 0) || golpe(id, 'Charles', 0), s: c * 4 + q + .5, l: .25, v: .66 }, { p: golpe(id, 'Charles', 1), s: c * 4 + q + .75, l: .25, v: .34 }])).concat(no(o.H, ([b, v]) => { if (v < .22) return null; const ab = R.ab && Math.abs((b % 1) - .5) < .06 && v > .55; return { p: (ab && golpe(id, 'Abierto')) || golpe(id, 'Charles', v > .6 ? 0 : 1), s: b, l: .25, v: .28 + v * .5 }; })); };
+/** La versión que se tiró antes de la buena, para poder comparar. */
+OB.primera = (id) => B.es('m.' + id + '.1');
 /** Con voz o sin ella: se recuerda canción a canción. El archivo de la voz es justo lo que le falta al máster, así que se enciende y se apaga sin parar la música. */
 const VZ = (OB.voz = { s: {} }); try { VZ.s = JSON.parse(localStorage.getItem('yamvo2:voz') || '{}'); } catch { /* sin permiso */ }
 VZ.tiene = (id) => !!B.es('m.' + id + '.v'); VZ.va = (id) => VZ.s[id] !== 0; VZ.pon = (id, si) => { VZ.s[id] = si ? 1 : 0; try { localStorage.setItem('yamvo2:voz', JSON.stringify(VZ.s)); } catch { /* lleno */ } };
@@ -56,6 +61,6 @@ OB.proyecto = (id) => {
   return P;
 };
 // las pistas enteras, los discos y las tomas no son loops: no salen en la biblioteca
-B.lista = B.lista.filter((x) => !/^[omt]\./.test(x.id)); B.packs = M.ESTILOS.filter((e) => L.some((o) => o.est === e.id)).map((e) => ({ id: 'lb', n: 'La Fábrica', g: e.n })).concat(B.packs.filter((p) => !/^[omt]$/.test(p.id)));
+B.lista = B.lista.filter((x) => !/^[omt]\./.test(x.id)); B.packs = M.MOTORES.filter((e) => L.some((o) => M.motor(o) === e)).map((e) => ({ id: 'lb', n: 'La Fábrica', g: e.n })).concat(B.packs.filter((p) => !/^[omt]$/.test(p.id)));
 B.familia = ((f) => (id) => { const m = /^lb\.([^.]+)\./.exec(id) || /^o\.([^.]+)\./.exec(id); return m && Y.lab ? Y.lab.deCancion(m[1]).map((x) => x.id).filter((x) => x !== id) : f(id); })(B.familia); B.busca = ((f) => (o) => f(Object.assign({}, o, { lab: !o.mio })))(B.busca);
 })();

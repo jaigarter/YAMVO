@@ -123,4 +123,94 @@ def en1(): # Cuatro y cuarto: el reloj de la estación, solo, con todo apagado
         for dx,dy,co,f in((.008,.011,ca*.62,.6),(0,0,np.ones((T,T,3),'f4')*ng,1.)):
             u=(x-dx)*math.sin(a)-(y-dy)*math.cos(a);v=(x-dx)*math.cos(a)+(y-dy)*math.sin(a);A=mez(A,co,f*ss(w+.0012,w-.0002,np.abs(v)*(1+.25*u/R_))*(u>-R_*.17)*(u<R_*l))
     A=mez(A,np.ones((T,T,3),'f4')*np.array([.55,.10,.06]),ss(.0165,.0150,r));br=np.exp(-((x*.8+y*1.1+.17)/.030)**2)*(r<R_*.985)*.13;A+=br[...,None];ll=nube(X*70+Y*9,Y*2.2,23,3);A+=(ss(.70,.80,ll)*.055*np.exp(-(r/.62)**2))[...,None]*np.array([1.,.85,.65]);return grano(halo(A,.80,24,.55),.034)
+# ---- una canción de cada universo
+def ys1(): # Gente seria: cuatro de espaldas en la barra, y una sola lámpara
+    A=tinta(np.clip(.05+1.05*np.exp(-np.hypot((X-.5)*.85,(Y-.30)*1.05)/.24)*(1+.25*nube(X*5,Y*5,4,5)),0,1),[(0,'#06101c'),(.25,'#12385a'),(.55,'#3f86a0'),(.8,'#c9d8c0'),(1,'#fff4d6')])
+    i,d=lienzo();T2=2*T;P=lambda a,b:(a*T2,b*T2)
+    def uno(x,y,s,sombrero,g=0):
+        q=lambda a,b:P(x+a*s,y+b*s);d.ellipse([q(-.060,-.085),q(.060,.065)],fill=255);d.polygon([q(-.034,.03),q(.034,.03),q(.045,.11),q(-.045,.11)],fill=255)
+        d.polygon([q(-.045,.085),q(.045,.085),q(.10,.115),q(.172,.155),q(.198,.22),q(.215,.75),q(-.215,.75),q(-.198,.22),q(-.172,.155),q(-.10,.115)],fill=255)
+        if sombrero:d.ellipse([q(-.118+g,-.062),q(.118+g,-.026)],fill=255);d.polygon([q(-.066,-.045),q(-.060,-.118),q(-.030,-.136),q(.0,-.124),q(.032,-.136),q(.060,-.118),q(.066,-.045)],fill=255)
+    uno(.14,.54,1.02,1);uno(.385,.50,1.10,0);uno(.635,.52,1.06,1,.008);uno(.875,.55,1.0,0);d.rectangle([P(-.1,.90),P(1.1,1.1)],fill=255);m=baja(i);b=gf(m,T*.010);bo=np.clip(m-gf(np.roll(m,int(.007*T),0),T*.003),0,1)*np.exp(-np.hypot(X-.5,Y-.3)/.30)
+    A=mez(A,np.array([.012,.020,.034])*(1+.5*nube(X*60,Y*60,2,3))[...,None],m);A+=(bo*1.25)[...,None]*np.array([.75,.90,1.]);A+=(np.exp(-((Y-.905)/.003)**2)*np.exp(-((X-.5)/.35)**2)*.5*(Y>.9))[...,None]*np.array([1.,.6,.3])
+    i,d=lienzo();d.line([P(.5,-.05),P(.5,.055)],fill=255,width=int(.005*T2));d.polygon([P(.478,.05),P(.522,.05),P(.585,.115),P(.415,.115)],fill=255);A=mez(A,np.array([.03,.02,.015]),baja(i));A+=(np.exp(-((X-.5)/.060)**4-((Y-.119)/.007)**2)*1.4)[...,None]*np.array([1.,.88,.6]);return grano(halo(A/(1+.15*A),.70,24,.7),.055)
+def yg1(): # Sótano dos: la escalera que baja, y lo que se escapa por la puerta
+    A=np.ones((T,T,3),'f4')*np.array([.030,.018,.060]);i,d=lienzo();T2=2*T;P=lambda a,b:(a*T2,b*T2);im=Image.new('RGB',(T2,T2),(8,5,16));e=ImageDraw.Draw(im);N=11;vx,vy=.56,.60
+    for k in range(N):
+        z0,z1=1.30*(.80**k),1.30*(.80**(k+1));y=lambda z:vy+.52*z-.10;w=lambda z:.52*z;l=(k/N)**1.7;y0,y1=y(z0),y(z1);ym=y1+(y0-y1)*.42
+        c=lambda v,r:tuple(int(255*min(1,v*q)) for q in r);e.polygon([P(vx-w(z1),y1),P(vx+w(z1),y1),P(vx+w(z0),ym),P(vx-w(z0),ym)],fill=c(.10+.95*l,(1.,.10,.34)));e.polygon([P(vx-w(z0),ym),P(vx+w(z0),ym),P(vx+w(z0),y0),P(vx-w(z0),y0)],fill=c(.018+.10*l,(.5,.15,.9)))
+    zf=1.30*.80**N;w=.52*zf;yb=vy+.52*zf-.10;e.rectangle([P(vx-w,yb-.235),P(vx+w,yb)],fill=(255,36,92))
+    A=np.asarray(im.resize((T,T),Image.LANCZOS),'f4')/255;dr=np.hypot((X-vx)*1.2,Y-(yb-.11));pa=(Y<vy+.42*1.9*np.abs(X-vx)+.03)&(np.abs(X-vx)>w) ;lz=np.exp(-dr/.17)
+    A+=(lz*.85*(1+.5*nube(X*4,Y*4,6,4)))[...,None]*np.array([1.,.09,.32])*(np.where((np.abs(X-vx)<w)&(Y<yb)&(Y>yb-.235),0,1))[...,None]*.55;la=ss(.0,.004,np.abs(X-vx)-(.52*np.clip((Y-vy+.10)/.52,zf,9)))*(Y>yb-.24);br=.10*(np.clip(1-np.abs(((Y*22-X*4*np.sign(X-vx))%1)-.5)*2,0,1)>.12);A+=(la*br*np.exp(-dr/.34))[...,None]*np.array([1.,.15,.5])*1.5
+    for g in(-1,1):A+=(np.exp(-((X-vx-g*(.50*np.clip((Y-.10)/.52,0,9)))/.0035)**2)*(Y>.30)*np.exp(-dr/.40)*.9)[...,None]*np.array([.25,.55,1.])
+    i,d=lienzo();d.ellipse([P(vx-.010,yb-.128),P(vx+.014,yb-.100)],fill=255);d.polygon([P(vx-.022,yb-.094),P(vx+.027,yb-.094),P(vx+.022,yb),P(vx-.018,yb)],fill=255);A=mez(A,np.array([.05,.0,.03]),baja(i));return grano(halo(A/(1+.12*A),.60,26,.9),.05)
+def yt1(): # Patio interior: mirar hacia arriba desde el fondo
+    cx,cy=.47,.40;x,y=X-cx,Y-cy;q=np.maximum(np.abs(x)*1.12,np.abs(y));ci=q<.155;A=np.ones((T,T,3),'f4');cl=nube(X*6,Y*6,9,6);sk=np.array([.84,.83,.74])*(.80+.45*cl)[...,None]
+    la=np.where(np.abs(x)*1.12>np.abs(y),np.where(x>0,0,2),np.where(y>0,1,3));z=.155/np.maximum(q,1e-4);u=np.where(la%2==0,y/np.maximum(np.abs(x)*1.12,1e-4),x*1.12/np.maximum(np.abs(y),1e-4));p=1/z-1;lu=np.choose(la,[.62,.40,.50,.85])*np.exp(-p/1.9)
+    W=np.array([.66,.60,.47])*(lu*(1+.35*nube(u*9+la*7,p*6,4,5)-.25*nube(u*40+la*3,p*1.4,7,3)))[...,None];f=(p*2.1)%1;n=np.floor(p*2.1);g=(u*2.3+.5)%1;col=np.floor(u*2.3+.5);ve=(np.abs(g-.5)<.17)*(np.abs(f-.5)<.27)*(p>.10)*(np.abs(u)<.94);al=((col*7+n*13+la*5)%9);en_=(al==2);V=np.where(en_[...,None],np.array([.98,.62,.20])*.95,np.array([.05,.065,.07])*1.1);mr=(np.abs(g-.5)<.20)*(np.abs(f-.5)<.31)*(p>.10)*(np.abs(u)<.94);W=mez(W,W*1.5+.01,mr.astype('f4'));W=mez(W,V,gf(ve.astype('f4'),.8));W*=(1-.35*ss(.06,.0,np.abs(f-.02)))[...,None];A=np.where(ci[...,None],sk,W);A*=(1-.6*np.exp(-(np.abs(q-.155)/.004)**2))[...,None]
+    i,d=lienzo();T2=2*T;P=lambda a,b:(a*T2,b*T2);r=np.random.default_rng(6)
+    for (x0,y0,x1,y1) in((.05,.30,.93,.16),(.16,.80,.90,.60),(-.02,.60,.80,.86)):
+        d.line([P(x0,y0),P(x1,y1)],fill=150,width=3);t=.16
+        while t<.86:
+            a=r.uniform(.045,.085);h=r.uniform(.06,.12);X0,Y0=x0+(x1-x0)*t,y0+(y1-y0)*t;X1,Y1=x0+(x1-x0)*(t+a),y0+(y1-y0)*(t+a);o=r.uniform(-.012,.012)
+            if r.random()<.72:d.polygon([P(X0,Y0),P(X1,Y1),P(X1+o,Y1+h),P((X0+X1)/2+o*1.4,(Y0+Y1)/2+h*.94),P(X0+o,Y0+h*1.02)],fill=int(r.uniform(190,255)))
+            t+=a+r.uniform(.015,.06)
+    m=baja(i);A=mez(A,np.array([.055,.05,.05])*(1+.6*nube(X*30,Y*30,3,3))[...,None],m);return grano(halo(A,.80,16,.5),.06)
+def yi1(): # Turno de noche: fila de naves, tubos encendidos, nadie
+    A=np.ones((T,T,3),'f4')*np.array([.012,.018,.016]);vx,vy=.40,.50;hu=nube(X*3,Y*3,15,6);r=np.hypot((X-vx)*.9,Y-vy);A+=(np.exp(-r/.34)*.85*(.45+.9*hu))[...,None]*np.array([.42,1.,.62]);im=Image.new('L',(2*T,2*T));e=ImageDraw.Draw(im);T2=2*T;P=lambda a,b:(a*T2,b*T2);i3=Image.new('L',(T2,T2));g=ImageDraw.Draw(i3)
+    for k in range(13):
+        z=1.9*(.74**k);z2=z*.86;a=1-.55*(k/13);off=(k==3)
+        for s in(-1,1):
+            xa,ya=vx+s*.34*z,vy-.40*z;xb,yb=vx+s*.34*z2,vy-.40*z2;h=.0100*z+.0012
+            if not(off and s>0):e.polygon([P(xa,ya),P(xb,yb),P(xb+h*.8,yb+h*.5),P(xa+h*.9,ya+h*.9)],fill=int(255*a))
+            xa,ya,xb,yb=vx+s*.34*z,vy+.36*z,vx+s*.34*z2,vy+.36*z2
+            if not(off and s>0):g.polygon([P(xa-h*3,ya),P(xb-h*3,yb),P(xb+h*3,yb),P(xa+h*3,ya)],fill=int(150*a))
+    tu=baja(im);re=gf1(gf(baja(i3),T*.004),T*.018,0);su=ss(vy+.02,vy+.08,Y);A+=(re*su*.55*(.55+.9*nube(X*26,Y*70,8,3)))[...,None]*np.array([.62,1.,.68]);A+=(tu*1.5)[...,None]*np.array([.86,1.,.84]);A+=(gf(tu,T*.030)*1.6)[...,None]*np.array([.45,1.,.55])
+    i,d=lienzo()
+    for s in(-1,1):
+        for k in range(9):
+            z=1.7*(.72**k);xa=vx+s*.60*z;w=.030*z;d.polygon([P(xa-w,vy-.62*z),P(xa+w,vy-.62*z),P(xa+w,vy+.37*z),P(xa-w,vy+.37*z)],fill=255)
+    m=baja(i);A=mez(A,np.array([.018,.026,.022])*(.4+2.6*np.exp(-r/.22))[...,None],m*.92);A+=(ss(.5,.0,np.abs((X-vx)/np.maximum(Y-vy,1e-3))*9-4.2)*0)[...,None]
+    i,d=lienzo();x0,y0=vx+.075,vy+.075;d.ellipse([P(x0-.0065,y0-.083),P(x0+.0065,y0-.067)],fill=255);d.polygon([P(x0-.014,y0-.064),P(x0+.014,y0-.064),P(x0+.010,y0),P(x0+.002,y0),P(x0,y0-.03),P(x0-.002,y0),P(x0-.010,y0)],fill=255);A=mez(A,np.array([.004,.01,.006]),baja(i));return grano(halo(A/(1+.2*A),.62,22,.9),.055)
+# ---- los cuatro universos
+def u_soul(): # el surco de un vinilo, de cerca, con polvo y la aguja puesta
+    cx,cy=.18,1.02;x,y=X-cx,(Y-cy)*1.30;r=np.hypot(x,y);an=np.arctan2(y,x);g=np.sin(r*900+2.2*nube(r*40,an*3,3,3));pi=ss(.35,.65,nube(r*26,r*0+.3,8,2));lz=np.exp(-((an+.98)/.20)**2)*1.25+.42*np.exp(-((an+.33)/.13)**2)+.20*np.exp(-((an+1.62)/.10)**2)
+    l=(.055+lz*(.42+.30*pi))*(.72+.28*g)*ss(1.13,1.06,r);A=tinta(np.clip(l,0,1.1)/1.1,[(0,'#070404'),(.20,'#2a100a'),(.45,'#8a3312'),(.70,'#e08a34'),(.90,'#ffd795'),(1,'#fff6df')]);A=mez(A,np.array([.19,.055,.03])*(.55+.9*np.exp(-np.hypot(X-.85,Y-.05)/.5))[...,None],ss(1.085,1.095,r))
+    po=nube(X*210,Y*210,5,2);A+=(ss(.86,.93,po)*ss(1.1,1.0,r)*(.10+.8*lz))[...,None]*np.array([1.,.88,.7])
+    i,d=lienzo(2);T2=2*T;P=lambda a,b:(a*T2,b*T2);d.line([P(1.04,-.06),P(.80,.215)],fill=255,width=int(.030*T2));br=baja(i);i,d=lienzo(2);d.polygon([P(.825,.155),P(.865,.19),P(.755,.335),P(.700,.305)],fill=255);ca=baja(i);so=gf(np.roll(np.roll(np.maximum(br,ca),int(.035*T),0),-int(.03*T),1),T*.012);A*=(1-.75*so)[...,None]
+    A=mez(A,np.array([.62,.55,.47])*(.35+1.1*np.exp(-(((X*.74+Y*.67)-.925)/.006)**2))[...,None],br);A=mez(A,np.array([.055,.05,.055])*(1+5*np.exp(-(((X*.8-Y*.55)-.535)/.008)**2))[...,None],ca);return grano(halo(A/(1+.18*A),.72,18,.5),.05)
+def u_groove(): # un altavoz grande, empujando
+    cx,cy=.5,.40;x,y=X-cx,Y-cy;r=np.hypot(x,y);an=np.arctan2(y,x);R_=.40;lu=np.clip(.5+.5*np.cos(an+2.2),0,1);B0=np.array([.030,.022,.055]);A=np.ones((T,T,3),'f4')*B0*(1+.5*nube(X*90,Y*90,3,3))[...,None];A+=(np.exp(-np.hypot(X-.05,Y+.05)/.42)*.30)[...,None]*np.array([1.,.16,.42])+(np.exp(-np.hypot(X-1.05,Y-.85)/.5)*.22)[...,None]*np.array([.10,.55,1.])
+    t=r/R_;co=ss(1.0,.99,t);aro=np.exp(-((t-.955)/.030)**2);su=np.exp(-((t-.84)/.055)**2);con=ss(.80,.77,t)*ss(.27,.30,t);dom=ss(.285,.275,t);on=np.sin(t*95);fi=nube(np.cos(an)*6*t+9,np.sin(an)*6*t+9,5,4)
+    ro=np.array([1.,.13,.36]);az=np.array([.12,.52,1.]);l1=np.clip(np.cos(an+2.35),0,1)**1.5;l2=np.clip(np.cos(an-.75),0,1)**2.2
+    C=(con*(.05+.14*t)*(1+.16*on)*(.7+.6*fi))[...,None]*(ro*(.25+1.9*np.clip(np.cos(an-.75),0,1)**1.4)[...,None]*1.5+az*(1.35*np.clip(np.cos(an+2.35),0,1)**1.6)[...,None]);C+=su[...,None]*(ro*(1.0*l1)[...,None]+az*(.62*l2)[...,None]+.02);C+=(aro*.8)[...,None]*(ro*l1[...,None]+az*l2[...,None]*.9+.05)
+    dn=np.clip(1-(np.hypot(x+.045,y+.05)/.10)**2,0,1);C+=(dom*(.03+.0*t))[...,None]+dom[...,None]*(ro*(dn**2*1.35)[...,None]+az*(np.exp(-(np.hypot(x-.06,y-.065)/.045)**2)*.55)[...,None]);C+=(np.exp(-((t-.28)/.008)**2)*.25)[...,None]*(ro*l1[...,None]+az*l2[...,None]);A=mez(A,C,co)
+    for k in range(8):
+        a=k*math.pi/4+.39;q=np.hypot(x-math.cos(a)*R_*.958,y-math.sin(a)*R_*.958);A=mez(A,np.array([.02,.016,.03])+np.exp(-(np.hypot(x-math.cos(a)*R_*.958+.004,y-math.sin(a)*R_*.958+.004)/.004)**2)[...,None]*.6,ss(.0095,.0080,q))
+    return grano(halo(A/(1+.22*A),.55,24,.7),.045)
+def u_textures(): # cinta magnética suelta, sobre una mesa
+    A=np.ones((T,T,3),'f4')*np.array([.72,.70,.62])*(.80+.26*nube(X*3,Y*3,4,5)+.10*nube(X*130,Y*130,8,2))[...,None]*(1.12-.55*np.hypot(X-.25,Y-.1))[...,None];r=np.random.default_rng(12);P=[]
+    for k in range(7):
+        t=np.linspace(0,1,1500);f=r.uniform(.7,2.1,4);h=r.uniform(0,6.28,4);a=r.uniform(.10,.30,4);P.append((.5+.62*(t-.5)*math.cos(k*.9)+a[0]*np.sin(6.28*f[0]*t+h[0])+.10*np.sin(6.28*3.1*t+h[1]),.40+.46*(t-.5)*math.sin(k*1.3)+a[2]*np.sin(6.28*f[2]*t+h[2])+.08*np.cos(6.28*2.7*t+h[3]),6.28*r.uniform(.8,1.9)*t+h[1]))
+    for px,py,gi in P:
+        from PIL import Image as I2,ImageDraw as D2
+        nx,ny=-np.gradient(py),np.gradient(px);m=np.hypot(nx,ny)+1e-9;w=.0155*(.25+.75*np.abs(np.cos(gi)));ax,ay,bx,by=px+nx/m*w,py+ny/m*w,px-nx/m*w,py-ny/m*w;so,d=lienzo(1);im=I2.new('RGB',(T*2,T*2));e=D2.Draw(im);ms,f=lienzo(2);T2=2*T
+        for j in range(len(px)-1):
+            q=[(ax[j],ay[j]),(ax[j+1],ay[j+1]),(bx[j+1],by[j+1]),(bx[j],by[j])];c=np.cos(gi[j]);b=.10+.16*abs(c);z0=.42*max(0,math.sin(gi[j]*1.0+px[j]*5))**18;co=np.array([.50,.23,.11]) if c>0 else np.array([.16,.13,.14]);v=tuple(int(255*min(1,z)) for z in co*b*3.0+z0*np.array([1.,.93,.84]));e.polygon([(u*T2,z*T2) for u,z in q],fill=v,outline=v);f.polygon([(u*T2,z*T2) for u,z in q],fill=255,outline=255);d.polygon([((u+.012)*T,(z+.017)*T) for u,z in q],fill=255)
+        A*=(1-.55*gf(np.asarray(so,'f4')/255,T*.007))[...,None];A=mez(A,np.asarray(im.resize((T,T),Image.LANCZOS),'f4')/255,baja(ms))
+    A=A*np.array([1.02,.97,.86])*(.95+.1*nube(X*2,Y*2,31,3))[...,None];return grano(halo(A,.85,12,.25),.06)
+def u_industrial(): # el ventilador de una nave, a contraluz, con humo
+    cx,cy=.5,.37;x,y=X-cx,Y-cy;r=np.hypot(x,y);an=np.arctan2(y,x);R_=.335;hu=nube(X*3.2,Y*3.2,21,6);lz=np.exp(-(r/.30)**1.6)*1.5+.22;F=np.array([.95,1.0,.42])*(lz*(.50+.9*hu))[...,None]
+    B=np.zeros((T,T),'f4')
+    for k in range(5):
+        a=k*2*math.pi/5+.35;d=((an-a-.9*(r/R_)**.8+math.pi)%(2*math.pi))-math.pi;B=np.maximum(B,ss(.43,.39,np.abs(d))*ss(.03,.05,r))
+    A=mez(F,np.array([.018,.022,.018])*(1+.8*hu)[...,None]+np.array([.30,.33,.12])*(np.clip(np.sin(an*5-4.5*(r/R_)**.8+1.1),0,1)**7*.20*(r/R_))[...,None],B);A=mez(A,np.array([.02,.024,.02]),ss(.062,.058,r));A+=(np.exp(-((r-.060)/.004)**2)*.10)[...,None]*np.array([.9,1.,.4])
+    re=np.zeros((T,T),'f4')
+    for q in np.linspace(.12,.30,4):re=np.maximum(re,ss(.0042,.0026,np.abs(r-q)))
+    re=np.maximum(re,ss(.006,.004,np.minimum(np.abs(x),np.abs(y)))*(r<R_));A=mez(A,np.array([.010,.012,.010]),re);mu=ss(R_*.995,R_*1.01,r);pl=.030*(.5+1.1*nube(X*7,Y*7,2,5))+.016*nube(X*150,Y*150,3,2);ju=np.minimum(np.abs((X+.0)%.25-.125),np.abs((Y+.13)%.25-.125));W=np.array([.85,1.,.72])*(pl*(1+1.8*np.exp(-((r-R_)/.055)**2))*(1-.6*ss(.004,.0015,np.abs(ju-.125))))[...,None];A=mez(A,W,mu);A=mez(A,np.array([.05,.06,.045])*(1+4.5*np.clip(np.cos(an-1.2),0,1)**8)[...,None],ss(.012,.009,np.abs(r-R_*1.05)))
+    for k in range(12):
+        a=k*math.pi/6+.26;q=np.hypot(x-math.cos(a)*R_*1.05,y-math.sin(a)*R_*1.05);A=mez(A,np.array([.11,.125,.09]),ss(.0068,.0052,q))
+    b=ss(.0,1.,np.clip((Y-cy)/.7,0,1));ha=np.exp(-(np.abs(x)/(.10+.34*np.clip(Y-cy,0,1)))**2)*(Y>cy)*(.55+.7*hu)*np.exp(-np.clip(Y-cy,0,1)*2.2);A+=(ha*.20)[...,None]*np.array([.95,1.,.42]);return grano(halo(A/(1+.2*A),.62,26,.8),.055)
 C3={k.strip('_'):globals()[k] for k in 'sn1 sn2 st1 sp1 sp2 sy1 sy2 sg1 sg2 sk1 sk2 ss1_ ss2_ su1 en1'.split()}
+
+C3.update({'ys1':ys1,'yg1':yg1,'yt1':yt1,'yi1':yi1,'u-soul':u_soul,'u-groove':u_groove,'u-textures':u_textures,'u-industrial':u_industrial})

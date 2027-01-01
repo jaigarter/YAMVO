@@ -55,6 +55,6 @@ def bucles(R,u,L=(2,3,4)):
             a,b=int(u*R['s']+c*ba),int(u*R['s']+(c+l)*ba);w=int(R['s']);cs=float(np.corrcoef(np.log1p(Z(a,a+w)),np.log1p(Z(b,b+w)))[0,1]) if b+w<len(m) else 0;ch=C[:,int(a/h):int(b/h)];mo=float(np.mean([1-np.corrcoef(ch[:,int(k*ba/h/2):int((k+1)*ba/h/2)].mean(1),ch.mean(1))[0,1] for k in range(2*l)]));O.append((round(cs*1.2+min(mo,.35)*2-.05*(E[c:c+l].max()-E[c:c+l].min())+.02*E[c:c+l].mean(),3),c,l,round(cs,2),round(mo,2),round(float(E[c:c+l].mean()),1)))
     return sorted(O,reverse=True)
 if __name__=='__main__':
-    J={j['id']:j for f in ('d1','d2','d3','d4','d5') if os.path.exists(f'{S}/v47/{f}.json') for j in json.load(open(f'{S}/v47/{f}.json'))};NN='C Db D Eb E F Gb G Ab A Bb B'.split()
+    J={j['id']:j for f in ('d1','d2','d3','d4','d5','d6') if os.path.exists(f'{S}/v47/{f}.json') for j in json.load(open(f'{S}/v47/{f}.json'))};NN='C Db D Eb E F Gb G Ab A Bb B'.split()
     for i in sys.argv[1:]:
         R=abre(i,0,J[i]['b']);u,r=uno(R);B=bucles(R,u);print(i,'pedido',J[i]['b'],J[i].get('k'),'| sale %.2f'%R['bpm'],NN[R['key']]+('m' if R['men'] else ''),'%.2f'%R['kc'],'claridad %.1f baila %.0f ms afin %+.0f'%(R['cl'],R['dr'],R['ce']),'uno',u,np.round(r,1).tolist(),'|',' '.join(f'c{c}+{l}:{n}' for n,c,l,*_ in B[:5]),flush=True)

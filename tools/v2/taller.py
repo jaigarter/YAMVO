@@ -103,6 +103,7 @@ def musico(q):return Pianista(q) if q in CASA or q in('yamaha','vertical','sala'
 def apaga(y,ms):return y*np.exp(-np.arange(len(y))/SR/(ms/1000))[:,None]
 def seco(kit,nom,lo=None,hi=None,ms=None,tono=0):
     """Un golpe grabado, recortado para que empiece en su sitio."""
+    from motores import pide;pide('kit',kit)
     y=golpe(kit,nom)
     if tono:y=transpon(y,tono)
     y=corta(y,lo,hi);e=maximum_filter1d(np.abs(y).max(1),60);i=int(np.argmax(e>.5*e.max()));y=y[max(0,i-60):]

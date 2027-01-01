@@ -4,11 +4,13 @@
 from taller import *
 from disco_ import abre,bucles,uno as cual_uno,DIS,CA
 import json as _j
-PED={j['id']:j for f in('d1','d2','d3','d4','d5') if os.path.exists(f'{S}/v47/{f}.json') for j in _j.load(open(f'{S}/v47/{f}.json'))}
+PED={j['id']:j for f in('d1','d2','d3','d4','d5','d6') if os.path.exists(f'{S}/v47/{f}.json') for j in _j.load(open(f'{S}/v47/{f}.json'))}
 def lp4(x,f):return sosfiltfilt(bw(f,'lowpass',2),x,axis=0)
+from motores import pide,motor
 class Disco:
     def __init__(s,i,st=0,u=None,a=None):
         """a: tempo exacto al que tiene que ir (para que dos discos encajen se le da un pelín más o menos de velocidad)."""
+        pide('disco',i)
         if a:b=abre(i,st,PED[i]['b'])['bpm'];st=st+12*np.log2(a/b)
         R=abre(i,st,PED[i]['b']);s.i,s.R=i,R;s.x=R['x'].astype('f8');s.x/=np.sqrt(np.mean(s.x**2))*8;s.s=R['s'];s.bpm=R['bpm'];s.key=R['key'];s.u=cual_uno(R)[0] if u is None else u;s.n=int((len(s.x)/s.s-s.u)/4);g=lp4(s.x,170).mean(1);s.g=g;s.f=s._nota(g)
     def _nota(s,g):
