@@ -26,7 +26,10 @@ y abrir http://localhost:8000 (hace falta internet la primera vez para cargar th
 - `juego/datos/barrio.json` (opcional, no incluido): una segunda zona con esa casa. Se genera con `construir_ciudad.py` y sus límites en metros. Sin ese archivo el juego funciona igual, sin el modo de la casa.
 - `herramientas/lejos.py`, `sierra.py`, `satelite.py`, `comercios.py`: Madrid alrededor, sierra, color real de suelo y tejados, y nombres de comercios.
   Orden: `lejos.py monta`, después `satelite.py`; `construir_ciudad.py`, después `comercios.py`.
-- `herramientas/prueba.js`: prueba automática en seis partes (tiros, calle, historia, torres, ibiza, heroe). Necesita Playwright y el servidor en marcha.
+- Foto aérea real (`juego/datos/orto/`, `juego/js/orto.js`): `foto_aerea.py` la descarga, `suelo_real.py` le quita sombras y coches y saca líneas y árboles,
+  `arboles_reales.py` planta esos árboles en `cosas.json` (después de `construir_ciudad.py`) y `lejos_real.py` hace los alrededores (después de `satelite.py`).
+  Zona jugable: `foto_aerea.py <carpeta> -1024 -1040 1024 1520 512 2048`. Alrededores: `foto_aerea.py <carpeta> -3598.8 -5996.4 6139.2 6773.7 2560 1024`.
+- `herramientas/prueba.js`: prueba automática por partes (tiros, calle, historia, torres, ibiza, heroe, casa, viaje). Necesita Playwright y el servidor en marcha.
 
 ## Modos y teclas
 
@@ -35,12 +38,13 @@ Mayús supervelocidad, 1 a 6 poderes, Q tiempo lento, F visión térmica. O abre
 
 ## Qué es real y qué no
 
-- Reales: nombres de calles y de unos 290 comercios, color de suelo y tejados (satélite Sentinel-2, 10 m por píxel), relieve de la sierra, calles, plantas de edificios, altura de las torres, parques, paradas, semáforos y unos 1.600 árboles.
+- Reales: nombres de calles y de unos 290 comercios, suelo, tejados y líneas de los carriles (foto aérea oficial PNOA, 25 cm por píxel en la zona jugable y 3 m alrededor), relieve de la sierra, calles, plantas de edificios, altura de las torres, parques, paradas, semáforos y la posición y el tamaño de unos 12.000 árboles, detectados en esa foto.
 - Estimadas: la altura de la mitad de los edificios (1.432 de 2.875), según sus vecinos.
 - Aproximadas: las cuatro torres. Su contorno y altura son reales; el dibujo del cristal es propio, con los tonos ajustados mirando fotos de Wikimedia Commons.
-- Inventados: interiores de las torres, helipuertos, fachadas, coches, árboles de relleno, la historia. El terreno es plano. Los zombis solo salen en la zona detallada. El Ibiza está modelado a mano con fotos de referencia, no con planos de fábrica.
+- Inventados: interiores de las torres, helipuertos, fachadas, coches, la especie de cada árbol, la historia. El terreno es plano. Los zombis solo salen en la zona detallada. El Ibiza está modelado a mano con fotos de referencia, no con planos de fábrica.
 
-Datos: © colaboradores de OpenStreetMap (ODbL) y Overture Maps Foundation, versión 2026-12-16.0. Contiene datos modificados de Copernicus Sentinel (2026).
+Datos: © colaboradores de OpenStreetMap (ODbL) y Overture Maps Foundation, versión 2026-12-16.0. Horizonte: contiene datos modificados de Copernicus Sentinel (2026).
+Suelo, tejados, marcas viales y árboles: ortofoto PNOA © Instituto Geográfico Nacional, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es), [scne.es](https://www.scne.es), retocada (sin sombras ni coches en la calzada).
 
 ## Gráficos
 

@@ -4,3 +4,5 @@ __pycache__/
 # zona y casa particulares: solo en el juego privado, nunca en el repositorio publico
 juego/datos/barrio.json
 juego/datos/casa_*
+juego/datos/orto/b*
+juego/datos/orto/*.json
