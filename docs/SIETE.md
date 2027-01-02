@@ -80,10 +80,18 @@ Descartadas: «In Matacumbo» (la melodía roza el bajo), «How Exciting» (bajo
 ## Techno house: el bombo de «Inferno» y «Ce Soir», más lento
 Identificadas: **«Inferno», Yan Cook** (140, `ref.py` da 139,9) y **«Ce Soir», Simone Zino** (146). Medidas enteras; y veinte avances oficiales de gente de la misma familia, de 122 a 145 (Yan Cook, Simone Zino, Vince Watson, Innellea, Massano, Kevin de Vries, Argy, Robert Hood, Sub Zero, Human Safari…). Solo se miden aquí: ni un trozo entra en las canciones ni en el banco.
 - **[medido]** El bombo se lleva casi toda la energía: los graves están entre −0,5 y −2 dB del total. Fundamental de 43 a 59 Hz; tarda entre 45 y 185 ms en caer 10 dB.
-- **[medido]** La melodía vive entre La3 y Re5, sincopada, tapada por un filtro. De 250 a 1200 Hz, −9 a −17 dB; de 1,2 a 4,5 kHz, −13 a −20. Por encima, los platos asoman y no mandan.
+- **[corregido]** Aquí ponía que la melodía vive entre La3 y Re5. Era falso, y de ahí salieron cinco canciones rechazadas: vive en la octava 3 (Re3 a Si3), y entre 260 y 780 Hz las notas están de 21 a 37 dB por debajo del total. De 250 a 1200 Hz, −9 a −17 dB; de 1,2 a 4,5 kHz, −13 a −20. Por encima, los platos asoman y no mandan.
 - **[medido]** «Inferno»: dieciséis compases sin bombo, parones cortos (de cuatro a ocho) y más de uno. «Ce Soir»: dos parones largos y un bombo flojo pegado al siguiente.
 - **[leído]** El retumbe es el propio bombo con sala larga, sin agudos, saturado muy poco y agachado en cada golpe; balanceo del 50 al 54 %. [Attack Magazine](https://www.attackmagazine.com/technique/beat-dissected/dark-techno-rumble/)
 - **Lo que se hizo con eso** (`casatec.py`): de 123 a 131, bombo a negras sin faltar, ninguna palma, y una melodía tocada por instrumentos grabados (Pianet, Rhodes, CP80, guitarra, trompeta con sordina).
+
+## Techno desde abajo: por qué falló la tanda anterior y qué se cambió
+Las cinco de `casatec.py` tienen un no («desafinado», «muchos agudos», «melodías que no pegan con el ritmo», «faltan graves»). Medidas otra vez, tenía razón en todo:
+- **[medido]** El bombo no estaba afinado a la canción: su cuerpo sonaba un 21 % por encima de la nota pedida. En una en Re menor caía en Si; en una en Fa sostenido menor, en La sostenido. El revisor miraba las notas de los instrumentos y nunca el bombo ni el retumbe.
+- **[medido]** Las melodías estaban una o dos octavas por encima de las de las referencias, y de 5 a 15 dB más fuertes.
+- **[medido]** En «Inferno», entre el golpe y el siguiente el grave cae 20 dB. En las mías, 4. Ese hueco es la pegada.
+- **Lo que se hizo** (`suelo.py`): bombo corto que llega a la tónica en 40 ms (medido: 0 centésimas de error), retumbe hecho de esa misma nota, bajo y motivo en los huecos, ninguna nota de motivo por encima de la octava 3, ningún instrumento tocado encima. El reparto por franjas dentro de un tiempo se comparó casilla a casilla con «Inferno».
+- **El revisor nuevo** (`aplomo.py`): bombo y retumbe en la tónica, cada pista en tono, notas por zonas contra un tope, graves, medios-graves, aire y fuerza. Su límite: dice que nada desentona; no dice si emociona.
 
 ## Cuánto se repite una canción
 Compases casi calcados de otro anterior (mismas notas, timbre y ritmo, casilla a casilla; menos de 2,2 dB de diferencia): la tanda anterior, del 51 al 75 %. Las cinco de techno house, del 23 al 45 %. Es la vara para las siguientes.

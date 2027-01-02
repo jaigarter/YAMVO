@@ -1,55 +1,10 @@
 [
 {
-"id": "ct3",
-"n": "Dársena",
+"id": "sl1",
+"n": "Basalto",
 "est": "tecnocasa",
 "art": "niebla",
-"enc": "131, la más dura. Un bombo con segundo golpe y una trompeta con sordina al otro lado del puerto.",
-"apr": [
-[
-"El retumbe del techno es el propio bombo con una sala larga, sin agudos, que se agacha en cada golpe.",
-"https://www.attackmagazine.com/technique/beat-dissected/dark-techno-rumble/",
-"Attack Magazine lo desmonta"
-]
-],
-"pasos": [
-[
-"Segundo golpe",
-"Entre negra y negra hay un bombo flojo pegado al siguiente. Sale de medir «Ce Soir»."
-],
-[
-"El bajo rueda",
-"Siete notas por compás en los huecos que deja el bombo."
-],
-[
-"La trompeta",
-"Dieciséis compases sin repetir una frase. Grabada nota a nota, con sordina Harmon."
-],
-[
-"Aire",
-"Un compás de silencio antes de que caiga todo."
-]
-],
-"rit": "Bombo doble, plato abierto entre medias y tambores graves cada dos compases.",
-"nm": {
-"d": "Platos y pieles",
-"r": "Sala y ecos",
-"b": "Bajo",
-"p": "CP80",
-"o": "Trompeta con sordina",
-"s": "Colchón"
-},
-"nc": {
-"c": "Caja"
-},
-"mo": "industrial"
-},
-{
-"id": "ct1",
-"n": "Faro apagado",
-"est": "tecnocasa",
-"art": "niebla",
-"enc": "128. Tres notas de Pianet detrás de la niebla, y un filtro que tarda tres minutos en abrirse.",
+"enc": "132. Bombo, un bajo que rueda y cuatro notas graves. De la casa de «Inferno».",
 "apr": [
 [
 "El retumbe del techno es el propio bombo con una sala larga, sin agudos, que se agacha en cada golpe.",
@@ -60,32 +15,76 @@
 "pasos": [
 [
 "El bombo",
-"Ocho compases solo. A negras y sin faltar: es la canción."
+"El bombo está afinado en La y cae a esa nota en cuatro centésimas de segundo. Entre golpe y golpe el grave se aparta: ese hueco es la pegada."
 ],
 [
-"La melodía",
-"Sube, baja y se queda esperando. Dieciséis compases hasta que vuelve la primera frase."
+"El bajo",
+"Toca en los huecos del bombo y nunca encima."
 ],
 [
-"La respuesta",
-"Un System-100 muy lejos. Solo habla cuando el Pianet calla."
+"Cuatro notas",
+"La, Do, Mi y otra que cambia. Siempre en la zona grave: lo que se mueve es el filtro."
 ],
 [
-"Más arriba",
-"Después del corte, la misma frase una tercera por encima. Es el momento para el edit."
+"Todo el peso",
+"Se para, sube cuatro compases y cae con las cuatro notas dobladas."
 ]
 ],
-"rit": "Bombo a negras con su retumbe, platos tapados y ninguna palma.",
+"rit": "Bombo a negras, plato abierto entre medias y dos tambores afinados a la canción. Ni una palmada.",
 "nm": {
-"d": "Platos y pieles",
-"r": "Sala y ecos",
+"d": "Platos y tambores",
+"r": "Retumbe y sala",
 "b": "Bajo",
-"p": "Sinte que contesta",
-"o": "Pianet",
-"s": "Colchón"
+"o": "Cuatro notas",
+"g": "Nota larga",
+"s": "Acorde de fondo"
 },
 "nc": {
-"c": "Caja"
+"c": "Remate"
+},
+"mo": "industrial"
+},
+{
+"id": "sl4",
+"n": "Plomo",
+"est": "tecnocasa",
+"art": "niebla",
+"enc": "134, la más dura. Hermana de «Corriente»: un bajo ácido que no se va nunca a los agudos.",
+"apr": [
+[
+"El retumbe del techno es el propio bombo con una sala larga, sin agudos, que se agacha en cada golpe.",
+"https://www.attackmagazine.com/technique/beat-dissected/dark-techno-rumble/",
+"Attack Magazine lo desmonta"
+]
+],
+"pasos": [
+[
+"El bombo",
+"El bombo está afinado en Si bemol y cae a esa nota en cuatro centésimas de segundo. Entre golpe y golpe el grave se aparta: ese hueco es la pegada. Lleva un segundo golpe flojo pegado detrás, como en «Ce Soir»."
+],
+[
+"El ácido",
+"Tres dibujos, uno por parte. Es el único que habla."
+],
+[
+"Sin suelo",
+"Ocho compases con el filtro abriéndose y sin bombo."
+],
+[
+"Al rojo",
+"Vuelve todo con el tercer dibujo, el que más aprieta."
+]
+],
+"rit": "Bombo doble, aro seco y un tambor cada cuatro compases.",
+"nm": {
+"d": "Platos y tambores",
+"r": "Retumbe y sala",
+"b": "Bajo",
+"o": "Bajo ácido",
+"s": "Acorde de fondo"
+},
+"nc": {
+"c": "Remate"
 },
 "mo": "industrial"
 },
@@ -143,56 +142,11 @@
 "mo": "soul"
 },
 {
-"id": "ca1",
-"n": "Persiana",
-"est": "house",
-"art": "filtro",
-"enc": "127. Un bajo que no para quieto, un piano FM a golpes y una guitarra de jazz que entra cuando ya no la esperas. En la línea de Chris Stussy.",
-"apr": [
-[
-"Chris Stussy trabaja solo con el ordenador. Empieza por un bombo limpio y se guía por el menos es más.",
-"https://samplemarket.co.uk/blog/artist-interview-chris-stussy",
-"Su entrevista"
-]
-],
-"pasos": [
-[
-"El bajo",
-"Ocho compases sin repetir el dibujo. Es la melodía aunque no lo parezca."
-],
-[
-"Golpes cortos",
-"El piano FM dura lo que un chasquido. Lo que alarga es el eco."
-],
-[
-"La guitarra",
-"Una guitarra de caja, por la pastilla. Espera al compás cuarenta."
-],
-[
-"Otra vuelta",
-"Cambian los acordes cuando parecía que ya se acababa."
-]
-],
-"rit": "Bombo a negras, caja seca, darbuka y djembé. Los platos son de una batería tocada.",
-"nm": {
-"d": "Platos y rotura",
-"r": "Sala y ecos",
-"b": "Moog",
-"p": "Piano FM",
-"g": "Guitarra de jazz",
-"s": "Colchón"
-},
-"nc": {
-"c": "Caja"
-},
-"mo": "groove"
-},
-{
-"id": "ct5",
-"n": "Tendido",
+"id": "sl2",
+"n": "Hormigón",
 "est": "tecnocasa",
 "art": "niebla",
-"enc": "123, la más bonita. Una guitarra eléctrica puntea seis notas y el bombo las pone en fila.",
+"enc": "127. Un solo acorde, grave y a contrapié, con eco. Empieza él y el bombo lo encuentra.",
 "apr": [
 [
 "El retumbe del techno es el propio bombo con una sala larga, sin agudos, que se agacha en cada golpe.",
@@ -202,33 +156,32 @@
 ],
 "pasos": [
 [
-"La guitarra",
-"Seis notas por compás que no caen en los tiempos. Está grabada nota a nota en cuatro fuerzas."
+"El bombo",
+"El bombo está afinado en Sol sostenido y cae a esa nota en cuatro centésimas de segundo. Entre golpe y golpe el grave se aparta: ese hueco es la pegada."
 ],
 [
-"Se asoma alguien",
-"Un sinte con notas de un compás entero, muy arriba en la sala."
+"El acorde",
+"Nunca cae con el bombo: cae en el hueco, y por eso empuja."
 ],
 [
-"Otro acorde debajo",
-"La guitarra sigue igual y cambia el bajo: parece otra canción."
+"Cambia debajo",
+"A los 32 compases el acorde sigue igual y se mueve el bajo. Parece otra canción."
 ],
 [
-"Se queda en uno",
-"Ocho compases en el mismo acorde antes de que entre todo."
+"Dos notas",
+"La única melodía: una nota por compás, muy atrás, en el registro de una voz grave."
 ]
 ],
-"rit": "Bombo redondo a negras, pieles muy suaves y un plato que casi no se oye.",
+"rit": "Bombo a negras, tambores de 808 y un aro flojo. Los platos, tapados.",
 "nm": {
-"d": "Platos y pieles",
-"r": "Sala y ecos",
+"d": "Platos y tambores",
+"r": "Retumbe y sala",
 "b": "Bajo",
-"o": "Sinte lejano",
-"g": "Guitarra eléctrica",
-"s": "Colchón"
+"p": "Acorde con eco",
+"s": "Dos notas"
 },
 "nc": {
-"c": "Caja"
+"c": "Aro"
 },
 "mo": "industrial"
 },
@@ -291,11 +244,11 @@
 "mo": "soul"
 },
 {
-"id": "ct2",
-"n": "Circunvalación",
+"id": "sl3",
+"n": "Turbina",
 "est": "tecnocasa",
 "art": "niebla",
-"enc": "126. Acordes de Rhodes siempre a contrapié, de noche y con la carretera vacía.",
+"enc": "124, la más lenta. Dieciséis notas graves que no paran y un filtro que se abre durante tres minutos.",
 "apr": [
 [
 "El retumbe del techno es el propio bombo con una sala larga, sin agudos, que se agacha en cada golpe.",
@@ -305,80 +258,34 @@
 ],
 "pasos": [
 [
-"A contrapié",
-"Los acordes nunca caen encima del bombo. Por eso empuja."
+"El bombo",
+"El bombo está afinado en Fa sostenido y cae a esa nota en cuatro centésimas de segundo. Entre golpe y golpe el grave se aparta: ese hueco es la pegada."
 ],
 [
-"Tarde",
-"El sinte no habla hasta el compás 32, y cada frase termina en una nota distinta."
+"La rueda",
+"Las mismas casillas siempre, y una nota que sobresale en cada vuelta. Esa es la melodía."
 ],
 [
-"Otra calle",
-"A la mitad cambian los cuatro acordes y el bajo. No es un estribillo: es otra carretera."
+"Cambia el suelo",
+"Cada dos compases el bajo baja de sitio y la rueda suena distinta sin tocarla."
 ],
 [
-"Se vacía",
-"Doce compases con medio Rhodes y el bombo."
+"Solo bombo",
+"Cuatro compases a pelo antes de volver."
 ]
 ],
-"rit": "Bombo a negras, congas de 808 y un aro muy bajito. Palmas, ninguna.",
+"rit": "Bombo a negras, dos tambores graves y plato abierto a contratiempo.",
 "nm": {
-"d": "Platos y pieles",
-"r": "Sala y ecos",
+"d": "Platos y tambores",
+"r": "Retumbe y sala",
 "b": "Bajo",
-"p": "Rhodes",
-"o": "Sinte de los setenta",
-"s": "Colchón"
+"p": "La rueda",
+"s": "Acorde de fondo"
 },
 "nc": {
-"c": "Caja"
+"c": "Remate"
 },
 "mo": "industrial"
-},
-{
-"id": "ca2",
-"n": "Patio de luces",
-"est": "garage",
-"art": "filtro",
-"enc": "130 y mucho balanceo: órgano por abajo, Rhodes y una flauta baja. En la línea de Grant Nelson.",
-"apr": [
-[
-"Grant Nelson bebe de Masters at Work, MK y Eddie Perez: el garage de Nueva York hecho en Londres.",
-"https://en.wikipedia.org/wiki/Grant_Nelson_(DJ)",
-"Su historia"
-]
-],
-"pasos": [
-[
-"Camina",
-"El órgano toca el bajo: salta a la octava y vuelve, como en los discos de los noventa."
-],
-[
-"La flauta",
-"Una flauta baja con una frase de dieciséis compases. Cuando acaba, se calla."
-],
-[
-"Dos pasos",
-"A mitad el bombo deja de ir a negras y se vuelve garage."
-],
-[
-"Nadie",
-"Cuatro compases con un acorde abierto y nada más."
-]
-],
-"rit": "Bombo a negras y luego partido. Caja con golpes flojos, bongós y escobillas.",
-"nm": {
-"d": "Platos y rotura",
-"r": "Sala y ecos",
-"b": "Órgano, por abajo",
-"p": "Rhodes de maleta",
-"o": "Flauta baja",
-"g": "Guitarra de jazz"
-},
-"nc": {
-"c": "Caja"
-},
-"mo": "groove"
 },
 {
 "id": "ss1",
@@ -425,51 +332,6 @@
 "nc": {
 "c": "Chasquido"
 }
-},
-{
-"id": "ct4",
-"n": "Resaca",
-"est": "tecnocasa",
-"art": "niebla",
-"enc": "127. La hermana lenta de «Corriente»: el ácido ya no corre, respira.",
-"apr": [
-[
-"El retumbe del techno es el propio bombo con una sala larga, sin agudos, que se agacha en cada golpe.",
-"https://www.attackmagazine.com/technique/beat-dissected/dark-techno-rumble/",
-"Attack Magazine lo desmonta"
-]
-],
-"pasos": [
-[
-"Respira",
-"La línea de ácido cambia de dibujo en cada parte y remata distinto cada cuatro compases."
-],
-[
-"El Rhodes",
-"Una frase de dieciséis compases que no se cierra hasta la segunda vuelta."
-],
-[
-"Un peldaño",
-"Después del corte sube tres semitonos entera."
-],
-[
-"Solo el ácido",
-"Ocho compases sin melodía para que la eches de menos."
-]
-],
-"rit": "Bombo a negras, el más hondo de los cinco. Aro y tambor bajo.",
-"nm": {
-"d": "Platos y pieles",
-"r": "Sala y ecos",
-"b": "Bajo",
-"p": "Rhodes del 77",
-"g": "Ácido",
-"s": "Colchón"
-},
-"nc": {
-"c": "Caja"
-},
-"mo": "industrial"
 },
 {
 "id": "si1",

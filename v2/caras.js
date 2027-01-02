@@ -1,2 +1,2 @@
 /* Generado con tools/v2/portadas.py */
-window.Y = window.Y || {}; Y.CARAS = {"lf3-1": "#6b421f", "tp5": "#616b1d", "ss1": "#6b5d4a", "u-soul": "#6b2c1d", "u-groove": "#6b1d32", "u-textures": "#6b634d", "u-industrial": "#646b30", "si1": "#26626b", "si4": "#6b5d45", "si5": "#6b431d", "ct1": "#35636b", "ct2": "#6b1d24", "ct4": "#2c5b6b", "ct5": "#6b4928", "ct3": "#6b5642", "ca1": "#6b3b31", "ca2": "#6b4e2f", "oc2": "#6b3f1f"};
+window.Y = window.Y || {}; Y.CARAS = {"lf3-1": "#6b421f", "tp5": "#616b1d", "sl1": "#2b516b", "sl2": "#465c6b", "sl3": "#4e5e6b", "sl4": "#56616b", "ss1": "#6b5d4a", "u-soul": "#6b2c1d", "u-groove": "#6b1d32", "u-textures": "#6b634d", "u-industrial": "#646b30", "si1": "#26626b", "si4": "#6b5d45", "si5": "#6b431d", "oc2": "#6b3f1f"};
