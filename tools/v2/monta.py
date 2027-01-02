@@ -1,18 +1,18 @@
 """monta.py [salida] : con las canciones elegidas (tools/v2/obra.json) y lo que dejó arma.py, hace el banco de la V2.
    salida/bank: pistas enteras en mp3 (cada archivo con su clic delante), las tomas que se tiraron, kits e instrumentos elegidos, banco.js y obra.js"""
-import sys,os,json,re,subprocess,shutil,numpy as np,soundfile as sf
+import hashlib,sys,os,json,re,subprocess,shutil,numpy as np,soundfile as sf
 from concurrent.futures import ThreadPoolExecutor
 SR=44100;S='/tmp/claude-0/s/762393244951/scratchpad';D=os.environ.get('D',S+'/v40/obra');R=os.path.abspath(os.path.dirname(__file__)+'/../..');SAL=sys.argv[1] if len(sys.argv)>1 else R+'/v2/sal';BK=SAL+'/bank';os.makedirs(BK,exist_ok=True)
 META=json.load(open(os.environ.get('M',R+'/tools/v2/obra.json')))
-KITS='spu sph 909 808 jre mic abi so2 sou dus bit h90 ess cng rra rrb rrd dha dhb dhc esc pie jmx jak rho nga tr8 odx dmx urb dig main'.split()   # las fichas las deja baterias.py (sin botones mudos ni golpes cortados)
-INST='pi3 stb cp8 r77 sui wur pnt fmp chi det kni org sha shi jzb ngr azu cjz con ba1 ba3 cb2 mbs mo3 tb1 cs5 emi vbl wsx trm ten tpt fba cba ody s1a pdl'.split()   # fuera el 1 de enero de 2027, por desafinados, ruidosos o pobres al medirlos: s09 fai or2 thr fad gru obs sub cmo mb9 mo1 sns tb2 jsu ep3 or1 sno s1f gu1 gu3 mst. El 2 de enero, por tener pocas notas grabadas y otro mejor al lado: par ep1 rlk or5 rus
+KITS='spu sph bna 909 808 swi jre mic abi so2 sou dus bit h90 ess cng rra rrb rrd dha dhb dhc esc pie pgr mad jmx jak rho nga tr8 odx dmx urb dig main'.split()   # las fichas las deja baterias.py (sin botones mudos ni golpes cortados)
+INST='pi3 stb cp8 r77 sui wur pnt fmp chi det kni org igl sha shi jzb ngr azu cjz con ba1 ba3 cb2 mbs mo3 tb1 hnd cs5 emi vbl wsx trm ten tpt fba cba ody s1a pdl sdt nub'.split()   # fuera el 1 de enero de 2027, por desafinados, ruidosos o pobres al medirlos: s09 fai or2 thr fad gru obs sub cmo mb9 mo1 sns tb2 jsu ep3 or1 sno s1f gu1 gu3 mst. El 2 de enero, por tener pocas notas grabadas y otro mejor al lado: par ep1 rlk or5 rus
 def lu(x):
     m=x.mean(1);w=SR//2;q=np.array([np.mean(m[i:i+w]**2) for i in range(0,len(m)-w,w)]);q=q[q>q.max()*.01];return round(float(10*np.log10(q.mean()+1e-9)),1)
 def mp3(x,f,q):
     c=np.zeros((int(.27*SR),x.shape[1]),'f4');n0=int(.05*SR);c[n0]=.99;y=np.concatenate([c,x,np.zeros((int(.08*SR),x.shape[1]),'f4')]) # el clic va delante, y la música empieza fuera de los 200 ms donde la app lo busca: si no, un bombo en el uno se confunde con él
     import hashlib;h=hashlib.sha256(y.astype('f4').tobytes()+str(q).encode()).hexdigest();s=f'{D}/hechos/{f}.txt';os.makedirs(f'{D}/hechos',exist_ok=True)
     if os.environ.get('YA') and os.path.exists(f'{BK}/{f}') and os.path.exists(s) and open(s).read()==h:return .22   # YA=1: lo que no ha cambiado no se convierte otra vez (se compara el sonido, no el nombre)
-    subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac',str(x.shape[1]),'-i','-','-c:a','libmp3lame','-q:a',str(q),'-compression_level','1',f'{BK}/{f}'],input=y.astype('f4').tobytes(),check=True);open(s,'w').write(h);return .22
+    subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac',str(x.shape[1]),'-i','-','-c:a','libmp3lame',*(['-abr','1','-b:a',q] if isinstance(q,str) else ['-q:a',str(q)]),'-compression_level','1',f'{BK}/{f}'],input=y.astype('f4').tobytes(),check=True);open(s,'w').write(h);return .22
 def partes(o,m):
     """Cada parte se llama por lo que cambia al llegar: qué entra, qué se va, si sube o si baja."""
     C=[p[0] for p in o['par']]+[o['com']];D_={k:np.array(v) for k,v in o['en'].items()};X=dict(d='batería',b='bajo',p='piano',g='guitarra',o='melodía',v='voz');X.update(m.get('nc') or {});X={k:('las ' if v.endswith('as') or v=='voces' else 'los ' if v.endswith('os') else 'la ' if v.endswith('a') or v=='voz' else 'el ')+v for k,v in X.items()};T_=lambda a,b:10*np.log10(sum(np.mean(10**(np.maximum(-60,v[a:b])/10)) for v in D_.values()));me=lambda k,a,b:max(float(np.mean(D_[k][a:b])),float(np.percentile(D_[k],85))-30)
@@ -44,7 +44,7 @@ def hace(m):
         x=sf.read(f'{D}/{"limpia" if lim else m.get("dir","pule")}/{i}.{k}.flac',dtype='float32')[0];mm.append(x)
         if k in 'bk':x=x.mean(1,keepdims=True)
         g=.92/np.abs(x).max();e=x.mean(1) if k!='d' or not lim else (x+sf.read(f'{D}/limpia/{i}.k.flac',dtype='float32')[0]).mean(1);h=o['com']*8;n=60/o['bpm']/2*SR if lim else len(e)/h;v=np.array([np.sqrt(np.mean(e[int(q*n):int((q+1)*n)]**2)) for q in range(h)]);v=np.clip((20*np.log10(v/(np.percentile(v,97)+1e-9)+1e-6)+34)/34,0,1)
-        on[k]=''.join('0123456789abcdefghijklmnopqrstuvwxyz'[int(round(q*35))] for q in v);f=f'o-{i}-{k}.mp3';at=mp3(x*g,f,dict(k=7,d=6,b=6,p=4,g=5,o=7,s=7,r=9,v=5)[k] if lim else 4 if k=='b' else 3);d=round(len(x)/SR,4)
+        on[k]=''.join('0123456789abcdefghijklmnopqrstuvwxyz'[int(round(q*35))] for q in v);f=f'o-{i}-{k}.mp3';at=mp3(x*g,f,dict(k=7,d=6,b=6,p=4,g=5,o=7,s=7,r='48k',v=5)[k] if lim else 4 if k=='b' else 3);d=round(len(x)/SR,4)
         mx[k]=round(float(-20*np.log10(g))+m.get('dv',{}).get(k,0),2);filas.append([f'o.{i}.{k}',f"{m['n']}: {k}",dict(d='bateria',b='bajo',p='piano',g='guitarra',o='sinte',v='voz',k='bombo',s='sinte',r='pad')[k],o['bpm'],0,-1 if k in 'dk' else o['key'],''.join(map(str,o['cr'].get(k,[]))),lu(x*g),f,at,d,'','',''])
     fm=f'{D}/master/{i}.flac'
     if os.path.exists(fm):x=sf.read(fm,dtype='float32')[0];at=mp3(x*min(1,.92/np.abs(x).max()),f'm-{i}.mp3',2);filas.append([f'm.{i}',m['n'],'textura',0,0,-1,'',lu(x),f'm-{i}.mp3',at,round(len(x)/SR,4),'','',''])
@@ -70,7 +70,12 @@ js=open(R+'/bank/banco.js').read();B=json.loads(subprocess.run(['node','-e',"glo
 NV=json.load(open(R+'/tools/v2/nuevos.json'));I=sorted([x for x in [x for x in B['I'] if x[0] not in {q[0] for q in NV}]+NV if x[0] in INST],key=lambda x:INST.index(x[0]));K=sorted([x for x in json.load(open(R+'/tools/v2/baterias.json')) if x[0] in KITS],key=lambda x:KITS.index(x[0]));assert len(I)==len(INST) and len(K)==len(KITS);F={z[1] for x in I for z in x[4]}|{p[2] for x in K for p in x[2]}
 NF={z[1] for x in NV for z in x[4]}|{p[2] for x in K for p in x[2]}
 for f in F|{'separa.bin'}:
-    if not os.path.exists(f'{BK}/{f}') or os.path.getsize(f'{BK}/{f}')!=os.path.getsize(f'{R}/bank/{f}') or f in NF:shutil.copy(f'{R}/bank/{f}',f'{BK}/{f}')
+    o=f'{R}/bank/{f}';b=f'{BK}/{f}'
+    if f.startswith('i-') and '1m' not in f and '2m' not in f and '3m' not in f and os.path.getsize(o)>7e5:   # instrumentos en estéreo muy largos: de V0 a V2, que no se distingue, para que quepan más canciones (el original se queda en bank/)
+        h=hashlib.sha256(open(o,'rb').read()).hexdigest()+'V2';c=f'{D}/hechos/{f}';os.makedirs(f'{D}/hechos',exist_ok=True)
+        if not os.path.exists(c) or open(c+'.txt').read()!=h:subprocess.run(['ffmpeg','-v','error','-y','-i',o,'-c:a','libmp3lame','-q:a','2','-compression_level','1',c],check=True);open(c+'.txt','w').write(h)
+        o=c if os.path.getsize(c)<.93*os.path.getsize(o) else o
+    if not os.path.exists(b) or os.path.getsize(b)!=os.path.getsize(o) or f in NF:shutil.copy(o,b)
 open(BK+'/banco.js','w').write('window.Y = window.Y || {}; Y.BANCO = '+json.dumps(dict(packs=[['o','Pistas',''],['m','Discos',''],['t','Tomas','']],L=L,I=I,D=K,V={},T=[]),ensure_ascii=False,separators=(',',':'))+';\n')
 hay={r[8] for r in L}|F|{'separa.bin','obra.js','banco.js'}
 for f in os.listdir(BK):

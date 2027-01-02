@@ -97,3 +97,18 @@ Las cinco de `casatec.py` tienen un no («desafinado», «muchos agudos», «mel
 Compases casi calcados de otro anterior (mismas notas, timbre y ritmo, casilla a casilla; menos de 2,2 dB de diferencia): la tanda anterior, del 51 al 75 %. Las cinco de techno house, del 23 al 45 %. Es la vara para las siguientes.
 
 Midiendo con ella la tanda de enero: «Cara B» 33 %, «Patio de luces» 47 %, «Persiana» 53 %. «Planta baja», «Doble seis», «Bajar andando» y «Onda media» siguen entre el 46 y el 75 %: son bucles y gustaron así, así que solo se les ha añadido lo que pasa una vez. Dos canciones compuestas y mezcladas se tiraron: una sonaba lejos de sus discos (parecido 0,67) y el lofi del encargo, más lejos que el que ya se había rechazado (0,39 contra 0,55). El encargo sigue pendiente.
+
+## Más de todo: cuatro discos sin usar
+«Cancha» (`nc1`), «Toldos» (`nc2`) y «Las tantas» (`nc3`) están en `nueve.py`; «Péndulo» (`sl5`), en `suelo.py`. Los kits y los instrumentos nuevos, en `mas.py`.
+
+| | parecido a su familia | bajo que choca | compases calcados |
+|---|---|---|---|
+| Cancha | 0,75 | 1,4 % | 46 % |
+| Toldos | 0,79 | 1,7 % | 57 % |
+| Las tantas | 0,70 | 8,3 % | 4 % |
+| Péndulo | (pasa `aplomo.py`) | | 68 % |
+
+- **[medido]** Las que tienen un sí están entre el 1,7 y el 11,6 % de bajo que choca.
+- **[medido]** El bajista de «New City Ants» toca unos 17 ms por detrás. Con un bombo a negras se notaba, y se adelantó 10 ms.
+- **Su límite:** «Péndulo» es la que más se repite de las cuatro. Cambia el suelo, no el motivo.
+- **Sitio:** la página admite 268,4 MB y esto ocupa 264,7. Para que cupiera, las salas van a 48 kbps (suenan muy por debajo de todo) y los instrumentos estéreo largos en V2; el principio de cada nota no se ha movido ni una muestra. Otra tanda así no cabe sin quitar algo.

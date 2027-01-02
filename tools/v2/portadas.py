@@ -263,7 +263,7 @@ def tg(): # Trío de guardia: tres lámparas sobre la mesa
     A=np.where(hi[...,None],A,0)+np.array([.010,.020,.022])*(1.4-Y)[...,None];A+=H[...,None]*np.array([1.,.76,.42]);A=A/(1+.3*A);return grano(halo(A,.72,20,.6),.034)
 E={'lf3-1':tg,'tp5':tp5}
 if __name__=='__main__':
-    from caras3 import C3;from caras4 import C4;from caras5 import C5;from caras6 import C6;E.update(C6);E.update(C3);E.update(C4);E.update(C5)
+    from caras3 import C3;from caras4 import C4;from caras5 import C5;from caras6 import C6;from caras7 import C7;E.update(C7);E.update(C6);E.update(C3);E.update(C4);E.update(C5)
     for i in [] if sys.argv[1:]==['colores'] else sys.argv[1:] or E:
         try:A=np.clip(E[i](),0,1)
         except Exception as x:

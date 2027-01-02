@@ -140,5 +140,29 @@ def sl4():
     t.pega('h',P909('Abierto',lo=2300,hi=8500,ms=100),'..8...8...8...8.','1 2 4 6',.8,0,lista=t.LH);t.pega('h',P909('Charles 2',lo=3300,hi=8500,ms=26),'5.3.6.3.5.3.6.3.','2 4 6',.5,.25,lista=t.LH);t.pega('h',seco('909','Plato 2',2800,8500,110),'5...5...5...5...','6',.35,-.1)
     redoble(t,P909('Caja 1',lo=180,hi=4000,ms=90),69,3,v=.5);t.env['sube']=[(20,24),(41,44),(68,72)]
     return cuaja(t,dict(b=-7.5,o=-12.5,s=-14.5,h=-18.5,x=-11.5,c=-15),dict(AGA,o=(10,.55)),dict(o=(.14,1.5),s=(.35,3.),x=(.25,1.2),c=(.2,1.)),ec=dict(o=(.06,4,.4)))
+def sl5():
+    """Sol menor, 130. El motivo va de tres en tres casillas y el bombo de cuatro en cuatro: cada vuelta cae en otro sitio, y a los cuatro compases se encuentran. Lo que cambia es ese roce, no las notas."""
+    t=Tema('sl5','tecnocasa',130,7,[(8,'Solo el bombo'),(8,'Tres contra cuatro'),(16,'El bajo'),(8,'Se tapa'),(16,'Cambia el suelo'),(4,'Parón'),(20,'Todo'),(8,'Solo bajo y bombo'),(8,'Se va')],ref=49.,L=-7.9)
+    B=pum(49.,60/130,.112,.045,1.05);t.bombo(B,PA*7+'9...9...9..79...','0-4 6-8',no=[(31,12),(55,8),(55,12),(95,None)]);rueda_(t,49.,9)
+    # el motivo: 21 golpes en cuatro compases, uno cada tres casillas, y una nota larga al final que lo cierra
+    m1='G2 D3 G3 F3 D3 G2 Bb2 D3 G3 F3 D3 C3 G2 D3 G3 Bb3 F3 D3 C3 Bb2 F2'.split();m2='G2 D3 G3 F3 D3 G2 Bb2 D3 Bb3 G3 F3 D3 Eb3 Bb2 G3 F3 Eb3 D3 C3 D3 F2'.split();ac=(9,5,7,6,8,5,7)
+    def M(q,L_,v):
+        o=[]
+        for a,b in t.z(q):
+            for c in range(a,b,4):
+                A=L_[((c-a)//4)%len(L_)];o+=[(t.t(c+i*3//16,i*3%16),(1.6 if i<20 else 3.6)*t.b,NT(n),v*ac[i%7]/9) for i,n in enumerate(A) if c+i*3//16<b]
+        return o
+    N=M('1 2',[m1],.8)+M('3',[m1],.72)+M('4',[m1,m2],.85)+M('5',[m1],.8)+M('6',[m1,m2],.88)+M('8',[m1],.7)
+    F=[(8,-1.3),(16,-.7),(31.5,.4),(32,-1.1),(39.5,-.4),(40,0),(55.5,.7),(56,.2),(59.8,1.4),(60,.2),(72,.8),(79.5,1.2),(88,-.4),(96,-1.7)];piedra(t,'o',N,F,1.,220,2.2,.085,1.3,.0015,.045,TRES,1.2,110,3200)
+    L='';S_=('G1','G1','G1','G1','Eb2','Eb2','C2','D2')
+    for c,a in enumerate(S_):L+=f'{c}.2.1.{a}.7 {c}.3.1.{a}.8 {c}.6.1,5.{a}.8 {c}.10.1.{a}.7 {c}.11.1.{a}.8 {c}.14.1,5.{"F1" if c==3 else "D2" if c==5 else a}.8 '
+    Lo=' '.join(z for z in L.split() if int(z[0])<4);bajo(t,t.notas(Lo,'2 3 7',4,.85)+t.notas(L,'4 6',8,.87),.9,360,ata=.006)
+    H=['G2 / F3 Bb3','G2 / G3 Bb3','G2 / F3 Bb3','G2 / D3 Bb3','Eb2 / G3 Bb3','Eb2 / F3 Bb3','C2 / G3 C4','D2 / F3 A3'];pa=t.acordes(H,'3-6',None,.7,0);piedra(t,'s',pa,[(32,-.2),(39.8,.5),(40,0),(56,.2),(59.8,1.3),(60,.1),(80,.5)],1.,275,.0,.5,.8,.4,.7,SIETE,0,160,1500,'acorde')
+    # un golpe de acorde apagado, una vez cada dos compases: contesta al motivo
+    G=[(t.t(c,x),.7*t.b,NT(n),v) for q in('4','6') for a,b in t.z(q) for c in range(a,b) if c%2 for x,v in((6,.8),(9,.55)) for n in(('D3','F3','Bb3') if (c-a)%8<4 else ('Eb3','G3','Bb2'))];piedra(t,'p',G,[(40,-.3),(56,.3),(60,.1),(80,.8)],1.,230,1.5,.08,.8,.002,.07,SIETE,.8,140,1500,'acorde')
+    T1=son(seco('909','Tom 2',60,1400,200),7);t.pega('x',T1,'................ ......6...7..... ................ ......6...7..7..','1-4 6 7',.9,.2);t.pega('x',son(seco('808','Mano 2',110,2600,150),7,lo=110,hi=500),'...5......5..... ...5......5..4..','2 4 6 7',.55,-.3)
+    t.pega('h',P909('Abierto',lo=2000,hi=8300,ms=85),'..8...8...8...8.','1 2 4 6 7',.8,0,lista=t.LH);t.pega('h',P909('Charles 2',lo=3300,hi=8500,ms=26),'5..35..35..35.3.','2 4 6',.5,.28,lista=t.LH);t.pega('x',seco('909','Aro',380,4000,45),'......6......6.. ...6......6.....','2 4 6 7',.45,-.25)
+    t.pega('h',seco('909','Plato 2',2800,8500,115),'5...5...5...5...','6',.35,.1);redoble(t,P909('Caja 1',lo=180,hi=4000,ms=90),58,2,v=.45);t.env['sube']=[(29,32),(56,60)]
+    return cuaja(t,dict(b=-7,o=-13,s=-15,p=-14.5,h=-18.5,x=-11,c=-15),AGA,dict(o=(.14,1.4),s=(.35,3.),p=(.2,2.),x=(.25,1.2)),ec=dict(o=(.05,3,.35),p=(.15,3,.5)))
 if __name__=='__main__':
     for i in sys.argv[1:]:globals()[i]()
