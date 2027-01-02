@@ -37,7 +37,7 @@ def pon(o,y,i,g=1.,pan=0.):
 # ---- golpes grabados: los kits del banco, sin pérdida
 @lru_cache(None)
 def _banco():
-    B=json.loads(subprocess.run(['node','-e',"global.window=global;eval(require('fs').readFileSync(process.argv[1],'utf8'));console.log(JSON.stringify(Y.BANCO))",R+'/bank/banco.js'],capture_output=True,text=True,check=True).stdout);V=json.load(open(R+'/tools/v2/nuevos.json')) if os.path.exists(R+'/tools/v2/nuevos.json') else [];q={x[0] for x in V};B['I']=[x for x in B['I'] if x[0] not in q]+V;return B
+    B=json.loads(subprocess.run(['node','-e',"global.window=global;eval(require('fs').readFileSync(process.argv[1],'utf8'));console.log(JSON.stringify(Y.BANCO))",R+'/bank/banco.js'],capture_output=True,text=True,check=True).stdout);V=json.load(open(R+'/tools/v2/nuevos.json')) if os.path.exists(R+'/tools/v2/nuevos.json') else [];q={x[0] for x in V};B['I']=[x for x in B['I'] if x[0] not in q]+V;f=R+'/tools/v2/baterias.json';k={x[0] for x in B['D']};B['D']+=[x for x in json.load(open(f)) if x[0] not in k] if os.path.exists(f) else [];return B
 @lru_cache(None)
 def _arch(f):
     x,sr=sf.read(f'{R}/bank/{f}',dtype='float64',always_2d=True);x=x if sr==SR else resample_poly(x,SR//100,sr//100,axis=0);k=int(np.argmax(np.abs(x[:int(.2*SR)]).max(1)>.4));return np.repeat(x,2,1) if x.shape[1]==1 else x,k

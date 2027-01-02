@@ -1,5 +1,238 @@
 [
 {
+"id": "ct3",
+"n": "Dársena",
+"est": "tecnocasa",
+"art": "niebla",
+"enc": "131, la más dura. Un bombo con segundo golpe y una trompeta con sordina al otro lado del puerto.",
+"apr": [
+[
+"El retumbe del techno es el propio bombo con una sala larga, sin agudos, que se agacha en cada golpe.",
+"https://www.attackmagazine.com/technique/beat-dissected/dark-techno-rumble/",
+"Attack Magazine lo desmonta"
+]
+],
+"pasos": [
+[
+"Segundo golpe",
+"Entre negra y negra hay un bombo flojo pegado al siguiente. Sale de medir «Ce Soir»."
+],
+[
+"El bajo rueda",
+"Siete notas por compás en los huecos que deja el bombo."
+],
+[
+"La trompeta",
+"Dieciséis compases sin repetir una frase. Grabada nota a nota, con sordina Harmon."
+],
+[
+"Aire",
+"Un compás de silencio antes de que caiga todo."
+]
+],
+"rit": "Bombo doble, plato abierto entre medias y tambores graves cada dos compases.",
+"nm": {
+"d": "Platos y pieles",
+"r": "Sala y ecos",
+"b": "Bajo",
+"p": "CP80",
+"o": "Trompeta con sordina",
+"s": "Colchón"
+},
+"nc": {
+"c": "Caja"
+},
+"mo": "industrial"
+},
+{
+"id": "ct1",
+"n": "Faro apagado",
+"est": "tecnocasa",
+"art": "niebla",
+"enc": "128. Tres notas de Pianet detrás de la niebla, y un filtro que tarda tres minutos en abrirse.",
+"apr": [
+[
+"El retumbe del techno es el propio bombo con una sala larga, sin agudos, que se agacha en cada golpe.",
+"https://www.attackmagazine.com/technique/beat-dissected/dark-techno-rumble/",
+"Attack Magazine lo desmonta"
+]
+],
+"pasos": [
+[
+"El bombo",
+"Ocho compases solo. A negras y sin faltar: es la canción."
+],
+[
+"La melodía",
+"Sube, baja y se queda esperando. Dieciséis compases hasta que vuelve la primera frase."
+],
+[
+"La respuesta",
+"Un System-100 muy lejos. Solo habla cuando el Pianet calla."
+],
+[
+"Más arriba",
+"Después del corte, la misma frase una tercera por encima. Es el momento para el edit."
+]
+],
+"rit": "Bombo a negras con su retumbe, platos tapados y ninguna palma.",
+"nm": {
+"d": "Platos y pieles",
+"r": "Sala y ecos",
+"b": "Bajo",
+"p": "Sinte que contesta",
+"o": "Pianet",
+"s": "Colchón"
+},
+"nc": {
+"c": "Caja"
+},
+"mo": "industrial"
+},
+{
+"id": "oc2",
+"n": "Cara B",
+"est": "hiphop",
+"art": "pirata",
+"enc": "105. Empieza con un piano y a la mitad alguien cambia el disco. En la línea de Pete Rock.",
+"apr": [
+[
+"Pete Rock ponía el disco a 45, lo grababa en la SP-1200 y lo frenaba al tocarlo. Así cabía más y cogía ese grano.",
+"https://www.mpc-forums.com/viewtopic.php?p=135152",
+"Lo cuenta él"
+],
+[
+"Q-Tip sacaba la batería de la SP-1200 y los bucles del Akai S950. Detrás de la batería del disco escondían golpes más duros.",
+"https://daily.redbullmusicacademy.com/2014/07/bob-power-interview/",
+"Bob Power, que mezcló sus discos"
+]
+],
+"pasos": [
+[
+"Dos discos",
+"«Aluminium Cedar» y «Astronauts On Earth», de Cosmic Analog Ensemble: una sola persona, Charif Megarbane, tocándolo todo. Licencia CC BY 4.0. Los dos a más vueltas, dos tonos arriba de lo que se grabaron."
+],
+[
+"El piano",
+"Doce compases solo con él antes de que aparezca la melodía."
+],
+[
+"Se para el plato",
+"Dos compases que se van quedando sin aire."
+],
+[
+"El otro disco",
+"Otro bajo, otros acordes y otra caja. Ya no es la misma canción, pero sigue en Do menor."
+],
+[
+"Vuelve el primero",
+"Cuatro compases para cerrar donde empezó."
+]
+],
+"rit": "Dos baterías de disco distintas, una para cada mitad, con bombo y caja nuevos detrás.",
+"nm": {
+"d": "Platos y rotura",
+"r": "Sala y ecos",
+"b": "Bajo del disco",
+"p": "Piano del disco",
+"o": "Melodía del disco"
+},
+"nc": {
+"c": "Caja"
+},
+"mo": "soul"
+},
+{
+"id": "ca1",
+"n": "Persiana",
+"est": "house",
+"art": "filtro",
+"enc": "127. Un bajo que no para quieto, un piano FM a golpes y una guitarra de jazz que entra cuando ya no la esperas. En la línea de Chris Stussy.",
+"apr": [
+[
+"Chris Stussy trabaja solo con el ordenador. Empieza por un bombo limpio y se guía por el menos es más.",
+"https://samplemarket.co.uk/blog/artist-interview-chris-stussy",
+"Su entrevista"
+]
+],
+"pasos": [
+[
+"El bajo",
+"Ocho compases sin repetir el dibujo. Es la melodía aunque no lo parezca."
+],
+[
+"Golpes cortos",
+"El piano FM dura lo que un chasquido. Lo que alarga es el eco."
+],
+[
+"La guitarra",
+"Una guitarra de caja, por la pastilla. Espera al compás cuarenta."
+],
+[
+"Otra vuelta",
+"Cambian los acordes cuando parecía que ya se acababa."
+]
+],
+"rit": "Bombo a negras, caja seca, darbuka y djembé. Los platos son de una batería tocada.",
+"nm": {
+"d": "Platos y rotura",
+"r": "Sala y ecos",
+"b": "Moog",
+"p": "Piano FM",
+"g": "Guitarra de jazz",
+"s": "Colchón"
+},
+"nc": {
+"c": "Caja"
+},
+"mo": "groove"
+},
+{
+"id": "ct5",
+"n": "Tendido",
+"est": "tecnocasa",
+"art": "niebla",
+"enc": "123, la más bonita. Una guitarra eléctrica puntea seis notas y el bombo las pone en fila.",
+"apr": [
+[
+"El retumbe del techno es el propio bombo con una sala larga, sin agudos, que se agacha en cada golpe.",
+"https://www.attackmagazine.com/technique/beat-dissected/dark-techno-rumble/",
+"Attack Magazine lo desmonta"
+]
+],
+"pasos": [
+[
+"La guitarra",
+"Seis notas por compás que no caen en los tiempos. Está grabada nota a nota en cuatro fuerzas."
+],
+[
+"Se asoma alguien",
+"Un sinte con notas de un compás entero, muy arriba en la sala."
+],
+[
+"Otro acorde debajo",
+"La guitarra sigue igual y cambia el bajo: parece otra canción."
+],
+[
+"Se queda en uno",
+"Ocho compases en el mismo acorde antes de que entre todo."
+]
+],
+"rit": "Bombo redondo a negras, pieles muy suaves y un plato que casi no se oye.",
+"nm": {
+"d": "Platos y pieles",
+"r": "Sala y ecos",
+"b": "Bajo",
+"o": "Sinte lejano",
+"g": "Guitarra eléctrica",
+"s": "Colchón"
+},
+"nc": {
+"c": "Caja"
+},
+"mo": "industrial"
+},
+{
 "id": "si4",
 "n": "Doble seis",
 "est": "hiphop",
@@ -35,6 +268,10 @@
 "Seis compases repitiendo el arranque del bajo, como si se hubiera atascado la aguja."
 ],
 [
+"La guitarra",
+"En los ocho compases que se queda sin voz, contesta una guitarra de jazz."
+],
+[
 "La voz",
 "Donnie Ozone rapea «This Beat»: alguien se levanta de noche a escribir, hace un ritmo y acaba oyéndolo en la radio. El estribillo cae justo donde aparecen las teclas."
 ]
@@ -45,7 +282,8 @@
 "r": "Sala y ecos",
 "b": "Bajo del disco",
 "p": "Teclas del disco",
-"o": "Cortes"
+"o": "Cortes",
+"g": "Guitarra de jazz"
 },
 "nc": {
 "c": "Caja"
@@ -53,52 +291,185 @@
 "mo": "soul"
 },
 {
-"id": "si7",
-"n": "Última estación",
-"est": "house",
-"art": "marea",
-"enc": "El bajo cuenta siete, el bombo cuenta cuatro, y nunca se cruzan en el mismo sitio.",
+"id": "ct2",
+"n": "Circunvalación",
+"est": "tecnocasa",
+"art": "niebla",
+"enc": "126. Acordes de Rhodes siempre a contrapié, de noche y con la carretera vacía.",
 "apr": [
 [
-"Chris Stussy trabaja solo con el ordenador. Empieza por un bombo limpio y se guía por el menos es más.",
-"https://samplemarket.co.uk/blog/artist-interview-chris-stussy",
-"Su entrevista"
+"El retumbe del techno es el propio bombo con una sala larga, sin agudos, que se agacha en cada golpe.",
+"https://www.attackmagazine.com/technique/beat-dissected/dark-techno-rumble/",
+"Attack Magazine lo desmonta"
 ]
 ],
 "pasos": [
 [
-"El disco",
-"«Effects of Elevation», de Revolution Void, jazz grabado con músicos. Licencia CC BY 3.0. El remezclado es de Citizen Prime."
+"A contrapié",
+"Los acordes nunca caen encima del bombo. Por eso empuja."
 ],
 [
-"Siete contra cuatro",
-"La frase del bajo dura siete semicorcheas. Cada vuelta cae un poco antes y por eso hipnotiza."
+"Tarde",
+"El sinte no habla hasta el compás 32, y cada frase termina en una nota distinta."
 ],
 [
-"Túnel",
-"Siete compases sin batería, solo el acorde abierto."
+"Otra calle",
+"A la mitad cambian los cuatro acordes y el bajo. No es un estribillo: es otra carretera."
 ],
 [
-"Lo que se tiró",
-"El disco tenía un teclado que chocaba con el bajo. Se ha dejado fuera."
-],
-[
-"La voz",
-"Una despedida contada a trozos: no te vayas, no podemos seguir, se pone el sol. En el túnel no canta nadie."
+"Se vacía",
+"Doce compases con medio Rhodes y el bombo."
 ]
 ],
-"rit": "Bombo de 909 a negras, caja floja y los platos del disco.",
+"rit": "Bombo a negras, congas de 808 y un aro muy bajito. Palmas, ninguna.",
+"nm": {
+"d": "Platos y pieles",
+"r": "Sala y ecos",
+"b": "Bajo",
+"p": "Rhodes",
+"o": "Sinte de los setenta",
+"s": "Colchón"
+},
+"nc": {
+"c": "Caja"
+},
+"mo": "industrial"
+},
+{
+"id": "ca2",
+"n": "Patio de luces",
+"est": "garage",
+"art": "filtro",
+"enc": "130 y mucho balanceo: órgano por abajo, Rhodes y una flauta baja. En la línea de Grant Nelson.",
+"apr": [
+[
+"Grant Nelson bebe de Masters at Work, MK y Eddie Perez: el garage de Nueva York hecho en Londres.",
+"https://en.wikipedia.org/wiki/Grant_Nelson_(DJ)",
+"Su historia"
+]
+],
+"pasos": [
+[
+"Camina",
+"El órgano toca el bajo: salta a la octava y vuelve, como en los discos de los noventa."
+],
+[
+"La flauta",
+"Una flauta baja con una frase de dieciséis compases. Cuando acaba, se calla."
+],
+[
+"Dos pasos",
+"A mitad el bombo deja de ir a negras y se vuelve garage."
+],
+[
+"Nadie",
+"Cuatro compases con un acorde abierto y nada más."
+]
+],
+"rit": "Bombo a negras y luego partido. Caja con golpes flojos, bongós y escobillas.",
+"nm": {
+"d": "Platos y rotura",
+"r": "Sala y ecos",
+"b": "Órgano, por abajo",
+"p": "Rhodes de maleta",
+"o": "Flauta baja",
+"g": "Guitarra de jazz"
+},
+"nc": {
+"c": "Caja"
+},
+"mo": "groove"
+},
+{
+"id": "ss1",
+"n": "Planta baja",
+"est": "house",
+"art": "marea",
+"enc": "Un bajo de goma, acordes cortos que se van con el eco y una batería hecha de trocitos. En la línea de Chris Stussy.",
+"apr": [
+[
+"El sonido de Chris Stussy: unos 130, todo con el mismo baile, acordes poco comunes y un bajo que hace de melodía.",
+"https://theproducerschool.com/blogs/featured-blogs/how-to-make-minimal-house-like-chris-stussy-up-the-stuss-tutorial",
+"The Producer School"
+]
+],
+"pasos": [
+[
+"El bajo",
+"Es el protagonista. Se mueve por ocho compases sin quedarse en una nota."
+],
+[
+"El eco",
+"Los acordes duran nada; lo que alarga es un eco de tres semicorcheas."
+],
+[
+"Ascensor",
+"Ocho compases sin bombo, solo platos y acordes."
+],
+[
+"Azotea",
+"Veinticuatro compases con todo, y aun así cambia algo cada ocho."
+],
+[
+"Pieles",
+"En la segunda mitad entran una darbuka y un djembé: cada piso se oye distinto del de abajo."
+]
+],
+"rit": "Bombo hondo, chasquido, aro y conga. Por arriba, los platos de una batería tocada.",
 "nm": {
 "d": "Platos y rotura",
 "r": "Sala y ecos",
 "b": "Bajo del disco",
-"p": "Acordes del disco",
-"o": "Cortes"
+"p": "Acordes sampleados"
 },
 "nc": {
-"c": "Caja y palma"
+"c": "Chasquido"
+}
 },
-"mo": "groove"
+{
+"id": "ct4",
+"n": "Resaca",
+"est": "tecnocasa",
+"art": "niebla",
+"enc": "127. La hermana lenta de «Corriente»: el ácido ya no corre, respira.",
+"apr": [
+[
+"El retumbe del techno es el propio bombo con una sala larga, sin agudos, que se agacha en cada golpe.",
+"https://www.attackmagazine.com/technique/beat-dissected/dark-techno-rumble/",
+"Attack Magazine lo desmonta"
+]
+],
+"pasos": [
+[
+"Respira",
+"La línea de ácido cambia de dibujo en cada parte y remata distinto cada cuatro compases."
+],
+[
+"El Rhodes",
+"Una frase de dieciséis compases que no se cierra hasta la segunda vuelta."
+],
+[
+"Un peldaño",
+"Después del corte sube tres semitonos entera."
+],
+[
+"Solo el ácido",
+"Ocho compases sin melodía para que la eches de menos."
+]
+],
+"rit": "Bombo a negras, el más hondo de los cinco. Aro y tambor bajo.",
+"nm": {
+"d": "Platos y pieles",
+"r": "Sala y ecos",
+"b": "Bajo",
+"p": "Rhodes del 77",
+"g": "Ácido",
+"s": "Colchón"
+},
+"nc": {
+"c": "Caja"
+},
+"mo": "industrial"
 },
 {
 "id": "si1",
@@ -136,6 +507,10 @@
 "Cuatro compases con las negras cambiadas de sitio, y vuelta."
 ],
 [
+"La guitarra",
+"En los huecos de la voz asoma una guitarra de jazz. Ninguna frase se repite igual."
+],
+[
 "La voz",
 "Rapea 4nsic, de verdad: «be cool». Entra en el compás ocho y se calla cuando la batería se va. Si la quieres sola, pulsa «sin voz»."
 ]
@@ -145,69 +520,13 @@
 "d": "Platos y rotura",
 "r": "Sala y ecos",
 "b": "Bajo del disco",
-"p": "Teclas del disco"
+"p": "Teclas del disco",
+"g": "Guitarra de jazz"
 },
 "nc": {
 "c": "Caja"
 },
 "mo": "soul"
-},
-{
-"id": "si6",
-"n": "Taxi libre",
-"est": "house",
-"art": "filtro",
-"enc": "Guitarra a contratiempo, el bajo tocado con los dedos y 122 por la avenida.",
-"apr": [
-[
-"Grant Nelson bebe de Masters at Work, MK y Eddie Perez: el garage de Nueva York hecho en Londres.",
-"https://en.wikipedia.org/wiki/Grant_Nelson_(DJ)",
-"Su historia"
-],
-[
-"Chris Stussy trabaja solo con el ordenador. Empieza por un bombo limpio y se guía por el menos es más.",
-"https://samplemarket.co.uk/blog/artist-interview-chris-stussy",
-"Su entrevista"
-]
-],
-"pasos": [
-[
-"El disco",
-"«Time Flux», de Revolution Void, jazz grabado con músicos. Licencia CC BY 3.0."
-],
-[
-"Los acordes",
-"Dos compases de Mi menor, uno partido y uno que baja a La. El bajo se escribió mirando esas notas."
-],
-[
-"Otra calle",
-"Cuatro compases sin guitarra, con las teclas del disco y el bombo descolocado."
-],
-[
-"La batería",
-"Por abajo, una 909. Por arriba, el batería del disco, que no repite."
-],
-[
-"El bajo",
-"Un Washburn tocado con los dedos y grabado nota a nota en cuatro fuerzas. Lo tienes en los instrumentos: «Bajo negro»."
-],
-[
-"La voz",
-"Frases cortas de una cantante de estudio, siempre contestando a la guitarra. «In your eyes» es el gancho."
-]
-],
-"rit": "Bombo a negras, caja seca y los platos de una persona. Palmas, ninguna.",
-"nm": {
-"d": "Platos y rotura",
-"r": "Sala y ecos",
-"b": "Bajo del disco",
-"p": "Guitarra del disco",
-"o": "Teclas del disco"
-},
-"nc": {
-"c": "Caja"
-},
-"mo": "groove"
 },
 {
 "id": "si5",
@@ -236,6 +555,10 @@
 "A la mitad, las mismas negras en otro orden: suena a estribillo sin cambiar de disco."
 ],
 [
+"La guitarra",
+"Doce compases de guitarra acústica que solo pasan una vez, en la última emisora."
+],
+[
 "Se apaga",
 "El filtro se cierra hasta que solo queda el bajo de las teclas."
 ]
@@ -246,287 +569,12 @@
 "r": "Sala y ecos",
 "b": "Bajo del disco",
 "p": "Teclas y vientos del disco",
-"o": "Cortes"
+"o": "Cortes",
+"g": "Guitarra de jazz"
 },
 "nc": {
 "c": "Caja"
 },
 "mo": "textures"
-},
-{
-"id": "si8",
-"n": "Farmacia de guardia",
-"est": "house",
-"art": "filtro",
-"enc": "Un bajo sin trastes dice cuatro notas y deja que los demás entren de uno en uno.",
-"apr": [
-[
-"Chris Stussy trabaja solo con el ordenador. Empieza por un bombo limpio y se guía por el menos es más.",
-"https://samplemarket.co.uk/blog/artist-interview-chris-stussy",
-"Su entrevista"
-],
-[
-"Grant Nelson bebe de Masters at Work, MK y Eddie Perez: el garage de Nueva York hecho en Londres.",
-"https://en.wikipedia.org/wiki/Grant_Nelson_(DJ)",
-"Su historia"
-]
-],
-"pasos": [
-[
-"El disco",
-"«Telluric Undercurrent», de Revolution Void, jazz grabado con músicos. Licencia CC BY 3.0."
-],
-[
-"El gancho",
-"Mi, La bemol, Re bemol, La. Dos compases. Se quedan en la cabeza desde el principio."
-],
-[
-"Piano, sin nadie",
-"Ocho compases de piano tocado, sin batería ni repetición."
-],
-[
-"Cada uno en su sitio",
-"Guitarra primero, piano después, y solo al final los dos."
-],
-[
-"La voz",
-"Tres frases y mucho hueco. El piano solo se queda sin voz a propósito."
-]
-],
-"rit": "Bombo a negras y un batería de verdad por arriba. Ni una palma.",
-"nm": {
-"d": "Platos y rotura",
-"r": "Sala y ecos",
-"b": "Bajo del disco",
-"p": "Guitarra y piano del disco"
-},
-"nc": {
-"c": "Caja"
-},
-"mo": "groove"
-},
-{
-"id": "si3",
-"n": "Ceniza",
-"est": "hiphop",
-"art": "pirata",
-"enc": "Un bajo que pregunta y se contesta solo. Encima, una guitarra que llega tarde a propósito.",
-"apr": [
-[
-"Pete Rock ponía el disco a 45, lo grababa en la SP-1200 y lo frenaba al tocarlo. Así cabía más y cogía ese grano.",
-"https://www.mpc-forums.com/viewtopic.php?p=135152",
-"Lo cuenta él"
-],
-[
-"Q-Tip sacaba la batería de la SP-1200 y los bucles del Akai S950. Detrás de la batería del disco escondían golpes más duros.",
-"https://daily.redbullmusicacademy.com/2014/07/bob-power-interview/",
-"Bob Power, que mezcló sus discos"
-]
-],
-"pasos": [
-[
-"El disco",
-"«Mapping Emptiness», de Cosmic Analog Ensemble: una sola persona, Charif Megarbane, tocándolo todo. Licencia CC BY 4.0."
-],
-[
-"Solo el bajo",
-"Cuatro compases para que te lo aprendas. Es la canción entera."
-],
-[
-"Se enciende",
-"En el estribillo se abre el filtro y aparecen cortes del disco que se adelantan."
-],
-[
-"Ceniza",
-"Seis compases con un solo golpe de bombo al principio de cada uno."
-]
-],
-"rit": "La batería del disco, seca, con un bombo de dos capas que cambia cada dos compases.",
-"nm": {
-"d": "Platos y rotura",
-"r": "Sala y ecos",
-"b": "Bajo del disco",
-"p": "Teclas y guitarra del disco",
-"o": "Cortes"
-},
-"nc": {
-"c": "Caja"
-},
-"mo": "soul"
-},
-{
-"id": "ss1",
-"n": "Planta baja",
-"est": "house",
-"art": "marea",
-"enc": "Un bajo de goma, acordes cortos que se van con el eco y una batería hecha de trocitos. En la línea de Chris Stussy.",
-"apr": [
-[
-"El sonido de Chris Stussy: unos 130, todo con el mismo baile, acordes poco comunes y un bajo que hace de melodía.",
-"https://theproducerschool.com/blogs/featured-blogs/how-to-make-minimal-house-like-chris-stussy-up-the-stuss-tutorial",
-"The Producer School"
-]
-],
-"pasos": [
-[
-"El bajo",
-"Es el protagonista. Se mueve por ocho compases sin quedarse en una nota."
-],
-[
-"El eco",
-"Los acordes duran nada; lo que alarga es un eco de tres semicorcheas."
-],
-[
-"Ascensor",
-"Ocho compases sin bombo, solo platos y acordes."
-],
-[
-"Azotea",
-"Veinticuatro compases con todo, y aun así cambia algo cada ocho."
-]
-],
-"rit": "Bombo hondo, chasquido, aro y conga. Por arriba, los platos de una batería tocada.",
-"nm": {
-"d": "Platos y rotura",
-"r": "Sala y ecos",
-"b": "Bajo del disco",
-"p": "Acordes sampleados"
-},
-"nc": {
-"c": "Chasquido"
-}
-},
-{
-"id": "yi1",
-"n": "Turno de noche",
-"est": "duro",
-"art": "rimini",
-"enc": "Yamvo Industrial: 140, una máquina, tres notas torcidas y nadie más en la nave.",
-"pasos": [
-[
-"El bombo",
-"Diez compases de golpe y poco más. Que se entienda quién manda."
-],
-[
-"El motor",
-"El bajo solo habla cuando el bombo calla. Mi, sol, si bemol: la última es la que incomoda."
-],
-[
-"Corte",
-"Cuatro compases sin suelo."
-],
-[
-"Más arriba",
-"Sube tres semitonos y la máquina empieza a tartamudear."
-]
-],
-"rit": "Bombo a negras, chapa en vez de platos y cero palmas. Cada ocho compases falta un golpe.",
-"nm": {
-"d": "Platos y rotura",
-"r": "Sala y ecos",
-"b": "Bajo del disco",
-"p": "Máquina sampleada"
-},
-"nc": {
-"c": "Chapa"
-},
-"mo": "industrial",
-"cri": {
-"a": {
-"q": {
-"ritmo": 4.8,
-"bajo": 5.7,
-"batería": 4.8,
-"desarrollo": 2.2,
-"previsible": 10.0,
-"creíble": 2.8,
-"identidad": 10.0
-},
-"media": 5.8
-},
-"b": {
-"q": {
-"ritmo": 10.0,
-"bajo": 7.9,
-"batería": 9.9,
-"desarrollo": 8.8,
-"previsible": 10.0,
-"creíble": 2.8,
-"identidad": 10.0
-},
-"media": 8.5
-},
-"f": [
-[
-"ritmo",
-"La batería va cuadrada.",
-"Golpes flojos entre los fuertes y acentos que cambian de sitio."
-],
-[
-"bajo",
-"El bajo no para y no deja una frase que se quede.",
-"Se reescribió entero. El del disco solo se oía en altavoces grandes; este tiene voz en los medios y deja huecos."
-],
-[
-"batería",
-"La batería repite el mismo compás.",
-"El dibujo de metal cambia cada dos compases y el remate nunca es el mismo."
-],
-[
-"desarrollo",
-"Pasa 20 compases sin que cambie nada.",
-"Corte a los 28, seis compases sin suelo y una subida de tres semitonos."
-],
-[
-"creíble",
-"No suena a disco de verdad.",
-"Esto no está resuelto. Mezclarla de otra forma no lo arregló, así que no es cosa de efectos. Es lo siguiente a trabajar."
-]
-]
-}
-},
-{
-"id": "en1",
-"n": "Cuatro y cuarto",
-"est": "lofi",
-"art": "escalera",
-"enc": "Tu encargo: Frank Dukes, John Coltrane, 140, lofi, Grammy.",
-"apr": [
-[
-"Frank Dukes no busca samples: los compone y los toca con músicos, y luego los corta.",
-"https://www.thefader.com/2016/02/04/frank-dukes-producer-interview",
-"Entrevista en The Fader"
-]
-],
-"pasos": [
-[
-"El disco",
-"Como Frank Dukes: el sample no sale de ningún vinilo, se compone y se graba para cortarlo. Tenor, Rhodes y contrabajo."
-],
-[
-"Los acordes",
-"Saltan por terceras, la idea que Coltrane puso de moda, y a los dieciséis compases vuelven solos al principio."
-],
-[
-"A la mitad",
-"Va a 140, pero la caja cae una vez por compás: se siente como 70 y sobra sitio para rapear."
-],
-[
-"Medio vacío",
-"A mitad se queda casi todo en el Rhodes. Cuando vuelve el tenor, pesa el doble."
-]
-],
-"rit": "A 140 y a medio tiempo. Bombo tapado, caja seca en el tres y platos que casi no se oyen.",
-"nm": {
-"d": "Platos y rotura",
-"r": "Sala y ecos",
-"b": "Bajo del disco",
-"p": "Tenor y Rhodes sampleados"
-},
-"nc": {
-"c": "Caja seca"
-},
-"mo": "textures",
-"ped": "e7vmcb3i"
 }
 ]

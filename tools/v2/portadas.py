@@ -263,7 +263,7 @@ def tg(): # Trío de guardia: tres lámparas sobre la mesa
     A=np.where(hi[...,None],A,0)+np.array([.010,.020,.022])*(1.4-Y)[...,None];A+=H[...,None]*np.array([1.,.76,.42]);A=A/(1+.3*A);return grano(halo(A,.72,20,.6),.034)
 E={'lf3-1':tg,'tp5':tp5}
 if __name__=='__main__':
-    from caras3 import C3;from caras4 import C4;E.update(C3);E.update(C4)
+    from caras3 import C3;from caras4 import C4;from caras5 import C5;E.update(C3);E.update(C4);E.update(C5)
     for i in [] if sys.argv[1:]==['colores'] else sys.argv[1:] or E:
         try:A=np.clip(E[i](),0,1)
         except Exception as x:
@@ -271,6 +271,6 @@ if __name__=='__main__':
         Image.fromarray((A*255+.5).astype('u1')).resize((800,800),Image.LANCZOS).save(f'{SAL}/{i}.webp',quality=76,method=6);print(i,os.path.getsize(f'{SAL}/{i}.webp')//1024,'KB',flush=True)
     import json,colorsys
     C={}   # el color de cada cuadro: el más vivo de los que ocupan sitio, para teñir la barra y la tarjeta
-    for i in E:
+    for i in [q for q in E if os.path.exists(f"{SAL}/{q}.webp")]:
         a=np.asarray(Image.open(f'{SAL}/{i}.webp').convert('RGB').resize((64,64)),'f4').reshape(-1,3)/255;hs=np.array([colorsys.rgb_to_hsv(*p) for p in a]);w=hs[:,1]*hs[:,2]+.004;b=(hs[:,0]*18).astype(int)%18;k=np.bincount(b,w,18).argmax();h=np.average(hs[b==k,0],weights=w[b==k]);s=min(.72,np.average(hs[b==k,1],weights=w[b==k]));C[i]='#%02x%02x%02x'%tuple(int(255*v) for v in colorsys.hsv_to_rgb(h,s,.42))
     open(R+'/v2/caras.js','w').write('/* Generado con tools/v2/portadas.py */\nwindow.Y = window.Y || {}; Y.CARAS = '+json.dumps(C)+';\n')

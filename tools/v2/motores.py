@@ -11,7 +11,7 @@ M=dict(
  industrial=dict(n='Yamvo Industrial',d='Techno house duro. Bajo agresivo, metal e hipnosis.',bpm=(130,145),sw=(.50,.57),disco=('ud',),kit='909 jmx jak rra rrb rrd h90 dhc sua 808'.split(),
    es='underground industrial warehouse techno with distorted percussion and an aggressive hypnotic bassline',no='generic festival EDM with a cheerful melody and a predictable drop'))
 # lo que había antes de los universos, en el suyo
-DE=dict(hiphop='soul',lofi='textures',house='groove',deep='groove',garage='groove',niebla='industrial',duro='industrial')
+DE=dict(hiphop='soul',lofi='textures',house='groove',deep='groove',garage='groove',tecnocasa='industrial',niebla='industrial',duro='industrial')
 _ya=[None]
 def pide(que,id_):
     """La valla: la llaman los discos y los kits cada vez que se usan."""

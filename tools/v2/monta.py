@@ -4,8 +4,8 @@ import sys,os,json,re,subprocess,shutil,numpy as np,soundfile as sf
 from concurrent.futures import ThreadPoolExecutor
 SR=44100;S='/tmp/claude-0/s/762393244951/scratchpad';D=os.environ.get('D',S+'/v40/obra');R=os.path.abspath(os.path.dirname(__file__)+'/../..');SAL=sys.argv[1] if len(sys.argv)>1 else R+'/v2/sal';BK=SAL+'/bank';os.makedirs(BK,exist_ok=True)
 META=json.load(open(os.environ.get('M',R+'/tools/v2/obra.json')))
-KITS='spu sph 909 808 jre mic abi so2 sou dus bit h90 ess cng rra rrb rrd dha dhb dhc jmx jak rho nga tr8 odx dmx urb dig main'.split()   # las fichas las deja baterias.py (sin botones mudos ni golpes cortados)
-INST='pi3 stb cp8 r77 ep1 sui rlk wur pnt chi det kni par org or5 jzb ngr azu cjz con ba1 ba3 cb2 mbs mo3 tb1 cs5 emi vbl wsx trm ten tpt fba cba ody s1a pdl rus'.split()   # fuera el 1 de enero de 2027, por desafinados, ruidosos o pobres al medirlos: s09 fai or2 thr fad gru obs sub cmo mb9 mo1 sns tb2 jsu ep3 or1 sno s1f gu1 gu3 mst
+KITS='spu sph 909 808 jre mic abi so2 sou dus bit h90 ess cng rra rrb rrd dha dhb dhc esc pie jmx jak rho nga tr8 odx dmx urb dig main'.split()   # las fichas las deja baterias.py (sin botones mudos ni golpes cortados)
+INST='pi3 stb cp8 r77 sui wur pnt fmp chi det kni org sha shi jzb ngr azu cjz con ba1 ba3 cb2 mbs mo3 tb1 cs5 emi vbl wsx trm ten tpt fba cba ody s1a pdl'.split()   # fuera el 1 de enero de 2027, por desafinados, ruidosos o pobres al medirlos: s09 fai or2 thr fad gru obs sub cmo mb9 mo1 sns tb2 jsu ep3 or1 sno s1f gu1 gu3 mst. El 2 de enero, por tener pocas notas grabadas y otro mejor al lado: par ep1 rlk or5 rus
 def lu(x):
     m=x.mean(1);w=SR//2;q=np.array([np.mean(m[i:i+w]**2) for i in range(0,len(m)-w,w)]);q=q[q>q.max()*.01];return round(float(10*np.log10(q.mean()+1e-9)),1)
 def mp3(x,f,q):
@@ -30,7 +30,7 @@ def final(o):
     o['com']=c;o['en']={k:v[:c] for k,v in o['en'].items()};o['par']=[p for p in o['par'] if p[0]<=c-2];return f
 def negras(o,m,P):
     """Techno: el bombo va a negras. Si el de la toma va a saltos se cambia por uno grabado, y si no hay rotura se hace: ocho compases sin batería antes de la parte más fuerte."""
-    if m['est'] not in('niebla','duro') or not m.get('kit'):return m.get('kit'),P
+    if m['est'] not in('niebla','duro','tecnocasa') or not m.get('kit'):return m.get('kit'),P
     G={round(b) for b,v in o['K'] if abs(b-round(b))<.06 and v>.4};D_=[c for c in range(o['com']) if o['en']['d'][c]>-34];cu=np.mean([(c*4+q in G) for c in D_ for q in range(4)])
     print(o['id'],'bombo a negras en la toma: %d %%'%(cu*100));k=dict(m['kit'],cuatro=1,**({'neg':m['neg']} if 'neg' in m else {})) if cu<.88 or 'neg' in m else m['kit']
     if any(n in('Se va la batería','Respiro') for _,n in P):return k,P

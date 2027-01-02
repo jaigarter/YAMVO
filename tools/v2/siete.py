@@ -15,8 +15,9 @@ def si1():
     bate_(t,'1 3 7',K,'9......6..9..... 9......68.9....5',C,'....9.......9...',no=[15,35]);bate_(t,'2 5 6',K,'9......6..9..6.. 9......68.9....5',C,'....9..2....9..3',no=[51])
     t.calla([(15,8,8),(35,12,4),(51,12,4)],['p','b'])
     t.T['b']=corta(t.T['b'],None,3200)   # la separación deja chasquidos finos en el bajo
+    G='0.6.2.C5.8 0.8.6.Ab4.8 1.3.2.Bb4.7 1.5.9.F4.8 2.6.2.Ab4.7 2.8.3.C5.8 2.11.5.Bb4.8 3.6.8.G4.7';musico_(t,'g','shi',frase(t,24,G)+frase(t,36,'0.4.8.C5.8 1.2.4.Eb5.9 1.6.8.C5.8 2.4.8.Bb4.8 3.2.12.Ab4.7')+frase(t,62,'0.6.2.C5.8 0.8.6.Ab4.8 1.3.2.Bb4.7 1.5.9.F4.8 2.4.8.Eb4.7 3.2.12.C4.7'))
     rapea(t,'suave',[(10,8,8),(2,8,16),(18,8,28),(26,8,40),(34,8,54)],-.5)   # «be cool»
-    return remata(t,'hh',dict(k=-5,c=-7,x=0),SA=dict(c=(.06,.6)))
+    return remata(t,'hh',dict(k=-5,c=-7,x=0,g=-5),SA=dict(c=(.06,.6),g=(.10,1.1)),ec=dict(g=(.12,3,.4)))
 def si2():
     """DESCARTADA: la melodía roza el bajo a medio tono. Si menor. El disco: «In Matacumbo» (Cosmic Analog Ensemble), un semitono más rápido. El bajo resbala dos notas hasta la quinta y vuelve. La melodía no aparece hasta el compás 24, y cuando llega se corta."""
     d=Vinilo(94703,94.31*2**(1/12));t=Mesa('si2','hiphop',d,[(2,'Aguja'),(14,'Primera'),(8,'Asoma'),(16,'La flauta'),(2,'Silencio'),(8,'Cortada'),(12,'Segunda'),(12,'La flauta'),(4,'Se va')],11,L=-12.)
@@ -28,6 +29,12 @@ def si2():
     bate_(t,'1 3 6',K,'9.......9..6.... 96......9..6....',C,'....9.......9...',no=[15,39]);bate_(t,'2 5 7',K,'9.......9..6..5. 96......69.6....',C,'....9.......9..4',no=[23,49])
     t.calla([(15,12,4),(23,8,8),(49,8,8),(61,12,4)],['p','b','o'])
     return remata(t,'hh',dict(k=-5,c=-7,x=0,p=0,o=-1),SA=dict(c=(.05,.5),o=(.08,1.2)))
+def musico_(t,k,ins,N,v=1.,lo=160,hi=6500,gir=0.):
+    """Un músico nuestro encima del disco: notas con el baile del batería del disco, no con la rejilla."""
+    y=corta(toca(musico(ins),[(a,d,m+gir,w) for a,d,m,w in N],t.n,.12,1.),lo,hi);o=t.pista(k);o+=y*v/(10**(niv2(y)/20)+1e-9)*.1
+def frase(t,a,txt,v=.8):
+    """'compás.casilla.dura.Nota.fuerza', contado desde el compás a de la canción."""
+    return [(t.t(a+int(c),float(x.replace(',','.'))),float(d.replace(',','.'))*t.b,NT(n),v*int(w)/9) for c,x,d,n,w in (z.split('.') for z in txt.split())]
 PUM='9...9...9...9...'
 def si7():
     """Do sostenido menor. El disco: «Effects of Elevation», de Revolution Void, en la versión de Citizen Prime, frenado un semitono. El bajo cuenta siete mientras el bombo cuenta cuatro: cada vuelta cae en otro sitio."""
@@ -72,7 +79,8 @@ def si5():
     K=bomb([('bit','Bombo 1',1.,32,2500,0),('dus','Bombo 2',.3,80,4000,0)]);C=caj([('jaz','Caja 1',1.,150,9000,0),('dig','Caja 1',.35,300,7000,0)])
     bate_(t,'1 3',K,'9.......9..5.... 9.....6.9.......',C,'....9.......9...',no=[13,33],vc=.8);bate_(t,'2',K,'9.........7..... 9.........7..5..',C,'....9.......9...',vc=.8);bate_(t,'5 6',K,'9..5....9..6.... 9.....69........',C,'....9..2....9..2',no=[45],vc=.85)
     t.calla([(13,12,4),(33,8,8),(45,12,4)],['p','b'])
-    return remata(t,'hh',dict(k=-3,c=-5,x=0,p=0,o=-5),SA=dict(c=(.05,.5),o=(.10,1.5)),peso=dict(d=-3.5,b=-6.,m=-5.))
+    G='0.4.4.E4.7 0.8.6.G4.8 1.2.12.A4.8 2.4.3.C5.8 2.7.3.A4.7 2.10.8.G4.8 3.8.7.E4.7 4.4.4.D4.7 4.8.6.E4.8 5.2.5.G4.7 5.8.8.A4.8 6.4.3.C5.8 6.7.3.D5.8 6.10.8.A4.8 7.8.7.G4.7 8.2.6.E5.9 8.10.6.D5.8 9.2.5.C5.7 9.8.8.A4.8 10.4.4.G4.7 10.8.6.E4.7 11.2.12.D4.7';musico_(t,'g','sha',frase(t,46,G)+frase(t,22,' '.join(G.split()[:13])))   # una guitarra de caja al micro: doce compases que solo pasan una vez
+    return remata(t,'hh',dict(k=-3,c=-5,x=0,p=0,o=-5,g=-4),SA=dict(c=(.05,.5),o=(.10,1.5),g=(.10,1.2)),peso=dict(d=-3.5,b=-6.,m=-5.))
 def si8():
     """Do sostenido menor. El disco: «Telluric Undercurrent», de Revolution Void, un semitono más rápido. Un bajo sin trastes dice cuatro notas en dos compases; todo lo demás espera su turno."""
     d=Vinilo(39583,116*2**(1/12));t=Mesa('si8','house',d,[(6,'El bajo solo'),(10,'Persiana'),(16,'Guitarra'),(8,'Piano, sin nadie'),(16,'Los dos'),(4,'Cierra'),(18,'Todo'),(6,'El bajo solo')],1,L=-13.2)
@@ -109,8 +117,9 @@ def si4():
     t.pica('o','m',22,6,14,2,'9--.....9--..... ....9--.....9-9-');t.filtra('p',[(0,900),(2,14000),(39.9,17000),(40,1500),(41.9,12000),(42,17000),(66,9000),(69.8,500)]);t.filtra('o',[(0,5000),(70,5000)],.9)
     K=bomb([('jre','Bombo 1',1.,30,None,0),('so2','Bombo 1',.4,70,5000,0)]);C=caj([('dus','Caja 1',1.,160,None,0),('jaz','Caja 2',.5,300,None,0)])
     bate_(t,'1 4',K,'9....6..9.6..... 9.......9.66....',C,'....9.......9...',no=[13,39]);bate_(t,'2 6',K,'9....6..9.6..... 9..6....9.66..6.',C,'....9..2....9..3',no=[49]);bate_(t,'3',K,'9.......9....... 9.......9..6.6..',C,'....9.......9...');bate_(t,'7',K,'9....6..9.6.....',C,'....9.......9...',vc=.8)
+    G='0.6.2.G#4.8 0.8.6.E4.8 1.3.2.F#4.7 1.5.7.C#4.8 2.6.2.G#4.8 2.8.3.B4.8 2.11.5.G#4.7 3.4.10.F#4.7 4.6.2.C#5.9 4.8.6.B4.8 5.3.2.G#4.7 5.5.7.E4.8 6.2.2.F#4.7 6.4.3.G#4.8 6.7.7.C#5.9 7.2.4.B4.7 7.6.9.G#4.7';musico_(t,'g','shi',frase(t,50,G)+frase(t,66,'0.6.2.G#4.8 0.8.6.E4.8 1.3.2.F#4.7 1.5.12.C#4.8 3.0.14.G#3.7'))   # una guitarra de caja por la pastilla, en los ocho compases que quedan sin voz
     t.calla([(13,12,4),(39,8,8),(57,12,4)],['p','b','x'])
     rapea(t,'ritmo',[(2,8,6),(10,8,14),(22,8,32),(30,8,42)],-.5)   # «This Beat»: cuenta cómo sale un ritmo de noche, del sueño a la radio
-    return remata(t,'hh',dict(k=-5,c=-7,x=0,p=0,o=-4),SA=dict(c=(.05,.5),o=(.08,1.2),p=(.05,.7)))
+    return remata(t,'hh',dict(k=-5,c=-7,x=0,p=0,o=-4,g=-5),SA=dict(c=(.05,.5),o=(.08,1.2),p=(.05,.7),g=(.10,1.1)),ec=dict(g=(.12,3,.4)))
 if __name__=='__main__':
     for i in sys.argv[1:]:globals()[i]()

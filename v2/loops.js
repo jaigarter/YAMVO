@@ -49,6 +49,8 @@ LB.MANERAS = [
   { id: 'cin', n: 'Frenado', d: 'El disco va más lento y baja de tono a la vez. Todo pesa más.', f: () => ({ t: '', s: -uno([2, 3, 4]), v: 1, ci: 5, fi: 0, sa: 0 }) },
   { id: 'fil', n: 'Tapado', d: 'Se le quitan los agudos para que haga de cama, y deja sitio a lo que vaya encima.', f: () => ({ t: '', s: 0, v: 0, ci: 4, fi: -uno([4, 5]), sa: 2 }) },
   { id: 'nie', n: 'Con niebla', d: 'Trozos al revés, sala grande y sin brillo. Suena lejos.', f: (r) => ({ t: mezcla(AB.slice(0, LB.trozos(Object.assign({}, r, { t: '' })).length), (L, n) => L.map((c, i) => (i % 4 === 3 || i === n - 2 ? c.toUpperCase() : c))), s: 0, v: 0, ci: 4, fi: -3, sa: 8 }) },
+  { id: 'con', n: 'A contrapié', d: 'Silencio en cada golpe del bombo y el loop entre medias. Así respira el techno house.', f: (r) => { const l = Math.min(r.l, 2); return { l, t: [...AB.slice(0, l * 8)].map((c, i) => (i % 2 ? c : '_')).join(''), s: 0, v: 0, ci: 2, fi: -2, sa: 4 }; } },
+  { id: 'hue', n: 'Deja hueco', d: 'La primera mitad suena y la segunda calla, con un remate. Ahí cabe una voz.', f: (r) => { const b = AB.slice(0, LB.trozos(Object.assign({}, r, { t: '' })).length), n = b.length, h = n >> 1; return { t: [...b].map((c, i) => (i < h || i === n - 1 ? c : '_')).join(''), s: 0, v: 0, ci: 2, fi: 0, sa: 2 }; } },
   { id: 'aire', n: 'Sin graves', d: 'Fuera lo de abajo: el bajo y el bombo mandan ahí. Así no se pelean.', f: () => ({ t: '', s: 0, v: 0, ci: 1, fi: 4, sa: 3 }) },
 ];
 

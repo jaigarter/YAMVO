@@ -76,3 +76,16 @@ Cada disco traía el uno corrido entre 3 y 36 ms, y un batería humano mueve cad
 | Ceniza | 0,77 | 3 % |
 
 Descartadas: «In Matacumbo» (la melodía roza el bajo), «How Exciting» (bajo a saltos de tritono) y un tramo de «Effects of Elevation».
+
+## Techno house: el bombo de «Inferno» y «Ce Soir», más lento
+Identificadas: **«Inferno», Yan Cook** (140, `ref.py` da 139,9) y **«Ce Soir», Simone Zino** (146). Medidas enteras; y veinte avances oficiales de gente de la misma familia, de 122 a 145 (Yan Cook, Simone Zino, Vince Watson, Innellea, Massano, Kevin de Vries, Argy, Robert Hood, Sub Zero, Human Safari…). Solo se miden aquí: ni un trozo entra en las canciones ni en el banco.
+- **[medido]** El bombo se lleva casi toda la energía: los graves están entre −0,5 y −2 dB del total. Fundamental de 43 a 59 Hz; tarda entre 45 y 185 ms en caer 10 dB.
+- **[medido]** La melodía vive entre La3 y Re5, sincopada, tapada por un filtro. De 250 a 1200 Hz, −9 a −17 dB; de 1,2 a 4,5 kHz, −13 a −20. Por encima, los platos asoman y no mandan.
+- **[medido]** «Inferno»: dieciséis compases sin bombo, parones cortos (de cuatro a ocho) y más de uno. «Ce Soir»: dos parones largos y un bombo flojo pegado al siguiente.
+- **[leído]** El retumbe es el propio bombo con sala larga, sin agudos, saturado muy poco y agachado en cada golpe; balanceo del 50 al 54 %. [Attack Magazine](https://www.attackmagazine.com/technique/beat-dissected/dark-techno-rumble/)
+- **Lo que se hizo con eso** (`casatec.py`): de 123 a 131, bombo a negras sin faltar, ninguna palma, y una melodía tocada por instrumentos grabados (Pianet, Rhodes, CP80, guitarra, trompeta con sordina).
+
+## Cuánto se repite una canción
+Compases casi calcados de otro anterior (mismas notas, timbre y ritmo, casilla a casilla; menos de 2,2 dB de diferencia): la tanda anterior, del 51 al 75 %. Las cinco de techno house, del 23 al 45 %. Es la vara para las siguientes.
+
+Midiendo con ella la tanda de enero: «Cara B» 33 %, «Patio de luces» 47 %, «Persiana» 53 %. «Planta baja», «Doble seis», «Bajar andando» y «Onda media» siguen entre el 46 y el 75 %: son bucles y gustaron así, así que solo se les ha añadido lo que pasa una vez. Dos canciones compuestas y mezcladas se tiraron: una sonaba lejos de sus discos (parecido 0,67) y el lofi del encargo, más lejos que el que ya se había rechazado (0,39 contra 0,55). El encargo sigue pendiente.

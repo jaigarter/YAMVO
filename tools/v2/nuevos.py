@@ -24,6 +24,9 @@ Q=dict(
  wsx=('Saxo alto de jazz',V,DAT+'karoryfer.weresax/Samples/alto/*_rr1*.wav',r'^([a-g]b?)(\d)_([fp])_rr',dict(p=.6,f=1),(49,82),2,3.,110,1,'kf'),
  vbl=('Vibráfono de maza blanda',G,VC+'Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/*.wav',r'soft_([A-G]#?)(\d)_(v\d)',dict(v1=.6,v2=1),(53,84),3,3.4,120,1,'vs'),
  org=('Órgano M1',O,S+'/v45/es/M1 Style Organ *.wav',r'Organ ([A-G]#?)(\d)',{'':1},(36,90),2,3.,40,2,'hps'),
+ sha=('Guitarra archtop al micro',G,SF+'karoryfer.shinyguitar/Samples/acoustic/*_rr1_1.wav',r'^([a-g]b?)(\d)_(vl\d)_rr',dict(vl1=.4,vl2=.65,vl3=.85,vl4=1),(40,84),3,3.2,70,1,'kf'),
+ shi=('Guitarra archtop por la pastilla',G,SF+'karoryfer.shinyguitar/Samples/electric/*_rr1_2.wav',r'^([a-g]b?)(\d)_(vl\d)_rr',dict(vl1=.4,vl2=.65,vl3=.85,vl4=1),(40,84),3,3.2,70,1,'kf'),
+ fmp=('Piano FM de los 90',P,VC+'Electrophones/TX81Z/FM Piano/*.wav',r'Piano_([A-G]#?)(\d)_(vl\d)',dict(vl1=.45,vl2=.75,vl3=1),(36,91),4,3.2,35,1,'vs'),
  trm=('Trompeta con sordina Harmon',V,DAT+'VSCO-2-CE/Brass/Trumpet/harmonM-sus/*_rr1.wav',r'sus_([A-G]#?)(\d)_(v\d)',dict(v1=.6,v3=1),(56,84),2,3.,180,1,'vs'),
 )
 LIC=dict(gs='Greg Sullivan (CC BY 3.0)',vs='Versilian Studios (CC0)',kf='Karoryfer Samples (CC0)',hps='')

@@ -199,7 +199,7 @@ class Tema:
         """OBJ: volumen de cada pista respecto al bombo. AG: cuánto se aparta con él (dB, parte de la negra). SA: cuánto manda cada una a la sala: {pista:(cantidad, segundos)}."""
         s.roces()
         if os.environ.get('MIRA'):print(s.i,'%d s'%(s.com*16*s.b),{k:len(v) for k,v in s.tono.items()});return
-        tm=60/s.bpm*1000;T=s.T;r0=niv2(T['k']);base=-11.5 if s.est in('duro','niebla') else -13
+        tm=60/s.bpm*1000;T=s.T;r0=niv2(T['k']);base=-11.5 if s.est in('duro','niebla','tecnocasa') else -13
         for k in T:
             if k=='k':T[k]=T[k]*dB(base-r0)
             elif k in OBJ and np.abs(T[k]).max()>1e-6:T[k]=T[k]*dB(base+OBJ[k]-niv2(T[k]))
